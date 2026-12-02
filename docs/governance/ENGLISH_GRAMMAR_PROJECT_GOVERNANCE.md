@@ -219,3 +219,44 @@ English Grammar System Progress:
 NEXT_SHORT_STEP:
 唯一執行動作:
 ```
+
+## 9. Standing Operator Authorization — GPT-6.2 (Unit01–24)
+
+Authorization ID: `A1FS-V1-U01-U24-GPT62-OPERATOR-20261202`
+
+On 2026-12-02 the operator approved GPT-6.2 for subsequent review and revision of
+all English Grammar Unit01 through Unit24. This is a standing model authorization,
+not an instruction to regenerate every unit or automatically publish any change.
+
+- GPT-6.2 is the default content author/reviser and semantic/pedagogical reviewer
+  for subsequent work in this scope, including new candidates supported by
+  research, official CEFR/Cambridge standards, linguistic authority, approved
+  teaching materials, or actual learning evidence.
+- No separate model-change approval is required for each of these 24 units.
+  Existing unit-specific model pins and review fields must be migrated explicitly
+  within the affected approved milestone, with regression tests and CI; do not
+  bypass a validator or silently substitute a model name.
+- Preserve historical GPT-5.6 authorship and review evidence as historical
+  evidence. Record the actual author/reviewer and the current content identity
+  or version digest for new reviews. A changed item cannot inherit an old PASS.
+- Every substantive revision must record the original deficiency, traceable
+  evidence, purpose, prerequisite and stage fit, proposed modification,
+  measurable acceptance and impact on existing validated architecture.
+- Review existing material first. Keep satisfactory material; fix demonstrated
+  gaps without unnecessary new systems, duplicate assets, or wholesale rewriting.
+  Retain canonical identity, lineage, and cumulative prerequisite boundaries
+  except where a separately justified and validated change requires otherwise.
+- Model authorization is not canonical admission, learner-effectiveness proof,
+  independent-review proof, permission for Python to author protected English,
+  authorization for A2/A2+ unlock, or a waiver of any existing scope, semantic,
+  vocabulary, answerability, validation, promotion, or CI gate.
+- Continue one approved milestone at a time. Use the existing canonical
+  production chain and GitHub readback requirements. Future units need their
+  own exact authority inputs and acceptance evidence before implementation
+  or release; do not infer their completion from the standing authorization.
+
+The existing hashed canonical-content production policy and artifact receipts
+are unchanged by this model authorization. The Unit05 Canonical96 successor
+review contract is the first bounded application; subsequent units adopt the
+same principles through their existing contracts rather than creating a
+parallel course or a second canonical authority.
