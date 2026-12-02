@@ -147,3 +147,36 @@ def test_u05final_closeout_does_not_fake_media_completion() -> None:
         "deferred_media_blocks_text_first_unit05_closeout": False,
         "deferred_media_must_remain_visible": True,
     }
+
+
+def test_u05final_successor_pdf816_identity_and_authorized_review_evidence() -> None:
+    import hashlib
+
+    value = _load()["canonical96_successor_acceptance"]
+    assert value["authorization_id"] == "U05-CANONICAL96-GPT62-OPERATOR-20261202"
+    assert value["review_model"] == "GPT-6.2"
+    assert value["workflow_conclusion"] == "success"
+    assert value["writing_count"] == value["speaking_count"] == 48
+    assert value["unchanged_ket_count"] == 576
+    assert value["identity_drift"] == 0
+    assert value["learner_cue_plan_count"] == value["hidden_sentence_plan_count"] == 24
+    assert value["final_version_required_count"] == 48
+    for name, path in (("learner_pdf", PRACTICE_PDF), ("answer_pdf", ANSWER_PDF)):
+        record = value[name]
+        raw = path.read_bytes()
+        assert record["path"] == path.relative_to(ROOT).as_posix()
+        assert record["bytes"] == len(raw)
+        assert record["sha256"] == hashlib.sha256(raw).hexdigest()
+        assert record["blob_sha"] == hashlib.sha1(
+            f"blob {len(raw)}\0".encode() + raw
+        ).hexdigest()
+        assert record["pages"] == _page_count(raw)
+        assert record["unique_question_count"] == 816
+    assert value["visual_sample_acceptance"]["sample_page_count"] == 13
+    assert value["visual_sample_acceptance"]["full_manual_page_review_claimed"] is False
+    assert value["boundaries"]["media_pending_count"] == 816
+    assert value["boundaries"]["new_question_count"] == 0
+    assert value["boundaries"]["a2_a2plus_unlocked"] is False
+    report = ket_text.build_report()
+    assert report["all_authorized_reviews_pass"] is True
+    assert report["review_model_counts"] == {"GPT-5.6 Sol": 240, "GPT-6.2": 96}
