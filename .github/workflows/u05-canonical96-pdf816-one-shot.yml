@@ -1,0 +1,145 @@
+name: Unit05 Canonical96 PDF816 One-shot Delivery
+
+on:
+  push:
+    branches: [u05-canonical96-pdf816-delivery]
+    paths:
+      - ".github/workflows/u05-canonical96-pdf816-one-shot.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: u05-canonical96-pdf816-one-shot
+  cancel-in-progress: false
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install focused dependencies
+        run: |
+          python -m pip install pytest jsonschema openpyxl pymupdf
+      - name: Verify exact approved work-branch inputs and render
+        run: |
+          set -euo pipefail
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME"
+          "$CHROME" --version
+          python -m pytest -q tests/ci/test_a1fs_v1_u05final_canonical_json_to_pdf_materialization_ci.py tests/ci/test_a1fs_v1_u05far7_ket_text336_gpt56_materialization_ci.py tests/ci/test_a1fs_v1_u05far7_full1632_identity_materialization_ci.py
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+          from collections import Counter
+          from pathlib import Path
+          import fitz
+          from product.a1fs_v1_2_1 import u05final_canonical_json_to_pdf_materialization as pdf
+          root = Path(os.environ["RUNNER_TEMP"]) / "u05_pdf816"
+          root.mkdir()
+          source_ref = "5111f1c4f26f768134d4210bcf557b89d5c23c93"
+          original_ref = "d49ff9b4181589c42f01230f0152f49f56378241"
+          ket_path = "product/a1fs_v1_2_1/data/unit05_ket_adapted_practice_672.json"
+          def git_bytes(ref, path):
+              return subprocess.check_output(["git", "show", f"{ref}:{path}"])
+          assert Path(ket_path).read_bytes() == git_bytes(source_ref, ket_path)
+          for p in (pdf.CORE, pdf.DICTATION):
+              rel = p.relative_to(Path.cwd()).as_posix()
+              assert p.read_bytes() == git_bytes(original_ref, rel)
+          before = json.loads(git_bytes(original_ref, ket_path))
+          after = json.loads(Path(ket_path).read_bytes())
+          assert len(before["items"]) == len(after["items"]) == 672
+          changed = [(a,b) for a,b in zip(before["items"], after["items"]) if a != b]
+          assert len(changed) == 96
+          assert Counter(b["task_family"] for a,b in changed) == {"SHORT_COMMUNICATIVE_EMAIL":48,"PERSONAL_INTERVIEW":48}
+          identity = ("practice_id","source_slot_id","practice_set_id","episode_id","stage","task_family","output_level","reader_source_refs","retention_source_slot_id","answer_mode")
+          assert all(all(a.get(k) == b.get(k) for k in identity) for a,b in changed)
+          assert all(b["author_model"] == "GPT-6.2" for a,b in changed)
+          assert all(b["successor_review"]["content_sha256"] for a,b in changed)
+          from shutil import which
+          chrome = next(p for x in ("google-chrome","google-chrome-stable","chromium","chromium-browser") if (p:=which(x)))
+          report = pdf.materialize(root, chromium_path=Path(chrome))
+          assert report["executable_count"] == 816 and report["asset_pending_count"] == 816
+          items, counts = pdf._items()
+          html = Path(report["practice_html"]).read_text(encoding="utf-8")
+          teacher = Path(report["answer_html"]).read_text(encoding="utf-8")
+          cards = re.findall(r'<article class="card">.*?</article>',html,re.S)
+          assert len(cards) == 816
+          assert len(re.findall(r'<article class="answer-card">',teacher)) == 816
+          writing = [(i+1,x,cards[i]) for i,x in enumerate(items) if x.get("task_family")=="SHORT_COMMUNICATIVE_EMAIL"]
+          oral = [(i+1,x,cards[i]) for i,x in enumerate(items) if x.get("task_family")=="PERSONAL_INTERVIEW"]
+          assert [q for q,_,_ in writing] == list(range(721,769))
+          assert [q for q,_,_ in oral] == list(range(769,817))
+          assert len({x["learner_facing_content"]["prompt"] for _,x,_ in oral}) == 48
+          import html as htmlmod
+          for q,row,card in writing:
+              stim = row["learner_facing_content"]["stimulus"]
+              assert "<b>Final version</b>" in card, q
+              plans = re.findall(r'<div class="plan"><b>Sentence plan</b>.*?</div></div>',card,re.S)
+              if stim["learner_plan_mode"] == "CUES":
+                  assert len(plans)==1, q
+                  for p in stim["content_point_plan"]:
+                      assert htmlmod.escape(p["learner_cue"],quote=True) in plans[0], q
+                      assert htmlmod.escape(p["source_fact"],quote=True) not in plans[0], q
+              else:
+                  assert stim["learner_plan_mode"] == "HIDDEN" and not plans, q
+          for q,row,card in oral:
+              assert htmlmod.escape(row["learner_facing_content"]["prompt"],quote=True) in card, q
+              assert htmlmod.escape(row["answer_binding_or_rubric"]["model_response_example"],quote=True) not in card, q
+          sample_ids = {721,734,747,759,765,769,810,816}
+          pdf_metrics = {}
+          for key in ("practice_pdf","answer_pdf"):
+              p = Path(report[key])
+              doc = fitz.open(p)
+              found = []
+              sampled = set()
+              for pi,page in enumerate(doc):
+                  txt = page.get_text()
+                  ids = [int(x) for x in re.findall(r"\bQ(\d{3})\b",txt)]
+                  # Question IDs are emitted once per card; the answer cover also contains Q001-Q816.
+                  if key=="answer_pdf" and pi==0:
+                      ids = [int(x) for x in re.findall(r"\bQ(\d{3})\s*·",txt)]
+                  found.extend(ids)
+                  hits = sample_ids.intersection(ids)
+                  if hits:
+                      page.get_pixmap(matrix=fitz.Matrix(1.35,1.35)).save(root/f"{key}_p{pi+1:03d}.png")
+                      sampled.update(hits)
+              assert Counter(found) == Counter(range(1,817)), (key,len(found),sorted(set(range(1,817))-set(found)))
+              assert sampled == sample_ids, (key,sampled)
+              pdf_metrics[key] = {"pages":len(doc),"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"question_ids":len(found),"sample_ids":sorted(sampled)}
+              doc.close()
+          report_out = {"status":"PASS_REAL_CHROMIUM_PDF816_MACHINE_ACCEPTANCE","source_commit":source_ref,"original_commit":original_ref,"changed":96,"unchanged_ket":576,"identity_drift":0,"writing":48,"speaking":48,"cue_plans":24,"hidden_plans":24,"pdfs":pdf_metrics,"visual_review":"PENDING_SAMPLE_INSPECTION","main_modified":False,"admission":"PENDING_FINAL_REVIEW_AND_PR_MERGE","media_pending":816}
+          (root/"PDF816_QA.json").write_text(json.dumps(report_out,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps(report_out,indent=2))
+          PY
+      - name: Upload both PDFs and sample renders
+        uses: actions/upload-artifact@v4
+        with:
+          name: U05-Canonical96-PDF816
+          path: ${{ runner.temp }}/u05_pdf816/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Stage only generated PDFs on delivery branch
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = "u05-canonical96-pdf816-delivery"
+          DIR=product/a1fs_v1_2_1/pdf/unit05
+          cp "$RUNNER_TEMP/u05_pdf816/unit05_executable_practice_816.pdf" "$DIR/"
+          cp "$RUNNER_TEMP/u05_pdf816/unit05_answer_key_816.pdf" "$DIR/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$DIR/unit05_executable_practice_816.pdf" "$DIR/unit05_answer_key_816.pdf"
+          git diff --cached --name-only
+          git commit -m "Stage real Unit05 PDF816 outputs for visual acceptance"
+          git push origin HEAD:refs/heads/u05-canonical96-pdf816-delivery
