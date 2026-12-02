@@ -15,6 +15,16 @@ For project-wide CI readback and long-task remote verification, agents must also
 - `docs/ulga/E4S_CI_READBACK_GATE_POLICY.md`
 - `docs/ulga/E4S_CI_READBACK_RESPONSE_CONTRACT.md`
 
+## English Grammar Unit01–24 Model Authorization
+
+The operator approved GPT-6.2 on 2026-12-02 as the default model for subsequent
+evidence-based review and revision of English Grammar A1FS-V1 Unit01 through
+Unit24. Follow the standing authorization and non-promotion boundaries in
+`docs/governance/ENGLISH_GRAMMAR_PROJECT_GOVERNANCE.md`. A separate model-change
+approval is not required for each unit. Existing model-specific machine contracts
+must be migrated within their affected milestone before admitting new content;
+historical GPT-5.6 evidence must not be relabeled.
+
 ## Default Task Rule
 
 Each task must close one approved milestone only.
