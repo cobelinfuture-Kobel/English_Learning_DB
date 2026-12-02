@@ -421,3 +421,52 @@ def test_fullfix_rejects_duplicate_pdf_outputs(
             browser_runner=identical_pdf,
             pdf_page_counter=lambda _path: 1,
         )
+
+
+def test_canonical23_reviewed_source_positions_and_answer_isolation(monkeypatch):
+    import re
+    from collections import Counter
+    from copy import deepcopy
+
+    reviewed = r1._CANONICAL23_ARTICLE_PROJECTION
+    assert len(reviewed) == 23
+    assert Counter(key[0] for key in reviewed) == {1: 4, 2: 7, 3: 6, 11: 2, 12: 4}
+    assert len({value[0] for value in reviewed.values()}) == 18
+    # Simulate the R2R1 context-restoration hook. The final projection must not
+    # depend on suppressing it globally, because PF05 still needs its evidence.
+    monkeypatch.setattr(r1, "_clean_stimulus", lambda item: item["stimulus"])
+    for (ordinal, number, scene), (item_id, source, cue, prompt) in reviewed.items():
+        activity = {
+            "question_number": number, "scene_ref_id": scene, "skill": "READING",
+            "response_mode": "select_one", "options": ["the", "an", "a"],
+            "stimulus": source,
+            "prompt": "Choose the correct article for the target phrase in this scene.",
+        }
+        original = deepcopy(activity)
+        card = r1._activity_html(activity, int(number[1:]), form_ordinal=ordinal)
+        assert r1._safe_text(cue) in card
+        assert r1._safe_text(prompt) in card
+        assert item_id not in card
+        assert cue.count("___") == 1
+        target = r1._target_phrase(source)
+        assert target
+        assert re.search(r"\b(?:a|an)\s+" + re.escape(target) + r"\b", cue, re.I) is None
+        assert card.count('class="choice"') == 3
+        assert activity == original
+        with pytest.raises(r1.TwelveFormPdfMaterializationError, match="CANONICAL23_SOURCE_DRIFT"):
+            r1._activity_html(dict(activity, stimulus=source + " changed"), 1, form_ordinal=ordinal)
+    assert reviewed[(2, "Q06", "U01-MA-HOME-01")][2] == "First mention: ___ cat."
+
+
+def test_canonical23_does_not_remove_known_reference_context(monkeypatch):
+    original = "I can see a book. The book is on the desk. Target phrase: ___ book."
+    monkeypatch.setattr(r1, "_clean_stimulus", lambda item: item["stimulus"])
+    activity = {
+        "question_number": "Q02", "scene_ref_id": "UNRELATED-SCENE", "skill": "READING",
+        "response_mode": "select_one", "options": ["a", "an", "the"],
+        "stimulus": original, "prompt": "Choose the article for a known reference.",
+    }
+    assert r1._canonical23_article_projection(activity, 1) is None
+    card = r1._activity_html(activity, 2, form_ordinal=1)
+    assert r1._safe_text(original) in card
+

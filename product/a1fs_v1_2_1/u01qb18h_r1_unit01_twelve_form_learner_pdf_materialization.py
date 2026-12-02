@@ -415,11 +415,192 @@ def _response_html(activity: Mapping[str, Any]) -> str:
     raise TwelveFormPdfMaterializationError(f"RESPONSE_MODE_INVALID:{mode}")
 
 
-def _activity_html(activity: Mapping[str, Any], fallback_number: int) -> str:
+
+# GPT-6.2 reviewed printable isolation of the 23 PF04 positions in the exact
+# accepted R4 replay (sha256 bbef3d8aa0960f9c6db370e2f1733377cc04be988bb1977fa6504c8b2fb52db7).
+# Original item IDs are private traceability only; never exported to HTML.
+# No answer/scoring field is read or changed, and selection is untouched.
+# Form02 Q06 omits the tree-location clause because the selected Bedroom scene
+# does not establish that relation; the original noun and first-mention task remain.
+_CANONICAL23_ARTICLE_PROJECTION = {
+    (1, "Q01", "U01-MA-FOOD-01"): (
+        "U01QB01-RAZQ01E-READING-U01-MS-4CCF0AD3E249",
+        "Scene: Snack Time | Scene words: apple, bag | Relationship: in | I can see an apple. Target phrase: ___ apple.",
+        "I can see ___ apple.",
+        "Choose the article that completes the sentence.",
+    ),
+    (1, "Q02", "U01-MA-FOOD-01"): (
+        "U01QB01-RAZQ01E-READING-U01-DLG-5EBBE1A77C51",
+        "Scene: Snack Time | Scene words: apple, bag | Relationship: in | GUIDE: What can you see? LEARNER: I can see a small bag. GUIDE: Can you see the bag? LEARNER: Yes, I can. Target phrase: ___ small bag.",
+        "Guide: What can you see? You: I can see ___ small bag. Guide: Can you see the bag? You: Yes, I can.",
+        "Choose the article in the first reply.",
+    ),
+    (1, "Q11", "U01-MA-OUT-02"): (
+        "U01QB01-RAZQ01E-READING-U01-MS-3D5917BBB257",
+        "Scene: Garden | Scene words: cat, tree | Relationship: near | A cat is near the tree. Target phrase: ___ cat.",
+        "___ cat is near the tree.",
+        "Choose the article that completes the sentence.",
+    ),
+    (1, "Q12", "U01-MA-OUT-02"): (
+        "U01QB01-RAZQ01E-READING-U01-MS-8E5E6A63C704",
+        "Scene: Garden | Scene words: cat, tree | Relationship: near | I can see a tree. Target phrase: ___ tree.",
+        "I can see ___ tree.",
+        "Choose the article that completes the sentence.",
+    ),
+    (2, "Q01", "U01-MA-FOOD-02"): (
+        "U01QB01-RAZQ01E-READING-U01-MS-9D7796EDB2C1",
+        "Scene: Lunch | Scene words: box, egg | Relationship: in | This is a very big box. Target phrase: ___ very big box.",
+        "This is ___ very big box.",
+        "Choose the article that completes the sentence.",
+    ),
+    (2, "Q02", "U01-MA-FOOD-02"): (
+        "U01QB01-RAZQ01E-READING-U01-MS-44B2E4CD2B47",
+        "Scene: Lunch | Scene words: box, egg | Relationship: in | I can see a box. Target phrase: ___ box.",
+        "I can see ___ box.",
+        "Choose the article that completes the sentence.",
+    ),
+    (2, "Q06", "U01-MA-HOME-01"): (
+        "U01QB01-RAZQ01E-READING-U01-MS-3D5917BBB257",
+        "Scene: Bedroom | Scene words: bed, cat | Relationship: near | A cat is near the tree. Target phrase: ___ cat.",
+        "First mention: ___ cat.",
+        "Choose the article for the first mention.",
+    ),
+    (2, "Q11", "U01-MA-OUT-04"): (
+        "U01QB01-RAZQ01E-READING-U01-MS-0F3E0D6682EF",
+        "Scene: Park | Scene words: bench, book | Relationship: on | This is an old book. Target phrase: ___ old book.",
+        "This is ___ old book.",
+        "Choose the article that completes the sentence.",
+    ),
+    (2, "Q12", "U01-MA-OUT-04"): (
+        "U01QB01-RAZQ01E-READING-U01-MS-2F3C99311286",
+        "Scene: Park | Scene words: bench, book | Relationship: on | I can see a book. Target phrase: ___ book.",
+        "I can see ___ book.",
+        "Choose the article that completes the sentence.",
+    ),
+    (2, "Q16", "U01-MA-OSOC-01"): (
+        "U01QB01-RAZQ01E-READING-U01-MS-A66DFF5F30C6",
+        "Scene: Park And Birthday | Scene words: bag, toy | Relationship: in | I can see a park. Target phrase: ___ park.",
+        "I can see ___ park.",
+        "Choose the article that completes the sentence.",
+    ),
+    (2, "Q17", "U01-MA-OSOC-01"): (
+        "U01QB01-RAZQ01E-READING-U01-DLG-622F12619880",
+        "Scene: Park And Birthday | Scene words: bag, toy | Relationship: in | GUIDE: What can you see? LEARNER: I can see a park. GUIDE: Can you see the park? LEARNER: Yes, I can. Target phrase: ___ park.",
+        "Guide: What can you see? You: I can see ___ park. Guide: Can you see the park? You: Yes, I can.",
+        "Choose the article in the first reply.",
+    ),
+    (3, "Q01", "U01-MA-HOME-02"): (
+        "U01QB01-RAZQ01E-READING-U01-MS-0F3E0D6682EF",
+        "Scene: Bedroom | Scene words: bed, book | Relationship: on | This is an old book. Target phrase: ___ old book.",
+        "This is ___ old book.",
+        "Choose the article that completes the sentence.",
+    ),
+    (3, "Q02", "U01-MA-HOME-02"): (
+        "U01QB01-RAZQ01E-READING-U01-MS-22107D32E7A8",
+        "Scene: Bedroom | Scene words: bed, book | Relationship: on | I can see a book. Target phrase: ___ book.",
+        "I can see ___ book.",
+        "Choose the article that completes the sentence.",
+    ),
+    (3, "Q06", "U01-MA-OUT-05"): (
+        "U01QB01-RAZQ01E-READING-U01-MS-0AC7E675863C",
+        "Scene: Garden | Scene words: box, tree | Relationship: near | I can see a tree. Target phrase: ___ tree.",
+        "I can see ___ tree.",
+        "Choose the article that completes the sentence.",
+    ),
+    (3, "Q07", "U01-MA-OUT-05"): (
+        "U01QB01-RAZQ01E-READING-U01-MS-9D7796EDB2C1",
+        "Scene: Garden | Scene words: box, tree | Relationship: near | This is a very big box. Target phrase: ___ very big box.",
+        "This is ___ very big box.",
+        "Choose the article that completes the sentence.",
+    ),
+    (3, "Q11", "U01-MA-OSOC-02"): (
+        "U01QB01-RAZQ01E-READING-U01-DLG-2C754CCA9C2B",
+        "Scene: Park And Birthday | Scene words: bench, dog | Relationship: near | GUIDE: What can you see? LEARNER: I can see a park. GUIDE: Can you see the park? LEARNER: Yes, I can. Target phrase: ___ park.",
+        "Guide: What can you see? You: I can see ___ park. Guide: Can you see the park? You: Yes, I can.",
+        "Choose the article in the first reply.",
+    ),
+    (3, "Q12", "U01-MA-OSOC-02"): (
+        "U01QB01-RAZQ01E-READING-U01-MS-0BF01A938BF3",
+        "Scene: Park And Birthday | Scene words: bench, dog | Relationship: near | I can see a park. Target phrase: ___ park.",
+        "I can see ___ park.",
+        "Choose the article that completes the sentence.",
+    ),
+    (11, "Q12", "U01-MA-SCH-01"): (
+        "U01QB01-RAZQ01E-READING-U01-MS-8FF08686993C",
+        "Scene: School Library | I can see a desk. Target phrase: ___ desk.",
+        "I can see ___ desk.",
+        "Choose the article that completes the sentence.",
+    ),
+    (11, "Q17", "U01-C4-TOY-SHOP"): (
+        "U01QB01-RAZQ01E-READING-U01-MS-62DDF25B266A",
+        "Scene: Shopping | I can see a window. Target phrase: ___ window.",
+        "I can see ___ window.",
+        "Choose the article that completes the sentence.",
+    ),
+    (12, "Q07", "U01-MA-SCH-02"): (
+        "U01QB01-RAZQ01E-READING-U01-MS-69A583973D62",
+        "Scene: School Library | I can see a bag. Target phrase: ___ bag.",
+        "I can see ___ bag.",
+        "Choose the article that completes the sentence.",
+    ),
+    (12, "Q12", "U01-MA-SHOP-01"): (
+        "U01QB01-RAZQ01E-READING-U01-DLG-5EBBE1A77C51",
+        "Scene: Bookshop | GUIDE: What can you see? LEARNER: I can see a small bag. GUIDE: Can you see the bag? LEARNER: Yes, I can. Target phrase: ___ small bag.",
+        "Guide: What can you see? You: I can see ___ small bag. Guide: Can you see the bag? You: Yes, I can.",
+        "Choose the article in the first reply.",
+    ),
+    (12, "Q16", "U01-MA-SHOP-02"): (
+        "U01QB01-RAZQ01E-READING-U01-MS-4CCF0AD3E249",
+        "Scene: Food Shop | I can see an apple. Target phrase: ___ apple.",
+        "I can see ___ apple.",
+        "Choose the article that completes the sentence.",
+    ),
+    (12, "Q17", "U01-MA-SHOP-02"): (
+        "U01QB01-RAZQ01E-READING-U01-DLG-14D18581F10A",
+        "Scene: Food Shop | GUIDE: What can you see? LEARNER: I can see an apple. GUIDE: Can you see the apple? LEARNER: Yes, I can. Target phrase: ___ apple.",
+        "Guide: What can you see? You: I can see ___ apple. Guide: Can you see the apple? You: Yes, I can.",
+        "Choose the article in the first reply.",
+    ),
+}
+
+
+def _canonical23_article_projection(
+    activity: Mapping[str, Any], form_ordinal: int
+) -> tuple[str, str] | None:
+    key = (
+        form_ordinal,
+        str(activity.get("question_number") or ""),
+        str(activity.get("scene_ref_id") or ""),
+    )
+    record = _CANONICAL23_ARTICLE_PROJECTION.get(key)
+    if record is None:
+        return None
+    _source_item_id, original, stimulus, prompt = record
+    if (
+        str(activity.get("skill") or "").upper() != "READING"
+        or activity.get("response_mode") != "select_one"
+        or sorted(activity.get("options") or []) != ["a", "an", "the"]
+        or str(activity.get("prompt") or "") !=
+        "Choose the correct article for the target phrase in this scene."
+        or str(activity.get("stimulus") or "").strip() != original
+    ):
+        raise TwelveFormPdfMaterializationError(
+            f"CANONICAL23_SOURCE_DRIFT:F{form_ordinal:02d}:{key[1]}"
+        )
+    return stimulus, prompt
+
+
+def _activity_html(
+    activity: Mapping[str, Any], fallback_number: int, *, form_ordinal: int = 0
+) -> str:
     question_number = str(activity.get("question_number") or f"Q{fallback_number:02d}")
     skill = _humanize(activity.get("skill"))
-    stimulus = _clean_stimulus(activity)
-    prompt = _humanize_inline(activity.get("prompt"))
+    reviewed_projection = _canonical23_article_projection(activity, form_ordinal)
+    if reviewed_projection is not None:
+        stimulus, prompt = reviewed_projection
+    else:
+        stimulus = _clean_stimulus(activity)
+        prompt = _humanize_inline(activity.get("prompt"))
     if not prompt:
         raise TwelveFormPdfMaterializationError(
             f"LEARNER_PROMPT_MISSING:{question_number}"
@@ -477,7 +658,7 @@ def render_form_html(student: Mapping[str, Any]) -> str:
         cards: list[str] = []
         for activity in grouped[ref]:
             number += 1
-            cards.append(_activity_html(activity, number))
+            cards.append(_activity_html(activity, number, form_ordinal=ordinal))
         sections.append(
             '<section class="scene-section">'
             '<div class="scene-lead">'
