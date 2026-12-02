@@ -3,6 +3,7 @@ import json
 from collections import Counter
 from pathlib import Path
 from typing import Any
+from product.a1fs_v1_2_1.u05far3_learner_facing_practice_materialization_contract import validate_ket_authored_review
 
 A1FS_CONTENT_POLICY_MODE = "VALIDATOR_ONLY"
 A1FS_CONTENT_POLICY_EXEMPTION = (
@@ -73,7 +74,7 @@ def build_report()->dict[str,Any]:
     productive=0
     oral=0
     deterministic=0
-    reviews=("gpt56_semantic_review","gpt56_pedagogical_review","gpt56_source_grounding_review","gpt56_unit05_scope_review","gpt56_answerability_review")
+    review_models=Counter()
 
     for row in ket["items"]:
         fam=row["task_family"]
@@ -84,9 +85,10 @@ def build_report()->dict[str,Any]:
 
         _req(fam in TEXT_FAMILIES,f"UNKNOWN_TEXT_FAMILY:{fam}")
         counts[fam]+=1
-        _req(row["materialization_status"]=="MATERIALIZED_GPT56_TEXT_FIRST_REVIEW_PASS",f"MATERIALIZATION_STATUS_DRIFT:{row['practice_id']}")
+        expected_status = ("MATERIALIZED_GPT62_TEXT_FIRST_REVIEW_PASS" if row.get("author_model") == "GPT-6.2" else "MATERIALIZED_GPT56_TEXT_FIRST_REVIEW_PASS")
+        _req(row["materialization_status"]==expected_status,f"MATERIALIZATION_STATUS_DRIFT:{row['practice_id']}")
         _req(row["execution_status"]=="EXECUTABLE_TEXT_ONLY",f"TEXT_EXECUTION_STATUS_DRIFT:{row['practice_id']}")
-        _req(all(row[k]=="PASS" for k in reviews),f"GPT56_REVIEW_NOT_PASS:{row['practice_id']}")
+        review_models[validate_ket_authored_review(row, far3)]+=1
         _req(isinstance(row["learner_facing_content"],dict),f"CONTENT_MISSING:{row['practice_id']}")
         _req(isinstance(row["response_contract"],dict),f"RESPONSE_MISSING:{row['practice_id']}")
         _req(isinstance(row["answer_binding_or_rubric"],dict),f"ANSWER_MISSING:{row['practice_id']}")
@@ -188,7 +190,9 @@ def build_report()->dict[str,Any]:
         "deterministic_count":deterministic,
         "productive_count":productive,
         "oral_count":oral,
-        "all_gpt56_reviews_pass":True,
+        "all_gpt56_reviews_pass":review_models["GPT-5.6 Sol"]==336,
+        "all_authorized_reviews_pass":sum(review_models.values())==336,
+        "review_model_counts":dict(review_models),
         "next_short_step":NEXT_SHORT_STEP,
     }
 

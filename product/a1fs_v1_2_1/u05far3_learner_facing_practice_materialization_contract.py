@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -63,6 +64,93 @@ def _load(path: Path) -> dict[str, Any]:
     return value
 
 
+
+# Operator-authorized successor review, bounded to the existing 96 productive slots.
+PRODUCTIVE96_AUTHORIZATION_ID = "U05-CANONICAL96-GPT62-OPERATOR-20261202"
+PRODUCTIVE96_REVIEW_DIMENSIONS = (
+    "semantic", "pedagogical", "source_grounding", "unit05_scope", "answerability",
+)
+PRODUCTIVE96_RANGES = (
+    ("SHORT_COMMUNICATIVE_EMAIL", 241, 288),
+    ("PERSONAL_INTERVIEW", 577, 624),
+)
+
+
+def validate_productive96_authorization(contract: dict[str, Any]) -> None:
+    grant = contract.get("productive96_successor_authorship")
+    expected_ranges = [
+        {"task_family": family, "first": first, "last": last}
+        for family, first, last in PRODUCTIVE96_RANGES
+    ]
+    if not isinstance(grant, dict) or any(
+        grant.get(key) != value for key, value in {
+            "authorization_id": PRODUCTIVE96_AUTHORIZATION_ID,
+            "authorization_date": "2026-12-02",
+            "author_model": "GPT-6.2",
+            "reviewer_model": "GPT-6.2",
+            "scope": "EXISTING_UNIT05_PRODUCTIVE_KET96_ONLY",
+            "practice_id_ranges": expected_ranges,
+            "required_reviews": list(PRODUCTIVE96_REVIEW_DIMENSIONS),
+            "review_content_binding": "SHA256_CANONICAL_JSON_CONTENT_RESPONSE_RUBRIC",
+        }.items()
+    ):
+        raise U05FAR3Error("PRODUCTIVE96_AUTHORIZATION_DRIFT")
+    if grant.get("historical_gpt56_records_preserved") is not True or any(
+        grant.get(key) is not False for key in (
+            "python_authoring_allowed", "automatic_admission_allowed", "scope_expansion_allowed",
+        )
+    ):
+        raise U05FAR3Error("PRODUCTIVE96_AUTHORIZATION_GUARD_DRIFT")
+
+
+def productive96_content_digest(row: dict[str, Any]) -> str:
+    payload = {key: row[key] for key in (
+        "learner_facing_content", "response_contract", "answer_binding_or_rubric",
+    )}
+    return hashlib.sha256(json.dumps(
+        payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+    ).encode("utf-8")).hexdigest()
+
+
+def validate_ket_authored_review(row: dict[str, Any], contract: dict[str, Any]) -> str:
+    """Validate actual review metadata, never author content or grant admission."""
+    legacy_fields = EXPECTED_REVIEW_FIELDS - {"author_model"}
+    if row.get("author_model") == "GPT-5.6 Sol":
+        if "successor_review" in row or any(row.get(key) != "PASS" for key in legacy_fields):
+            raise U05FAR3Error("LEGACY_REVIEW_INVALID")
+        return "GPT-5.6 Sol"
+    validate_productive96_authorization(contract)
+    if row.get("author_model") != "GPT-6.2":
+        raise U05FAR3Error("UNAUTHORIZED_AUTHOR_MODEL")
+    if not any(
+        row.get("task_family") == family
+        and row.get("practice_id") == f"U05-FAR7-KET-{index:04d}"
+        and row.get("source_slot_id") == f"U05-FAR2-KET-{index:04d}"
+        for family, first, last in PRODUCTIVE96_RANGES
+        for index in range(first, last + 1)
+    ):
+        raise U05FAR3Error("PRODUCTIVE96_SCOPE_DRIFT")
+    if any(row.get(key) != "SUPERSEDED" for key in legacy_fields):
+        raise U05FAR3Error("LEGACY_REVIEW_NOT_SUPERSEDED")
+    history = row.get("legacy_review_history")
+    if not isinstance(history, dict) or history.get("author_model") != "GPT-5.6 Sol" or any(
+        history.get(key) != "PASS" for key in legacy_fields
+    ):
+        raise U05FAR3Error("LEGACY_REVIEW_HISTORY_MISSING")
+    review = row.get("successor_review")
+    if not isinstance(review, dict) or review.get("authorization_id") != PRODUCTIVE96_AUTHORIZATION_ID or review.get("reviewer_model") != "GPT-6.2":
+        raise U05FAR3Error("PRODUCTIVE96_REVIEW_AUTHORITY_INVALID")
+    if review.get("reviews") != {key: "PASS" for key in PRODUCTIVE96_REVIEW_DIMENSIONS}:
+        raise U05FAR3Error("PRODUCTIVE96_REVIEW_INCOMPLETE")
+    if not isinstance(review.get("evidence_refs"), list) or not review["evidence_refs"] or not all(
+        isinstance(ref, str) and ref.strip() for ref in review["evidence_refs"]
+    ):
+        raise U05FAR3Error("PRODUCTIVE96_REVIEW_EVIDENCE_MISSING")
+    if review.get("content_sha256") != productive96_content_digest(row):
+        raise U05FAR3Error("PRODUCTIVE96_REVIEW_STALE")
+    return "GPT-6.2"
+
+
 def build_report() -> dict[str, Any]:
     far3 = _load(FAR3_PATH)
     far2 = _load(FAR2_PATH)
@@ -106,6 +194,7 @@ def build_report() -> dict[str, Any]:
     if len(far2["reader_study_slots"]) != 360:
         raise U05FAR3Error("FAR2_READER_SLOT_DRIFT")
 
+    validate_productive96_authorization(far3)
     author = far3["authorship_governance"]
     if author["learner_facing_author_model"] != "GPT-5.6 Sol":
         raise U05FAR3Error("AUTHOR_MODEL_DRIFT")
@@ -299,6 +388,9 @@ def build_report() -> dict[str, Any]:
         "audio_required_family_count": len(EXPECTED_AUDIO_FAMILIES),
         "visual_required_family_count": len(EXPECTED_VISUAL_FAMILIES),
         "required_gpt56_review_field_count": len(EXPECTED_REVIEW_FIELDS),
+        "productive96_successor_author_model": "GPT-6.2",
+        "productive96_successor_authorized_slot_count": 96,
+        "productive96_automatic_admission": False,
         "final_learner_facing_authority_file_cap": 3,
         "learner_facing_items_materialized": False,
         "python_learner_facing_authoring_allowed": False,
