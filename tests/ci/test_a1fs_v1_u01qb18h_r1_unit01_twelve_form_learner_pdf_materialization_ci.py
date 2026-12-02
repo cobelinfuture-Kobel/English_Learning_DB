@@ -446,6 +446,7 @@ def test_canonical23_reviewed_source_positions_and_answer_isolation(monkeypatch)
         card = r1._activity_html(activity, int(number[1:]), form_ordinal=ordinal)
         assert r1._safe_text(cue) in card
         assert r1._safe_text(prompt) in card
+        assert "first mention" in prompt.casefold()
         assert item_id not in card
         assert cue.count("___") == 1
         target = r1._target_phrase(source)
