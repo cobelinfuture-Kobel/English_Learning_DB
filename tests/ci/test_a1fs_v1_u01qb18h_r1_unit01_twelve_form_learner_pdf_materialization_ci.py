@@ -471,3 +471,99 @@ def test_canonical23_does_not_remove_known_reference_context(monkeypatch):
     card = r1._activity_html(activity, 2, form_ordinal=1)
     assert r1._safe_text(original) in card
 
+def test_canonical23_accepted_replay_rejects_wrong_hash_before_render(tmp_path, monkeypatch):
+    from product.a1fs_v1_2_1 import (
+        u01qb18h_r2r1_unit01_systemic_learner_facing_fullfix as fullfix,
+    )
+
+    report = tmp_path / "r4.json"
+    report.write_text("{}", encoding="utf-8")
+
+    def unexpected(**kwargs):
+        pytest.fail("wrong-hash replay must not reach materializer")
+
+    monkeypatch.setattr(fullfix, "materialize_twelve_form_pdfs", unexpected)
+    with pytest.raises(fullfix.SystemicLearnerFacingFullFixError,
+                       match="CANONICAL23_ACCEPTED_R4_SHA_MISMATCH"):
+        fullfix.materialize_canonical23_accepted_replay(
+            r4_report_path=report, output_root=tmp_path / "output",
+        )
+
+
+def test_canonical23_accepted_replay_uses_existing_presentation_chain(tmp_path, monkeypatch):
+    import hashlib
+    import re
+    from product.a1fs_v1_2_1 import (
+        u01qb18h_r2r1_unit01_systemic_learner_facing_fullfix as fullfix,
+    )
+
+    forms = _forms()
+    student = forms[0]["student_form"]
+    old_scene = student["scenes"][0]["scene_ref_id"]
+    new_scene = "U01-MA-FOOD-01"
+    student["scenes"][0]["scene_ref_id"] = new_scene
+    for activity in student["activities"]:
+        if activity["scene_ref_id"] == old_scene:
+            activity["scene_ref_id"] = new_scene
+    for index in (0, 1):
+        activity = student["activities"][index]
+        _, original, _, _ = r1._CANONICAL23_ARTICLE_PROJECTION[
+            (1, activity["question_number"], new_scene)
+        ]
+        activity.update(stimulus=original, options=["a", "an", "the"],
+                        prompt="Choose the correct article for the target phrase in this scene.")
+    for index, noun, article in ((2, "apple", "an"), (7, "bed", "a"), (12, "cat", "a")):
+        student["activities"][index]["stimulus"] = (
+            f"Words: {noun} | {article} | Task focus: word order"
+        )
+        student["activities"][index + 2]["stimulus"] = (
+            f"Example: This is {article} {noun}. | Your turn: This is ___ ______. | Word: tree"
+        )
+    student["activities"][19]["stimulus"] = (
+        "Example: This is a dog. | Your turn: This is ___ ______. | Word: park"
+    )
+    report = tmp_path / "r4.json"
+    report.write_text(json.dumps({"forms": forms}), encoding="utf-8")
+    digest = hashlib.sha256(report.read_bytes()).hexdigest()
+    monkeypatch.setattr(fullfix, "CANONICAL23_ACCEPTED_R4_SHA256", digest)
+    monkeypatch.setattr(r1, "_validate_r4_report", lambda value: value["forms"])
+
+    def unexpected_replay(**kwargs):
+        pytest.fail("accepted replay mode must not run the selector")
+
+    monkeypatch.setattr(fullfix.r4, "materialize_full_replay", unexpected_replay)
+    chrome = tmp_path / "chrome.exe"
+    chrome.write_bytes(b"fake")
+    output = tmp_path / "output"
+
+    def fake_browser(_chromium, *, source_html, output_path, mode):
+        output_path.write_bytes(b"%PDF-1.4\n" + source_html.stem.encode() + b"x" * 1500)
+        return {"mode": mode}
+
+    result = fullfix.materialize_canonical23_accepted_replay(
+        r4_report_path=report, output_root=output, chromium_path=chrome,
+        browser_runner=fake_browser, pdf_page_counter=lambda _: 4,
+    )
+    assert result["canonical23_presentation_status"] == fullfix.CANONICAL23_REPLAY_PRINT_STATUS
+    assert result["actual_r4_replay_executed"] is False
+    assert result["materialized_pdf_count"] == 12
+    assert hashlib.sha256(report.read_bytes()).hexdigest() == digest
+    for ordinal in range(1, 13):
+        html = (output / "html" / f"Form{ordinal:02d}.html").read_text(encoding="utf-8")
+        assert html.count(".scene-section:last-of-type{break-inside:avoid;page-break-inside:avoid}") == 1
+        if ordinal == 1:
+            cards = re.findall(r'<article class="activity">.*?</article>', html, re.S)
+            assert len(cards) == 20
+            assert "I can see ___ apple." in cards[0]
+            assert "Choose the article for the first mention." in cards[0]
+            for position in (5, 10, 15):
+                assert "Example:" not in cards[position - 1]
+                assert "Your turn: This is ___ ______." in cards[position - 1]
+            assert "Example: This is a dog." in cards[19]
+            assert "break-after:avoid-page;page-break-after:avoid" in html
+        else:
+            assert "Example: This is a bag." in html
+    manifest = json.loads((output / r1.MANIFEST_NAME).read_text(encoding="utf-8"))
+    assert manifest["actual_r4_replay_executed"] is False
+    assert manifest["canonical23_accepted_r4_sha256"] == digest
+    assert manifest["human_visual_review_pending_count"] == 12
