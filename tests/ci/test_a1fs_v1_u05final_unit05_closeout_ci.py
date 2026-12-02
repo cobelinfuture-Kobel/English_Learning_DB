@@ -31,7 +31,7 @@ def _load() -> dict:
 
 
 def _page_count(raw: bytes) -> int:
-    return len(re.findall(rb"/Type /Page\\b", raw))
+    return len(re.findall(rb"/Type[ \t\r\n\f\x00]*/Page(?=[ \t\r\n\f\x00/<>\[\]()%{}]|$)", raw))
 
 
 def test_u05final_closeout_evidence_is_explicit_and_fail_closed() -> None:
@@ -180,3 +180,17 @@ def test_u05final_successor_pdf816_identity_and_authorized_review_evidence() -> 
     report = ket_text.build_report()
     assert report["all_authorized_reviews_pass"] is True
     assert report["review_model_counts"] == {"GPT-5.6 Sol": 240, "GPT-6.2": 96}
+
+def test_u05final_page_count_chromium_token_boundaries() -> None:
+    # Chromium PDF dictionaries: count Page objects, never the Pages tree.
+    raw = (
+        b"<</Type /Page /Parent 1 0 R>>\n"
+        b"<</Type/Page>>\n"
+        b"<</Type\t/Page\n/Parent 1 0 R>>\n"
+        b"<</Type /Pages /Count 3>>\n"
+        b"<</Type /PageLabel>>\n"
+        b"<</Type /Page-Other>>\n"
+    )
+    assert _page_count(raw) == 3
+    assert _page_count(b"<</Type /Pages /Count 0>>") == 0
+
