@@ -3,6 +3,7 @@ import json
 from collections import Counter
 from pathlib import Path
 from typing import Any
+from product.a1fs_v1_2_1.u05far3_learner_facing_practice_materialization_contract import validate_ket_authored_review
 
 A1FS_CONTENT_POLICY_MODE = "NOT_CONTENT_PRODUCER"
 A1FS_CONTENT_POLICY_EXEMPTION = (
@@ -92,7 +93,7 @@ def build_report() -> dict[str, Any]:
             _req(row["gpt56_semantic_review"]=="PENDING",f"KET_PENDING_REVIEW_DRIFT:{row['practice_id']}")
         else:
             _req(isinstance(row["answer_binding_or_rubric"],dict),f"KET_AUTHORED_ANSWER_MISSING:{row['practice_id']}")
-            _req(row["gpt56_semantic_review"]=="PASS",f"KET_AUTHORED_REVIEW_NOT_PASS:{row['practice_id']}")
+            validate_ket_authored_review(row, far3)
         if row["source_bundle_review_required"]:
             bundles+=1
             if row["learner_facing_content"] is None:

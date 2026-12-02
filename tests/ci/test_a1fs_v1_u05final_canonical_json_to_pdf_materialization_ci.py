@@ -108,3 +108,85 @@ def test_u05final_v2_committed_pdfs_are_readable_and_redesigned():
         assert len(raw)>100_000
     assert _page_count(practice.read_bytes()) >= 300
     assert _page_count(answers.read_bytes()) >= 40
+
+# Synthetic renderer regression fixtures only. No learner-content admission.
+def _successor_email(stage="GUIDED", mode="CUES"):
+    return {
+        "task_family": "SHORT_COMMUNICATIVE_EMAIL",
+        "stage": stage,
+        "learner_facing_content": {
+            "stimulus": {
+                "source_context": "Ben is at home. He is happy.",
+                "learner_plan_mode": mode,
+                "content_point_plan": [
+                    {"sentence": 1, "source_fact": "Ben is at home.", "learner_cue": "Ben / home"},
+                    {"sentence": 2, "source_fact": "He is happy.", "learner_cue": "he / happy"},
+                ],
+            },
+        },
+        "response_contract": {
+            "type": "FREE_TEXT", "final_integration_required": True,
+            "content_point_count": 2,
+        },
+    }
+
+
+def test_u05_successor_email_cues_render_without_teacher_fact_fallback():
+    item = _successor_email()
+    rendered = pdfmat._stimulus_html(item)
+    plan = rendered.split('<div class="plan">', 1)[1]
+    assert "Ben / home" in plan and "he / happy" in plan
+    assert "Ben is at home." not in plan and "He is happy." not in plan
+    # Source-based writing still displays its approved source context.
+    assert "Ben is at home. He is happy." in rendered
+    assert item["learner_facing_content"]["stimulus"]["content_point_plan"][0]["source_fact"] == "Ben is at home."
+    assert "<b>Final version</b>" in pdfmat._response_html(item)
+
+
+def test_u05_successor_email_hidden_mode_preserves_source_and_final_version():
+    for stage in ("INDEPENDENT", "UNSEEN_TRANSFER", "DELAYED_RETENTION"):
+        item = _successor_email(stage, "HIDDEN")
+        for row in item["learner_facing_content"]["stimulus"]["content_point_plan"]:
+            row.pop("learner_cue")
+        rendered = pdfmat._stimulus_html(item)
+        assert "Sentence plan" not in rendered
+        assert "Ben is at home. He is happy." in rendered
+        assert "<b>Final version</b>" in pdfmat._response_html(item)
+
+
+def test_u05_successor_email_invalid_or_leaking_cues_fail_closed():
+    import pytest
+
+    for defect in ("missing", "blank", "copied", "other_fact", "no_mode", "wrong_stage", "hidden_with_cue", "unknown_mode"):
+        item = _successor_email()
+        stimulus = item["learner_facing_content"]["stimulus"]
+        row = stimulus["content_point_plan"][0]
+        if defect == "missing":
+            row.pop("learner_cue")
+        elif defect == "blank":
+            row["learner_cue"] = " "
+        elif defect == "copied":
+            row["learner_cue"] = "BEN is at home!"
+        elif defect == "other_fact":
+            row["learner_cue"] = "Cue: He is happy."
+        elif defect == "no_mode":
+            stimulus.pop("learner_plan_mode")
+        elif defect == "wrong_stage":
+            item["stage"] = "INDEPENDENT"
+        elif defect == "hidden_with_cue":
+            item["stage"] = "INDEPENDENT"
+            stimulus["learner_plan_mode"] = "HIDDEN"
+        else:
+            stimulus["learner_plan_mode"] = "UNKNOWN"
+        with pytest.raises(pdfmat.Unit05FinalPdfError):
+            pdfmat._stimulus_html(item)
+
+
+def test_u05_legacy_email_rendering_unchanged_until_canonical_admission():
+    item = _successor_email()
+    stimulus = item["learner_facing_content"]["stimulus"]
+    stimulus.pop("learner_plan_mode")
+    for row in stimulus["content_point_plan"]:
+        row.pop("learner_cue")
+    plan = pdfmat._stimulus_html(item).split('<div class="plan">', 1)[1]
+    assert "Ben is at home." in plan

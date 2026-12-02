@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 
@@ -482,6 +483,51 @@ def _option(option: Any, index: int) -> tuple[str, str]:
     )
 
 
+def _learner_plan_rows(
+    item: Mapping[str, Any],
+    stimulus: Mapping[str, Any],
+    plan: Sequence[Mapping[str, Any]],
+) -> list[Mapping[str, Any]]:
+    """Keep evidence separate from visible cues for the successor contract.
+
+    Legacy canonical rows retain their historical rendering until the new
+    content is independently admitted. Explicit successor mode never falls
+    back to the teacher-only source_fact. This is presentation plumbing, not
+    an admission decision or semantic validator.
+    """
+    if item.get("task_family") != "SHORT_COMMUNICATIVE_EMAIL":
+        return list(plan)
+    mode = stimulus.get("learner_plan_mode")
+    has_cue = any("learner_cue" in row for row in plan)
+    if mode is None and not has_cue:
+        return list(plan)
+    stage = item.get("stage")
+    if mode == "HIDDEN":
+        if stage not in {"INDEPENDENT", "UNSEEN_TRANSFER", "DELAYED_RETENTION"} or has_cue:
+            raise Unit05FinalPdfError("INVALID_HIDDEN_LEARNER_PLAN")
+        return []
+    if mode != "CUES" or stage not in {"GUIDED", "REDUCED_SUPPORT"} or not plan:
+        raise Unit05FinalPdfError("INVALID_LEARNER_PLAN_MODE")
+
+    def normalize(value: str) -> str:
+        return " ".join(re.findall(r"\w+", value.casefold()))
+
+    facts = [
+        normalize(str(row.get("source_fact") or ""))
+        for row in plan
+    ]
+    result: list[Mapping[str, Any]] = []
+    for row in plan:
+        cue = row.get("learner_cue")
+        if not isinstance(cue, str) or not cue.strip() or not normalize(cue):
+            raise Unit05FinalPdfError("MISSING_LEARNER_CUE")
+        normalized = " " + normalize(cue) + " "
+        if any(fact and (" " + fact + " ") in normalized for fact in facts):
+            raise Unit05FinalPdfError("TEACHER_SOURCE_FACT_IN_LEARNER_CUE")
+        result.append({"sentence": row.get("sentence"), "source_fact": cue})
+    return result
+
+
 def _stimulus_html(item: Mapping[str, Any]) -> str:
     content = dict(item.get("learner_facing_content") or {})
     stimulus = dict(content.get("stimulus") or {})
@@ -522,6 +568,7 @@ def _stimulus_html(item: Mapping[str, Any]) -> str:
         )
 
     plan = list(stimulus.get("content_point_plan") or [])
+    plan = _learner_plan_rows(item, stimulus, plan)
     if plan:
         plan_html = ['<div class="plan"><b>Sentence plan</b>']
         for row in plan:

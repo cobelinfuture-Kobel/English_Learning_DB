@@ -14,7 +14,9 @@ def test_u05_far7_ket_text336_answer_modes_and_bundle_review():
     assert REPORT["deterministic_count"]==240
     assert REPORT["productive_count"]==48
     assert REPORT["oral_count"]==48
-    assert REPORT["all_gpt56_reviews_pass"] is True
+    assert REPORT["all_authorized_reviews_pass"] is True
+    assert sum(REPORT["review_model_counts"].values()) == 336
+    assert REPORT["all_gpt56_reviews_pass"] == (REPORT["review_model_counts"].get("GPT-5.6 Sol", 0) == 336)
 
 def test_u05_far7_ket_text336_advances_to_asset_dependent():
     assert REPORT["next_short_step"]==ket.NEXT_SHORT_STEP
