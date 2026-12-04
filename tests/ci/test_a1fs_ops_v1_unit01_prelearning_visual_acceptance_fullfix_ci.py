@@ -105,6 +105,9 @@ def test_visual_projection_removes_system_language_and_aligns_support_frame() ->
         assert "第一次介紹一個東西時常用a/an" in rendered
         assert rendered.count('data-cue="desk"') == 1
         assert "🪑" not in rendered
+        assert 'class="desk-cue-top"' in rendered
+        for marker in ("<img", "<picture", "<svg", "background-image", "data:image"):
+            assert marker not in rendered.casefold()
         assert "把 new 換成 old，再選擇冠詞。" in rendered
         assert "自主組合｜Independent combination" in rendered
         assert rendered.count('class="print-page"') == 7

@@ -176,6 +176,13 @@ def test_reviewed_entry_cues_and_guided_instruction_preserve_task_contract() -> 
     assert payload["visual_cues"]["desk"] == "desk"
     assert rendered.count('data-cue="desk"') == 1
     assert 'aria-label="書桌"' in rendered
+    assert 'class="desk-cue-top"' in rendered
+    assert 'class="desk-cue-leg desk-cue-left"' in rendered
+    assert 'class="desk-cue-leg desk-cue-right"' in rendered
+    assert ".desk-cue-top{" in fullfix.V2_CSS
+    for marker in ("<img", "<picture", "<svg", "background-image", "data:image"):
+        assert marker not in rendered.casefold()
+        assert marker not in fullfix.V2_CSS.casefold()
     assert "🪑" not in rendered
     assert rendered.count('class="phrase-card visual-card"') == 8
     assert len(payload["guided_checks"]) == 6

@@ -62,21 +62,18 @@ VISUAL_CUES = {
     "egg": "🥚",
 }
 
-# Local, static presentation cue (not a new canonical image asset or source).
-# The reviewed desk icon scales with the existing visual-cue font size.
-DESK_CUE_SVG = (
-    '<svg viewBox="0 0 44 44" width="1em" height="1em" '
-    'aria-label="書桌" focusable="false" data-cue="desk">'
-    '<rect fill="#b98550" height="6" rx="2" width="36" x="4" y="9"/>'
-    '<rect fill="#6a503b" height="24" rx="1" width="4" x="7" y="15"/>'
-    '<rect fill="#6a503b" height="24" rx="1" width="4" x="33" y="15"/>'
-    '<rect fill="#dbb28b" height="8" rx="1" width="20" x="12" y="15"/>'
-    '<path d="M19 19h6" stroke="#654d3b" stroke-width="2"/>'
-    '</svg>'
+# Fixed CSS geometric cue; no image element, image asset or dynamic markup.
+DESK_CUE_HTML = (
+    '<span class="desk-cue" data-cue="desk" aria-label="書桌">'
+    '<span class="desk-cue-top"></span><span class="desk-cue-leg desk-cue-left"></span>'
+    '<span class="desk-cue-leg desk-cue-right"></span><span class="desk-cue-drawer"></span>'
+    '</span>'
 )
 
 V2_CSS = """
 /* UNIT01_PRELEARNING_V2 */
+.desk-cue{position:relative;display:inline-block;width:1em;height:1em;vertical-align:middle;color:#604a36}.desk-cue-top,.desk-cue-leg,.desk-cue-drawer{position:absolute;display:block;box-sizing:border-box}.desk-cue-top{left:8%;top:20%;width:84%;height:15%;border:2px solid currentColor;border-radius:1px;background:#b98550}.desk-cue-leg{top:34%;width:9%;height:56%;border-left:2px solid currentColor}.desk-cue-left{left:16%}.desk-cue-right{left:77%}.desk-cue-drawer{left:28%;top:35%;width:44%;height:20%;border:1px solid currentColor;background:#dbb28b}
+
 .prelearning-goal{font-weight:700}.routine-list{margin:8px 0 14px;padding-left:24px}.routine-list li{margin:3px 0}.scope-note{border:1px solid #c9ced5;border-radius:7px;padding:10px 12px;background:#f8fafb}.visual-card{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:10px}.visual-cue{font-size:30px;line-height:1}.category-card{border:1px solid #c9ced5;border-radius:7px;padding:12px;break-inside:avoid}.category-card h3{margin-top:0}.degree-card{border:2px solid #2f4054;border-radius:7px;padding:12px;margin-top:14px;background:#f3f5f7}.degree-card strong{font-size:22px}.context-grid{display:grid;grid-template-columns:1fr;gap:10px}.context-card{border:1px solid #c9ced5;border-radius:7px;padding:11px;break-inside:avoid}.context-card p{margin:5px 0}.mention-first,.mention-repeat{font-weight:700}.learner-frame-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.learner-frame{border:1px solid #c9ced5;border-radius:7px;padding:10px;break-inside:avoid}.learner-frame .frame-model{font-size:19px;font-weight:700}.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.support-card{border-left:5px solid #2f4054;background:#f3f5f7;padding:10px 12px}.guided-check{border:1px solid #c9ced5;border-radius:7px;padding:10px 12px;margin:9px 0;break-inside:avoid}.worked-example{border:2px solid #2f4054;border-radius:7px;padding:12px;background:#f3f5f7}.practice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.writing-step{border:1px solid #c9ced5;border-radius:7px;padding:11px;break-inside:avoid}.checklist{display:grid;grid-template-columns:1fr 1fr;gap:7px;border-top:1px solid #c9ced5;margin-top:12px;padding-top:10px}.reference-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;align-items:start}.reference-grid h3{margin:0 0 5px}.compact-table{font-size:13px}.compact-table th,.compact-table td{padding:4px}.ready-check{border:2px solid #2f4054;border-radius:7px;padding:10px 12px;margin-top:12px}.ready-check p{margin:5px 0}.teacher-system-note{font-size:12px;color:#66717f}
 """
 
@@ -316,7 +313,7 @@ def _prelearning_payload_v2(
 def _noun_card_v2(row: Mapping[str, Any], visual_cues: Mapping[str, str]) -> str:
     lemma = str(row.get("lemma") or "")
     cue = str(visual_cues.get(lemma) or "•")
-    cue_html = DESK_CUE_SVG if lemma == "desk" and cue == "desk" else _esc(cue)
+    cue_html = DESK_CUE_HTML if lemma == "desk" and cue == "desk" else _esc(cue)
     return (
         '<div class="phrase-card visual-card">'
         f'<span class="visual-cue" aria-hidden="true">{cue_html}</span>'
