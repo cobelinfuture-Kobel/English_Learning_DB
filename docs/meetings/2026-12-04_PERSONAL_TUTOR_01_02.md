@@ -655,3 +655,27 @@ NEXT_SHORT_STEP = U01_Canonical23_R2R1_ExactHeadResultReadback_Then_FinalAccepta
 - 導學優先：5個Guide/You改為非同題角色分行示範（不修改評量）及4個room語境使用實物/圖像解說；使用已核准位置句做獨立的口說/指涉導學例子須選不同評量目標與場景或於評量後進行，避免提前背同一題答案。無新增題庫、素材或正式必過分數；停止反覆為提高模型分數改寫已驗內容。真人效果未測。
 - GPT-6.2 稽核：AUD01/02/03/06/07/08 PASS scoped（真實來源查證、既有目的、有限候選，無全庫原始hash驗證）；AUD04 PARTIAL（9句admission/scene/target核對，正式改版lexical及cross-card gate未完成）；AUD05 NOT_TESTED；AUD09 PASS scoped（匹配不等於准入、歷史分數與Form03 FAIL保留）；AUD10正式Markdown寫入回讀後PASS。無教材、DB、renderer、CI workflow、正式評分變更。PT-R14的形容詞提案保留歷史，不自動轉為正式內容。原PR741待Form03例外與人審。
 - NEXT_SHORT_STEP：停止在24道低分題上無限擴大研究，先保留原240題並完成既有Unit01結案；如另核准，優先實際導學試教（PT-R11）及單一F05Q07候選的正式隔離驗收，而非24題批量換句。教材主線 U01_Canonical23_Form03_PageVarianceOperatorDisposition_Then_FinalAcceptanceAndMerge。
+
+## 20. 追加交握｜PT-R16｜2026-12-04｜Unit01 Pre-Learning 導學文字體驗與初次練習交握
+
+- 使用者「下一輪」，承接PT-R15：保留240題，試行既有導學順序，不再追逐Forms分數。回讀PT-R11–15、PT-G01/09/11/13/14/16與會議持久化規則。原PR744 head 45b58ca28315b3272098b3c4521b1e6b069660b3、CI47273484339 completed/success（metadata）。本輪為GPT-6.2同模型體驗者、導師視角與稽核員的文字走查，非真人、非獨立模型、非真正盲測或因果實驗。
+- 本輪來源重新開啟：[Pre-Learning V2 builder](https://github.com/cobelinfuture-Kobel/English_Learning_DB/blob/main/ulga/builders/build_a1fs_ops_v1_unit01_prelearning_v2_fullfix.py) blob fc360246705fbf852678b930aa62ebfb55ae17f6（payload、七頁HTML、6 guided checks、2 guided production、1 independent transfer）；[原始 student builder](https://github.com/cobelinfuture-Kobel/English_Learning_DB/blob/main/ulga/builders/build_a1fs_ops_v1_unit01_questionbank_student_package_phrase_to_sentence.py) blob 781f0748564d14bf5bfb0dab0a63ada3c5e7481b（8核心名詞與三冠詞規則）；[Visual Acceptance adapter](https://github.com/cobelinfuture-Kobel/English_Learning_DB/blob/main/ulga/builders/build_a1fs_ops_v1_unit01_prelearning_visual_acceptance_fullfix.py) blob 95df85b51e99a26606e76bdbce9f55003376dabd（The ______ is in/on/near the ______.; corrected the explanation, child-facing Ready Check）。R2R1實際ZIP SHA256 cec9255241d9015c1676222723065d8c47d0e66e1ff9d651835841e3cbe6a6f1，CRC clean，renderer_output/html/Form01.html 20 activity cards，直接讀取Q01–05原題。ZIP內無Pre-Learning HTML/PDF；只能依builder與adapter正文作文字走查，不能宣告目前7頁實際視覺版、音訊或Windows列印驗收。
+- 導學實際文字 walkthrough：① P1核心片語依原8詞 apple/bag/book/box/cat/desk/door/egg 作答 an apple, a bag, a book, a box, a cat, a desk, a door, an egg（8/8模型文字示例）；圖像辨識及發音未測。② P3依原例做 a book → a new book → an old book → a very old book；說明依冠詞後首音，不是最後名詞。③ P4依原三組例辨識同物 cat/cat、bag/bag、apple/apple，先a/an介紹，已知對象the；依visual adapter保留「常用」而非第一次必用a/an。④ P5–6依原題作答下表；用同PT-R12 C/P/N/S/T 0–2 rubric評估導學任務的設計適切性。該分數不與240題Form總分合併，不是實際學生正確率。⑤ Form01首場景按原題作答 an / a / a blue bag / an apple / This is a bag. 原有評分8/6/8/10/10=42/50，沿用不重評；模型文字答案與PT-R12一致，但未比對正式答案鍵。沒有在此宣稱完成真實聽說、記憶或轉移實驗。
+
+| 導學位置 | 原始提示 | GPT-6.2文字作答 | C/P/N/S/T | 分 | 理由 |
+| --- | --- | --- | --- | ---: | --- |
+| P5-01 | 一顆蘋果 | an apple | 2/2/2/2/2 | 10 | P1已有示範，屬引導辨識 |
+| P5-02 | 一個藍色的袋子 | a blue bag | 2/2/2/2/2 | 10 | P3已有示範 |
+| P5-03 | 一本舊書 | an old book | 2/2/2/2/2 | 10 | P3已有聲音對比 |
+| P5-04 | I can see a cat. ___ cat is near the door. | The | 2/2/2/2/2 | 10 | P4同句教過，屬回憶辨識 |
+| P5-05 | a book → a new book → ? | an old book | 1/2/2/2/2 | 9 | 兩選項可推知old，但題面未明示下一步改用old；選項足以消除歧義，不是文法錯誤 |
+| P5-06 | very + old + book | a very old book | 2/2/2/2/2 | 10 | P3明示very首音/v/ |
+| P6-G1 | red + book | a red book → This is a red book. | 2/2/2/2/2 | 10 | 依worked example與已示範片語完成，非唯一句型 |
+| P6-G2 | blue + bag | a blue bag → I have a blue bag. | 2/2/2/2/2 | 10 | P4已完整示範該句，不能稱新情境產出 |
+| P6-IT | 選名詞、形容詞及句型 | a small box → I have a small box. | 2/2/2/2/2 | 10 | 模型選擇合法詞組與已有frame；是開放式但仍提供frame資源，不證明無提示遷移 |
+
+- 導學活動設計評分 89/90=9.89/10（6辨識+2引導產出+1開放選詞/句型）。P1–4與P7只是內容走查，未給整頁虛構分數。P5Q05 建議導師口頭說明「把new換成old，再選冠詞」，不改正式頁面或選項。P6的Independent transfer仍允許挑選原frame，應稱有資源支援的自主組合而非已驗證的陌生情境遷移。
+- 具體發現：① P1 VISUAL_CUES 將desk設定為椅子emoji（U+1FA91），可能造成桌椅混淆；這是程式層cue對應問題，實際PDF未取得，優先實物指認桌子，待原成品核對才正式改圖示。② P5Q05未明示old，輕度指令改善候選。③ Form01首場景Q01/Q04目標an apple已於P1/P5示範，Q02 a small bag已在P3，Q03 a blue bag已在P3/P5/P6提示，Q05可由P1 a bag及P4 This is frame組合。原學習設計是引導練習，重複示範合理，不是評量洩漏bug；但不能當作5道完全陌生的題或無提示遷移證據。若需要正式能力測量，改用其他未在該次導學展示過的既有合格題目，先檢查同目標、難度、提示與source，保留原Form題面不改。
+- 家長/AI導師使用順序候選：先用書/盒/蛋等實物確認名詞，分段說完整片語；選書作聲音對比（a book/an old book/a very old book）；將已學片語放入This is/I have/I can see；用P4同物指涉原例；對話先解說Guide/You及first answer/first time（如需示範另選非當前評量物件或評量後示範），然後完成Form01首場景。若Q01/Q04卡住回P1；Q02卡住先辨角色及問答；Q03回P3/P6；Q05回P4句架；先口說再寫。每次記錄提示層級及實際錯因，下一次才用未展示的等值題檢查；未取得真人記錄前不宣告改善成效。保留現有P7查閱用途，不固定課數，不新增正式教學分數或平行教材。PT-R15九個已核准位置句保留作導學候選，未直接改題，不因教學而展示同次正式評量答案。
+- AUD01/02/03/06/07/08 PASS scoped（既有教學目標、PT-R11–15及研究依據，重用原教材，無擴張）；AUD04 PARTIAL（9題文字與來源符合，desk visual cue疑義，未驗實際PDF/正式答案鍵）；AUD05 NOT_TESTED（無真人學習成效，模型無法移除先驗知識）；AUD09 PASS scoped（模型文字走查不等於能力測量，240題原基準2128/2400不變，原Form03 strict FAIL保留）；AUD10 本輪正式Markdown寫入及精確回讀後PASS；CI/merge以實際PR證據為準。無教材、程式、權威、評分、DB或renderer變更。本輪不再以多輪研究追求分數，建議結束導學設計研究，實際使用既有教材後收集真人學習證據。
+- NEXT_SHORT_STEP：完成PR744文件驗收及main回讀（同輪的CI/merge證據引用固定head，不重複新增紀錄）；回歸 U01_Canonical23_Form03_PageVarianceOperatorDisposition_Then_FinalAcceptanceAndMerge。若要重新生成Pre-Learning成品或正式修改cue，另依明確授權及現有renderer驗收。此次「下一輪」不視為Form03例外或人工最終核准。
