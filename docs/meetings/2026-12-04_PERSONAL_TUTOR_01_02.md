@@ -270,3 +270,12 @@ NEXT_SHORT_STEP = U01_Canonical23_R2R1_ExactHeadResultReadback_Then_FinalAccepta
 - 後續執行既有 §10：每輪開始讀取相關歷史與未結案事項；交握前必須驗證本輪記錄已寫入 docs/meetings 的授權分支或 PR 並回讀。PR comment 只可暫存正在進行的固定-head CI 證據，不能取代主檔或無限延期；若仍未寫入，AUD10 必須標明 BLOCKED，不可用「已更新」掩蓋缺口。CI 回讀證據可在固定 commit 的 PR 上引用，不因報告同一 commit 的結果反覆改動已驗收 head。此為落實既有要求的作業處置，非另立或放寬正式治理。
 - 本輪 GPT-6.2 稽核：AUD01/02/03/06/07/08 PASS scoped（既有核准、原始紀錄、單檔範圍）；AUD04/05 N/A；AUD09 PASS scoped（保留原 FAIL 與尚未核准的 Form03 例外，學生效果未測）；AUD10 歷史 FAIL（7輪缺主檔）→修復候選追加完成，正式持久化待 GitHub 回讀及合併。不是獨立第三方稽核。
 - 主線不變：Unit01 R2R1 240/240內容與12/12 HTML parity；Form03 Q13 page variance 尚待使用者核准及最終人工驗收，PR741仍未合併。ESL/EAL 對標屬研究參考，不追加發布條件。NEXT_SHORT_STEP = U01_Canonical23_Form03_PageVarianceOperatorDisposition_Then_FinalAcceptanceAndMerge（文件修復 PR 另循既有 CI gate，不擴張教材任務）。
+
+## 14. 追加交握｜PT-R10｜2026-12-04｜會議紀錄 FullFix CI 回讀與合併
+
+- 使用者「下一輪」，承接已核准的 PR743 文件修復合併。回讀治理 §10、PR743 exact head `62f657d4f82590963a7ed88a15bcc6978d1e615c`、九輪紀錄及原始缺陷 MR-01；未開始新教材任務。
+- 已驗證 PR743 原始 CI [47260857185](https://github.com/cobelinfuture-Kobel/English_Learning_DB/actions/runs/47260857185)，job 144799659967 completed/success；CI_ROUTE=DOCS_ONLY、CI_IMPACT_REASON=ordinary_docs_only、CI_PYTEST_STATUS=SKIPPED_DOCS_ONLY、治理文件6項檢查 PASS、validator/builder discovery PASS、CI_EXIT_CODE=0。原始 PR 僅本 Markdown，PT-R01–09 全部存在且唯一。文件專用 CI 不代表新程式測試或教學效果驗收。
+- 新發現：現有 CI 已有 ordinary docs-only 路徑，不應為避免大型回歸而將會議紀錄長期留於 PR Comment。直接重用既有路徑，無需修改 CI trigger、治理政策或建立新系統。原歷史暫存失敗保留。
+- 本輪交握先追加到原 Markdown（同一 PR743），保留舊全文，不另開 PR。新增紀錄後必須驗收新 head，才可合併；後續該固定 head 的 CI/merge/main 回讀是本輪同一工作之驗收證據，由 PR 狀態及連結證明，不因回報每項驗收結果再產生新 commit。若 CI 未完成，明確標記 PENDING；不把舊 head PASS 沿用至新 head。以 [PR743](https://github.com/cobelinfuture-Kobel/English_Learning_DB/pull/743) 的實際最新 head/merge commit/CI 作為本段執行證據，不預先宣告合併成功。
+- GPT-6.2 主動稽核：AUD01/02/03/06/07/08 PASS（範圍僅已核准文件修復；依據原治理及實際 CI）；AUD04/05 N/A（無教材或學習測驗）；AUD09 PASS（舊 head DOCS_ONLY 結果如實記錄，新 head CI 未驗）；AUD10 原九輪完整、此次 PT-R10 寫入及精確回讀後才可 PASS，main 採納以實際 merge 為準。無新增核准衝突、重複系統或擴張任務；同模型非獨立稽核。
+- 教材主線不變：PR741 Form03 Q13 分頁差異需使用者例外核准及最終人工驗收；不得將「下一輪」解讀為該例外核准。NEXT_SHORT_STEP：完成本 PR 最新文件 head 的 CI 與 main 回讀後，回到 U01_Canonical23_Form03_PageVarianceOperatorDisposition_Then_FinalAcceptanceAndMerge。
