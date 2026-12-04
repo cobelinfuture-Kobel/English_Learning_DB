@@ -324,3 +324,277 @@ NEXT_SHORT_STEP = U01_Canonical23_R2R1_ExactHeadResultReadback_Then_FinalAccepta
 - 結果：174/200（8.7/10）；分項 C/P/N/S/T = 28/29/38/39/40, 每項分母40；優先檢視 Q02(6)、Q06(7)；其他18題8–10。分數只代表本輪設計判斷，不代表學生正確率或學習效果。Reading 8題、Writing 8題、Speaking 4題；Q19是Form01唯一直接要求再次指涉的題，不據此宣告整Unit缺少the。Q02及Q06均保留原題，先示範不相同的例子與理解指令；Q06若後續修句需另經語意、來源、版本及回歸驗收；Q19之前先用現有Pre-Learning Page4教學，正式評量不可直接洩漏答案。Q04/09/14/18提供冠詞字詞，僅是詞序練習，不能計為自主冠詞選擇能力。優先改善現有導學使用方式而非立即重寫。所有示意答案只供家長/導師稽核，非新增canonical資產或學生正式答案卷。
 - GPT-6.2 自我稽核：AUD01/02/03/06/07/08 PASS scoped（依原有教學依據及權威，無重建）；AUD04 PASS scoped（Form01文字答案與題面匹配，未重新核對正式answer key）；AUD05 NOT_TESTED（無真人）；AUD09 PASS scoped（不把模型主觀分數當效果或標準）；AUD10待本輪正式Markdown寫入、精確回讀後PASS；CI/merge依新head。未發現已證實需要改題的 blocker；兩個優先檢視項是候選，不自動入庫。原Form03排版例外核准仍未取得；不得視本輪為核准。
 - 下一步：先核對評分方法是否符合使用者需求，再按同一固定rubric繼續 Form02–12；不得直接把試行分數當正式發布門檻，先完成當前文件驗收，教材結案主線仍為 U01_Canonical23_Form03_PageVarianceOperatorDisposition_Then_FinalAcceptanceAndMerge。
+
+## 17. 追加交握｜PT-R13｜2026-12-04｜GPT-6.2 教材體驗者 Form02–12 完整逐題試行
+
+- 使用者「下一輪」核准延續 PT-R12 的固定rubric，以既有12份Forms完成全240題體驗，不重寫教材或建立正式門檻。先回讀 PR744 既有 PT-R08/11/12、PT-R09/10 紀錄持久化規則；原head 75926454c60a98c48c5badfbe2ca71a947c514bb、CI47263436537 completed/success（metadata）。本輪保留 Form01 的既有20題分數，不事後重評；追加 Form02–12 220題，累積240題。
+- 實際來源：重新讀取 U01_Canonical23_ExactHead_Result_20261204_103952_911123.zip，SHA256 cec9255241d9015c1676222723065d8c47d0e66e1ff9d651835841e3cbe6a6f1、CRC clean；直接解析 renderer_output/html/Form01–12.html 的 article.activity 題面、選項、題型、場景。逐題由 GPT-6.2 判斷並提出模擬作答，重複題型採相同理由代碼，JS 僅彙整數值而非自動代替語意評分。Form01沿用PT-R12；本輪無 answer key、無實際口語/圖像/真人測試。開放式題目答案是合理示例而非唯一答案或已驗證canonical內容。
+- 五項 C/P/N/S/T 各0–2分，同PT-R12。後期無句架屬刻意撤除鷹架，不因難度本身扣分；T按當題明示任務功能評分。相同語句與術語採一致尺度；I類 easy to see 判自然語境有改善空間，不代表句子錯誤。P類雙句口說只按明示雙句功能給T2；是否需要明示同物冠詞指涉仍須核對原Speaking authority，未視為已確認缺陷。評分為同模型定性判斷，非客觀兒童難度或正式等級。8–10保留為主，6–7優先檢視，0–5優先隔離問題。
+- 累積結果：2128/2400，平均 8.867/10；分項 C/P/N/S/T=345/376/452/475/480, 各分母480；分數分布 6分=5；7分=25；8分=69；9分=39；10分=102。優先檢視 30/240（不是已證實缺陷數）。
+
+| Form | 總分 | 平均 /10 | 6–7分 |
+| --- | ---: | ---: | ---: |
+| Form01 | 174/200 | 8.70 | 2 |
+| Form02 | 174/200 | 8.70 | 1 |
+| Form03 | 176/200 | 8.80 | 1 |
+| Form04 | 177/200 | 8.85 | 3 |
+| Form05 | 179/200 | 8.95 | 3 |
+| Form06 | 179/200 | 8.95 | 2 |
+| Form07 | 174/200 | 8.70 | 3 |
+| Form08 | 177/200 | 8.85 | 4 |
+| Form09 | 176/200 | 8.80 | 4 |
+| Form10 | 183/200 | 9.15 | 3 |
+| Form11 | 179/200 | 8.95 | 2 |
+| Form12 | 180/200 | 9.00 | 2 |
+
+### 評分理由代碼（逐題表引用）
+
+| Code | C/P/N/S/T | 理由 |
+| --- | --- | --- |
+| A | 1/1/2/2/2 | first mention術語與句型/位置語境需先理解 |
+| B | 1/0/2/1/2 | 四輪Guide/You與first reply指令造成額外解碼負荷 |
+| C | 1/1/2/2/2 | 描述詞/冠詞組合的多重提示與noun phrase術語 |
+| D | 2/2/2/2/2 | 有範例及詞塊，詞序重組清楚；非獨立冠詞選擇 |
+| E | 2/2/2/2/2 | 早期句架與單字提示適切 |
+| F | 1/2/2/2/2 | noun phrase術語需先示範；單一片語辨識/產出適切 |
+| G | 1/1/2/2/2 | second mention需追蹤同一物件及解讀兩段指令 |
+| H | 2/2/2/2/2 | 短句開放口說，符合逐步撤除句架；答案僅示例 |
+| I | 1/1/1/2/2 | 兩句指涉指令另有閱讀負擔；easy to see資訊弱，非文法錯誤 |
+| J | 1/1/1/2/2 | room at home語境空泛，first mention及句型另需理解 |
+| K | 2/2/1/2/2 | This is搭配park而無可指向的實物或圖示，語境較抽象 |
+| L | 1/2/2/2/2 | error/noun phrase術語需解釋，修正冠詞目標清楚 |
+| M | 2/2/2/2/2 | 完整單句與item/scene提示適合此階段；題面不限制唯一答案 |
+| N | 2/2/2/2/2 | 完整單句口說、指定詞符合撤除句架；非唯一答案 |
+| O | 2/2/2/2/2 | 雙句寫作清楚要求首次介紹及同物再次指涉 |
+| P | 2/2/2/2/2 | 雙句口說目標清楚，未明示同物指涉；T按題面雙句功能評估，原冠詞目標待核對 |
+| Q | 1/2/2/2/2 | First mention標籤需理解，無額外句型負擔 |
+| R | 1/1/2/2/2 | a/an取決於冠詞後首音；old/very增加片語負荷 |
+
+### Form02–12 逐題體驗原始紀錄（220項）
+
+| 位置 | 模擬答案 | C/P/N/S/T | 總分 | 理由代碼 |
+| --- | --- | --- | ---: | --- |
+| F02Q01 | a | 1/1/2/2/2 | 8 | R |
+| F02Q02 | a | 1/1/2/2/2 | 8 | A |
+| F02Q03 | a big box | 1/1/2/2/2 | 8 | C |
+| F02Q04 | an egg | 2/2/2/2/2 | 10 | D |
+| F02Q05 | This is an egg. | 2/2/2/2/2 | 10 | E |
+| F02Q06 | a | 1/2/2/2/2 | 9 | Q |
+| F02Q07 | a | 1/1/2/2/2 | 8 | A |
+| F02Q08 | a bed | 1/2/2/2/2 | 9 | F |
+| F02Q09 | a bed | 2/2/2/2/2 | 10 | D |
+| F02Q10 | This is a bed. | 2/2/2/2/2 | 10 | E |
+| F02Q11 | an | 1/1/2/2/2 | 8 | R |
+| F02Q12 | a | 1/1/2/2/2 | 8 | A |
+| F02Q13 | a new book | 1/1/2/2/2 | 8 | C |
+| F02Q14 | a park | 2/2/2/2/2 | 10 | D |
+| F02Q15 | This is a park. | 2/2/1/2/2 | 9 | K |
+| F02Q16 | a | 1/1/2/2/2 | 8 | A |
+| F02Q17 | a | 1/0/2/1/2 | 6 | B |
+| F02Q18 | a blue bag | 1/1/2/2/2 | 8 | C |
+| F02Q19 | a blue bag | 2/2/2/2/2 | 10 | D |
+| F02Q20 | This is a park. | 2/2/1/2/2 | 9 | K |
+| F03Q01 | an | 1/1/2/2/2 | 8 | R |
+| F03Q02 | a | 1/1/2/2/2 | 8 | A |
+| F03Q03 | a bed | 1/2/2/2/2 | 9 | F |
+| F03Q04 | a bed | 2/2/2/2/2 | 10 | D |
+| F03Q05 | I have a book. | 2/2/2/2/2 | 10 | H |
+| F03Q06 | a | 1/1/2/2/2 | 8 | A |
+| F03Q07 | a | 1/1/2/2/2 | 8 | R |
+| F03Q08 | a box | 1/2/2/2/2 | 9 | F |
+| F03Q09 | a red box | 2/2/2/2/2 | 10 | D |
+| F03Q10 | I can see a tree. | 2/2/2/2/2 | 10 | H |
+| F03Q11 | a | 1/0/2/1/2 | 6 | B |
+| F03Q12 | a | 1/1/2/2/2 | 8 | A |
+| F03Q13 | a dog | 2/2/2/2/2 | 10 | D |
+| F03Q14 | the dog | 1/1/2/2/2 | 8 | G |
+| F03Q15 | I can see a park. | 2/2/2/2/2 | 10 | H |
+| F03Q16 | a | 1/1/2/2/2 | 8 | A |
+| F03Q17 | a | 1/1/2/2/2 | 8 | A |
+| F03Q18 | a very old book | 1/1/2/2/2 | 8 | C |
+| F03Q19 | a book | 2/2/2/2/2 | 10 | D |
+| F03Q20 | I have a bag. | 2/2/2/2/2 | 10 | H |
+| F04Q01 | a new book | 1/2/2/2/2 | 9 | F |
+| F04Q02 | the desk | 1/1/1/2/2 | 7 | I |
+| F04Q03 | the book | 1/1/2/2/2 | 8 | G |
+| F04Q04 | a book | 2/2/2/2/2 | 10 | D |
+| F04Q05 | I can see a desk. | 2/2/2/2/2 | 10 | H |
+| F04Q06 | the | 1/1/1/2/2 | 7 | I |
+| F04Q07 | a window | 1/2/2/2/2 | 9 | F |
+| F04Q08 | the shop | 1/1/2/2/2 | 8 | G |
+| F04Q09 | a shop | 2/2/2/2/2 | 10 | D |
+| F04Q10 | I can see a shop. | 2/2/2/2/2 | 10 | H |
+| F04Q11 | an egg | 1/2/2/2/2 | 9 | F |
+| F04Q12 | an | 1/1/2/2/2 | 8 | A |
+| F04Q13 | the orange | 1/1/2/2/2 | 8 | G |
+| F04Q14 | an egg | 2/2/2/2/2 | 10 | D |
+| F04Q15 | I have an egg. | 2/2/2/2/2 | 10 | H |
+| F04Q16 | the | 1/1/1/2/2 | 7 | I |
+| F04Q17 | a big box | 1/2/2/2/2 | 9 | F |
+| F04Q18 | the toy | 1/1/2/2/2 | 8 | G |
+| F04Q19 | a room | 2/2/2/2/2 | 10 | D |
+| F04Q20 | I can see a box. | 2/2/2/2/2 | 10 | H |
+| F05Q01 | a new book | 1/2/2/2/2 | 9 | F |
+| F05Q02 | the book | 1/1/1/2/2 | 7 | I |
+| F05Q03 | the book | 1/1/2/2/2 | 8 | G |
+| F05Q04 | a small bag | 2/2/2/2/2 | 10 | D |
+| F05Q05 | I have a bag. | 2/2/2/2/2 | 10 | H |
+| F05Q06 | a blue bag | 1/2/2/2/2 | 9 | F |
+| F05Q07 | the book | 1/1/1/2/2 | 7 | I |
+| F05Q08 | a book | 1/2/2/2/2 | 9 | F |
+| F05Q09 | a book | 2/2/2/2/2 | 10 | D |
+| F05Q10 | I have a blue bag. | 2/2/2/2/2 | 10 | H |
+| F05Q11 | an apple | 1/2/2/2/2 | 9 | F |
+| F05Q12 | an | 1/1/2/2/2 | 8 | A |
+| F05Q13 | an apple | 2/2/2/2/2 | 10 | D |
+| F05Q14 | an apple | 1/2/2/2/2 | 9 | L |
+| F05Q15 | I have an apple. | 2/2/2/2/2 | 10 | H |
+| F05Q16 | the | 1/1/1/2/2 | 7 | I |
+| F05Q17 | a small bag | 1/2/2/2/2 | 9 | F |
+| F05Q18 | the bag | 1/1/2/2/2 | 8 | G |
+| F05Q19 | a blue bag | 2/2/2/2/2 | 10 | D |
+| F05Q20 | I can see a bag. | 2/2/2/2/2 | 10 | H |
+| F06Q01 | a bag | 1/2/2/2/2 | 9 | F |
+| F06Q02 | a | 1/1/2/2/2 | 8 | A |
+| F06Q03 | a shop | 2/2/2/2/2 | 10 | D |
+| F06Q04 | an apple | 1/2/2/2/2 | 9 | L |
+| F06Q05 | I can see a shop. | 2/2/2/2/2 | 10 | H |
+| F06Q06 | the | 1/1/1/2/2 | 7 | I |
+| F06Q07 | a window | 1/2/2/2/2 | 9 | F |
+| F06Q08 | the box | 1/1/2/2/2 | 8 | G |
+| F06Q09 | a red box | 2/2/2/2/2 | 10 | D |
+| F06Q10 | I can see a room. | 2/2/2/2/2 | 10 | H |
+| F06Q11 | the | 1/1/1/2/2 | 7 | I |
+| F06Q12 | a dog | 1/2/2/2/2 | 9 | F |
+| F06Q13 | the dog | 1/1/2/2/2 | 8 | G |
+| F06Q14 | a park | 2/2/2/2/2 | 10 | D |
+| F06Q15 | I can see a park. | 2/2/2/2/2 | 10 | H |
+| F06Q16 | an apple | 1/2/2/2/2 | 9 | F |
+| F06Q17 | an | 1/1/2/2/2 | 8 | A |
+| F06Q18 | the apple | 1/1/2/2/2 | 8 | G |
+| F06Q19 | a park | 2/2/2/2/2 | 10 | D |
+| F06Q20 | There is a tree in the park. | 2/2/2/2/2 | 10 | H |
+| F07Q01 | a | 1/1/2/2/2 | 8 | A |
+| F07Q02 | a blue bag | 1/2/2/2/2 | 9 | F |
+| F07Q03 | a bag | 1/2/2/2/2 | 9 | L |
+| F07Q04 | I can see a bag in the park. | 2/2/2/2/2 | 10 | M |
+| F07Q05 | I have a blue bag. | 2/2/2/2/2 | 10 | N |
+| F07Q06 | a | 1/1/2/2/2 | 8 | A |
+| F07Q07 | the | 1/1/1/2/2 | 7 | I |
+| F07Q08 | a blue bag | 1/1/2/2/2 | 8 | C |
+| F07Q09 | I can see a bag. | 2/2/2/2/2 | 10 | M |
+| F07Q10 | I have a bag. | 2/2/2/2/2 | 10 | N |
+| F07Q11 | the egg | 1/1/1/2/2 | 7 | I |
+| F07Q12 | an | 1/1/2/2/2 | 8 | A |
+| F07Q13 | the egg | 1/1/2/2/2 | 8 | G |
+| F07Q14 | a very big box | 1/1/2/2/2 | 8 | C |
+| F07Q15 | I can see a box. | 2/2/2/2/2 | 10 | N |
+| F07Q16 | the bag | 1/1/1/2/2 | 7 | I |
+| F07Q17 | an | 1/1/2/2/2 | 8 | A |
+| F07Q18 | an apple | 1/2/2/2/2 | 9 | L |
+| F07Q19 | I have an apple. | 2/2/2/2/2 | 10 | M |
+| F07Q20 | I have a small bag. | 2/2/2/2/2 | 10 | N |
+| F08Q01 | a | 1/1/2/2/2 | 8 | A |
+| F08Q02 | the | 1/1/1/2/2 | 7 | I |
+| F08Q03 | the basket | 1/1/2/2/2 | 8 | G |
+| F08Q04 | a tree | 2/2/2/2/2 | 10 | D |
+| F08Q05 | I can see a tree. | 2/2/2/2/2 | 10 | N |
+| F08Q06 | the book | 1/1/1/2/2 | 7 | I |
+| F08Q07 | a | 1/1/2/2/2 | 8 | A |
+| F08Q08 | a book | 1/2/2/2/2 | 9 | L |
+| F08Q09 | I have a book. | 2/2/2/2/2 | 10 | M |
+| F08Q10 | I have a bag. | 2/2/2/2/2 | 10 | N |
+| F08Q11 | the | 1/1/1/2/2 | 7 | I |
+| F08Q12 | a shop | 1/2/2/2/2 | 9 | F |
+| F08Q13 | I can see a robot. | 2/2/2/2/2 | 10 | M |
+| F08Q14 | I can see a robot. The robot is blue. | 2/2/2/2/2 | 10 | O |
+| F08Q15 | I can see a toy shop. | 2/2/2/2/2 | 10 | N |
+| F08Q16 | a | 1/1/2/2/2 | 8 | A |
+| F08Q17 | the | 1/1/1/2/2 | 7 | I |
+| F08Q18 | a toy | 1/2/2/2/2 | 9 | L |
+| F08Q19 | I have a toy. | 2/2/2/2/2 | 10 | M |
+| F08Q20 | I can see a bed. | 2/2/2/2/2 | 10 | N |
+| F09Q01 | the desk | 1/1/1/2/2 | 7 | I |
+| F09Q02 | a | 1/1/2/2/2 | 8 | A |
+| F09Q03 | an apple | 1/2/2/2/2 | 9 | L |
+| F09Q04 | I have an apple. | 2/2/2/2/2 | 10 | M |
+| F09Q05 | There is a desk in the classroom. | 2/2/2/2/2 | 10 | N |
+| F09Q06 | the cat | 1/1/1/2/2 | 7 | I |
+| F09Q07 | a tree | 1/2/2/2/2 | 9 | F |
+| F09Q08 | I can see a cat. | 2/2/2/2/2 | 10 | M |
+| F09Q09 | the cat | 1/1/2/2/2 | 8 | G |
+| F09Q10 | I can see a tree. | 2/2/2/2/2 | 10 | N |
+| F09Q11 | a | 1/1/2/2/2 | 8 | A |
+| F09Q12 | the | 1/1/1/2/2 | 7 | I |
+| F09Q13 | a birthday party | 1/2/2/2/2 | 9 | L |
+| F09Q14 | I can see a dog. | 2/2/2/2/2 | 10 | M |
+| F09Q15 | There is a tree in the park. | 2/2/2/2/2 | 10 | N |
+| F09Q16 | the box | 1/1/1/2/2 | 7 | I |
+| F09Q17 | an | 1/1/2/2/2 | 8 | A |
+| F09Q18 | an egg | 1/2/2/2/2 | 9 | L |
+| F09Q19 | I have an egg. | 2/2/2/2/2 | 10 | M |
+| F09Q20 | I can see a box. | 2/2/2/2/2 | 10 | N |
+| F10Q01 | a | 1/1/2/2/2 | 8 | A |
+| F10Q02 | the cat | 1/1/1/2/2 | 7 | I |
+| F10Q03 | I can see a cat. The cat is near the door. | 2/2/2/2/2 | 10 | O |
+| F10Q04 | There is a cat at home. | 2/2/2/2/2 | 10 | M |
+| F10Q05 | I can see a bed. The bed is near the door. | 2/2/2/2/2 | 10 | P |
+| F10Q06 | the book | 1/1/1/2/2 | 7 | I |
+| F10Q07 | a park | 1/2/2/2/2 | 9 | F |
+| F10Q08 | I have a book. The book is new. | 2/2/2/2/2 | 10 | O |
+| F10Q09 | I have a very new book. | 2/2/2/2/2 | 10 | M |
+| F10Q10 | I can see a park. There is a tree in the park. | 2/2/2/2/2 | 10 | P |
+| F10Q11 | a | 1/1/2/2/2 | 8 | A |
+| F10Q12 | a small bag | 1/2/2/2/2 | 9 | F |
+| F10Q13 | I have a toy. The toy is in the bag. | 2/2/2/2/2 | 10 | O |
+| F10Q14 | I have a toy. | 2/2/2/2/2 | 10 | M |
+| F10Q15 | I can see a park. There is a dog in the park. | 2/2/2/2/2 | 10 | P |
+| F10Q16 | a | 1/1/2/2/2 | 8 | A |
+| F10Q17 | the | 1/1/1/2/2 | 7 | I |
+| F10Q18 | I have an apple. The apple is red. | 2/2/2/2/2 | 10 | O |
+| F10Q19 | I have an apple. | 2/2/2/2/2 | 10 | M |
+| F10Q20 | I can see a classroom. There is a desk in the classroom. | 2/2/2/2/2 | 10 | P |
+| F11Q01 | a | 1/1/2/2/2 | 8 | A |
+| F11Q02 | the book | 1/1/1/2/2 | 7 | I |
+| F11Q03 | I have a book. The book is old. | 2/2/2/2/2 | 10 | O |
+| F11Q04 | I have a very old book. | 2/2/2/2/2 | 10 | M |
+| F11Q05 | I can see a bed. The bed is in the room. | 2/2/2/2/2 | 10 | P |
+| F11Q06 | a | 1/1/2/2/2 | 8 | A |
+| F11Q07 | the box | 1/1/1/2/2 | 7 | I |
+| F11Q08 | I can see a box. | 2/2/2/2/2 | 10 | M |
+| F11Q09 | the box | 1/1/2/2/2 | 8 | G |
+| F11Q10 | I can see a tree. The tree is big. | 2/2/2/2/2 | 10 | P |
+| F11Q11 | a | 1/1/2/2/2 | 8 | A |
+| F11Q12 | a | 1/1/2/2/2 | 8 | A |
+| F11Q13 | I can see a book. The book is on the desk. | 2/2/2/2/2 | 10 | O |
+| F11Q14 | a book | 1/2/2/2/2 | 9 | F |
+| F11Q15 | I have a book. The book is new. | 2/2/2/2/2 | 10 | P |
+| F11Q16 | a | 1/1/2/2/2 | 8 | A |
+| F11Q17 | a | 1/1/2/2/2 | 8 | A |
+| F11Q18 | I can see a shop. The shop is small. | 2/2/2/2/2 | 10 | O |
+| F11Q19 | I can see a toy shop. | 2/2/2/2/2 | 10 | M |
+| F11Q20 | I can see a window. The window is near the door. | 2/2/2/2/2 | 10 | P |
+| F12Q01 | a | 1/1/2/2/2 | 8 | A |
+| F12Q02 | a dog | 1/2/2/2/2 | 9 | F |
+| F12Q03 | I can see a dog in the park. | 2/2/2/2/2 | 10 | M |
+| F12Q04 | a dog | 1/2/2/2/2 | 9 | L |
+| F12Q05 | I can see a park. There is a tree in the park. | 2/2/2/2/2 | 10 | P |
+| F12Q06 | a | 1/1/2/2/2 | 8 | A |
+| F12Q07 | a | 1/1/2/2/2 | 8 | A |
+| F12Q08 | I can see a book. The book is new. | 2/2/2/2/2 | 10 | O |
+| F12Q09 | I can see a book on the desk. | 2/2/2/2/2 | 10 | M |
+| F12Q10 | I have a bag. The bag is blue. | 2/2/2/2/2 | 10 | P |
+| F12Q11 | a | 1/1/2/2/2 | 8 | A |
+| F12Q12 | a | 1/0/2/1/2 | 6 | B |
+| F12Q13 | I can see a book. The book is old. | 2/2/2/2/2 | 10 | O |
+| F12Q14 | I can see a book in the shop. | 2/2/2/2/2 | 10 | M |
+| F12Q15 | I can see a bag. The bag is small. | 2/2/2/2/2 | 10 | P |
+| F12Q16 | an | 1/1/2/2/2 | 8 | A |
+| F12Q17 | an | 1/0/2/1/2 | 6 | B |
+| F12Q18 | I have an apple. The apple is red. | 2/2/2/2/2 | 10 | O |
+| F12Q19 | I have a bag. | 2/2/2/2/2 | 10 | M |
+| F12Q20 | I can see a bag. The bag is blue. | 2/2/2/2/2 | 10 | P |
+
+- 集中改善候選：① 5題四輪Guide/You（含F01Q02、F02Q17、F03Q11、F12Q12/Q17）統一6分，先導學對話角色/first reply，不以答冠詞同時測多項未知指令；② 24個 Reading 第二次指涉/同物辨識活動使用兩句或辨識語境，其中含反覆 easy to see，評為I類有改善空間（本輪24題），優先改善語境功能或教學示範，不把固定carrier重複當作語法錯誤，改句須有來源與驗收；③ first/second mention、noun phrase、error等術語以既有導學頁/非評量例子先學習，不泄漏下一題答案；④ 12道雙句口說未明示同物冠詞指涉，原始目標仍需回讀，不能依體驗分數直接改題；⑤ 學生真正提示需求、正確率、時間、遷移保留未測，Pre-Learning實際PDF未取得。保留詞序重組作為有提示練習，不能算獨立冠詞選擇。低分題集中在指令和重複的語境負荷，先試導學改善，不批量重生成。
+- GPT-6.2 自我稽核：AUD01/02/03/06/07/08 PASS scoped（原教材、既有rubric、來源與歷史決策；不新增治理或平行系統）；AUD04 PASS scoped（已逐題閱讀與模擬作答，未用正式答案鍵核對、未做音訊或獨立人工評估）；AUD05 NOT_TESTED（真人學習效果）；AUD09 PASS scoped（分數是體驗判斷而非學生能力或正式准入）；AUD10 本輪Markdown寫入與精確回讀後PASS、CI與main合併另據實；Form03原始嚴格排版FAIL及待核准狀態保留。無教材、資料庫、程式或權威變動。
+- NEXT_SHORT_STEP：集中檢視低分題並用既有Pre-Learning導學進行前後比較候選（需核准具體修改才改教材）；教材正式結案主線仍為 U01_Canonical23_Form03_PageVarianceOperatorDisposition_Then_FinalAcceptanceAndMerge。此次「下一輪」僅核准逐題體驗，不視為排版例外或最終人工核准。
