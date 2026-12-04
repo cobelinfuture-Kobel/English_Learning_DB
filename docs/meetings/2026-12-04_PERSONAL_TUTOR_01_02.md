@@ -598,3 +598,36 @@ NEXT_SHORT_STEP = U01_Canonical23_R2R1_ExactHeadResultReadback_Then_FinalAccepta
 - 集中改善候選：① 5題四輪Guide/You（含F01Q02、F02Q17、F03Q11、F12Q12/Q17）統一6分，先導學對話角色/first reply，不以答冠詞同時測多項未知指令；② 24個 Reading 第二次指涉/同物辨識活動使用兩句或辨識語境，其中含反覆 easy to see，評為I類有改善空間（本輪24題），優先改善語境功能或教學示範，不把固定carrier重複當作語法錯誤，改句須有來源與驗收；③ first/second mention、noun phrase、error等術語以既有導學頁/非評量例子先學習，不泄漏下一題答案；④ 12道雙句口說未明示同物冠詞指涉，原始目標仍需回讀，不能依體驗分數直接改題；⑤ 學生真正提示需求、正確率、時間、遷移保留未測，Pre-Learning實際PDF未取得。保留詞序重組作為有提示練習，不能算獨立冠詞選擇。低分題集中在指令和重複的語境負荷，先試導學改善，不批量重生成。
 - GPT-6.2 自我稽核：AUD01/02/03/06/07/08 PASS scoped（原教材、既有rubric、來源與歷史決策；不新增治理或平行系統）；AUD04 PASS scoped（已逐題閱讀與模擬作答，未用正式答案鍵核對、未做音訊或獨立人工評估）；AUD05 NOT_TESTED（真人學習效果）；AUD09 PASS scoped（分數是體驗判斷而非學生能力或正式准入）；AUD10 本輪Markdown寫入與精確回讀後PASS、CI與main合併另據實；Form03原始嚴格排版FAIL及待核准狀態保留。無教材、資料庫、程式或權威變動。
 - NEXT_SHORT_STEP：集中檢視低分題並用既有Pre-Learning導學進行前後比較候選（需核准具體修改才改教材）；教材正式結案主線仍為 U01_Canonical23_Form03_PageVarianceOperatorDisposition_Then_FinalAcceptanceAndMerge。此次「下一輪」僅核准逐題體驗，不視為排版例外或最終人工核准。
+
+## 18. 追加交握｜PT-R14｜2026-12-04｜Unit01 30低分位置集中改善設計與條件式複評
+
+- 使用者「下一輪」，承接 PT-R13 的30題改善設計及重評；本輪是唯讀、候選文本試行，非修改正式題庫或重新發布。讀取 PR744 d6a86ab3643fb04df3119b449cafa507f9db5221 的 PT-R13 原始評分與 PT-R12 rubric、PT-R11 導學、PT-R08 外部標準及 PT-R09/10 紀錄規則。原 CI47266678916 completed/success（metadata）。保持 PR741 原始 Form03 FAIL 和人工核准未決。
+- 實際來源：開啟上傳 R2R1 ZIP U01_Canonical23_ExactHead_Result_20261204_103952_911123.zip，SHA256 cec9255241d9015c1676222723065d8c47d0e66e1ff9d651835841e3cbe6a6f1，CRC clean；12 HTML 中精確回讀30個低分位置。核對 D0 原始 accepted R4 replay 的 student_form.activities 及 scene_ref_id，另讀 D0 approved capacity reconciliation source identity（3805 sentence pool 的來源身份，不代表取得全部正文）。30位置=20個不同 stimulus+prompt：5對話/3組、24 easy to see/16組、1 room/1組。原題仍完整，無新答案鍵、無新正式教材檔。
+- 原則：僅依 PT-R12 固定 C/P/N/S/T 量表進行候選文本複評；未改的210題沿用舊評分，不重新測試。不能以形容詞出現在原教材就推定場景事實正確。PT-G14 要求來源、場景、題型與任務功能保存；新增事實須經精確 scene authority/approved sentence asset 及語意驗收，禁止直接改 source-bound content。以下只供審閱/試教，不是 canonical admission。現有研究依據（PT-R07/08/11）為 Cambridge 1Us.01、Bell modelling/scaffolding、WIDA cohesion；本輪未新增外部研究或取得原始學習證據。
+- A組對話：F01Q02/F12Q12（small bag）、F02Q17/F03Q11（park）、F12Q17（apple）。原四輪 Guide/You 及三選項、唯一空格全保留；候選顯示改為每個角色單獨一行，原指令 "Choose the article for the first mention in the first reply." 改為 "Choose the article in the first answer. You are talking about this item for the first time." 不給冠詞答案、不刪後兩輪。以相同 rubric 先評 C2/P0/N2/S1/T2=7（原6），P0仍保留因四輪及多個句型需理解，改善僅指令與可讀性，實際排版尚未渲染。導師先用不同物品示範角色、first answer/first time，再讓學生無提示做原題；示範不使用評量題的同一答案或直接排除選項。候選指令語言理解仍需試教，不能宣稱兒童負荷已降低。
+- B組24題：保留第一句、原第二句名詞/冠詞/空格、原題型/指令/選項及預期答案；只以已出現在 Unit01 Forms 的形容詞替換 "easy to see"。本輪程式驗證24/24 精確替換範圍、空格數量不變；候選第二句（含空格）沒有在同一Form的其他活動全文出現。此為有限的字串檢查，非正式 answer-leak、語意、source lineage 或完整 regression PASS。big/small/new/old/blue/red 都在12 HTML 題面出現；原 Pre-Learning payload 亦含六詞。下表所描述的顏色、大小、新舊是未驗證的場景事實，不是已核准事實；必須先查對各 scene exact authority，若無對應事實則保留原句或另提正式修訂，不得自動通過。原 first/repeat 同物指涉之題目不轉成描述形容詞的考題。
+
+| 位置 | 保留第一句 | 候選第二句 | 原始 scene_ref_id（同前綴簡列） | 原→候選分 |
+| --- | --- | --- | --- | --- |
+| F04Q02, F09Q01 | There is a desk in the classroom. | The desk is big. | U01-MA-SCH-01/05 | 7→8 |
+| F04Q06, F08Q11 | There is a window in the shop. | ___ window is big. | U01-C4-TOY-SHOP; U01-MA-SHOP-04 | 7→8 |
+| F04Q16, F06Q06, F08Q17 | There is a room at home. | ___ room is small. | U01-MA-HOME-03/05; U01-C2-HOME-TOY-BOX | 7→7 |
+| F05Q02, F08Q06 | There is a book in the classroom. | The book is new. | U01-MA-SCH-02/04 | 7→8 |
+| F05Q07 | There is a book in the shop. | The book is old. | U01-MA-SHOP-01 | 7→8 |
+| F05Q16 | There is a door at home. | ___ door is blue. | U01-MA-HOME-04 | 7→8 |
+| F06Q11, F08Q02, F09Q12 | There is a tree in the park. | ___ tree is big. | U01-MA-OUT-01/06; U01-C5-PARK-BIRTHDAY | 7→8 |
+| F07Q07, F10Q17 | There is a door in the classroom. | ___ door is blue. | U01-MA-SCH-03; U01-C1-CLASSROOM-BAG | 7→8 |
+| F07Q11 | There is an egg in the shop. | The egg is small. | U01-MA-SHOP-03 | 7→8 |
+| F07Q16 | There is a bag at the picnic. | The bag is blue. | U01-MA-FOOD-01 | 7→8 |
+| F09Q06 | There is a cat in the park. | The cat is small. | U01-MA-OUT-02 | 7→8 |
+| F09Q16 | There is a box at the picnic. | The box is big. | U01-MA-FOOD-02 | 7→8 |
+| F10Q02 | There is a cat at home. | The cat is small. | U01-MA-HOME-01 | 7→8 |
+| F10Q06 | There is a book in the park. | The book is old. | U01-MA-OUT-04 | 7→8 |
+| F11Q02 | There is a book at home. | The book is new. | U01-MA-HOME-02 | 7→8 |
+| F11Q07 | There is a box in the park. | The box is red. | U01-MA-OUT-05 | 7→8 |
+
+- B組複評：21個位置的候選 C1/P1/N2/S2/T2=8（原7，僅N+1）；3個 room at home 位置仍 C1/P1/N1/S2/T2=7，因第一句仍空泛。分數僅在假設候選事實合法時的文本品質判斷；未核准、未渲染或測量改善效果。C組 F01Q06 保持 "There is ___ room at home."、原選項及原7分；優先用實際房間圖片/指向來導學，不為提高分數任意換場景或增加形容詞/新語法。三個B組房間位置也待同一原始語境查證；導學可以先進行，但無證據不能提高評分。
+- 條件式數值：原30題205/300（5×6+25×7）；候選231/300（5×7+21×8+4×7）；+26分，平均6.83→7.70。以210題原分保留計算，整體反事實預估2128→2154/2400，8.867→8.975/10，低分位置30→9；非實際發布版本或學生效果。5對話仍7分，4房間相關仍7分；不因本輪已寫候選便宣告30題全修好。原正式基準仍2128/2400。
+- 驗收設計：先核對16組候選的原始 scene facts / approved sentence identity / target pattern 及同Form cross-card cue；無權威正文則標 SOURCE_FACT_NOT_VERIFIED，留待正式修訂里程碑。A組指令可在現有Pre-Learning加入非同題示範，不改作答鍵；若要正式改教材，保留各 item/task family/scene/option/answer 與 Canonical23 已核准提示隔離，另核准、重新語意審查、生成成品及 regression/CI。比較同一 rubric 下的候選分數與實際學生無提示作答、提示次數、錯因及隔次遷移；不把模型分數提升當作學習證據。12雙句Speaking原有RECHECK不納入30題變更。210高分題KEEP，不新建教材平台。
+- GPT-6.2 主動稽核：AUD01/02/03/06/07/08 PASS scoped（原紀錄、教育依據、原題與 bounded proposal）；AUD04 PARTIAL（候選文法/指涉表面可行，scene fact 及正式 source binding 未驗）；AUD05 NOT_TESTED；AUD09 PASS scoped（區分原始評分、候選反事實、真正學習證據）；AUD10 待本輪正式 Markdown 寫入與精確回讀，CI/merge 按實際 PR；同模型非獨立驗證。無正式題目、DB、renderer、authority 改動，無 A2 unlock。Form03 例外仍待使用者核准，不能以本輪批准代替。
+- NEXT_SHORT_STEP：優先從已核准 scene/sentence 資產驗證24題候選事實並確定A組導學/指令處置；只批准有依據的最小範圍修改，保留不合格候選及歷史基準。教材原正式結案主線仍為 U01_Canonical23_Form03_PageVarianceOperatorDisposition_Then_FinalAcceptanceAndMerge。PR744 只含會議紀錄，不能把文件 CI 當教材改版驗收。
