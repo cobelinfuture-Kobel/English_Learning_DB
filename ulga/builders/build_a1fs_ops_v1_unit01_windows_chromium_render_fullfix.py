@@ -62,7 +62,7 @@ EXACT_SEVEN_PAGE_PRINT_CSS = r"""
 /* UNIT01_PRELEARNING_V2_EXACT_SEVEN_PAGE_PRINT */
 @media print{
   @page{size:A4;margin:8mm}
-  body:has(.prelearning-goal){font-size:10.5px;line-height:1.2}
+  body:has(.prelearning-goal){font-size:16px;line-height:1.35}
   body:has(.prelearning-goal) .print-page{
     width:auto!important;
     min-height:0!important;
@@ -78,19 +78,19 @@ EXACT_SEVEN_PAGE_PRINT_CSS = r"""
     break-after:auto!important;
     page-break-after:auto!important;
   }
-  body:has(.prelearning-goal) h1{font-size:21px;line-height:1.08;margin:0 0 5px}
-  body:has(.prelearning-goal) h2{font-size:15px;line-height:1.1;margin:7px 0 4px}
-  body:has(.prelearning-goal) h3{font-size:12.5px;line-height:1.1;margin:5px 0 3px}
-  body:has(.prelearning-goal) p{margin:2px 0}
-  body:has(.prelearning-goal) .routine-list{margin:4px 0 7px;padding-left:20px}
-  body:has(.prelearning-goal) .routine-list li{margin:1px 0}
+  body:has(.prelearning-goal) h1{font-size:26px;line-height:1.15;margin:0 0 12px}
+  body:has(.prelearning-goal) h2{font-size:20px;line-height:1.2;margin:12px 0 8px}
+  body:has(.prelearning-goal) h3{font-size:17px;line-height:1.2;margin:7px 0 5px}
+  body:has(.prelearning-goal) p{margin:4px 0}
+  body:has(.prelearning-goal) .routine-list{margin:8px 0 12px;padding-left:24px}
+  body:has(.prelearning-goal) .routine-list li{margin:3px 0}
   body:has(.prelearning-goal) .grid2,
   body:has(.prelearning-goal) .grid3,
   body:has(.prelearning-goal) .context-grid,
   body:has(.prelearning-goal) .learner-frame-grid,
   body:has(.prelearning-goal) .support-grid,
   body:has(.prelearning-goal) .practice-grid,
-  body:has(.prelearning-goal) .reference-grid{gap:5px}
+  body:has(.prelearning-goal) .reference-grid{gap:10px}
   body:has(.prelearning-goal) .rule-card,
   body:has(.prelearning-goal) .phrase-card,
   body:has(.prelearning-goal) .category-card,
@@ -101,26 +101,35 @@ EXACT_SEVEN_PAGE_PRINT_CSS = r"""
   body:has(.prelearning-goal) .writing-step,
   body:has(.prelearning-goal) .worked-example,
   body:has(.prelearning-goal) .degree-card,
-  body:has(.prelearning-goal) .ready-check{padding:6px}
-  body:has(.prelearning-goal) .learning-group{margin:5px 0}
-  body:has(.prelearning-goal) .guided-check{margin:5px 0}
-  body:has(.prelearning-goal) .degree-card{margin-top:7px}
-  body:has(.prelearning-goal) .ready-check{margin-top:6px}
+  body:has(.prelearning-goal) .ready-check{padding:9px}
+  body:has(.prelearning-goal) .learning-group{margin:8px 0}
+  body:has(.prelearning-goal) .guided-check{margin:12px 0;padding:14px}
+  body:has(.prelearning-goal) .degree-card{margin-top:14px;padding:16px}
+  body:has(.prelearning-goal) .ready-check{margin-top:10px}
   body:has(.prelearning-goal) .callout,
-  body:has(.prelearning-goal) .stimulus{padding:6px 8px;margin:6px 0}
-  body:has(.prelearning-goal) .scope-note{padding:6px 8px}
-  body:has(.prelearning-goal) .visual-card{grid-template-columns:30px 1fr auto;gap:5px}
-  body:has(.prelearning-goal) .visual-cue{font-size:22px}
-  body:has(.prelearning-goal) .phrase-card strong{font-size:14px}
-  body:has(.prelearning-goal) .learner-frame .frame-model{font-size:14px}
-  body:has(.prelearning-goal) .support-card{padding:6px 8px}
-  body:has(.prelearning-goal) .checklist{gap:4px;margin-top:6px;padding-top:5px}
-  body:has(.prelearning-goal) table{margin:4px 0}
+  body:has(.prelearning-goal) .stimulus{padding:12px 14px;margin:12px 0}
+  body:has(.prelearning-goal) .scope-note{padding:10px 12px}
+  body:has(.prelearning-goal) .visual-card{grid-template-columns:40px 1fr auto;gap:8px}
+  body:has(.prelearning-goal) .visual-cue{font-size:34px}
+  body:has(.prelearning-goal) .phrase-card strong{font-size:18px}
+  body:has(.prelearning-goal) .learner-frame .frame-model{font-size:18px}
+  body:has(.prelearning-goal) .support-card{padding:10px 12px}
+  body:has(.prelearning-goal) .checklist{gap:6px;margin-top:10px;padding-top:8px}
+  body:has(.prelearning-goal) table{margin:5px 0}
   body:has(.prelearning-goal) th,
-  body:has(.prelearning-goal) td{padding:2px 3px;line-height:1.12}
-  body:has(.prelearning-goal) .compact-table{font-size:9.2px}
-  body:has(.prelearning-goal) .answer-line{height:20px}
+  body:has(.prelearning-goal) td{padding:3px 5px;line-height:1.25}
+  body:has(.prelearning-goal) .compact-table{font-size:14px}
+  body:has(.prelearning-goal) .answer-line{height:36px}
   body:has(.prelearning-goal) .teacher-system-note{font-size:9px}
+  body:has(.prelearning-goal) .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body:has(.prelearning-goal) .visual-card{grid-template-columns:40px minmax(0,1fr) 100px;min-width:0;column-gap:8px}
+  body:has(.prelearning-goal) .visual-card>span:last-child{text-align:right;padding-right:6px}
+  body:has(.prelearning-goal) .reference-grid{display:block}
+  body:has(.prelearning-goal) .reference-grid h3{margin:6px 0 3px}
+  body:has(.prelearning-goal) .reference-grid table{table-layout:fixed;margin:3px 0 6px}
+  body:has(.prelearning-goal) .reference-grid th,
+  body:has(.prelearning-goal) .reference-grid td{padding:2px 5px;line-height:1.2}
+  body:has(.prelearning-goal) .guided-check span{margin-right:32px;padding:5px 0}
 }
 """
 
