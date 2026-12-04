@@ -290,3 +290,37 @@ NEXT_SHORT_STEP = U01_Canonical23_R2R1_ExactHeadResultReadback_Then_FinalAccepta
 - 可驗收試行（候選而非正式 gate）：記錄名詞/指令理解、a/an聲音選擇、NP、完整單句、同物指涉、實際提示層級(獨立/詞提示/句首/完整示範)、錯因與更換情境表現；先做少量未練過的等級相符題，再比對導學後及下次課的同技能不同題，報原始正確數/總數、提示次數、是否自主及時間，避免同題背誦；家長/導師只需根據錯因回讀相應頁。不以一次小樣本或主觀易懂宣稱學習效果、CEFR/Bell/WIDA band 或正式精熟。若效果不佳才提出具證據的 Pre-Learning 小幅修改。
 - 主動稽核 GPT-6.2：AUD01/02/03/06/07/08 PASS scoped（回讀相關決策、原始正文及研究、重用原系統）；AUD04 PASS scoped 對上述既有例句/導學範圍，非全240題語意重審；AUD05 NOT_TESTED（待實際試教）；AUD09 PASS scoped（區分設計、成品與學習效果，保留原Form03 FAIL）；AUD10 本輪先寫入正式docs/meetings授權PR，回讀後才PASS，CI/merge以實際PR證據為準。未發現需修正教材的確定缺陷；一項試教提案待驗，不新增平行教材。無程式、資料庫、評分、教材檔變更。
 - NEXT_SHORT_STEP：教材主線仍為 U01_Canonical23_Form03_PageVarianceOperatorDisposition_Then_FinalAcceptanceAndMerge；本輪提出的 Unit01 入門導學小規模試教可在既有教材上進行，不成為新增正式發布 gate。先用現有 Pre-Learning 七頁與Form01首場景，不重建題庫。
+
+## 16. 追加交握｜PT-R12｜2026-12-04｜GPT-6.2 教材體驗者 Form01 逐題評分試行
+
+- 使用者詢問：「GPT6-2的模型當作體驗者, 從教材測試逐一打分數 ?」。本輪採用同模型的獨立工作視角（非獨立模型或真人實驗）：先以初學者視角閱讀題面及模擬答案，再依五項固定指標評分，稽核員檢查與既有目標相容。試行僅 Form01 20題，非全240題；不修改教材、分數門檻或 Canonical23 發布 gate。
+- 回讀 PT-R11、PT-R08、PT-G01/09/10/11/13/16、PT-R09/10。PR744原 head 06aa7bae4928c90f8873621cc569d1fab7200aa7 的 CI47262567630 completed/success（workflow metadata）；本輪追加 PT-R12 至同一正式文件修訂分支，不另建系統或開新PR；新 head 需重新驗收。
+- 實際來源：重新開啟上傳 ZIP U01_Canonical23_ExactHead_Result_20261204_103952_911123.zip，SHA256 cec9255241d9015c1676222723065d8c47d0e66e1ff9d651835841e3cbe6a6f1，CRC clean；renderer_output/html/Form01.html 全文20題。未打開答案卷或用官方答案鍵核對；模擬作答按實際題面及指定首次/再次指涉語境，非學生作答資料。未實測聲音、PDF版面、兒童作答時間或實際提示需求；Pre-Learning PDF仍未取得。
+- 試行 rubric：C指令清楚度、P先備負荷、N自然度/語境、S適階鷹架、T與當題預定教學功能一致性，各0明顯障礙/1有改善空間/2適切，等權合計10分；P0指題面非目標解碼負荷顯著，不代表超級別或孩子必然失敗。T依當題功能，詞序題不因未測自主冠詞選擇而扣分。假設學生已接觸Pre-Learning、尚未熟練；模型無法真正消除既有英文知識。此為GPT-6.2主觀、有理由的教材上手性 rubric 試行，非Cambridge/Bell/WIDA官方量表或已驗證難度尺度。8–10保留為主、6–7優先檢視/導學、0–5優先確認實質障礙，僅試行排序，不作准入門檻。
+
+| Q | 模擬答案 | C/P/N/S/T | 總分 | 體驗理由 |
+| --- | --- | --- | ---: | --- |
+| Q01 | an | 1/1/2/2/2 | 8 | first mention術語及I can see需先懂 |
+| Q02 | a | 1/0/2/1/2 | 6 | 四輪Guide/You文字與長指令增加非目標理解負荷；後文bag提供指涉非直接冠詞答案 |
+| Q03 | a blue bag | 1/1/2/2/2 | 8 | describing word與complete noun phrase術語需示範 |
+| Q04 | an apple | 2/2/2/2/2 | 10 | 範例與兩詞重組清楚；只測詞序，不測自主選冠詞 |
+| Q05 | This is a bag. | 2/2/2/2/2 | 10 | 句架及Word提示適合早期口說 |
+| Q06 | a | 1/1/1/2/2 | 7 | There is a room at home文法可接受但資訊過於空泛；first mention術語 |
+| Q07 | a | 1/1/2/2/2 | 8 | There is及first mention需先懂 |
+| Q08 | a bed | 1/2/2/2/2 | 9 | noun phrase術語；簡短片語練習適切 |
+| Q09 | a bed | 2/2/2/2/2 | 10 | 詞序重組清楚，非獨立選冠詞 |
+| Q10 | This is a box. | 2/2/2/2/2 | 10 | 句架清楚 |
+| Q11 | a | 1/1/2/2/2 | 8 | near the tree與first mention增加先備負擔 |
+| Q12 | a | 1/1/2/2/2 | 8 | first mention及句型理解 |
+| Q13 | a cat | 1/2/2/2/2 | 9 | noun phrase術語 |
+| Q14 | a cat | 2/2/2/2/2 | 10 | 詞序重組，非獨立冠詞選擇 |
+| Q15 | This is a tree. | 2/2/2/2/2 | 10 | 句架清楚 |
+| Q16 | a | 1/1/2/2/2 | 8 | There is / in the park及first mention |
+| Q17 | a | 1/1/2/2/2 | 8 | 同上，近似練習可比較聲音選擇但不代表遷移 |
+| Q18 | a park | 2/2/2/2/2 | 10 | 詞序重組清楚 |
+| Q19 | the party | 1/1/2/2/2 | 8 | 唯一直接要求second mention的題；較晚出現，先導學Page4 |
+| Q20 | This is a park. | 2/2/1/2/2 | 9 | 合法Example保留；若無實物/圖示指向，This is語境較抽象 |
+
+- 結果：174/200（8.7/10）；分項 C/P/N/S/T = 28/29/38/39/40, 每項分母40；優先檢視 Q02(6)、Q06(7)；其他18題8–10。分數只代表本輪設計判斷，不代表學生正確率或學習效果。Reading 8題、Writing 8題、Speaking 4題；Q19是Form01唯一直接要求再次指涉的題，不據此宣告整Unit缺少the。Q02及Q06均保留原題，先示範不相同的例子與理解指令；Q06若後續修句需另經語意、來源、版本及回歸驗收；Q19之前先用現有Pre-Learning Page4教學，正式評量不可直接洩漏答案。Q04/09/14/18提供冠詞字詞，僅是詞序練習，不能計為自主冠詞選擇能力。優先改善現有導學使用方式而非立即重寫。所有示意答案只供家長/導師稽核，非新增canonical資產或學生正式答案卷。
+- GPT-6.2 自我稽核：AUD01/02/03/06/07/08 PASS scoped（依原有教學依據及權威，無重建）；AUD04 PASS scoped（Form01文字答案與題面匹配，未重新核對正式answer key）；AUD05 NOT_TESTED（無真人）；AUD09 PASS scoped（不把模型主觀分數當效果或標準）；AUD10待本輪正式Markdown寫入、精確回讀後PASS；CI/merge依新head。未發現已證實需要改題的 blocker；兩個優先檢視項是候選，不自動入庫。原Form03排版例外核准仍未取得；不得視本輪為核准。
+- 下一步：先核對評分方法是否符合使用者需求，再按同一固定rubric繼續 Form02–12；不得直接把試行分數當正式發布門檻，先完成當前文件驗收，教材結案主線仍為 U01_Canonical23_Form03_PageVarianceOperatorDisposition_Then_FinalAcceptanceAndMerge。
