@@ -31,7 +31,19 @@ def test_exact_seven_page_print_css_is_prelearning_scoped(monkeypatch) -> None:
         assert "body:has(.prelearning-goal)" in css
         assert "@page{size:A4;margin:8mm}" in css
         assert "break-inside:avoid-page" in css
-        assert "font-size:10.5px" in css
+        assert "body:has(.prelearning-goal){font-size:16px;line-height:1.35}" in css
+        assert "body:has(.prelearning-goal) .compact-table{font-size:14px}" in css
+        assert "body:has(.prelearning-goal) .visual-cue{font-size:34px}" in css
+        assert "body:has(.prelearning-goal) .answer-line{height:36px}" in css
+        assert "body:has(.prelearning-goal) .reference-grid{display:block}" in css
+        assert "body:has(.prelearning-goal) .reference-grid table{table-layout:fixed" in css
+        assert "font-size:10.5px" not in fullfix.EXACT_SEVEN_PAGE_PRINT_CSS
+        assert "font-size:9.2px" not in fullfix.EXACT_SEVEN_PAGE_PRINT_CSS
+        assert css.count(fullfix.EXACT_SEVEN_PAGE_PRINT_MARKER) == 1
+        fullfix.install_exact_seven_page_print_layout()
+        assert student_builder.STUDENT_CSS == css
+        for marker in ("<img", "<picture", "<svg", "background-image", "data:image"):
+            assert marker not in fullfix.EXACT_SEVEN_PAGE_PRINT_CSS.casefold()
         assert fullfix.EXACT_PRELEARNING_PAGE_COUNT == 7
     finally:
         monkeypatch.setattr(student_builder, "STUDENT_CSS", original_css)
