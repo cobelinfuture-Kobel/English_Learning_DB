@@ -57,10 +57,23 @@ VISUAL_CUES = {
     "book": "📘",
     "box": "📦",
     "cat": "🐱",
-    "desk": "🪑",
+    "desk": "desk",
     "door": "🚪",
     "egg": "🥚",
 }
+
+# Local, static presentation cue (not a new canonical image asset or source).
+# The reviewed desk icon scales with the existing visual-cue font size.
+DESK_CUE_SVG = (
+    '<svg viewBox="0 0 44 44" width="1em" height="1em" '
+    'aria-label="書桌" focusable="false" data-cue="desk">'
+    '<rect fill="#b98550" height="6" rx="2" width="36" x="4" y="9"/>'
+    '<rect fill="#6a503b" height="24" rx="1" width="4" x="7" y="15"/>'
+    '<rect fill="#6a503b" height="24" rx="1" width="4" x="33" y="15"/>'
+    '<rect fill="#dbb28b" height="8" rx="1" width="20" x="12" y="15"/>'
+    '<path d="M19 19h6" stroke="#654d3b" stroke-width="2"/>'
+    '</svg>'
+)
 
 V2_CSS = """
 /* UNIT01_PRELEARNING_V2 */
@@ -263,7 +276,7 @@ def _prelearning_payload_v2(
                     "options": ["A", "The"],
                 },
                 {
-                    "prompt": "5. a book → a new book → ?",
+                    "prompt": "5. a book → a new book → ? 把 new 換成 old，再選擇冠詞。",
                     "options": ["a old book", "an old book"],
                 },
                 {
@@ -303,9 +316,10 @@ def _prelearning_payload_v2(
 def _noun_card_v2(row: Mapping[str, Any], visual_cues: Mapping[str, str]) -> str:
     lemma = str(row.get("lemma") or "")
     cue = str(visual_cues.get(lemma) or "•")
+    cue_html = DESK_CUE_SVG if lemma == "desk" and cue == "desk" else _esc(cue)
     return (
         '<div class="phrase-card visual-card">'
-        f'<span class="visual-cue" aria-hidden="true">{_esc(cue)}</span>'
+        f'<span class="visual-cue" aria-hidden="true">{cue_html}</span>'
         f'<strong>{_esc(_memory_form(row))}</strong>'
         f'<span>{_esc(_gloss(row))}</span>'
         "</div>"
@@ -454,7 +468,7 @@ def _prelearning_html_v2(payload: Mapping[str, Any]) -> str:
 <section class="print-page"><h1>Part 6｜Phrase → Sentence</h1>
 <div class="worked-example"><h2>Worked example</h2><p>{_esc(worked["input"])} → <strong>{_esc(worked["phrase"])}</strong> → <strong>{_esc(worked["sentence"])}</strong></p></div>
 <div class="practice-grid">{guided_production}</div>
-<div class="writing-step"><p><strong>Independent transfer</strong></p><p>{_esc(payload["independent_transfer"]["guide"])}</p><p>Phrase:</p><div class="answer-line"></div><p>Sentence:</p><div class="answer-line"></div></div>
+<div class="writing-step"><p><strong>自主組合｜Independent combination</strong></p><p>{_esc(payload["independent_transfer"]["guide"])}</p><p>Phrase:</p><div class="answer-line"></div><p>Sentence:</p><div class="answer-line"></div></div>
 <div class="checklist">{checklist}</div><div class="ready-check"><strong>PRELEARNING_READY</strong>{ready}<p>這只代表可以進入正式QuestionBank，不代表已經mastery。</p></div></section>
 <section class="print-page"><h1>Unit 01 Vocabulary Reference</h1><p>完整22詞放在最後查閱，不作為第一個學習畫面。</p>
 <div class="reference-grid"><div><h3>Nouns 1</h3>{_table(("Word","一起記","再說一次","中文"), noun_rows[:noun_midpoint], css_class="compact-table")}</div>
