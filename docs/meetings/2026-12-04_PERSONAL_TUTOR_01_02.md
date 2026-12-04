@@ -160,3 +160,24 @@ A2_UNLOCKED = FALSE
 NEXT_SHORT_STEP = U01_Canonical23_R2R1_ExactHeadResultReadback_Then_FinalAcceptanceAndMerge
 
 會議紀錄的未決僅本檔review及後續追加；不另開大型研究、課綱重建或新教材任務。
+
+## 5. 追加交握｜PT-R01｜2026-12-04｜Personal Tutor Meeting Record & Active Audit V1
+
+- 使用者原需求：「每輪交握都要寫會議紀錄, 是否還需要稽核員的腳色來針對會議記錄來做主動式修正」；AI 提出 Developer/Recorder/Auditor、AUD01–10、權限及七步閉環，使用者回覆「下一輪」核准該有限實作。
+- 決策：每個實質工作輪（含失敗、阻塞、唯讀研究）追加交握紀錄；主動比對當前範圍相關歷史與證據；有依據的紀錄錯誤可直接更正並保留修訂軌跡；本輪 blocker 走原 FullFix，不自動改正式課程或發佈。採用既有 AGENTS.md、治理第10節、本目錄，不建立平行平台。GPT-6.2 三個順序角色，同模型非獨立稽核。
+- Task scope：僅上述三份 Markdown；禁止教材、renderer、資料庫、authority、機器契約及 PR741 修改；無生成物入庫、無 runtime/promotion impact。Stop：三檔精確回讀、範圍核對、決策與稽核紀錄完整。其他發現依原分類處理。
+- 依據：本次對話的明確要求及續跑核准；既有治理第9節、PT01-01/02/12、PT-G01/06/08/15/16；[V1.0 固定歷史基準](https://github.com/cobelinfuture-Kobel/English_Learning_DB/blob/8bcef34725b4374249ee70690cd64426085c0c87/docs/meetings/2026-12-04_PERSONAL_TUTOR_01_02.md)；[PR742](https://github.com/cobelinfuture-Kobel/English_Learning_DB/pull/742)。V1.0 的57條與13來源保留；PT-R01為新增工作輪ID。
+- 本輪主動稽核（範圍：本次治理變更與交握紀錄，不重新驗收教材）：
+  - AUD01 PASS：保留標準化/實證總綱。
+  - AUD02 PASS：本輪核准範圍與第9節相容；不將過往16項提案全部轉成強制教材契約。
+  - AUD03 PASS（治理依據）：引用使用者指示及既有治理；外部教學研究未重新驗證。
+  - AUD04 N/A：無教材內容修改。
+  - AUD05 N/A：無教學活動或評量修改，不宣告成效。
+  - AUD06 PASS：適用Unit01–24的交握流程，教材規則仍需各單元驗證。
+  - AUD07 PASS：重用既有三處文件與PR，不另建系統。
+  - AUD08 PASS（預定範圍）：限三文件，提交後另做實際 changed-files readback。
+  - AUD09 PASS（紀錄邊界）：區分歷史403 CI、未回傳R2R1成品、人工驗收；本輪不宣稱新CI或教材PASS。
+  - AUD10 PASS（提交前）：新增唯一PT-R01，舊紀錄原文保留；提交後精確回讀另行證明。
+- 自我稽核修正：將上一輪提案的「每輪」定義為每個實質工作輪含阻塞與唯讀，不為同輪進度訊息重複建檔；PASS/FAIL 擴充 BLOCKED/NOT_VERIFIED/N/A，防止把未查核當PASS。屬流程細化，不改使用者原授權。
+- 本輪沒有發現需要變更既有核准內容的衝突；教材缺陷未重測（N/A），未新增平行開發或超範圍工作。無需新增研究任務。GitHub 寫入及回讀結果以本次 PR 實際 commit 和交握為準；不預寫未發生的 PASS。
+- 既有教材主線：Unit01 新R2R1實際輸出／最終驗收合併未完成。下一步保持 U01_Canonical23_R2R1_ExactHeadResultReadback_Then_FinalAcceptanceAndMerge。治理PR742是否合併另依其實際狀態，不宣告已合併。

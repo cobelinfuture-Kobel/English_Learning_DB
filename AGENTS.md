@@ -25,6 +25,23 @@ approval is not required for each unit. Existing model-specific machine contract
 must be migrated within their affected milestone before admitting new content;
 historical GPT-5.6 evidence must not be relabeled.
 
+## English Grammar Unit01–24 Meeting Record and Active Audit
+
+Every substantive work-round handoff (including a failed, blocked, read-only
+research, QA, or implementation round) must record its decisions and evidence
+and perform a scoped active audit before issuing the handoff. Follow section 10
+of `docs/governance/ENGLISH_GRAMMAR_PROJECT_GOVERNANCE.md` and append the round
+to the existing `docs/meetings/` record. Read only relevant historical entries
+and governing authorities; do not re-audit the entire archive every round.
+GPT-6.2 performs developer, recorder and auditor passes; same-model audit is
+not independent review. Record actual model and evidence; do not fabricate
+PASS or zero counts. Correct proven documentation errors with an append-only
+correction trail; route in-scope blockers to the existing FullFix chain.
+Do not alter approvals, broaden scope, bypass CI/admission or create a
+separate audit platform. If record write/readback fails, report the blocker
+rather than claim a completed handoff. Report audit status and the single
+next mainline step.
+
 ## Default Task Rule
 
 Each task must close one approved milestone only.

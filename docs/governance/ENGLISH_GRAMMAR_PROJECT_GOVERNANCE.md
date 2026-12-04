@@ -260,3 +260,105 @@ are unchanged by this model authorization. The Unit05 Canonical96 successor
 review contract is the first bounded application; subsequent units adopt the
 same principles through their existing contracts rather than creating a
 parallel course or a second canonical authority.
+
+## 10. Standing Meeting Record and Active Audit — Unit01–24
+
+Authorization: operator request that every handoff be recorded and actively
+audited, followed by approval to implement the proposed V1 workflow on
+2026-12-04. This governs future work rounds in this track; it is not permission
+to regenerate units, promote content, or operate asynchronously.
+
+### 10.1 Roles and workflow
+
+Use GPT-6.2 for the developer, recorder and auditor passes, recording the actual
+model if a pass cannot use the authorized model. The roles may be performed
+sequentially by the same assistant; do not claim separate agents or independent
+third-party review when none occurred.
+
+1. Read relevant existing meeting entries, current task authority, approvals,
+   source versions and acceptance evidence.
+2. Execute only the approved current milestone under the existing scope policy.
+3. Append the round record, including failures and blocked/read-only outcomes.
+4. Audit the new record and the actual work against relevant historical decisions
+   and evidence, including prior rejected or superseded designs.
+5. Correct demonstrable record errors and resolve current-task blockers within
+   existing authorization; re-audit affected evidence. Other findings are
+   classified and deferred or referred for approval.
+6. Persist the record in the existing docs/meetings location on the appropriate
+   authorized branch/PR; read it back and verify content and version. Include the
+   commit or link in the handoff. Record failure honestly if persistence fails.
+7. Issue the existing closeout with one NEXT_SHORT_STEP and mainline distance.
+   Do not declare success when a required gate is blocked.
+
+Each substantive round gets a stable unique ID, date (actual time if known),
+task/scope, source pointers and relevant historical IDs, operator decisions
+versus proposals, implementation and artifact versions, actual test/CI/content
+and learner-evidence statuses, findings, correction trail, deferred items and
+next step. No duplicate log for progress-only messages inside the same round.
+For subsequent corrections append an entry referring to the original ID,
+old claim, replacement, reason, evidence and disposition; preserve original
+approval and failed evidence. Mark superseded proposals SUPERSEDED, not deleted.
+Do not copy private learner data or raw private artifacts to the repository.
+
+### 10.2 Audit dimensions
+
+| ID | Check |
+| --- | --- |
+| AUD01 | Pedagogical objective and evidence-based standardized curriculum |
+| AUD02 | Prior operator decisions, approvals and contradictions |
+| AUD03 | Traceable and applicable research/authority evidence |
+| AUD04 | Grammar, semantics, naturalness, level and prerequisites |
+| AUD05 | Actual intended teaching/assessment function, not just item counts |
+| AUD06 | Applicable cross-unit lessons and existing approved contracts |
+| AUD07 | Existing asset/function reuse; avoid duplicate development |
+| AUD08 | Current milestone scope and expansion controls |
+| AUD09 | Actual evidence: distinguish CI, renderer, human and learner outcomes |
+| AUD10 | Record completeness, unique IDs, source accuracy, status and corrections |
+
+For each applicable check record PASS, FAIL, BLOCKED, NOT_VERIFIED or N/A with
+a brief reason and evidence. NOT_VERIFIED is not PASS; N/A requires a reason.
+A required unresolved check blocks only the affected milestone under existing
+gates. Optional unresolved findings remain visible. Record counts only when
+actually measured, otherwise UNKNOWN or N/A. No mandatory re-scan of all 167
+historical pages; expand only for an evidenced conflict in current scope.
+
+### 10.3 Correction authority and boundaries
+
+Automatically repair proven missing/duplicate/inaccurate documentation with
+traceable corrections, not silent revision of operator approvals. Identify
+contradictions without inventing a resolution. Route verified current-task
+code or teaching defects to the existing bounded FullFix process, retaining
+all required content, semantic, authorization, CI and promotion gates.
+Research suggestions are candidates until separately validated and approved
+where required. Classify out-of-scope issues under the existing expansion
+policy. Changes to the teaching objective, formal curriculum order, evaluation
+standards, scope or publication authority require explicit operator approval.
+The meeting register's PT-G entries are historical evidence and proposals,
+not automatically binding machine contracts. No new agent platform, runtime,
+scheduler, authority database, or blanket historical cleanup is authorized.
+
+### 10.4 Required handoff fields
+
+Append to the existing closeout, without replacing its gates:
+
+```text
+MEETING_RECORD = UPDATED / BLOCKED
+MEETING_RECORD_READBACK = PASS / FAIL / NOT_VERIFIED
+MEETING_RECORD_REF = [actual path/commit/link]
+AUDITOR_MODEL = [actual model]
+AUDIT_STATUS = PASS / FAIL / BLOCKED / NOT_VERIFIED
+HISTORICAL_DECISION_CONFLICT = [count or UNKNOWN/N/A]
+PEDAGOGICAL_DEFECTS = [count or UNKNOWN/N/A]
+REPEATED_DEVELOPMENT = [count or UNKNOWN/N/A]
+SCOPE_EXPANSION = [count or UNKNOWN/N/A]
+AUTO_CORRECTED = [count or UNKNOWN/N/A]
+REQUIRES_OPERATOR_APPROVAL = [count or UNKNOWN/N/A]
+DEFERRED_FINDINGS = [count or UNKNOWN/N/A]
+MAINLINE_DISTANCE = [actual remaining gates or UNKNOWN]
+NEXT_SHORT_STEP = [one existing mainline task]
+```
+
+Use the existing docs-only status when no executable test applies; never
+substitute historical CI for a new validation. Record the audited scope and
+any limitations. This procedure is a standing human/AI workflow, not a claim
+that a machine enforcement mechanism has been implemented.
