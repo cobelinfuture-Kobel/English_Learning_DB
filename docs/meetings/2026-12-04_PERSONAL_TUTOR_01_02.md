@@ -279,3 +279,403 @@ NEXT_SHORT_STEP = U01_Canonical23_R2R1_ExactHeadResultReadback_Then_FinalAccepta
 - 本輪交握先追加到原 Markdown（同一 PR743），保留舊全文，不另開 PR。新增紀錄後必須驗收新 head，才可合併；後續該固定 head 的 CI/merge/main 回讀是本輪同一工作之驗收證據，由 PR 狀態及連結證明，不因回報每項驗收結果再產生新 commit。若 CI 未完成，明確標記 PENDING；不把舊 head PASS 沿用至新 head。以 [PR743](https://github.com/cobelinfuture-Kobel/English_Learning_DB/pull/743) 的實際最新 head/merge commit/CI 作為本段執行證據，不預先宣告合併成功。
 - GPT-6.2 主動稽核：AUD01/02/03/06/07/08 PASS（範圍僅已核准文件修復；依據原治理及實際 CI）；AUD04/05 N/A（無教材或學習測驗）；AUD09 PASS（舊 head DOCS_ONLY 結果如實記錄，新 head CI 未驗）；AUD10 原九輪完整、此次 PT-R10 寫入及精確回讀後才可 PASS，main 採納以實際 merge 為準。無新增核准衝突、重複系統或擴張任務；同模型非獨立稽核。
 - 教材主線不變：PR741 Form03 Q13 分頁差異需使用者例外核准及最終人工驗收；不得將「下一輪」解讀為該例外核准。NEXT_SHORT_STEP：完成本 PR 最新文件 head 的 CI 與 main 回讀後，回到 U01_Canonical23_Form03_PageVarianceOperatorDisposition_Then_FinalAcceptanceAndMerge。
+
+## 15. 追加交握｜PT-R11｜2026-12-04｜Unit01 上手性稽核與入門導學試行設計
+
+- 使用者需求：「下一輪, unit01教材是否改善, 如何上手更加容易」。Scope：既有 Unit01 教材上手性唯讀稽核及可執行試教提案；不直接更改240題、QuestionBank、renderer、正式課綱、既有精熟門檻或 PR741。回讀 PT01-01/03/07–12、PT-G01/09/10/11/13/16、PT-R08–10；既有固定10課方案已撤回，不重新建立固定課數。
+- 來源及實際核對：本輪開啟 R2R1 原 ZIP U01_Canonical23_ExactHead_Result_20261204_103952_911123.zip 內 Form01/02/03/07/08/10/12 HTML 正文；PT-R08 有前輪240題統計，本輪未重算全部240題。GitHub main `fe595f7254f30c9ad4dcf5ec085f80bc6b308690` 中 [Pre-Learning V2 builder](https://github.com/cobelinfuture-Kobel/English_Learning_DB/blob/fe595f7254f30c9ad4dcf5ec085f80bc6b308690/ulga/builders/build_a1fs_ops_v1_unit01_prelearning_v2_fullfix.py) blob fc360246705fbf852678b930aa62ebfb55ae17f6，讀取 payload 及七頁模板：8核心片語、16名詞、6形容詞與very、三組first/repeat context、四個learner frames、6 guided checks、worked example與2 guided production、獨立片語→句子、22詞reference。讀取 exact7 print 與 visual acceptance test 定義，未執行測試；R2R1 ZIP 無Pre-Learning PDF，不能稱本輪已完成實際七頁成品驗收。原 D0 ZIP inventory亦有12 Forms，無Pre-Learning成品。PR743 postmerge CI47261572684 success（workflow metadata）；PR741 head9c5e90dc… mergeable=true, not merged；Form03 差異及最終人工驗收未核准。
+- 具體障礙：F01Q01同時需要apple、I can see、英文指令、first mention概念；不是純冠詞診斷。F01Q03/04有提示片語及重組，F01Q05有句型骨架；F01Q19才直接填第二次指涉。F02Q11 old book、Q01 very big box 增加聲音規則及片語負荷。F03Q05起逐步撤句型骨架；F07Q04/05單句，F08Q14明確同物再指涉雙句，F10Q05只要求雙句與bed，未明示同一物件；保留 PT-R08 的 RECHECK，不判為已證實缺陷。已有 Pre-Learning 內容與鷹架，不應另建一套教材；目前改進點為家長/導師如何安排其使用順序及診斷先備負荷，非刪除既有題目。
+- 研究依據（本輪查官方公開網頁）：Cambridge Primary ESL 0057 https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/curriculum/english-as-a-second-language/ （PT-R07/08 已映射 1Us.01）；Bell modelling https://www.bell-foundation.org.uk/resources/great-ideas/modelling/ 、scaffolding https://www.bell-foundation.org.uk/resources/great-ideas/scaffolding/ 、from talk to writing https://www.bell-foundation.org.uk/resources/great-ideas/from-talk-to-writing/ 、comprehensible English https://www.bell-foundation.org.uk/resources/great-ideas/comprehensible-english/ ；IES WWC practice guide https://ies.ed.gov/ncee/wwc/PracticeGuide/1 （worked examples與獨立練習交替、主動提取）。屬支持教學方法的依據，未證明本提案已有效。
+- 導學試行（PROPOSED，僅重用現有權威例句和資產；不設固定課數或正式分數）：① 先備：拿書、袋、蘋果等實物，辨認名詞與 I can see / This is 指令；不會就先示範。② 片語：從 a book / an apple 等熟悉搭配朗讀→遮住英文→換已學物品；以冠詞後第一個聲音，而非字母或名詞本身選 a/an，稍後才做 old book / very old book 對照。③ 句子：現有 Page6 worked example old + book → an old book → This is an old book；換 red + book / blue + bag，自主完成後才撤提示。④ 語境：使用現有 Page4 I can see a cat. The cat is near the door. 或 There is an apple in the box. The apple is red. 實物/動作說明首次介紹及雙方已知指涉；the 並非只能第二次出現。⑤ 先口說後寫作：導師先示範一次，再換物品讓孩子說片語、完整句，再進入 Form01 Q01/03/04/05；示範不使用下一道評量的完整答案。⑥ 依原Form01–12進度循序使用，不必一次做完整卷；四場景每場5題可作小段；其後無提示完成現有W/S task，若口說同物指涉是明確教學練習目標，導師可在非正式試教另加口頭指令，不改題幹或評分。⑦ 下一次學習先用不同已學物品無提示重測，記錄實際間隔，之後才回饋。不把試教示例當新canonical sentence。
+- 可驗收試行（候選而非正式 gate）：記錄名詞/指令理解、a/an聲音選擇、NP、完整單句、同物指涉、實際提示層級(獨立/詞提示/句首/完整示範)、錯因與更換情境表現；先做少量未練過的等級相符題，再比對導學後及下次課的同技能不同題，報原始正確數/總數、提示次數、是否自主及時間，避免同題背誦；家長/導師只需根據錯因回讀相應頁。不以一次小樣本或主觀易懂宣稱學習效果、CEFR/Bell/WIDA band 或正式精熟。若效果不佳才提出具證據的 Pre-Learning 小幅修改。
+- 主動稽核 GPT-6.2：AUD01/02/03/06/07/08 PASS scoped（回讀相關決策、原始正文及研究、重用原系統）；AUD04 PASS scoped 對上述既有例句/導學範圍，非全240題語意重審；AUD05 NOT_TESTED（待實際試教）；AUD09 PASS scoped（區分設計、成品與學習效果，保留原Form03 FAIL）；AUD10 本輪先寫入正式docs/meetings授權PR，回讀後才PASS，CI/merge以實際PR證據為準。未發現需修正教材的確定缺陷；一項試教提案待驗，不新增平行教材。無程式、資料庫、評分、教材檔變更。
+- NEXT_SHORT_STEP：教材主線仍為 U01_Canonical23_Form03_PageVarianceOperatorDisposition_Then_FinalAcceptanceAndMerge；本輪提出的 Unit01 入門導學小規模試教可在既有教材上進行，不成為新增正式發布 gate。先用現有 Pre-Learning 七頁與Form01首場景，不重建題庫。
+
+## 16. 追加交握｜PT-R12｜2026-12-04｜GPT-6.2 教材體驗者 Form01 逐題評分試行
+
+- 使用者詢問：「GPT6-2的模型當作體驗者, 從教材測試逐一打分數 ?」。本輪採用同模型的獨立工作視角（非獨立模型或真人實驗）：先以初學者視角閱讀題面及模擬答案，再依五項固定指標評分，稽核員檢查與既有目標相容。試行僅 Form01 20題，非全240題；不修改教材、分數門檻或 Canonical23 發布 gate。
+- 回讀 PT-R11、PT-R08、PT-G01/09/10/11/13/16、PT-R09/10。PR744原 head 06aa7bae4928c90f8873621cc569d1fab7200aa7 的 CI47262567630 completed/success（workflow metadata）；本輪追加 PT-R12 至同一正式文件修訂分支，不另建系統或開新PR；新 head 需重新驗收。
+- 實際來源：重新開啟上傳 ZIP U01_Canonical23_ExactHead_Result_20261204_103952_911123.zip，SHA256 cec9255241d9015c1676222723065d8c47d0e66e1ff9d651835841e3cbe6a6f1，CRC clean；renderer_output/html/Form01.html 全文20題。未打開答案卷或用官方答案鍵核對；模擬作答按實際題面及指定首次/再次指涉語境，非學生作答資料。未實測聲音、PDF版面、兒童作答時間或實際提示需求；Pre-Learning PDF仍未取得。
+- 試行 rubric：C指令清楚度、P先備負荷、N自然度/語境、S適階鷹架、T與當題預定教學功能一致性，各0明顯障礙/1有改善空間/2適切，等權合計10分；P0指題面非目標解碼負荷顯著，不代表超級別或孩子必然失敗。T依當題功能，詞序題不因未測自主冠詞選擇而扣分。假設學生已接觸Pre-Learning、尚未熟練；模型無法真正消除既有英文知識。此為GPT-6.2主觀、有理由的教材上手性 rubric 試行，非Cambridge/Bell/WIDA官方量表或已驗證難度尺度。8–10保留為主、6–7優先檢視/導學、0–5優先確認實質障礙，僅試行排序，不作准入門檻。
+
+| Q | 模擬答案 | C/P/N/S/T | 總分 | 體驗理由 |
+| --- | --- | --- | ---: | --- |
+| Q01 | an | 1/1/2/2/2 | 8 | first mention術語及I can see需先懂 |
+| Q02 | a | 1/0/2/1/2 | 6 | 四輪Guide/You文字與長指令增加非目標理解負荷；後文bag提供指涉非直接冠詞答案 |
+| Q03 | a blue bag | 1/1/2/2/2 | 8 | describing word與complete noun phrase術語需示範 |
+| Q04 | an apple | 2/2/2/2/2 | 10 | 範例與兩詞重組清楚；只測詞序，不測自主選冠詞 |
+| Q05 | This is a bag. | 2/2/2/2/2 | 10 | 句架及Word提示適合早期口說 |
+| Q06 | a | 1/1/1/2/2 | 7 | There is a room at home文法可接受但資訊過於空泛；first mention術語 |
+| Q07 | a | 1/1/2/2/2 | 8 | There is及first mention需先懂 |
+| Q08 | a bed | 1/2/2/2/2 | 9 | noun phrase術語；簡短片語練習適切 |
+| Q09 | a bed | 2/2/2/2/2 | 10 | 詞序重組清楚，非獨立選冠詞 |
+| Q10 | This is a box. | 2/2/2/2/2 | 10 | 句架清楚 |
+| Q11 | a | 1/1/2/2/2 | 8 | near the tree與first mention增加先備負擔 |
+| Q12 | a | 1/1/2/2/2 | 8 | first mention及句型理解 |
+| Q13 | a cat | 1/2/2/2/2 | 9 | noun phrase術語 |
+| Q14 | a cat | 2/2/2/2/2 | 10 | 詞序重組，非獨立冠詞選擇 |
+| Q15 | This is a tree. | 2/2/2/2/2 | 10 | 句架清楚 |
+| Q16 | a | 1/1/2/2/2 | 8 | There is / in the park及first mention |
+| Q17 | a | 1/1/2/2/2 | 8 | 同上，近似練習可比較聲音選擇但不代表遷移 |
+| Q18 | a park | 2/2/2/2/2 | 10 | 詞序重組清楚 |
+| Q19 | the party | 1/1/2/2/2 | 8 | 唯一直接要求second mention的題；較晚出現，先導學Page4 |
+| Q20 | This is a park. | 2/2/1/2/2 | 9 | 合法Example保留；若無實物/圖示指向，This is語境較抽象 |
+
+- 結果：174/200（8.7/10）；分項 C/P/N/S/T = 28/29/38/39/40, 每項分母40；優先檢視 Q02(6)、Q06(7)；其他18題8–10。分數只代表本輪設計判斷，不代表學生正確率或學習效果。Reading 8題、Writing 8題、Speaking 4題；Q19是Form01唯一直接要求再次指涉的題，不據此宣告整Unit缺少the。Q02及Q06均保留原題，先示範不相同的例子與理解指令；Q06若後續修句需另經語意、來源、版本及回歸驗收；Q19之前先用現有Pre-Learning Page4教學，正式評量不可直接洩漏答案。Q04/09/14/18提供冠詞字詞，僅是詞序練習，不能計為自主冠詞選擇能力。優先改善現有導學使用方式而非立即重寫。所有示意答案只供家長/導師稽核，非新增canonical資產或學生正式答案卷。
+- GPT-6.2 自我稽核：AUD01/02/03/06/07/08 PASS scoped（依原有教學依據及權威，無重建）；AUD04 PASS scoped（Form01文字答案與題面匹配，未重新核對正式answer key）；AUD05 NOT_TESTED（無真人）；AUD09 PASS scoped（不把模型主觀分數當效果或標準）；AUD10待本輪正式Markdown寫入、精確回讀後PASS；CI/merge依新head。未發現已證實需要改題的 blocker；兩個優先檢視項是候選，不自動入庫。原Form03排版例外核准仍未取得；不得視本輪為核准。
+- 下一步：先核對評分方法是否符合使用者需求，再按同一固定rubric繼續 Form02–12；不得直接把試行分數當正式發布門檻，先完成當前文件驗收，教材結案主線仍為 U01_Canonical23_Form03_PageVarianceOperatorDisposition_Then_FinalAcceptanceAndMerge。
+
+## 17. 追加交握｜PT-R13｜2026-12-04｜GPT-6.2 教材體驗者 Form02–12 完整逐題試行
+
+- 使用者「下一輪」核准延續 PT-R12 的固定rubric，以既有12份Forms完成全240題體驗，不重寫教材或建立正式門檻。先回讀 PR744 既有 PT-R08/11/12、PT-R09/10 紀錄持久化規則；原head 75926454c60a98c48c5badfbe2ca71a947c514bb、CI47263436537 completed/success（metadata）。本輪保留 Form01 的既有20題分數，不事後重評；追加 Form02–12 220題，累積240題。
+- 實際來源：重新讀取 U01_Canonical23_ExactHead_Result_20261204_103952_911123.zip，SHA256 cec9255241d9015c1676222723065d8c47d0e66e1ff9d651835841e3cbe6a6f1、CRC clean；直接解析 renderer_output/html/Form01–12.html 的 article.activity 題面、選項、題型、場景。逐題由 GPT-6.2 判斷並提出模擬作答，重複題型採相同理由代碼，JS 僅彙整數值而非自動代替語意評分。Form01沿用PT-R12；本輪無 answer key、無實際口語/圖像/真人測試。開放式題目答案是合理示例而非唯一答案或已驗證canonical內容。
+- 五項 C/P/N/S/T 各0–2分，同PT-R12。後期無句架屬刻意撤除鷹架，不因難度本身扣分；T按當題明示任務功能評分。相同語句與術語採一致尺度；I類 easy to see 判自然語境有改善空間，不代表句子錯誤。P類雙句口說只按明示雙句功能給T2；是否需要明示同物冠詞指涉仍須核對原Speaking authority，未視為已確認缺陷。評分為同模型定性判斷，非客觀兒童難度或正式等級。8–10保留為主，6–7優先檢視，0–5優先隔離問題。
+- 累積結果：2128/2400，平均 8.867/10；分項 C/P/N/S/T=345/376/452/475/480, 各分母480；分數分布 6分=5；7分=25；8分=69；9分=39；10分=102。優先檢視 30/240（不是已證實缺陷數）。
+
+| Form | 總分 | 平均 /10 | 6–7分 |
+| --- | ---: | ---: | ---: |
+| Form01 | 174/200 | 8.70 | 2 |
+| Form02 | 174/200 | 8.70 | 1 |
+| Form03 | 176/200 | 8.80 | 1 |
+| Form04 | 177/200 | 8.85 | 3 |
+| Form05 | 179/200 | 8.95 | 3 |
+| Form06 | 179/200 | 8.95 | 2 |
+| Form07 | 174/200 | 8.70 | 3 |
+| Form08 | 177/200 | 8.85 | 4 |
+| Form09 | 176/200 | 8.80 | 4 |
+| Form10 | 183/200 | 9.15 | 3 |
+| Form11 | 179/200 | 8.95 | 2 |
+| Form12 | 180/200 | 9.00 | 2 |
+
+### 評分理由代碼（逐題表引用）
+
+| Code | C/P/N/S/T | 理由 |
+| --- | --- | --- |
+| A | 1/1/2/2/2 | first mention術語與句型/位置語境需先理解 |
+| B | 1/0/2/1/2 | 四輪Guide/You與first reply指令造成額外解碼負荷 |
+| C | 1/1/2/2/2 | 描述詞/冠詞組合的多重提示與noun phrase術語 |
+| D | 2/2/2/2/2 | 有範例及詞塊，詞序重組清楚；非獨立冠詞選擇 |
+| E | 2/2/2/2/2 | 早期句架與單字提示適切 |
+| F | 1/2/2/2/2 | noun phrase術語需先示範；單一片語辨識/產出適切 |
+| G | 1/1/2/2/2 | second mention需追蹤同一物件及解讀兩段指令 |
+| H | 2/2/2/2/2 | 短句開放口說，符合逐步撤除句架；答案僅示例 |
+| I | 1/1/1/2/2 | 兩句指涉指令另有閱讀負擔；easy to see資訊弱，非文法錯誤 |
+| J | 1/1/1/2/2 | room at home語境空泛，first mention及句型另需理解 |
+| K | 2/2/1/2/2 | This is搭配park而無可指向的實物或圖示，語境較抽象 |
+| L | 1/2/2/2/2 | error/noun phrase術語需解釋，修正冠詞目標清楚 |
+| M | 2/2/2/2/2 | 完整單句與item/scene提示適合此階段；題面不限制唯一答案 |
+| N | 2/2/2/2/2 | 完整單句口說、指定詞符合撤除句架；非唯一答案 |
+| O | 2/2/2/2/2 | 雙句寫作清楚要求首次介紹及同物再次指涉 |
+| P | 2/2/2/2/2 | 雙句口說目標清楚，未明示同物指涉；T按題面雙句功能評估，原冠詞目標待核對 |
+| Q | 1/2/2/2/2 | First mention標籤需理解，無額外句型負擔 |
+| R | 1/1/2/2/2 | a/an取決於冠詞後首音；old/very增加片語負荷 |
+
+### Form02–12 逐題體驗原始紀錄（220項）
+
+| 位置 | 模擬答案 | C/P/N/S/T | 總分 | 理由代碼 |
+| --- | --- | --- | ---: | --- |
+| F02Q01 | a | 1/1/2/2/2 | 8 | R |
+| F02Q02 | a | 1/1/2/2/2 | 8 | A |
+| F02Q03 | a big box | 1/1/2/2/2 | 8 | C |
+| F02Q04 | an egg | 2/2/2/2/2 | 10 | D |
+| F02Q05 | This is an egg. | 2/2/2/2/2 | 10 | E |
+| F02Q06 | a | 1/2/2/2/2 | 9 | Q |
+| F02Q07 | a | 1/1/2/2/2 | 8 | A |
+| F02Q08 | a bed | 1/2/2/2/2 | 9 | F |
+| F02Q09 | a bed | 2/2/2/2/2 | 10 | D |
+| F02Q10 | This is a bed. | 2/2/2/2/2 | 10 | E |
+| F02Q11 | an | 1/1/2/2/2 | 8 | R |
+| F02Q12 | a | 1/1/2/2/2 | 8 | A |
+| F02Q13 | a new book | 1/1/2/2/2 | 8 | C |
+| F02Q14 | a park | 2/2/2/2/2 | 10 | D |
+| F02Q15 | This is a park. | 2/2/1/2/2 | 9 | K |
+| F02Q16 | a | 1/1/2/2/2 | 8 | A |
+| F02Q17 | a | 1/0/2/1/2 | 6 | B |
+| F02Q18 | a blue bag | 1/1/2/2/2 | 8 | C |
+| F02Q19 | a blue bag | 2/2/2/2/2 | 10 | D |
+| F02Q20 | This is a park. | 2/2/1/2/2 | 9 | K |
+| F03Q01 | an | 1/1/2/2/2 | 8 | R |
+| F03Q02 | a | 1/1/2/2/2 | 8 | A |
+| F03Q03 | a bed | 1/2/2/2/2 | 9 | F |
+| F03Q04 | a bed | 2/2/2/2/2 | 10 | D |
+| F03Q05 | I have a book. | 2/2/2/2/2 | 10 | H |
+| F03Q06 | a | 1/1/2/2/2 | 8 | A |
+| F03Q07 | a | 1/1/2/2/2 | 8 | R |
+| F03Q08 | a box | 1/2/2/2/2 | 9 | F |
+| F03Q09 | a red box | 2/2/2/2/2 | 10 | D |
+| F03Q10 | I can see a tree. | 2/2/2/2/2 | 10 | H |
+| F03Q11 | a | 1/0/2/1/2 | 6 | B |
+| F03Q12 | a | 1/1/2/2/2 | 8 | A |
+| F03Q13 | a dog | 2/2/2/2/2 | 10 | D |
+| F03Q14 | the dog | 1/1/2/2/2 | 8 | G |
+| F03Q15 | I can see a park. | 2/2/2/2/2 | 10 | H |
+| F03Q16 | a | 1/1/2/2/2 | 8 | A |
+| F03Q17 | a | 1/1/2/2/2 | 8 | A |
+| F03Q18 | a very old book | 1/1/2/2/2 | 8 | C |
+| F03Q19 | a book | 2/2/2/2/2 | 10 | D |
+| F03Q20 | I have a bag. | 2/2/2/2/2 | 10 | H |
+| F04Q01 | a new book | 1/2/2/2/2 | 9 | F |
+| F04Q02 | the desk | 1/1/1/2/2 | 7 | I |
+| F04Q03 | the book | 1/1/2/2/2 | 8 | G |
+| F04Q04 | a book | 2/2/2/2/2 | 10 | D |
+| F04Q05 | I can see a desk. | 2/2/2/2/2 | 10 | H |
+| F04Q06 | the | 1/1/1/2/2 | 7 | I |
+| F04Q07 | a window | 1/2/2/2/2 | 9 | F |
+| F04Q08 | the shop | 1/1/2/2/2 | 8 | G |
+| F04Q09 | a shop | 2/2/2/2/2 | 10 | D |
+| F04Q10 | I can see a shop. | 2/2/2/2/2 | 10 | H |
+| F04Q11 | an egg | 1/2/2/2/2 | 9 | F |
+| F04Q12 | an | 1/1/2/2/2 | 8 | A |
+| F04Q13 | the orange | 1/1/2/2/2 | 8 | G |
+| F04Q14 | an egg | 2/2/2/2/2 | 10 | D |
+| F04Q15 | I have an egg. | 2/2/2/2/2 | 10 | H |
+| F04Q16 | the | 1/1/1/2/2 | 7 | I |
+| F04Q17 | a big box | 1/2/2/2/2 | 9 | F |
+| F04Q18 | the toy | 1/1/2/2/2 | 8 | G |
+| F04Q19 | a room | 2/2/2/2/2 | 10 | D |
+| F04Q20 | I can see a box. | 2/2/2/2/2 | 10 | H |
+| F05Q01 | a new book | 1/2/2/2/2 | 9 | F |
+| F05Q02 | the book | 1/1/1/2/2 | 7 | I |
+| F05Q03 | the book | 1/1/2/2/2 | 8 | G |
+| F05Q04 | a small bag | 2/2/2/2/2 | 10 | D |
+| F05Q05 | I have a bag. | 2/2/2/2/2 | 10 | H |
+| F05Q06 | a blue bag | 1/2/2/2/2 | 9 | F |
+| F05Q07 | the book | 1/1/1/2/2 | 7 | I |
+| F05Q08 | a book | 1/2/2/2/2 | 9 | F |
+| F05Q09 | a book | 2/2/2/2/2 | 10 | D |
+| F05Q10 | I have a blue bag. | 2/2/2/2/2 | 10 | H |
+| F05Q11 | an apple | 1/2/2/2/2 | 9 | F |
+| F05Q12 | an | 1/1/2/2/2 | 8 | A |
+| F05Q13 | an apple | 2/2/2/2/2 | 10 | D |
+| F05Q14 | an apple | 1/2/2/2/2 | 9 | L |
+| F05Q15 | I have an apple. | 2/2/2/2/2 | 10 | H |
+| F05Q16 | the | 1/1/1/2/2 | 7 | I |
+| F05Q17 | a small bag | 1/2/2/2/2 | 9 | F |
+| F05Q18 | the bag | 1/1/2/2/2 | 8 | G |
+| F05Q19 | a blue bag | 2/2/2/2/2 | 10 | D |
+| F05Q20 | I can see a bag. | 2/2/2/2/2 | 10 | H |
+| F06Q01 | a bag | 1/2/2/2/2 | 9 | F |
+| F06Q02 | a | 1/1/2/2/2 | 8 | A |
+| F06Q03 | a shop | 2/2/2/2/2 | 10 | D |
+| F06Q04 | an apple | 1/2/2/2/2 | 9 | L |
+| F06Q05 | I can see a shop. | 2/2/2/2/2 | 10 | H |
+| F06Q06 | the | 1/1/1/2/2 | 7 | I |
+| F06Q07 | a window | 1/2/2/2/2 | 9 | F |
+| F06Q08 | the box | 1/1/2/2/2 | 8 | G |
+| F06Q09 | a red box | 2/2/2/2/2 | 10 | D |
+| F06Q10 | I can see a room. | 2/2/2/2/2 | 10 | H |
+| F06Q11 | the | 1/1/1/2/2 | 7 | I |
+| F06Q12 | a dog | 1/2/2/2/2 | 9 | F |
+| F06Q13 | the dog | 1/1/2/2/2 | 8 | G |
+| F06Q14 | a park | 2/2/2/2/2 | 10 | D |
+| F06Q15 | I can see a park. | 2/2/2/2/2 | 10 | H |
+| F06Q16 | an apple | 1/2/2/2/2 | 9 | F |
+| F06Q17 | an | 1/1/2/2/2 | 8 | A |
+| F06Q18 | the apple | 1/1/2/2/2 | 8 | G |
+| F06Q19 | a park | 2/2/2/2/2 | 10 | D |
+| F06Q20 | There is a tree in the park. | 2/2/2/2/2 | 10 | H |
+| F07Q01 | a | 1/1/2/2/2 | 8 | A |
+| F07Q02 | a blue bag | 1/2/2/2/2 | 9 | F |
+| F07Q03 | a bag | 1/2/2/2/2 | 9 | L |
+| F07Q04 | I can see a bag in the park. | 2/2/2/2/2 | 10 | M |
+| F07Q05 | I have a blue bag. | 2/2/2/2/2 | 10 | N |
+| F07Q06 | a | 1/1/2/2/2 | 8 | A |
+| F07Q07 | the | 1/1/1/2/2 | 7 | I |
+| F07Q08 | a blue bag | 1/1/2/2/2 | 8 | C |
+| F07Q09 | I can see a bag. | 2/2/2/2/2 | 10 | M |
+| F07Q10 | I have a bag. | 2/2/2/2/2 | 10 | N |
+| F07Q11 | the egg | 1/1/1/2/2 | 7 | I |
+| F07Q12 | an | 1/1/2/2/2 | 8 | A |
+| F07Q13 | the egg | 1/1/2/2/2 | 8 | G |
+| F07Q14 | a very big box | 1/1/2/2/2 | 8 | C |
+| F07Q15 | I can see a box. | 2/2/2/2/2 | 10 | N |
+| F07Q16 | the bag | 1/1/1/2/2 | 7 | I |
+| F07Q17 | an | 1/1/2/2/2 | 8 | A |
+| F07Q18 | an apple | 1/2/2/2/2 | 9 | L |
+| F07Q19 | I have an apple. | 2/2/2/2/2 | 10 | M |
+| F07Q20 | I have a small bag. | 2/2/2/2/2 | 10 | N |
+| F08Q01 | a | 1/1/2/2/2 | 8 | A |
+| F08Q02 | the | 1/1/1/2/2 | 7 | I |
+| F08Q03 | the basket | 1/1/2/2/2 | 8 | G |
+| F08Q04 | a tree | 2/2/2/2/2 | 10 | D |
+| F08Q05 | I can see a tree. | 2/2/2/2/2 | 10 | N |
+| F08Q06 | the book | 1/1/1/2/2 | 7 | I |
+| F08Q07 | a | 1/1/2/2/2 | 8 | A |
+| F08Q08 | a book | 1/2/2/2/2 | 9 | L |
+| F08Q09 | I have a book. | 2/2/2/2/2 | 10 | M |
+| F08Q10 | I have a bag. | 2/2/2/2/2 | 10 | N |
+| F08Q11 | the | 1/1/1/2/2 | 7 | I |
+| F08Q12 | a shop | 1/2/2/2/2 | 9 | F |
+| F08Q13 | I can see a robot. | 2/2/2/2/2 | 10 | M |
+| F08Q14 | I can see a robot. The robot is blue. | 2/2/2/2/2 | 10 | O |
+| F08Q15 | I can see a toy shop. | 2/2/2/2/2 | 10 | N |
+| F08Q16 | a | 1/1/2/2/2 | 8 | A |
+| F08Q17 | the | 1/1/1/2/2 | 7 | I |
+| F08Q18 | a toy | 1/2/2/2/2 | 9 | L |
+| F08Q19 | I have a toy. | 2/2/2/2/2 | 10 | M |
+| F08Q20 | I can see a bed. | 2/2/2/2/2 | 10 | N |
+| F09Q01 | the desk | 1/1/1/2/2 | 7 | I |
+| F09Q02 | a | 1/1/2/2/2 | 8 | A |
+| F09Q03 | an apple | 1/2/2/2/2 | 9 | L |
+| F09Q04 | I have an apple. | 2/2/2/2/2 | 10 | M |
+| F09Q05 | There is a desk in the classroom. | 2/2/2/2/2 | 10 | N |
+| F09Q06 | the cat | 1/1/1/2/2 | 7 | I |
+| F09Q07 | a tree | 1/2/2/2/2 | 9 | F |
+| F09Q08 | I can see a cat. | 2/2/2/2/2 | 10 | M |
+| F09Q09 | the cat | 1/1/2/2/2 | 8 | G |
+| F09Q10 | I can see a tree. | 2/2/2/2/2 | 10 | N |
+| F09Q11 | a | 1/1/2/2/2 | 8 | A |
+| F09Q12 | the | 1/1/1/2/2 | 7 | I |
+| F09Q13 | a birthday party | 1/2/2/2/2 | 9 | L |
+| F09Q14 | I can see a dog. | 2/2/2/2/2 | 10 | M |
+| F09Q15 | There is a tree in the park. | 2/2/2/2/2 | 10 | N |
+| F09Q16 | the box | 1/1/1/2/2 | 7 | I |
+| F09Q17 | an | 1/1/2/2/2 | 8 | A |
+| F09Q18 | an egg | 1/2/2/2/2 | 9 | L |
+| F09Q19 | I have an egg. | 2/2/2/2/2 | 10 | M |
+| F09Q20 | I can see a box. | 2/2/2/2/2 | 10 | N |
+| F10Q01 | a | 1/1/2/2/2 | 8 | A |
+| F10Q02 | the cat | 1/1/1/2/2 | 7 | I |
+| F10Q03 | I can see a cat. The cat is near the door. | 2/2/2/2/2 | 10 | O |
+| F10Q04 | There is a cat at home. | 2/2/2/2/2 | 10 | M |
+| F10Q05 | I can see a bed. The bed is near the door. | 2/2/2/2/2 | 10 | P |
+| F10Q06 | the book | 1/1/1/2/2 | 7 | I |
+| F10Q07 | a park | 1/2/2/2/2 | 9 | F |
+| F10Q08 | I have a book. The book is new. | 2/2/2/2/2 | 10 | O |
+| F10Q09 | I have a very new book. | 2/2/2/2/2 | 10 | M |
+| F10Q10 | I can see a park. There is a tree in the park. | 2/2/2/2/2 | 10 | P |
+| F10Q11 | a | 1/1/2/2/2 | 8 | A |
+| F10Q12 | a small bag | 1/2/2/2/2 | 9 | F |
+| F10Q13 | I have a toy. The toy is in the bag. | 2/2/2/2/2 | 10 | O |
+| F10Q14 | I have a toy. | 2/2/2/2/2 | 10 | M |
+| F10Q15 | I can see a park. There is a dog in the park. | 2/2/2/2/2 | 10 | P |
+| F10Q16 | a | 1/1/2/2/2 | 8 | A |
+| F10Q17 | the | 1/1/1/2/2 | 7 | I |
+| F10Q18 | I have an apple. The apple is red. | 2/2/2/2/2 | 10 | O |
+| F10Q19 | I have an apple. | 2/2/2/2/2 | 10 | M |
+| F10Q20 | I can see a classroom. There is a desk in the classroom. | 2/2/2/2/2 | 10 | P |
+| F11Q01 | a | 1/1/2/2/2 | 8 | A |
+| F11Q02 | the book | 1/1/1/2/2 | 7 | I |
+| F11Q03 | I have a book. The book is old. | 2/2/2/2/2 | 10 | O |
+| F11Q04 | I have a very old book. | 2/2/2/2/2 | 10 | M |
+| F11Q05 | I can see a bed. The bed is in the room. | 2/2/2/2/2 | 10 | P |
+| F11Q06 | a | 1/1/2/2/2 | 8 | A |
+| F11Q07 | the box | 1/1/1/2/2 | 7 | I |
+| F11Q08 | I can see a box. | 2/2/2/2/2 | 10 | M |
+| F11Q09 | the box | 1/1/2/2/2 | 8 | G |
+| F11Q10 | I can see a tree. The tree is big. | 2/2/2/2/2 | 10 | P |
+| F11Q11 | a | 1/1/2/2/2 | 8 | A |
+| F11Q12 | a | 1/1/2/2/2 | 8 | A |
+| F11Q13 | I can see a book. The book is on the desk. | 2/2/2/2/2 | 10 | O |
+| F11Q14 | a book | 1/2/2/2/2 | 9 | F |
+| F11Q15 | I have a book. The book is new. | 2/2/2/2/2 | 10 | P |
+| F11Q16 | a | 1/1/2/2/2 | 8 | A |
+| F11Q17 | a | 1/1/2/2/2 | 8 | A |
+| F11Q18 | I can see a shop. The shop is small. | 2/2/2/2/2 | 10 | O |
+| F11Q19 | I can see a toy shop. | 2/2/2/2/2 | 10 | M |
+| F11Q20 | I can see a window. The window is near the door. | 2/2/2/2/2 | 10 | P |
+| F12Q01 | a | 1/1/2/2/2 | 8 | A |
+| F12Q02 | a dog | 1/2/2/2/2 | 9 | F |
+| F12Q03 | I can see a dog in the park. | 2/2/2/2/2 | 10 | M |
+| F12Q04 | a dog | 1/2/2/2/2 | 9 | L |
+| F12Q05 | I can see a park. There is a tree in the park. | 2/2/2/2/2 | 10 | P |
+| F12Q06 | a | 1/1/2/2/2 | 8 | A |
+| F12Q07 | a | 1/1/2/2/2 | 8 | A |
+| F12Q08 | I can see a book. The book is new. | 2/2/2/2/2 | 10 | O |
+| F12Q09 | I can see a book on the desk. | 2/2/2/2/2 | 10 | M |
+| F12Q10 | I have a bag. The bag is blue. | 2/2/2/2/2 | 10 | P |
+| F12Q11 | a | 1/1/2/2/2 | 8 | A |
+| F12Q12 | a | 1/0/2/1/2 | 6 | B |
+| F12Q13 | I can see a book. The book is old. | 2/2/2/2/2 | 10 | O |
+| F12Q14 | I can see a book in the shop. | 2/2/2/2/2 | 10 | M |
+| F12Q15 | I can see a bag. The bag is small. | 2/2/2/2/2 | 10 | P |
+| F12Q16 | an | 1/1/2/2/2 | 8 | A |
+| F12Q17 | an | 1/0/2/1/2 | 6 | B |
+| F12Q18 | I have an apple. The apple is red. | 2/2/2/2/2 | 10 | O |
+| F12Q19 | I have a bag. | 2/2/2/2/2 | 10 | M |
+| F12Q20 | I can see a bag. The bag is blue. | 2/2/2/2/2 | 10 | P |
+
+- 集中改善候選：① 5題四輪Guide/You（含F01Q02、F02Q17、F03Q11、F12Q12/Q17）統一6分，先導學對話角色/first reply，不以答冠詞同時測多項未知指令；② 24個 Reading 第二次指涉/同物辨識活動使用兩句或辨識語境，其中含反覆 easy to see，評為I類有改善空間（本輪24題），優先改善語境功能或教學示範，不把固定carrier重複當作語法錯誤，改句須有來源與驗收；③ first/second mention、noun phrase、error等術語以既有導學頁/非評量例子先學習，不泄漏下一題答案；④ 12道雙句口說未明示同物冠詞指涉，原始目標仍需回讀，不能依體驗分數直接改題；⑤ 學生真正提示需求、正確率、時間、遷移保留未測，Pre-Learning實際PDF未取得。保留詞序重組作為有提示練習，不能算獨立冠詞選擇。低分題集中在指令和重複的語境負荷，先試導學改善，不批量重生成。
+- GPT-6.2 自我稽核：AUD01/02/03/06/07/08 PASS scoped（原教材、既有rubric、來源與歷史決策；不新增治理或平行系統）；AUD04 PASS scoped（已逐題閱讀與模擬作答，未用正式答案鍵核對、未做音訊或獨立人工評估）；AUD05 NOT_TESTED（真人學習效果）；AUD09 PASS scoped（分數是體驗判斷而非學生能力或正式准入）；AUD10 本輪Markdown寫入與精確回讀後PASS、CI與main合併另據實；Form03原始嚴格排版FAIL及待核准狀態保留。無教材、資料庫、程式或權威變動。
+- NEXT_SHORT_STEP：集中檢視低分題並用既有Pre-Learning導學進行前後比較候選（需核准具體修改才改教材）；教材正式結案主線仍為 U01_Canonical23_Form03_PageVarianceOperatorDisposition_Then_FinalAcceptanceAndMerge。此次「下一輪」僅核准逐題體驗，不視為排版例外或最終人工核准。
+
+## 18. 追加交握｜PT-R14｜2026-12-04｜Unit01 30低分位置集中改善設計與條件式複評
+
+- 使用者「下一輪」，承接 PT-R13 的30題改善設計及重評；本輪是唯讀、候選文本試行，非修改正式題庫或重新發布。讀取 PR744 d6a86ab3643fb04df3119b449cafa507f9db5221 的 PT-R13 原始評分與 PT-R12 rubric、PT-R11 導學、PT-R08 外部標準及 PT-R09/10 紀錄規則。原 CI47266678916 completed/success（metadata）。保持 PR741 原始 Form03 FAIL 和人工核准未決。
+- 實際來源：開啟上傳 R2R1 ZIP U01_Canonical23_ExactHead_Result_20261204_103952_911123.zip，SHA256 cec9255241d9015c1676222723065d8c47d0e66e1ff9d651835841e3cbe6a6f1，CRC clean；12 HTML 中精確回讀30個低分位置。核對 D0 原始 accepted R4 replay 的 student_form.activities 及 scene_ref_id，另讀 D0 approved capacity reconciliation source identity（3805 sentence pool 的來源身份，不代表取得全部正文）。30位置=20個不同 stimulus+prompt：5對話/3組、24 easy to see/16組、1 room/1組。原題仍完整，無新答案鍵、無新正式教材檔。
+- 原則：僅依 PT-R12 固定 C/P/N/S/T 量表進行候選文本複評；未改的210題沿用舊評分，不重新測試。不能以形容詞出現在原教材就推定場景事實正確。PT-G14 要求來源、場景、題型與任務功能保存；新增事實須經精確 scene authority/approved sentence asset 及語意驗收，禁止直接改 source-bound content。以下只供審閱/試教，不是 canonical admission。現有研究依據（PT-R07/08/11）為 Cambridge 1Us.01、Bell modelling/scaffolding、WIDA cohesion；本輪未新增外部研究或取得原始學習證據。
+- A組對話：F01Q02/F12Q12（small bag）、F02Q17/F03Q11（park）、F12Q17（apple）。原四輪 Guide/You 及三選項、唯一空格全保留；候選顯示改為每個角色單獨一行，原指令 "Choose the article for the first mention in the first reply." 改為 "Choose the article in the first answer. You are talking about this item for the first time." 不給冠詞答案、不刪後兩輪。以相同 rubric 先評 C2/P0/N2/S1/T2=7（原6），P0仍保留因四輪及多個句型需理解，改善僅指令與可讀性，實際排版尚未渲染。導師先用不同物品示範角色、first answer/first time，再讓學生無提示做原題；示範不使用評量題的同一答案或直接排除選項。候選指令語言理解仍需試教，不能宣稱兒童負荷已降低。
+- B組24題：保留第一句、原第二句名詞/冠詞/空格、原題型/指令/選項及預期答案；只以已出現在 Unit01 Forms 的形容詞替換 "easy to see"。本輪程式驗證24/24 精確替換範圍、空格數量不變；候選第二句（含空格）沒有在同一Form的其他活動全文出現。此為有限的字串檢查，非正式 answer-leak、語意、source lineage 或完整 regression PASS。big/small/new/old/blue/red 都在12 HTML 題面出現；原 Pre-Learning payload 亦含六詞。下表所描述的顏色、大小、新舊是未驗證的場景事實，不是已核准事實；必須先查對各 scene exact authority，若無對應事實則保留原句或另提正式修訂，不得自動通過。原 first/repeat 同物指涉之題目不轉成描述形容詞的考題。
+
+| 位置 | 保留第一句 | 候選第二句 | 原始 scene_ref_id（同前綴簡列） | 原→候選分 |
+| --- | --- | --- | --- | --- |
+| F04Q02, F09Q01 | There is a desk in the classroom. | The desk is big. | U01-MA-SCH-01/05 | 7→8 |
+| F04Q06, F08Q11 | There is a window in the shop. | ___ window is big. | U01-C4-TOY-SHOP; U01-MA-SHOP-04 | 7→8 |
+| F04Q16, F06Q06, F08Q17 | There is a room at home. | ___ room is small. | U01-MA-HOME-03/05; U01-C2-HOME-TOY-BOX | 7→7 |
+| F05Q02, F08Q06 | There is a book in the classroom. | The book is new. | U01-MA-SCH-02/04 | 7→8 |
+| F05Q07 | There is a book in the shop. | The book is old. | U01-MA-SHOP-01 | 7→8 |
+| F05Q16 | There is a door at home. | ___ door is blue. | U01-MA-HOME-04 | 7→8 |
+| F06Q11, F08Q02, F09Q12 | There is a tree in the park. | ___ tree is big. | U01-MA-OUT-01/06; U01-C5-PARK-BIRTHDAY | 7→8 |
+| F07Q07, F10Q17 | There is a door in the classroom. | ___ door is blue. | U01-MA-SCH-03; U01-C1-CLASSROOM-BAG | 7→8 |
+| F07Q11 | There is an egg in the shop. | The egg is small. | U01-MA-SHOP-03 | 7→8 |
+| F07Q16 | There is a bag at the picnic. | The bag is blue. | U01-MA-FOOD-01 | 7→8 |
+| F09Q06 | There is a cat in the park. | The cat is small. | U01-MA-OUT-02 | 7→8 |
+| F09Q16 | There is a box at the picnic. | The box is big. | U01-MA-FOOD-02 | 7→8 |
+| F10Q02 | There is a cat at home. | The cat is small. | U01-MA-HOME-01 | 7→8 |
+| F10Q06 | There is a book in the park. | The book is old. | U01-MA-OUT-04 | 7→8 |
+| F11Q02 | There is a book at home. | The book is new. | U01-MA-HOME-02 | 7→8 |
+| F11Q07 | There is a box in the park. | The box is red. | U01-MA-OUT-05 | 7→8 |
+
+- B組複評：21個位置的候選 C1/P1/N2/S2/T2=8（原7，僅N+1）；3個 room at home 位置仍 C1/P1/N1/S2/T2=7，因第一句仍空泛。分數僅在假設候選事實合法時的文本品質判斷；未核准、未渲染或測量改善效果。C組 F01Q06 保持 "There is ___ room at home."、原選項及原7分；優先用實際房間圖片/指向來導學，不為提高分數任意換場景或增加形容詞/新語法。三個B組房間位置也待同一原始語境查證；導學可以先進行，但無證據不能提高評分。
+- 條件式數值：原30題205/300（5×6+25×7）；候選231/300（5×7+21×8+4×7）；+26分，平均6.83→7.70。以210題原分保留計算，整體反事實預估2128→2154/2400，8.867→8.975/10，低分位置30→9；非實際發布版本或學生效果。5對話仍7分，4房間相關仍7分；不因本輪已寫候選便宣告30題全修好。原正式基準仍2128/2400。
+- 驗收設計：先核對16組候選的原始 scene facts / approved sentence identity / target pattern 及同Form cross-card cue；無權威正文則標 SOURCE_FACT_NOT_VERIFIED，留待正式修訂里程碑。A組指令可在現有Pre-Learning加入非同題示範，不改作答鍵；若要正式改教材，保留各 item/task family/scene/option/answer 與 Canonical23 已核准提示隔離，另核准、重新語意審查、生成成品及 regression/CI。比較同一 rubric 下的候選分數與實際學生無提示作答、提示次數、錯因及隔次遷移；不把模型分數提升當作學習證據。12雙句Speaking原有RECHECK不納入30題變更。210高分題KEEP，不新建教材平台。
+- GPT-6.2 主動稽核：AUD01/02/03/06/07/08 PASS scoped（原紀錄、教育依據、原題與 bounded proposal）；AUD04 PARTIAL（候選文法/指涉表面可行，scene fact 及正式 source binding 未驗）；AUD05 NOT_TESTED；AUD09 PASS scoped（區分原始評分、候選反事實、真正學習證據）；AUD10 待本輪正式 Markdown 寫入與精確回讀，CI/merge 按實際 PR；同模型非獨立驗證。無正式題目、DB、renderer、authority 改動，無 A2 unlock。Form03 例外仍待使用者核准，不能以本輪批准代替。
+- NEXT_SHORT_STEP：優先從已核准 scene/sentence 資產驗證24題候選事實並確定A組導學/指令處置；只批准有依據的最小範圍修改，保留不合格候選及歷史基準。教材原正式結案主線仍為 U01_Canonical23_Form03_PageVarianceOperatorDisposition_Then_FinalAcceptanceAndMerge。PR744 只含會議紀錄，不能把文件 CI 當教材改版驗收。
+
+## 19. 追加交握｜PT-R15｜2026-12-04｜Unit01 低分語境之句庫復用與跨題隔離稽核
+
+- 使用者「下一輪」承接 PT-R14 24個 easy-to-see 位置的來源核對；本輪僅查證、分流，不准入新句、改題或放寬原Canonical23條件。回讀 PT-R12–14、PT-G01/11/14/16 與既有會議紀錄。原 PR744 head f3f413aac61659028df44ecb22967a41829ac1e3，CI47271627044 completed/success（metadata）；本輪追加同一文件PR。
+- 實際來源：本機 R2R1 ZIP SHA256 cec9255241d9015c1676222723065d8c47d0e66e1ff9d651835841e3cbe6a6f1、CRC clean；原 D0 ZIP accepted R4 replay 正文與24個 activity scene_ref_id/選項逐項核對，原D0 approved capacity artifact source_identity 連到 U01SA05R2 3805 index。透過 Project Files 找回原名 unit01_full3805_sentence_pool_capability_index.json（file_00000000f4d08209ac9add3441812166），header 明示 U01SA05R2、3805 profiles、CAPABILITY_CLASSIFIED，索引可讀193051行。原始 bytes 無授權 materialization path，不能獨立重算原index SHA a4c33d7c2a460ad5a81397d7ab184b682bc456359fae7c286d168c352258835d；該hash僅 D0宣告。Drive 搜尋精確文件名無命中，其他命中為早期 whitelist/blacklist 或 candidate text，不當成當前正式index。未宣告全3805逐句重新語意審查。
+- 精確索引搜尋（text 欄位）：The (desk|window|room|book|door|tree|egg|bag|cat|box) is (big|small|new|old|blue|red). 完整字串形式0；同名詞 is in/on/near 形式19；easy to see 形式0。19筆逐筆讀取 profile 的 sentence_id、text、ADMITTED、source_scene_ref、KNOWN_REFERENCE_TARGET、relation_capability；僅按確切文本形式計數，不推定語意近義詞不存在。與24原位置匹配必須同scene、同目標名詞、同指涉功能；9個位置有精確匹配，其餘15個在此19筆搜尋範圍沒有匹配（不是全庫容量不足）。GitHub committed [U01QB07 scene supplement](https://github.com/cobelinfuture-Kobel/English_Learning_DB/blob/main/ulga/contracts/a1fs_v1_u01qb07_unit01_model_authored_scene_supplement.json) blob 0d397b8801066f4a6d36a9e8b4a73d41a87176d3；27 model-authored candidates descriptors 全空；9個精確匹配的事件、objects、relation 均一致。讀取 [canonical scene builder](https://github.com/cobelinfuture-Kobel/English_Learning_DB/blob/main/ulga/builders/_u01qb18f_r2_canonical_micro_scene_authority_fullfix.py) blob 74a6c5726c8d2c99981d1c34cdd17f4558ddb2d1，確認 committed supplement 用於 scene_core 投影；未執行完整 runtime authority validator。5個canonical contexts之私人完整事實未全量驗收。PT-R14 24個形容詞候選均未建立正式新事實來源，不予採用；不把0個精確描述句解讀為全體形容詞都不合法。
+- 下表為9個同場景/同物件的已核准位置句來源。Project index 行號為來源定位；未重算hash。保留原題第一句、選項及指涉目標；若改第二句可能增加位置片語負擔、加入未學名詞或提前展示後續答案，故仍需正式Lexical/Prerequisite/Source/Leak gate。檢查9/9實際Form內其他19張卡，候選完整第二句逐字（casefold）無重複；再檢查同場景其餘4題的實際題面，發現8個位置有同命題/後續產出支援風險，非8個已確認答案洩漏bug。唯一 F05Q07 暫列低風險候選，仍需正式檢查；不因精確文本來源即通過。
+
+| 位置 | Scene ID | 已核准第二句 | Sentence ID | 索引起始行 | 同場景後續活動及處置 |
+| --- | --- | --- | --- | ---: | --- |
+| F05Q02 | U01-MA-SCH-02 | The book is in the bag. | U01-SENT-402E5FB674ADCE6E | 46940 | Q03 already presents A book is in the bag. / ___ book; same proposition exposure; no new literal full-card duplicate; HOLD_CROSS_CARD |
+| F05Q07 | U01-MA-SHOP-01 | The book is in the bag. | U01-SENT-A269520F9BB63CEB | 121123 | Q08 noun phrase already uses book; Q10 speaks about bag; no later full sentence production explicitly targeting book in same scene; REVIEW_CANDIDATE (not admitted) |
+| F07Q11 | U01-MA-SHOP-03 | The egg is in the box. | U01-SENT-CDCF391754BFB61D | 154351 | Q13 An egg is in the box. / ___ egg; same proposition exposure; HOLD_CROSS_CARD |
+| F08Q06 | U01-MA-SCH-04 | The book is in the bag. | U01-SENT-1C29ABFD5F33C42D | 20442 | Q09 full sentence about a book in SCHOOL_BAG_AREA; candidate supplies usable answer; HOLD_CROSS_CARD |
+| F09Q06 | U01-MA-OUT-02 | The cat is near the tree. | U01-SENT-DE5042CEA32A209E | 167043 | Q08 full sentence about a cat; Q09 A cat is near the tree. / ___ cat; Garden vs original park carrier also needs review; HOLD_CROSS_CARD |
+| F10Q02 | U01-MA-HOME-01 | The cat is near the bed. | U01-SENT-0C1E3D54B723C466 | 8230 | Q03 connected sentences about cat, Q04 full sentence about a cat; HOLD_CROSS_CARD |
+| F10Q06 | U01-MA-OUT-04 | The book is on the bench. | U01-SENT-814C81A2E914FA61 | 98096 | Q08 connected sentences about book, Q09 a very new book sentence; bench lexical/prerequisite check pending; HOLD_CROSS_CARD |
+| F11Q02 | U01-MA-HOME-02 | The book is on the bed. | U01-SENT-90EFDD9D23FA3249 | 109112 | Q03 connected sentences about book, Q04 a very old book sentence; HOLD_CROSS_CARD |
+| F11Q07 | U01-MA-OUT-05 | The box is near the tree. | U01-SENT-09C2BE9F5845182E | 6721 | Q08 full sentence about a box; Q09 A box is near the tree. / ___ box; Garden vs original park carrier also needs review; HOLD_CROSS_CARD |
+
+- 其餘15個位置（在19句精確搜尋中未命中同場景同目標）：F04Q02/Q06/Q16、F05Q16、F06Q06/Q11、F07Q07/Q16、F08Q02/Q11/Q17、F09Q01/Q12/Q16、F10Q17。保留原句；不替換target noun、不另加新場景、不同場景不能互相借用事实。9個精確命中中8個 HOLD_CROSS_CARD，1個 REVIEW_CANDIDATE，正式修改0/24；F05Q07是研究候選不是核准改題。此輪不重評候選分數或宣告改版；原基準2128/2400=8.867，PT-R14的2154僅反事實估計，尚未實現。
+- 導學優先：5個Guide/You改為非同題角色分行示範（不修改評量）及4個room語境使用實物/圖像解說；使用已核准位置句做獨立的口說/指涉導學例子須選不同評量目標與場景或於評量後進行，避免提前背同一題答案。無新增題庫、素材或正式必過分數；停止反覆為提高模型分數改寫已驗內容。真人效果未測。
+- GPT-6.2 稽核：AUD01/02/03/06/07/08 PASS scoped（真實來源查證、既有目的、有限候選，無全庫原始hash驗證）；AUD04 PARTIAL（9句admission/scene/target核對，正式改版lexical及cross-card gate未完成）；AUD05 NOT_TESTED；AUD09 PASS scoped（匹配不等於准入、歷史分數與Form03 FAIL保留）；AUD10正式Markdown寫入回讀後PASS。無教材、DB、renderer、CI workflow、正式評分變更。PT-R14的形容詞提案保留歷史，不自動轉為正式內容。原PR741待Form03例外與人審。
+- NEXT_SHORT_STEP：停止在24道低分題上無限擴大研究，先保留原240題並完成既有Unit01結案；如另核准，優先實際導學試教（PT-R11）及單一F05Q07候選的正式隔離驗收，而非24題批量換句。教材主線 U01_Canonical23_Form03_PageVarianceOperatorDisposition_Then_FinalAcceptanceAndMerge。
+
+## 20. 追加交握｜PT-R16｜2026-12-04｜Unit01 Pre-Learning 導學文字體驗與初次練習交握
+
+- 使用者「下一輪」，承接PT-R15：保留240題，試行既有導學順序，不再追逐Forms分數。回讀PT-R11–15、PT-G01/09/11/13/14/16與會議持久化規則。原PR744 head 45b58ca28315b3272098b3c4521b1e6b069660b3、CI47273484339 completed/success（metadata）。本輪為GPT-6.2同模型體驗者、導師視角與稽核員的文字走查，非真人、非獨立模型、非真正盲測或因果實驗。
+- 本輪來源重新開啟：[Pre-Learning V2 builder](https://github.com/cobelinfuture-Kobel/English_Learning_DB/blob/main/ulga/builders/build_a1fs_ops_v1_unit01_prelearning_v2_fullfix.py) blob fc360246705fbf852678b930aa62ebfb55ae17f6（payload、七頁HTML、6 guided checks、2 guided production、1 independent transfer）；[原始 student builder](https://github.com/cobelinfuture-Kobel/English_Learning_DB/blob/main/ulga/builders/build_a1fs_ops_v1_unit01_questionbank_student_package_phrase_to_sentence.py) blob 781f0748564d14bf5bfb0dab0a63ada3c5e7481b（8核心名詞與三冠詞規則）；[Visual Acceptance adapter](https://github.com/cobelinfuture-Kobel/English_Learning_DB/blob/main/ulga/builders/build_a1fs_ops_v1_unit01_prelearning_visual_acceptance_fullfix.py) blob 95df85b51e99a26606e76bdbce9f55003376dabd（The ______ is in/on/near the ______.; corrected the explanation, child-facing Ready Check）。R2R1實際ZIP SHA256 cec9255241d9015c1676222723065d8c47d0e66e1ff9d651835841e3cbe6a6f1，CRC clean，renderer_output/html/Form01.html 20 activity cards，直接讀取Q01–05原題。ZIP內無Pre-Learning HTML/PDF；只能依builder與adapter正文作文字走查，不能宣告目前7頁實際視覺版、音訊或Windows列印驗收。
+- 導學實際文字 walkthrough：① P1核心片語依原8詞 apple/bag/book/box/cat/desk/door/egg 作答 an apple, a bag, a book, a box, a cat, a desk, a door, an egg（8/8模型文字示例）；圖像辨識及發音未測。② P3依原例做 a book → a new book → an old book → a very old book；說明依冠詞後首音，不是最後名詞。③ P4依原三組例辨識同物 cat/cat、bag/bag、apple/apple，先a/an介紹，已知對象the；依visual adapter保留「常用」而非第一次必用a/an。④ P5–6依原題作答下表；用同PT-R12 C/P/N/S/T 0–2 rubric評估導學任務的設計適切性。該分數不與240題Form總分合併，不是實際學生正確率。⑤ Form01首場景按原題作答 an / a / a blue bag / an apple / This is a bag. 原有評分8/6/8/10/10=42/50，沿用不重評；模型文字答案與PT-R12一致，但未比對正式答案鍵。沒有在此宣稱完成真實聽說、記憶或轉移實驗。
+
+| 導學位置 | 原始提示 | GPT-6.2文字作答 | C/P/N/S/T | 分 | 理由 |
+| --- | --- | --- | --- | ---: | --- |
+| P5-01 | 一顆蘋果 | an apple | 2/2/2/2/2 | 10 | P1已有示範，屬引導辨識 |
+| P5-02 | 一個藍色的袋子 | a blue bag | 2/2/2/2/2 | 10 | P3已有示範 |
+| P5-03 | 一本舊書 | an old book | 2/2/2/2/2 | 10 | P3已有聲音對比 |
+| P5-04 | I can see a cat. ___ cat is near the door. | The | 2/2/2/2/2 | 10 | P4同句教過，屬回憶辨識 |
+| P5-05 | a book → a new book → ? | an old book | 1/2/2/2/2 | 9 | 兩選項可推知old，但題面未明示下一步改用old；選項足以消除歧義，不是文法錯誤 |
+| P5-06 | very + old + book | a very old book | 2/2/2/2/2 | 10 | P3明示very首音/v/ |
+| P6-G1 | red + book | a red book → This is a red book. | 2/2/2/2/2 | 10 | 依worked example與已示範片語完成，非唯一句型 |
+| P6-G2 | blue + bag | a blue bag → I have a blue bag. | 2/2/2/2/2 | 10 | P4已完整示範該句，不能稱新情境產出 |
+| P6-IT | 選名詞、形容詞及句型 | a small box → I have a small box. | 2/2/2/2/2 | 10 | 模型選擇合法詞組與已有frame；是開放式但仍提供frame資源，不證明無提示遷移 |
+
+- 導學活動設計評分 89/90=9.89/10（6辨識+2引導產出+1開放選詞/句型）。P1–4與P7只是內容走查，未給整頁虛構分數。P5Q05 建議導師口頭說明「把new換成old，再選冠詞」，不改正式頁面或選項。P6的Independent transfer仍允許挑選原frame，應稱有資源支援的自主組合而非已驗證的陌生情境遷移。
+- 具體發現：① P1 VISUAL_CUES 將desk設定為椅子emoji（U+1FA91），可能造成桌椅混淆；這是程式層cue對應問題，實際PDF未取得，優先實物指認桌子，待原成品核對才正式改圖示。② P5Q05未明示old，輕度指令改善候選。③ Form01首場景Q01/Q04目標an apple已於P1/P5示範，Q02 a small bag已在P3，Q03 a blue bag已在P3/P5/P6提示，Q05可由P1 a bag及P4 This is frame組合。原學習設計是引導練習，重複示範合理，不是評量洩漏bug；但不能當作5道完全陌生的題或無提示遷移證據。若需要正式能力測量，改用其他未在該次導學展示過的既有合格題目，先檢查同目標、難度、提示與source，保留原Form題面不改。
+- 家長/AI導師使用順序候選：先用書/盒/蛋等實物確認名詞，分段說完整片語；選書作聲音對比（a book/an old book/a very old book）；將已學片語放入This is/I have/I can see；用P4同物指涉原例；對話先解說Guide/You及first answer/first time（如需示範另選非當前評量物件或評量後示範），然後完成Form01首場景。若Q01/Q04卡住回P1；Q02卡住先辨角色及問答；Q03回P3/P6；Q05回P4句架；先口說再寫。每次記錄提示層級及實際錯因，下一次才用未展示的等值題檢查；未取得真人記錄前不宣告改善成效。保留現有P7查閱用途，不固定課數，不新增正式教學分數或平行教材。PT-R15九個已核准位置句保留作導學候選，未直接改題，不因教學而展示同次正式評量答案。
+- AUD01/02/03/06/07/08 PASS scoped（既有教學目標、PT-R11–15及研究依據，重用原教材，無擴張）；AUD04 PARTIAL（9題文字與來源符合，desk visual cue疑義，未驗實際PDF/正式答案鍵）；AUD05 NOT_TESTED（無真人學習成效，模型無法移除先驗知識）；AUD09 PASS scoped（模型文字走查不等於能力測量，240題原基準2128/2400不變，原Form03 strict FAIL保留）；AUD10 本輪正式Markdown寫入及精確回讀後PASS；CI/merge以實際PR證據為準。無教材、程式、權威、評分、DB或renderer變更。本輪不再以多輪研究追求分數，建議結束導學設計研究，實際使用既有教材後收集真人學習證據。
+- NEXT_SHORT_STEP：完成PR744文件驗收及main回讀（同輪的CI/merge證據引用固定head，不重複新增紀錄）；回歸 U01_Canonical23_Form03_PageVarianceOperatorDisposition_Then_FinalAcceptanceAndMerge。若要重新生成Pre-Learning成品或正式修改cue，另依明確授權及現有renderer驗收。此次「下一輪」不視為Form03例外或人工最終核准。
