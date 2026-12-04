@@ -57,13 +57,23 @@ VISUAL_CUES = {
     "book": "📘",
     "box": "📦",
     "cat": "🐱",
-    "desk": "🪑",
+    "desk": "desk",
     "door": "🚪",
     "egg": "🥚",
 }
 
+# Fixed CSS geometric cue; no image element, image asset or dynamic markup.
+DESK_CUE_HTML = (
+    '<span class="desk-cue" data-cue="desk" aria-label="書桌">'
+    '<span class="desk-cue-top"></span><span class="desk-cue-leg desk-cue-left"></span>'
+    '<span class="desk-cue-leg desk-cue-right"></span><span class="desk-cue-drawer"></span>'
+    '</span>'
+)
+
 V2_CSS = """
 /* UNIT01_PRELEARNING_V2 */
+.desk-cue{position:relative;display:inline-block;width:1em;height:1em;vertical-align:middle;color:#604a36}.desk-cue-top,.desk-cue-leg,.desk-cue-drawer{position:absolute;display:block;box-sizing:border-box}.desk-cue-top{left:8%;top:20%;width:84%;height:15%;border:2px solid currentColor;border-radius:1px;background:#b98550}.desk-cue-leg{top:34%;width:9%;height:56%;border-left:2px solid currentColor}.desk-cue-left{left:16%}.desk-cue-right{left:77%}.desk-cue-drawer{left:28%;top:35%;width:44%;height:20%;border:1px solid currentColor;background:#dbb28b}
+
 .prelearning-goal{font-weight:700}.routine-list{margin:8px 0 14px;padding-left:24px}.routine-list li{margin:3px 0}.scope-note{border:1px solid #c9ced5;border-radius:7px;padding:10px 12px;background:#f8fafb}.visual-card{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:10px}.visual-cue{font-size:30px;line-height:1}.category-card{border:1px solid #c9ced5;border-radius:7px;padding:12px;break-inside:avoid}.category-card h3{margin-top:0}.degree-card{border:2px solid #2f4054;border-radius:7px;padding:12px;margin-top:14px;background:#f3f5f7}.degree-card strong{font-size:22px}.context-grid{display:grid;grid-template-columns:1fr;gap:10px}.context-card{border:1px solid #c9ced5;border-radius:7px;padding:11px;break-inside:avoid}.context-card p{margin:5px 0}.mention-first,.mention-repeat{font-weight:700}.learner-frame-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.learner-frame{border:1px solid #c9ced5;border-radius:7px;padding:10px;break-inside:avoid}.learner-frame .frame-model{font-size:19px;font-weight:700}.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.support-card{border-left:5px solid #2f4054;background:#f3f5f7;padding:10px 12px}.guided-check{border:1px solid #c9ced5;border-radius:7px;padding:10px 12px;margin:9px 0;break-inside:avoid}.worked-example{border:2px solid #2f4054;border-radius:7px;padding:12px;background:#f3f5f7}.practice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.writing-step{border:1px solid #c9ced5;border-radius:7px;padding:11px;break-inside:avoid}.checklist{display:grid;grid-template-columns:1fr 1fr;gap:7px;border-top:1px solid #c9ced5;margin-top:12px;padding-top:10px}.reference-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;align-items:start}.reference-grid h3{margin:0 0 5px}.compact-table{font-size:13px}.compact-table th,.compact-table td{padding:4px}.ready-check{border:2px solid #2f4054;border-radius:7px;padding:10px 12px;margin-top:12px}.ready-check p{margin:5px 0}.teacher-system-note{font-size:12px;color:#66717f}
 """
 
@@ -263,7 +273,7 @@ def _prelearning_payload_v2(
                     "options": ["A", "The"],
                 },
                 {
-                    "prompt": "5. a book → a new book → ?",
+                    "prompt": "5. a book → a new book → ? 把 new 換成 old，再選擇冠詞。",
                     "options": ["a old book", "an old book"],
                 },
                 {
@@ -303,9 +313,10 @@ def _prelearning_payload_v2(
 def _noun_card_v2(row: Mapping[str, Any], visual_cues: Mapping[str, str]) -> str:
     lemma = str(row.get("lemma") or "")
     cue = str(visual_cues.get(lemma) or "•")
+    cue_html = DESK_CUE_HTML if lemma == "desk" and cue == "desk" else _esc(cue)
     return (
         '<div class="phrase-card visual-card">'
-        f'<span class="visual-cue" aria-hidden="true">{_esc(cue)}</span>'
+        f'<span class="visual-cue" aria-hidden="true">{cue_html}</span>'
         f'<strong>{_esc(_memory_form(row))}</strong>'
         f'<span>{_esc(_gloss(row))}</span>'
         "</div>"
@@ -454,7 +465,7 @@ def _prelearning_html_v2(payload: Mapping[str, Any]) -> str:
 <section class="print-page"><h1>Part 6｜Phrase → Sentence</h1>
 <div class="worked-example"><h2>Worked example</h2><p>{_esc(worked["input"])} → <strong>{_esc(worked["phrase"])}</strong> → <strong>{_esc(worked["sentence"])}</strong></p></div>
 <div class="practice-grid">{guided_production}</div>
-<div class="writing-step"><p><strong>Independent transfer</strong></p><p>{_esc(payload["independent_transfer"]["guide"])}</p><p>Phrase:</p><div class="answer-line"></div><p>Sentence:</p><div class="answer-line"></div></div>
+<div class="writing-step"><p><strong>自主組合｜Independent combination</strong></p><p>{_esc(payload["independent_transfer"]["guide"])}</p><p>Phrase:</p><div class="answer-line"></div><p>Sentence:</p><div class="answer-line"></div></div>
 <div class="checklist">{checklist}</div><div class="ready-check"><strong>PRELEARNING_READY</strong>{ready}<p>這只代表可以進入正式QuestionBank，不代表已經mastery。</p></div></section>
 <section class="print-page"><h1>Unit 01 Vocabulary Reference</h1><p>完整22詞放在最後查閱，不作為第一個學習畫面。</p>
 <div class="reference-grid"><div><h3>Nouns 1</h3>{_table(("Word","一起記","再說一次","中文"), noun_rows[:noun_midpoint], css_class="compact-table")}</div>

@@ -165,3 +165,45 @@ def test_prelearning_v2_preserves_authority_and_questionbank_boundaries() -> Non
         student_builder._prelearning_payload = original_payload
         student_builder._prelearning_html = original_html
         student_builder.STUDENT_CSS = original_css
+
+def test_reviewed_entry_cues_and_guided_instruction_preserve_task_contract() -> None:
+    vocabulary, chunks, frames = _fixture()
+    payload = fullfix._prelearning_payload_v2(
+        vocabulary=vocabulary, chunks=chunks, frames=frames
+    )
+    rendered = fullfix._prelearning_html_v2(payload)
+    assert fullfix.validate_contract(payload, rendered) == []
+    assert payload["visual_cues"]["desk"] == "desk"
+    assert rendered.count('data-cue="desk"') == 1
+    assert 'aria-label="書桌"' in rendered
+    assert 'class="desk-cue-top"' in rendered
+    assert 'class="desk-cue-leg desk-cue-left"' in rendered
+    assert 'class="desk-cue-leg desk-cue-right"' in rendered
+    assert ".desk-cue-top{" in fullfix.V2_CSS
+    for marker in ("<img", "<picture", "<svg", "background-image", "data:image"):
+        assert marker not in rendered.casefold()
+        assert marker not in fullfix.V2_CSS.casefold()
+    assert "🪑" not in rendered
+    assert rendered.count('class="phrase-card visual-card"') == 8
+    assert len(payload["guided_checks"]) == 6
+    assert payload["guided_checks"][4]["prompt"] == (
+        "5. a book → a new book → ? 把 new 換成 old，再選擇冠詞。"
+    )
+    assert payload["guided_checks"][4]["options"] == ["a old book", "an old book"]
+    assert "自主組合｜Independent combination" in rendered
+    assert "Independent transfer" not in rendered
+    assert payload["independent_transfer"]["guide"] == (
+        "選一個名詞和一個形容詞。先寫完整片語，再選一個句型寫完整句子。"
+    )
+    assert len(payload["reference_nouns"]) == 16
+    assert len(payload["reference_adjectives"]) == 6
+    assert len(payload["instructional_phrases"]) == 21
+    assert len(payload["sentence_frames"]) == 11
+    assert len(payload["guided_production"]) == 2
+    assert len(payload["ready_check"]) == 4
+    assert rendered.count('class="print-page"') == 7
+    # Only the fixed desk token is rendered as trusted markup.
+    bag = {"lemma": "bag", "memory_form_indefinite": "a bag", "zh_tw_gloss": "袋子"}
+    card = fullfix._noun_card_v2(bag, {"bag": "<script>alert(1)</script>"})
+    assert "<script>" not in card
+    assert "&lt;script&gt;" in card

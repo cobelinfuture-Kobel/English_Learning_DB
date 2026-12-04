@@ -103,6 +103,14 @@ def test_visual_projection_removes_system_language_and_aligns_support_frame() ->
         assert "The ______ is in/on/near the ______." in rendered
         assert "表示程度更強，意思是很／非常；不是數量很多。" in rendered
         assert "第一次介紹一個東西時常用a/an" in rendered
+        assert rendered.count('data-cue="desk"') == 1
+        assert "🪑" not in rendered
+        assert 'class="desk-cue-top"' in rendered
+        for marker in ("<img", "<picture", "<svg", "background-image", "data:image"):
+            assert marker not in rendered.casefold()
+        assert "把 new 換成 old，再選擇冠詞。" in rendered
+        assert "自主組合｜Independent combination" in rendered
+        assert rendered.count('class="print-page"') == 7
         assert "UNIT01_PRELEARNING_VISUAL_ACCEPTANCE" in student_builder.STUDENT_CSS
         assert ".guided-check span{display:inline-block;margin-right:24px}" in student_builder.STUDENT_CSS
         assert ".writing-step .answer-line{min-height:26px}" in student_builder.STUDENT_CSS
