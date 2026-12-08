@@ -900,3 +900,59 @@ NEXT_SHORT_STEP = U01_Canonical23_R2R1_ExactHeadResultReadback_Then_FinalAccepta
 - 學習證據契約候選：不採總分單線。每次目標skill/sense/operation、source_ref、task_id、modality、response、meaning/task_success、target_form_result、pronunciation_observability、assistance_level（NONE/CONTEXT/PROMPT/MODEL/ANSWER，支援規格/CEFR允許的自然對話支援與答案提示分開記）、attempt_type（practice/assessment/transfer/delayed）、timestamp、prior exposure/context、error tags及void reason。文字回答不能替代真實音訊/口語可懂度。M1識別/M2受控/M3獨立/M4遷移只是候選能力證據型，非CEFR正式分級，M5延後保留為獨立時間軸，不是必然最後一步。某目標有獨立答對不代表同詞所有義或同結構所有變體；模型示範後答對不算獨立；溝通正確而目標形式錯分開記；陌生情境需控制未教詞彙，否則回查詞義與聲音；拼讀正確但不懂意思走L5語言理解補救，而非重教全部音形；能說不能讀走L1–L3按缺口；會填空但不能自主表達走O5/O6 prompt fading。練習順序由當下缺口和目標任務決定，不固定關卡通過率/題數/日期或直接採用DeepTutor mastery公式。四軌應貫穿課程，不設每次硬25%。
 - R02 scoped design complete；20個節點與27邊為本輪選定第一版候選而非固定數目/已正式核准；8項結構檢查PASS，原始相關行實讀，不能作完整教學驗收。既有source/authority未變，未生成大量題庫，不新建平行資料庫，未修改main；SRT原文、Chunks版本、全109/784逐列映射與細分CEFR、YLE完整覆蓋仍未完成。AUD01/02/03/06/07/08/09 PASS scoped；AUD04 PARTIAL（選定source示例與依賴結構，未全量語意/自然度/教學驗證）；AUD05 NOT_TESTED；AUD10依精確回讀。開發/紀錄/稽核均GPT-6.2非獨立第三方。V1 KEEP、V2_EFFECTIVE=false、A2 LOCKED、DEEPTUTOR_RUNTIME=0/6。
 - MAINLINE_DISTANCE=3（R03–R05研究階段，非教學完成率）。NEXT_SHORT_STEP=V2-R03_V1CoverageReconciliation（先使用原24個canonical unit IDs與EGP 109 source ID做逐項能力投影，含未映射/可重用/需拆分/延後/缺口/證據不明；EVP 784按詞義及需要程度查漏，CEFR/YLE未覆蓋列顯示未驗而非任意排除；檢查現在進行式等官方需求與舊24清單差異，避免因圖譜改造遺漏知識。只做映射稽核，不自動改教材或重生成）；REQUIRED_OPERATOR_ACTION=NONE；原版Windows probe仍待，非R03阻斷；CI/merge以實際查核為準。
+
+## 38. 追加交握｜PT-R34｜2026-12-08｜V2-R03 V1 Coverage Reconciliation
+
+- 使用者「核准, 下一輪」延續PT-R33，R03範圍僅原24單元、109 EGP來源ID及784 EVP來源列之覆蓋稽核/候選能力投影，選取R04可重用樣本。不改原canonical、V1教材/程式、runtime、學習紀錄或A2 gate，不大量生題，不新增平行authority。現讀main d42b359b309bf0560d257c7f6cf118505ce39cf9，PR749 OPEN、head e0b1882b7dec6b5519ac17ab3aec5b14daf64478；R02 head English DB CI Readback 48088817156 completed/success（metadata，非教育實證）。本輪以原始附件xlsx實讀OOXML/JSON為準，EGP SHA256 2d3f59db3192e322fc2308cae780ac389e1cf72f95c4cbdeaa087598a08bef36、EVP 5195153bc1d3da3ef1a9d8c94f049a95bd3460174a828e015f8d6629943c1e15；與PT-R31一致。EGP Data D.strip()==A1共109唯一ID，逐列讀Can-do/Guideword；EVP total(15696) C.strip()==A1共784唯一row locator、645 exact Base Word，逐列讀原始欄位，不假設每列有完整定義。
+- 舊權威復用：ulga/graph/a1_egp_canonical_mappings.json blob 16d628b3fdaf89492f448ecded73527204eb2794 ACTIVE canonical overlay（非destructive merge）；ulga/mappings/a1_verified_mapping_import_batch_01.json blob 2192db4998450c5ec7e786a21dbf556c938ef585、batch_02 blob ccf341637f1cf5db695c97ff000cb3d8463a7e17、batch_03 blob 10885415dee305cb9c2062f25595ead3aae1a52c，實讀全部mapping_import_units的egp_row_ids/new_unique_egp_row_ids並以原始109 IDs做集合差，118 reference occurrences=58+33+27、109 unique、9重複引用、missing=0、extra=0；不是重新創造109 IDs。24個unit sequence blob e13c70b4d14476cde900e91861db38aa8ba3ce03，23個單元在三批有直接計數引用、Unit07為batch03明示deferred non-coverage mapping reference only（3條引用，其來源已透過其他單元被計數，不可解釋成完全無來源或無教材）；candidate_buckets blob 6b2d98a26ffd701d9e8ea7516210c9572b9d2027 U07 rows327,328,329；grammar_nodes blob 589361e71c23d711a21fa0502fb86b22b21c0753 U07既有證據另含A2等級待核，不重標；歷史full teachable coverage report blob 2c375251aa0e5c0cdead27d1eff3f04c8da1a083記載24/24 candidate teaching/practice/assessment、109/109 source rows、144 practice/48 assessment、0 promoted private units、0 mastery-trackable（歷史候選report，不推論目前V1已發行的全部教材也為0）。本輪不重跑V1 runtime/validator，不宣稱24單元全部實際教學已驗。
+- 逐單元來源列對照（數字是EGP Data原始1-based row，允許原始重疊；完整canonical unit ID沿用sequence，以U01–24為短標籤；研究建議非立即修復）：
+  U01 Articles 10: 311,312,313,314,315,318,327,328,357,359 → O5/O8/O4，按冠詞/時間PP/固定語塊/指示/量詞拆分；實讀已批准Unit01 contract，核心311/313、引導312、其餘7明示deferred_not_assessed；不能當10項已教。
+  U02 Regular plural 4: 749,750,751,787 → O5，複數-s與NP構造分開。
+  U03 Subject pronouns 8: 1023,1024,1025,1027,1028,1029,1030,1086 → O6/O7/O8，區分主/受格、問句、it身份及不定代詞。
+  U04 Place PP 3: 801,938,940 → O2/O5/O6；實讀Q01 contract blob 66b79dc1788dd5e473d28c116782e4122e243f6a 的KP023/024/025限定PLACE_SPATIAL_RELATIONS_ONLY，非時間/抽象/受事等；新圖保持place範圍，其他語義須另核證。
+  U05 BE 6: 48,719,804,1182,1186,1216 → O6，copula/negation/auxiliary be分開，1182對應progress。
+  U06 Can statement 12: 488,489,490,491,493,496,497,657,661,670,671,672 → O6/O7/O11，can form/function及will/would分開。
+  U07 Demonstratives 0直接計數（候選327,328,329，deferred refs 3，不計增量）→ O5/O8，指示詞/時間表達，this/that/these/those廣度待核。
+  U08 Object pronouns 9: 1023,1024,1025,1027,1028,1029,1030,1084,1169 → O6/O7/O8，subject/question/object/indefinite及prepositional verb分開。
+  U09 Possessive determiners 3: 327,329,346 → O5/O8，346才是possessive determiners，327/329屬this；保留來源、不以三條等同所有格三個技能。
+  U10 Present simple basic statements 6: 953,956,970,971,972,1188 → O6，953/956實為present continuous，970/971 habit/affirmative、972 intensifier、1188 lexical main verbs。
+  U11 Adjective phrases 4: 3,35,44,52 → O5/O4，52限my best friend，不開放所有superlative。
+  U12 Adverb phrases 16: 81,82,84,86,87,112,117,118,121,124,127,128,130,131,136,143 → O4/O5/O6，按位置/時間/程度/頻率/固定表達重分流。
+  U13 BE interrogatives 1: 206 → O7，保留form，情境另映射。
+  U14 Can negative 1: 724 → O6，和U06相關但不重計來源。
+  U15 Coordination 8: 172,173,285,286,287,288,289,291 → O5/O10，詞/片語/句子/子句、列舉、轉折分開。
+  U16 Declarative clauses 4: 179,181,182,183 → O6，肯定/BE否定/lexical否定/modal肯定保留。
+  U17 Past simple 2: 887,889 → O6/O10，regular/irregular及everyday events；不因第一情境不使用而刪除。
+  U18 Present simple negatives 2: 718,969 → O6，保留don’t與否定型。
+  U19 There is 2: 1212,1214 → O6，there is/are單複數保留。
+  U20 Verb complement 4: 1184,1192,1196,1197 → O6/O4，modal types與to/-ing pattern分開。
+  U21 Will future 2: 436,437 → O6，form/plan；另U06 657/661不可遺漏。
+  U22 Because 2: 241,304 → O10，reason/從屬連詞，不能以詞because出現就證明自主組句。
+  U23 Noun phrases 7: 752,777,778,781,798,802,803 → O3/O5/O6/L4，noun compound/proper/common及句法角色/時間adjunct分開。
+  U24 Present simple yes/no 2: 1027,1133 → O7；1133明確modal yes/no，1027含aux/modal；不能以此兩項證明do/does問句覆蓋，另依YLE/語言證據查。以上24/24查核為mapping scope，不是實際教材逐題/全部現行課程審核。
+- 明確差異：原EGP 953/956的present continuous已是A1（row1182 auxiliary be），舊GRAMMAR_PRESENT_CONTINUOUS_BASIC introduced_stage=A2且不在24 sequence，卻由U10/U05收錄這3來源；這是scope/label gap，不宣稱所有V1實際教材沒有現在進行式，V2保留這3個來源操作並在未來情境核驗，A2仍LOCKED。U06涵蓋will/would與can questions/negative，不能作can statement單一掌握指標。U24 modal questions及U03/U08的subject/object交叉引用不是互相獨立教學證據；U01核准contract blob 32ba2b6f9405783a5ed21354cec1991f551a7948 及approval blob 6ecd658ae654517523a2d7f99285224f1ac1ad5b明確2 core/1 guided/7 deferred；不將舊deferred自動升級。Batch03副詞split名稱與原EGP明確不一致：TIME bucket rows81,82,84,86,87含here/there、程度、頻率；PLACE bucket rows112,117,118含very+adj/time；FREQUENCY rows121,124,127,128含程度/時間/前置/頻率；DEGREE_AND_MANNER rows130,131,136,143含時間/地點/程度。NOUN splits亦混合功能（COMMON_PROPER rows752/777/778、NOUN_PREMODIFIER rows781/798）。這是可重現分類疑義，不是證明所有已核准句子錯誤，現階段不修V1、不開修復支線。原R02 20 nodes是粗粒度，須保留各操作/語義並避免單一O6 mastery覆蓋所有52個主投影來源。
+- V2候選逐列路由（非canonical、非課程數量；19個分析family主路由互斥，cross-links依任務定義；保留原source ID/row不做合併；每群row列表可直接反查）：
+  NP_ADJECTIVE_QUANTITY O5 (17): 3,35,44,86,112,127,311,312,313,346,357,359,749,750,751,752,787
+  FIXED_EXPRESSIONS O4 (3): 52,81,315
+  ADVERB_PLACE O6 (3): 82,118,136
+  ADVERB_TIME O6 (4): 117,124,131,143（124一般前置、143時間/程度，family僅主路由不抹除多義）
+  ADVERB_DEGREE_FREQUENCY O6 (6): 84,87,121,128,130,972（121兼時間；頻率/程度需細分）
+  REFERENCE_DETERMINER O8 (6): 318,327,328,329,1024,1029（generic/指示/時間/指涉，1029非直接受格）
+  TIME_AND_OTHER_PP O5 (4): 314,801,938,940（非把PP限於時間）
+  CLAUSE_AND_NEGATION O6 (21): 48,179,181,182,183,718,719,798,802,803,804,969,1025,1028,1030,1084,1086,1169,1186,1188,1216
+  QUESTIONS O7 (5): 206,489,1023,1027,1133
+  COORDINATION_REASON O10 (10): 172,173,241,285,286,287,288,289,291,304（詞/片語也需O5/O6，不等同跨句）
+  MODAL_FORMS O6 (4): 488,490,724,1184
+  MODAL_FUNCTIONS O11 (7): 491,493,496,497,670,671,672（ability/possibility亦可O6/O3；非必須對話）
+  FUTURE_PLANS O6 (4): 436,437,657,661
+  NOUN_LEXICAL_CLASSES O3 (3): 777,778,781
+  PAST_AND_EVENTS O10 (2): 887,889
+  PRESENT_PROGRESS O6 (3): 953,956,1182
+  PRESENT_HABIT O6 (2): 970,971
+  COMPLEMENT_PATTERN O6 (3): 1192,1196,1197
+  EXISTENCE O6 (2): 1212,1214
+  機械檢查所有109原row恰好一次主family、無missing/extra，保留118舊ref，primary routing O5 21/O6 52/O4 3/O10 12/O7 5/O8 6/O11 7/O3 3；能力節點可有其他來源，不以無EGP主路由推論phonics/listening不存在。這些family是人工依原Can-do所做本輪候選分流，尚非已驗證的獨立掌握粒度；不凍結19個分組，不新增19單元。
+- EVP全784 source rows做row-wise source POS routing（不冒稱完整詞義/教學順序/必要性逐項審定）。8 lanes: noun+adjective lexical content415、verb+phrasal verb action/state111、phrase+exclamation chunk candidate77、adverb modifier45、determiner+pronoun reference/quantity62、preposition relation37、modal+auxiliary7、原POS空30 review；合計784。保留原row/guideword/POS/topic，329空guideword、306空topic（缺欄不一定內容錯）、10列有相同word/guideword/POS（5 pairs: as well 11503/15613, for example 11952/12697, of course 12118/13581, very much 13607/15400, would like sth/to do sth 13665/15389），其中6列A:F全同（for example/of course/very much各2）但仍保留來源row，不擅自merge。30原POS空含clothes、conjunction/numbers等，歷史vocabulary_authority_qa_audit.json blob c1841dcf8f3a885e561c9bdf456f8af89acbd6ce 指15696 mounted、784 A1、sense ID preserved、全庫missing POS=1，為歷史衍生庫，與原表30 A1空欄不矛盾；本輪未重讀全部衍生node的補值來源，不宣稱一一canonical EVP ID映射已驗。22 rows為R02情境相關來源重讀樣本（233,639,6630,6631,7741,10978,11050,11020,11064,11097,10862,10875,11177,10827,3817,11119,10786,11294,4289,5352,10968,11164），不是已正式admitted；其餘762優先級UNDECIDED，不強制全784作每個孩子的active production。can REQUEST 10827/OFFER10828/ABILITY10858/POSSIBILITY10879，have BE ILL3589/EAT-DRINK3683/POSSESS4289，in INSIDE10978/DURING11006，on SURFACE11050/CONNECTED11051/DAY-DATE11091，需分sense/function；完整詞義、YLE詞表對照、Pre-A1需求、NGSL priority與個別需要未全審；不因原POS空而排除。不重建chunks authority，版本問題維持待核。
+- R04重用候選：實讀既有Unit01 3805 profile JSON（PT-R30來源SHA a4c33d7c2a460ad5a81397d7ab184b682bc456359fae7c286d168c352258835d）選9條原ADMITTED exact sentence IDs，未改原文/metadata：U01-SENT-03EED5589DC38906 I can see a bag.; U01-SENT-07F90D25F8B71937 I can see an apple.; U01-SENT-10A62FAB4B579AA8 This is a book.; U01-SENT-1148DC1ECCFD9A6F I can see a book.; U01-SENT-173EA86597EACE79 This is a small bag.; U01-SENT-1C29ABFD5F33C42D The book is in the bag.; U01-SENT-1EB67EEC79567373 This is an old book.; U01-SENT-416E1059CA40AAB0 I can see a box.; U01-SENT-C8826F8CEB3B828F I can see a red pen. 原scene refs跨shop/school/home/food等，不能聲稱共同scene evidence，不得合併原場景事實；重新依pilot情境確認刺激/指涉/目標詞，不能以既有sentence ADMITTED等同新教學契約通過；PT-R30 syntactic_role隔離不作判分。R04只做一個My School Bag微情境+一個可比transfer context；優先book/bag/已知詞與小量source-grounded phrases；原Q題幹/答案未取得，標示新研究提示非原QuestionBank。若進行真實語音/圖像須實際提供及驗證，不以文字測聽說。先做可重用素材、任務/提示層級/預期判分/錯誤補救/新情境，文字模擬與真實學生證據分開；不得直接改mastery或有效路徑，原DeepTutor Windows證據仍待。
+- 本輪本地稽核交付 V2_R03_Coverage_Readback.json 355614 bytes SHA256 0c41bf2a77949a67be8d3f287ec52decde865160a0aecd9d4fdcf5b21966585c；109 grammar＋784 vocabulary=893 row records＋9 reuse candidates，JSON parse/全文結構readback相等、109 row set等值/unique、118 refs對照、784 source row unique/level A1、9 existing ADMITTED皆通過。此為對話交付稽核資料，非新authority或部署資料；GitHub只追加此既有meeting及來源locator/逐列路由，未提交原始詞彙正文/新平行registry/私有材料包。數據完整性PASS，不代表全量語義/先備/官方完整CEFR細分或Cambridge詞表/所有V1教學內容驗收。R01已引用CEFR及YLE，R03沿用其局部證據，不冒稱本輪重新全文查核或全官方覆蓋。R03=COMPLETE_SCOPED_WITH_RETAINED_GAPS（原24/109/784都accounted，逐詞教學優先級與全量跨標準/實際素材驗收未完，不能凍結課綱或宣稱V2全覆蓋）；允許R04限定pilot研究，非把缺口轉PASS，若進入正式課綱需處理此等未驗項目。AUD01/02/03/06/07/08/09 PASS scoped；AUD04 PARTIAL；AUD05 NOT_TESTED；AUD10依精確回讀；GPT-6.2開發/紀錄/稽核同模型，非獨立第三方。
+- V1 KEEP、V2_EFFECTIVE=false、A2 LOCKED、DEEPTUTOR_RUNTIME=0/6。MAINLINE_DISTANCE=2（R04/R05研究階段，非教學完成率）。NEXT_SHORT_STEP=V2-R04_InteractiveLearningPilot（限定上述單一情境/重用選定資料；實際互動規格、診斷/補救/撤提示/遷移/保留驗收；無真人或audio證據則對應NOT_TESTED，不造學生結果）；REQUIRED_OPERATOR_ACTION=NONE for design/模拟；實際孩子參與/真實語音及DeepTutor Windows需實際資料後才可驗收。只追加既有meeting，CI/merge以實查為準。
