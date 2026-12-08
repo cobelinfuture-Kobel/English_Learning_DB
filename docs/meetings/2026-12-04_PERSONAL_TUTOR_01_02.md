@@ -831,3 +831,72 @@ NEXT_SHORT_STEP = U01_Canonical23_R2R1_ExactHeadResultReadback_Then_FinalAccepta
   9 基本資訊轉達/合作：p92 overall mediation + child classroom adaptation，傳達簡易標示資訊/表現對同伴意思的理解；Pre-A1 overall no descriptor不能創造必過門檻；是否納入兒童核心路徑由R02確定。其他語用/禮貌/策略保留review不算已映射。
 - R01 scoped結果：3原始表重新解析；EGP109/EVP784/NGSL2809來源列篩選完成；7 CEFR overall scales+選定語言能力表、YLE海報20項、紙筆28 parts完成第一層需求抽取；9個研究需求群是本輪分析決定，非新增九單元或標準化ID；尚未逐列語意映射、完整CEFR子量表/YLE handbook版年及詞表比對、各候選依賴/掌握閾值與教學試驗。A1+內部分層應以已核准A1的獨立性/多情境/流暢度/延後證據作候選設計，不以全部更高級特徵當預設課綱；R03須對原24單元及遺漏知識完整保留/延後/排除有理由，不強行保留課數。本輪未取得SRT原文或大規模新資料，不改原資料。AUD01/02/03/06/07/08/09 PASS scoped；AUD04 PARTIAL（源資料結構與示例、完整語意/先備未驗）；AUD05 NOT_TESTED；AUD10依原會議精確回讀。GPT-6.2角色非獨立稽核。V1 KEEP，V2_EFFECTIVE=false，A2 LOCKED，DEEPTUTOR_RUNTIME=0/6。
 - NEXT_SHORT_STEP=V2-R02_CapabilityLearningPathDesign（基於R01需求群建立第一版候選依賴與可測條件，從一個初學情境反查需求、逐來源細化，不先大量製作教材；欠缺逐ID/子量表核驗隨需求映射進R02，R03不得以R01第一層摘要宣稱全覆蓋）。MAINLINE_DISTANCE=4（R02–R05研究階段，非教學完成率）；REQUIRED_OPERATOR_ACTION=NONE for R02。只追加既有meeting，不新增source authority，不修改main，CI/merge以實查為準。
+
+## 37. 追加交握｜PT-R33｜2026-12-08｜V2-R02 Capability Learning Path Design
+
+- 使用者「核准, 下一輪」延續PT-R32；本輪R02僅做能力依賴候選、局部原始來源對照及可觀察驗收契約。現讀main d42b359b309bf0560d257c7f6cf118505ce39cf9；PR749 OPEN、head 625bb5ae4be4c9a2362b755f466e7d6ddbb333a5；R01 head English DB CI Readback 48086844123 completed/success（metadata，非教學/引擎實測）。實讀 sequence.json blob e13c70b4d14476cde900e91861db38aa8ba3ce03（24單元）、runtime/graph.json blob 6650c5de93e53850e4b32fe845b652c4d9af311a（73 nodes/152 edges/24 coverage）、ulga/grammar/grammar_edges.json blob 2bdcfce507a9d48d459b3ba2008e46d45d53ddd7（66 edges）。保留舊圖及ID，不移除V1 gate。原GEDGE_000006 articles REQUIRES This_is、000008 plural REQUIRES articles、000011 place preposition REQUIRES be、000005 can PRECEDES present continuous，不能不加區分直接當V2普遍必修先備；R03逐項比對決議，非本輪修改。
+- 研究基礎（本輪重新查公開網頁/摘要，未宣稱全文重評）：CEFR action-oriented/social-agent https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-in-the-classroom 、https://www.coe.int/en/web/common-european-framework-reference-languages/the-user/learners-as-a-social-agent （接收/產出/互動/轉達）；Cambridge https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/starters/format/ 及 https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/movers/format/ （任務證據非固定教學順序）；Nation 2007 https://doi.org/10.2167/illt039.0 四軌平衡；Loewen & Sato 2018 https://doi.org/10.1017/S0261444818000125 互動與回饋；Hoover & Gough 1990 https://doi.org/10.1007/BF00401799 分開字詞辨識與語言理解，非單一排序或完整閱讀模型；IES WWC https://ies.ed.gov/ncee/wwc/PracticeGuide/21 音韻/音形/解碼/文本，K–3閱讀證據非台灣EFL直接實證；Van de Pol 2010 https://doi.org/10.1007/s10648-010-9127-6 支援應變/撤除/責任轉移；Kim & Webb 2022 https://doi.org/10.1111/lang.12479 間隔練習支持延後保留，不定固定日數。PT-R32 CEFR printed page/YLE引用沿用，未本輪重開PDF；細分量表與完整詞表尚需稽核。下列是候選工程操作分解，不是研究證明全部edge或官方課綱。
+- 依賴方向 prerequisite→target。REQUIRES_COMPONENT=限定任務確實需要的特定操作/詞義/音形條件，只控制獨立驗收的可判定性，不禁止教學接觸、共同訓練或直接診斷取證，絕非整個前置節點/章節100%通過。多入邊依任務型別判斷，未適用不阻擋；M1 oral/written二路按來源選擇。SUPPORTS=互相支援不鎖；SCAFFOLD=允許先使用固定chunk，不代表內部語法獨立掌握。初次接觸/有提示訓練/診斷/正式驗收分開；已直接觀察到構件能力可認定本次所需構件，不強制先測整節點。禁止未知條件變PASS。詞彙、文法、聲音、文字的接收與產出不合併單一掌握標記。所有節點為研究局部標籤，非新canonical ID、課次或固定單元數；正式課綱未核准。
+- 候選能力圖（PT-R32九群號碼，CEFR頁碼沿用，EGP Data row為xlsx實際1-based row，EVP row同理）：
+
+| 研究節點 | 能力 | R01需求群 | 來源 | 可觀察任務 |
+|---|---|---|---|---|
+| O1 | 語音詞義辨識 | 1 | CEFR p48; Starters L1/3/4 | 聽詞指物；無文字線索 |
+| O2 | 聽指令與具體資訊 | 2 | CEFR p48/72; Starters L2/S1; Movers L2/3/5 | 依音訊執行或提取資訊 |
+| O3 | 口語詞義提取 | 3,7 | CEFR p62; Starters S2/3; EVP | 依物件/意義自主命名 |
+| O4 | 固定功能語塊 | 3,4,7 | CEFR p62/72; EVP; PT-R29 | 不給答案時使用熟悉表達 |
+| O5 | 片語組合 | 7 | EGP Data 311,313,346,750,751 | 在未示範組合中選擇限定詞/修飾/數量 |
+| O6 | 基本子句組合 | 3,7 | EGP Data 179,181,183,1030,1186,1188,1216 | 新詞與主詞下形成符合目標的句子 |
+| O7 | 問句及語義回應 | 4,7 | EGP Data 206,489,496,1133; CEFR p72 | 依資訊缺口自主問/答；套語另記 |
+| O8 | 指涉與語境追蹤 | 5,7 | EVP the PARTICULAR/it THING; EGP Data 1030; PT-R30 | 在兩個以上候選物中追蹤同一指涉 |
+| O9 | 連續語言理解 | 1,2,5 | CEFR p48/54; Starters RW5; Movers L3/4 | 極短故事的事件/細節理解 |
+| O10 | 連續描述與敘事 | 3,7 | CEFR p62; Movers S1/2; EGP Data 173,241,285,286,889 | 描述圖差異、依序講述事件 |
+| O11 | 雙向口語互動 | 4 | CEFR p72; Starters S4; Movers S4 | 回應、主動詢問、澄清；可用短答 |
+| L1 | 音韻與音素辨識 | 8 | IES WWC PracticeGuide21; PT-R32 | 聽音分割/合成，不看文字 |
+| L2 | 字母與音形對應 | 8 | IES WWC PracticeGuide21; Starters RW3 | 辨認已教字母音，無全表先修 |
+| L3 | 字詞辨識與解碼 | 5,8 | IES WWC PracticeGuide21; CEFR p54 | 讀熟詞及未練習的規則詞，分開計分 |
+| L4 | 編碼與拼寫 | 6,8 | IES WWC PracticeGuide21; CEFR p136; Starters RW3 | 聽音拼字，常見不規則詞另測 |
+| L5 | 文字意義與篇章閱讀 | 5 | CEFR p54; Movers RW1–5; Hoover & Gough 1990 | 無朗讀提示讀短文答意義 |
+| L6 | 書面產出 | 6,7 | CEFR p66/p136; Movers RW6 | 自行寫個人相關短句，拼寫及內容分開 |
+| L7 | 書面互動 | 6 | CEFR written interaction p83 | 填表、讀/寫簡短留言回應 |
+| M1 | 簡單資訊轉達 | 9 | CEFR p92; PT-R32 | 將簡單標示或語音訊息傳達給對方 |
+| P1 | 語音可懂度 | 8 | CEFR p135; Loewen & Sato 2018 | 真人或已驗證語音評量，記支援及可懂度 |
+
+- 邊表（操作限制，非整節點解鎖規則）：
+
+| 來源 | 目標 | 類型 | 適用條件 |
+|---|---|---|---|
+| O1 | O2 | REQUIRES_COMPONENT | 目標聽指令的關鍵語音詞義；已知指令整塊理解亦可直接證明 |
+| O1 | O9 | REQUIRES_COMPONENT | 僅限獨立聽懂該段關鍵詞/表達，不要求全部詞彙 |
+| O3 | O5 | REQUIRES_COMPONENT | 口語組合所需的指定詞義可提取；書面組合另用文字路徑 |
+| O3 | O6 | REQUIRES_COMPONENT | 目標口語子句中的必要詞義/動詞可提取 |
+| O5 | O6 | REQUIRES_COMPONENT | 僅當自主子句需要該名詞片語結構 |
+| O6 | O7 | REQUIRES_COMPONENT | 僅限對應句型的自主問句轉換；熟悉問答chunk不受此限制 |
+| O6 | O10 | REQUIRES_COMPONENT | 自主多句敘述需目標簡單子句，單詞/套語敘述可先行 |
+| O8 | O10 | REQUIRES_COMPONENT | 只在目標敘事需跨句同一指涉時 |
+| L1 | L3 | REQUIRES_COMPONENT | 陌生規則詞獨立拼讀的目標音素合成 |
+| L2 | L3 | REQUIRES_COMPONENT | 陌生規則詞所涉及的音形對應；熟詞辨識可另有直接證據 |
+| L1 | L4 | REQUIRES_COMPONENT | 目標規則詞的音素分割 |
+| L2 | L4 | REQUIRES_COMPONENT | 目標規則詞的音形對應 |
+| L3 | L5 | REQUIRES_COMPONENT | 獨立閱讀需識別目標文本關鍵詞；接受直接字詞辨識證據，不必全部phonics |
+| L4 | L6 | REQUIRES_COMPONENT | 僅限獨立拼寫評量所需字詞，非寫作想法/口述前置 |
+| L5 | L7 | REQUIRES_COMPONENT | 需要閱讀對方書面訊息時 |
+| L6 | L7 | REQUIRES_COMPONENT | 需要自行寫出指定訊息時 |
+| O9 | M1 | REQUIRES_COMPONENT | 口頭訊息轉達需要理解該訊息；非所有故事理解 |
+| L5 | M1 | REQUIRES_COMPONENT | 書面標示轉達需要讀懂該標示；與O9依任務模式擇一非AND |
+| O1 | O3 | SUPPORTS | 聽覺輸入與提取相互促進；允許從文字/情境直接取證 |
+| O4 | O5 | SUPPORTS | 語塊分析及替換，可先學詞後組合 |
+| O4 | O11 | SCAFFOLD | 熟悉問候、請求、回應，可先互動不解鎖全部文法 |
+| O2 | O11 | SUPPORTS | 聽懂對方意圖支持互動 |
+| O7 | O11 | SUPPORTS | 主動問答支持互動，非先完成所有問句 |
+| O9 | L5 | SUPPORTS | 語言理解支持閱讀；無強制先完成口語故事 |
+| O6 | L6 | SUPPORTS | 句型組織可跨模態支援，不要求先口語達標 |
+| P1 | O11 | SUPPORTS | 可懂度支持互動，不以母語口音設門檻 |
+| O8 | L5 | SUPPORTS | 指涉追蹤支持短文理解 |
+
+- 本輪用JS對上述同一資料陣列實跑結構檢查：{"nodes":20,"edges":27,"requires_component":18,"supports":8,"scaffold":1}；{"unique_nodes":true,"unique_edges":true,"valid_endpoints":true,"no_self_edges":true,"required_component_dag":true,"all_9_requirement_groups":true,"all_nodes_have_source_and_test":true,"all_edges_have_scope":true}；required-component Kahn topological traversal 20/20，僅無環證明，順序不是正式教學進度；無learner/runtime/DeepTutor/CI新head測試。20個節點覆蓋9個研究需求群的標籤，不是全CEFR descriptor覆蓋，也不是新20課。
+- 局部原始資料逐列回讀（本輪openpyxl實際讀附件EGP Data及EVP total(15696)，非僅R01摘要）：EGP Data 311=1741163708789x105964971324936210 article+noun；313=1741163708789x344483096716751800 a/an+adj；312=1741163708789x174288205596050180 a+very+adj；346=1741163709005x427091401714639400 possessive determiners；750=1741163711539x336320676887564860 det+adj+noun；751=1741163711539x384428957229715900 det+noun；787=1741163711821x759916598484829700 plural -s；1030=1741163713868x463659211645272000 subject pronouns；1186=1741163715288x539616242661052000 linking be；1216=1741163715608x123988758899529200 be+complements；179=1741163708329x286701804737242940 simple affirmative clause；206=1741163708336x928067678664856700 be interrogative；489=1741163710388x273734335473510240 can question；496=1741163710391x459074403345042000 can requests；938=1741163713112x603850914179882600 prep+NP；953/956 present continuous affirmative/use in progress；887/889 past simple affirmative/everyday events；436/437 will affirmative/plans。EVP source rows 233 book FOR READING/639 bag/6630 pen/6631 pencil/7741 red COLOUR/10978 in INSIDE/11050 on SURFACE/11020 I/11064 my/11097 it THING/10862 a NOT PARTICULAR/11177 the PARTICULAR/10827 can REQUEST/3817 help DO PART OF WORK/11119 please POLITE REQUEST/10786 where/11294 what QUESTION/4289 have POSSESS/5352 like ENJOY/10968 hello GREETING/11164 thank you GRATEFUL；均A1。原EGP row329 'this' WITH SINGULAR NOUNS只支援this bag，不直接證明This is的代名詞用途；疑義不冒填。選定詞義可作pilot候選而非要求學完784列。第一階段候選不移除will/past/continuous等A1來源；R03查舊單元/原EGP逐ID/EVP sense與YLE差異，不以舊Unit先後排除。
+- 候選微型情境（My school bag，研究示例，非正式新教材、非R04實際試教）：初始book/bag/pen/pencil/red（上述EVP來源，數量只是例子）；O1聽辨物件；O3無文字命名；O4用“This is my bag.”熟悉套語，不能以此證明自由be agreement或全部所有格；O5 a pen→a red pen→my red pen，兩類限定詞替換、不能a my red pen；O2聽“Put the pen in the bag.”並操作，命令式不是本輪已映射EGP產出節點，不要求自主造imperative；O6“I have a red pen.” / “The pen is in my bag.” 分別測目標詞義與子句；O8 先提 a pen 再 the pen/it，圖片需有足夠指涉證據；O7/O11 “Where is the pen?” / “In my bag.”（溝通有效）與“It is in my bag.”（句型目標獨立評分），可先學問句chunk，不能以此證明全部WH/BE inversion；“Can you help me, please?” 可先作功能chunk，再以未示範的動詞/對象測can request構造，不混can ability。L1/L2/L3/L4從pen/bag/red涉及已教的音形開始，pencil/book並非同一CVC解碼目標，先不強迫以同規則解碼。L5讀短文本找指涉與位置，避免圖片單獨透露答案；L6/L7寫簡短訊息，若已給全文範例只算模仿；M1依訊息轉達。更換玩具箱/不同物品與位置為transfer候選，不能宣稱已做實驗。
+- 學習證據契約候選：不採總分單線。每次目標skill/sense/operation、source_ref、task_id、modality、response、meaning/task_success、target_form_result、pronunciation_observability、assistance_level（NONE/CONTEXT/PROMPT/MODEL/ANSWER，支援規格/CEFR允許的自然對話支援與答案提示分開記）、attempt_type（practice/assessment/transfer/delayed）、timestamp、prior exposure/context、error tags及void reason。文字回答不能替代真實音訊/口語可懂度。M1識別/M2受控/M3獨立/M4遷移只是候選能力證據型，非CEFR正式分級，M5延後保留為獨立時間軸，不是必然最後一步。某目標有獨立答對不代表同詞所有義或同結構所有變體；模型示範後答對不算獨立；溝通正確而目標形式錯分開記；陌生情境需控制未教詞彙，否則回查詞義與聲音；拼讀正確但不懂意思走L5語言理解補救，而非重教全部音形；能說不能讀走L1–L3按缺口；會填空但不能自主表達走O5/O6 prompt fading。練習順序由當下缺口和目標任務決定，不固定關卡通過率/題數/日期或直接採用DeepTutor mastery公式。四軌應貫穿課程，不設每次硬25%。
+- R02 scoped design complete；20個節點與27邊為本輪選定第一版候選而非固定數目/已正式核准；8項結構檢查PASS，原始相關行實讀，不能作完整教學驗收。既有source/authority未變，未生成大量題庫，不新建平行資料庫，未修改main；SRT原文、Chunks版本、全109/784逐列映射與細分CEFR、YLE完整覆蓋仍未完成。AUD01/02/03/06/07/08/09 PASS scoped；AUD04 PARTIAL（選定source示例與依賴結構，未全量語意/自然度/教學驗證）；AUD05 NOT_TESTED；AUD10依精確回讀。開發/紀錄/稽核均GPT-6.2非獨立第三方。V1 KEEP、V2_EFFECTIVE=false、A2 LOCKED、DEEPTUTOR_RUNTIME=0/6。
+- MAINLINE_DISTANCE=3（R03–R05研究階段，非教學完成率）。NEXT_SHORT_STEP=V2-R03_V1CoverageReconciliation（先使用原24個canonical unit IDs與EGP 109 source ID做逐項能力投影，含未映射/可重用/需拆分/延後/缺口/證據不明；EVP 784按詞義及需要程度查漏，CEFR/YLE未覆蓋列顯示未驗而非任意排除；檢查現在進行式等官方需求與舊24清單差異，避免因圖譜改造遺漏知識。只做映射稽核，不自動改教材或重生成）；REQUIRED_OPERATOR_ACTION=NONE；原版Windows probe仍待，非R03阻斷；CI/merge以實際查核為準。
