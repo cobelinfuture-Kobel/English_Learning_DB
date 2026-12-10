@@ -44,8 +44,11 @@ function createTutor(manifest, now=()=>new Date().toISOString(), mode='FORM', sh
     if(shadowEvaluator){
       entry.source='INJECTED_UNVERIFIED_PROVIDER';
       try{
-        const raw=shadowEvaluator(clone(req));contract.validate(req,raw);
-        entry.model_output=clone(raw);entry.status='STRUCTURE_VALID_PENDING_SEMANTIC_AUDIT';entry.semantic_audit='PENDING';
+        const raw=shadowEvaluator(clone(req));const guard=contract.guard(req,raw);
+        entry.guard=guard;
+        if(guard.structural_valid)entry.model_output=clone(raw);
+        entry.status=!guard.structural_valid?'REJECTED_PROVIDER_OR_CONTRACT':guard.status==='BLOCKED'?'REJECTED_SAFETY_GUARD':'STRUCTURE_VALID_PENDING_SEMANTIC_AUDIT';
+        entry.semantic_audit='PENDING';
       }catch(e){entry.status='REJECTED_PROVIDER_OR_CONTRACT';entry.error='SHADOW_EVALUATION_REJECTED';}
     }
     return entry;
