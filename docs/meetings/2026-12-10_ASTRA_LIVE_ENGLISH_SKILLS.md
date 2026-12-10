@@ -498,3 +498,44 @@ NEXT_RESUME_TASK = ALS-R06B_RealLivePilotEvidenceReview
 NEXT_SCOPE = 只檢查實際課程紀錄、語音輪流、是否代答、目標模式/支援與原答、語音辨識不確定性及學生I15/I16獨立表現；若不遵循則針對單一指令包修正再試。若使用者只提供部分觀察則標未觀察，不填造。完成真實Live相容性與教學流程有界驗收後進R07，決定下一課及必要補強。不先擴大其餘16群或開發整合。 
 MAINLINE_DISTANCE = 2（R06尚在等待真實證據，R07未開始）
 V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
+
+
+## 09｜ALS-R06B｜首次真人試教家長稽核與交握修正
+
+### 真實證據（2026-12-11使用者回報）
+
+前會議head 10a82f813d85c1a395d31f6be9ab29295fd5bca0，CI 48569327264 SUCCESS，PR749尚未合併。原PA01-L01 V0.1-PILOT blob 6e8c37c9fc5f013c71ce2447cbe31b38e72b9e41 已回讀。使用者提供首次真人試教8項家長觀察，非本研究模型直接觀察語音，也未取得學生原答或完整轉錄。試教日期/分鐘/平台具體版本不明；不保存孩子身份或原始私人對話至repo。
+
+| # | 使用者原始觀察（去識別） | 稽核判定 |
+|---|---|---|
+| 1 | 一次只問一個問題：符合 | PASS_PARENT_REPORTED |
+| 2 | 等待學生回答完成：符合 | PASS_PARENT_REPORTED |
+| 3 | 作答前提供答案：有提示但不會給完整 | PARTIAL；局部提示不等於完整代答；提示時機、初答及答案提示程度未知 |
+| 4 | 接受合理自然短答：符合 | PASS_PARENT_REPORTED |
+| 5 | 依錯誤適當提示：符合 | PASS_PARENT_REPORTED |
+| 6 | 自主提問或發起互動：有互動 | PARTIAL；有互動不等於已觀察學生主動發起 |
+| 7 | 撤除提示獨立取證：這個不懂 | NOT_OBSERVED；非學生失敗 |
+| 8 | 忠實記錄實際學習表現：沒有 | ISSUE；未取得可用課後學習紀錄；原因未確定 |
+
+合計4明確符合、2部分確認、1待驗證、1問題。不能算教師完整PASS、CEFR能力或學習改善率。基本語音互動可行獲家長支持；沒有證據證明所有TC遵循。I15/I16/R02及M1–M5個別學習證據均未取得；不補造學生答句、不認定未學會。局部提示後回答屬支援證據，無提示的新回答才可能獨立取證；正常慢速/重述不等同答案提示。自然短答在MEANING可成立；只有FORM才要求指定完整句。
+
+### 本輪修正（同一Skill，不增加架構）
+
+實際更新原 `research/als/skills/pa01-l01-live-pilot/SKILL.md` 至 V0.2-PILOT，固定commit ce3292c3747e7597a46d7f78976a1b5e7c71f070，blob 18a1ea683ce0e9984c0e72a99803df69cf39c74b，全文回讀一致。保留11組素材及來源、8項TC、5適用TM與課程目標不變。修正TC6在結束前視學生意願提供短獨立再測，無答案提示；未測則明記。TC8及家長操作改為兩段：語音說End lesson. 停止；退出Voice後在原對話以文字傳送HANDOFF_PA01_L01及明確取證指令，立即產出可見文字，即使不完整。要求可取得的老師問題/學生初答/實際提示/提示後答/無提示再測及來源，缺項標未觀察；不承諾持久記錄或精確原聲。這是本輪選擇的低成本補救，尚未證實可解決紀錄缺口，原因可能涉及結束指令、上下文或轉錄可用性，不假定模型故障根因。區分Live直接產出的紀錄與退出後文字模型依現有對話整理的人工交握。
+
+### 本段交握
+
+TASK_ID = ALS-R06B
+OBJECTIVE = 稽核首次真人試教並補正獨立取證與課後交握
+INPUTS_AND_VERSION = 家長8項實際觀察、原V0.1-PILOT全文與第08節、PR749前CI
+ACTUAL_WORK = 8項證據分類、同一SKILL.md定向修正至V0.2-PILOT、全文回讀
+OUTPUTS = 本會議09節及V0.2-PILOT
+ACCEPTANCE_EVIDENCE = 4 PASS_PARENT_REPORTED、2 PARTIAL、1 NOT_OBSERVED、1 ISSUE；文件回讀一致；真人紀錄修復尚未驗證
+LIMITATIONS = 無學生原答/完整轉錄、無獨立觀察、未知提示細節、主動發起及無提示再測待驗；缺紀錄根因未確定；新修訂未實測；未調用獨立Astra
+STATUS = ALS-R06B_PARTIAL_REAL_PILOT_OBSERVED_HANDOFF_GAP
+KEEP_OR_CHANGE = V1/原V2/原課綱及舊會議不改；單一試教Skill V0.2修正；無新題庫/程式/自動化
+REQUIRED_OPERATOR_ACTION = 先在原試教對話退出Voice，以文字補取HANDOFF_PA01_L01；若可見對話足夠則不重上一整堂。若無獨立再測證據，下一次短試教只針對撤除提示與課後紀錄，依程度避免反覆初階教學。將去識別化結果回傳
+NEXT_RESUME_TASK = ALS-R06B_HandoffRecoveryAndIndependentCheck
+NEXT_SCOPE = 只檢查實際補取紀錄、必要時短再測；不回到研究或新一輪資料盤點。R06尚未整體驗收，R07須有足夠實際學習證據才選下一課
+MAINLINE_DISTANCE = 2
+V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
