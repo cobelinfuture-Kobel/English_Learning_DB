@@ -464,3 +464,37 @@ NEXT_RESUME_TASK = ALS-R06_TeacherCoreAndFirstCourseSkillPackagingAndLiveCompati
 NEXT_SCOPE = 不一次打包17群；直接從PA01-L01製作可手動使用的最小Teacher Core＋必要方法＋單課材料/來源＋空白課後紀錄；核對實際詞義/語法、Live可讀指令/原生Skills限制與人工交握方式，做一次實機/真人試教前置，請使用者開啟Live完成真正教學；如學生已會入口，保留調整策略。不宣稱已調用Live或測得成果，R07以實際紀錄為輸入。不得重建網站、模型API、題庫或學習管理系統。
 MAINLINE_DISTANCE = 2（R06–R07尚未結案）
 V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
+
+
+## 08｜ALS-R06A｜First portable Skill package and Live trial handoff
+
+### Scope and compatibility
+
+使用者「下一輪」承接第07節。原研究head bdde56fde45d59db0b609f48ec9f2eb877f4e9a5保持凍結；前會議head adaa9ae65bb97a8bbecd50d2bab6de0bdf23d261，PR749 CI 48567404330 SUCCESS，PR尚未合併。本輪只製作PA01-L01最小試教包，其他16課程群不封裝，未新增程式/API/題庫/自動化或正式課綱。
+- 2026-12-10直接核對OpenAI Help Center https://help.openai.com/en/articles/20001274-chatgpt-voice 、https://help.openai.com/en/articles/20001066-skills-in-chatgpt ：Live支援同一對話文字與語音，課後有轉錄但可能不精確，不能直接尋找或加入Library檔案；等待可能受停頓、背景音及多人說話影響，無固定等待保證。原生Skills適用指定工作區與資格；本帳戶是否能安裝或Live自動載入未實測。故使用完整文字手動貼入同一對話再開Live，不依賴原生安裝、外部檔案讀取或任何工具。這是官方產品文件確認的可用路徑，不是本輪已成功載入或真實語音教學。GPT-Live本輪未調用；研究模型為本對話GPT-6.2，非獨立Astra。
+- 本輪直接讀取原掛載chunks_generator_safe.json四筆原始記錄：SAFE_CHUNK_000147→EVP_CHUNK_000147 good morning、000161→EVP_CHUNK_000161 thank you、001454→EVP_CHUNK_001565 How are you?、002924→EVP_CHUNK_003626 see you，四筆均A1及generator_allowed=true；該標記不是正式課程准入。
+- 直接重讀EVP total(15696) 8筆A1來源列：4489 fine WELL；4607 happy PLEASED；9390 sad；10425 tired WANTING REST；10819 bye；10968 hello GREETING；11163 thanks THANK YOU；11164 thank you GRATEFUL。直接重讀EGP Data 5列81/1023/1029/1030/1186；本課使用1023、1030、1186的局部構件，81（soon用於sign-off）、1029（it指說話/寫作本人）保留PA01後續範圍，不將其宣稱L01已覆蓋。所有句型/詞義證據為原Excel列號（含表頭），不是新編官方ID。新撰I'm fine/happy/tired/sad等為試教例句，非原始句子/已核准正式題庫。四safe＋八EVP有thank you重疊，11組教學表達，不將12筆來源算成12項不同能力；其餘EGP/EVP/Chunks仍保留原R05缺口。
+
+### Deliverable
+
+單一自含可攜式文件：`research/als/skills/pa01-l01-live-pilot/SKILL.md`，版本V0.1-PILOT，blob 6e8c37c9fc5f013c71ce2447cbe31b38e72b9e41，固定提交 2c429ec50822b471ec1d11a811b216b880405b4f。初次建立commit 6215c0f74a3f13823205098e0462356b975d7ed0；本輪readback後修正EVP來源分母7→8及貼入單一訊息的開始指令，無教材改動；修正後全文回讀一致。
+- 8 TC共用契約；5適用TM01/02/03/04/06，TM05明確不在本課驗收；11組表達；6個可調整活動；完整空白課後證據及教師稽核模板。保留Teacher Core、方法與單課內容的區分，但只用一個檔案，以減少手動交握負荷。未建立正式可安裝Skill、未分拆多份重複指令。
+- 課程目標I15/I16，R02支援。候選10–15分鐘，非必須耗時；已會即結束窄範圍取證、建議適合的下一課，不任意執行尚未封裝課程。這是與R05「可切換」相容的安全選擇：下一課先另備課包。不把good morning當晚上真實問候，須晨間情境；接受自然短答及真實心情；完整句練習另明示；學生主動問候/感謝/告別，撤除提示後新情境取證。不要用跟讀、自動轉錄或老師代答證明自主、聲學或寫作能力。無原答不得編造，真人學生資料去識別化，不把個資/完整逐字稿寫入GitHub。
+- 使用方式：新文字聊天貼完整SKILL.md內容，同一訊息追加Only acknowledge readiness; do not start teaching yet. 收到確認後在同一對話開Live，說Start PA01-L01. 家長只觀察、不代答；結束說End lesson and make the handoff. 退出Voice後核對轉錄及家長觀察，將去識別化交握帶回本研究對話。平台未保證能精確記錄停頓及原聲，家長觀察不可由模型假造。
+
+### Gate and handoff
+
+TASK_ID = ALS-R06A
+OBJECTIVE = 交付第一個實際可人工交握的Live試教包，避免先封裝全17群
+INPUTS_AND_VERSION = ALS-R05 V0.1、TC1–8/TM01–06、4 safe IDs、8 EVP A1列、5 EGP列、OpenAI兩份官方產品文件
+ACTUAL_WORK = 原檔讀取、來源/語意核對、單一SKILL.md建立及修正、兩次全文回讀、課程適用方法/活動及空白交握
+OUTPUTS = PA01-L01 V0.1-PILOT固定GitHub文件及本會議08節
+ACCEPTANCE_EVIDENCE = 文檔寫入與回讀一致；8 TC、5適用TM＋1不適用、11表達組、6活動；4/4 safe源、8/8 EVP列、3/3本課EGP構件（另2列後續）。只表示文件與來源定位，不是獨立教育語意稽核或真人PASS
+LIMITATIONS = 原生Skill安裝/Live自動載入未確認；同一對話文字指令遵循、真人語音輪流、回饋、轉錄及家長核對待測；未取得真人答案或試教結果；EVP/Chunks全課程映射未完成；無獨立Astra。A2鎖定
+STATUS = ALS-R06A_PACKAGE_READY_FOR_MANUAL_PILOT / ALS-R06_PARTIAL_WAITING_REAL_LIVE_EVIDENCE
+KEEP_OR_CHANGE = V1/原V2/舊會議KEEP；僅1份研究候選Skill，無正式課程准入、無新程式/題庫/自動化
+REQUIRED_OPERATOR_ACTION = 使用者在另一同一課程文字/Live對話完成一次PA01-L01真實試教，回傳實際課後交握及家長觀察（可用去識別化文字）；沒有真人紀錄不得假裝完成
+NEXT_RESUME_TASK = ALS-R06B_RealLivePilotEvidenceReview
+NEXT_SCOPE = 只檢查實際課程紀錄、語音輪流、是否代答、目標模式/支援與原答、語音辨識不確定性及學生I15/I16獨立表現；若不遵循則針對單一指令包修正再試。若使用者只提供部分觀察則標未觀察，不填造。完成真實Live相容性與教學流程有界驗收後進R07，決定下一課及必要補強。不先擴大其餘16群或開發整合。 
+MAINLINE_DISTANCE = 2（R06尚在等待真實證據，R07未開始）
+V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
