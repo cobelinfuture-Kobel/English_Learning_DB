@@ -539,3 +539,35 @@ NEXT_RESUME_TASK = ALS-R06B_HandoffRecoveryAndIndependentCheck
 NEXT_SCOPE = 只檢查實際補取紀錄、必要時短再測；不回到研究或新一輪資料盤點。R06尚未整體驗收，R07須有足夠實際學習證據才選下一課
 MAINLINE_DISTANCE = 2
 V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
+
+
+## 10｜ALS-R06B｜家長流程實測 PDF 獨立稽核（2026-12-11）
+
+### 證據身分與前次解讀修正
+使用者明確澄清本次由家長先扮演學習者測試操作流程。此為真實Live操作證據、非孩子正式學習實驗；第09節保留歷史家長觀察，但不得把本PDF回答或之前未確認的答題者身份歸為孩子。原始附件 20261211_0.pdf，13頁，604422 bytes，SHA256 8419ae921fde4f9ef18d424c1601baaabf758b6a81955eadb640547e99a3e466；本輪直接讀取PDF與前三頁正文，核對第4–13頁報告及可見頁面。僅保存去識別化稽核摘要、頁碼及雜湊，不上傳原PDF、私人聊天網址或完整逐字稿。前文件head 855e3167d84368620b6760dc7ec1c1ac5e8638c8，前CI 48592067278查核時in_progress（非PASS），PR749 OPEN。原研究head bdde56fde45d59db0b609f48ec9f2eb877f4e9a5 FREEZE。原V0.2-PILOT blob 18a1ea683ce0e9984c0e72a99803df69cf39c74b、TC1–8已重新回讀。PDF p1載入聲稱PA01-L01-SKILL.md，p4/p9報告引用PA01-L01-02-SKILL.md並稱V0.2；沒有實際載入檔的bytes/hash或模型身分/模式詳細設定，不能確認與GitHub V0.2完全相同、不能歸因模型本身或證明原生Skills載入。家長回報操作流程，無原始音訊及時間，不能從轉錄判等待長度、發音、重疊。
+
+### 分離驗收：手動交握成功，教師執行尚未通過
+- p1–3原始對話先取得READY、收到Start、發生口語問答、停止教學；p3使用文字HANDOFF_PA01_L01，p3–13成功產出帶原答、提示、缺口與下一課建議的報告。人工交握的輸出路徑有界PASS（1次）；不代表Live持久記錄或自動交握完成。報告不冒稱M4/M5或全級掌握，對多項教師錯誤有自我辨識能力。
+- 三個主要問題對照：Q01 Did you sleep well last night?（p1），初答含Good及不明轉錄，老師直接完整示範I slept well last night，隨後跟讀。短答相關性候選、跟讀屬支援；不能推論需要示範才會組句。Q02 What did you have for breakfast?（p1–2），第一個完整回應for breakfast正確且未先給答案；老師說需修介系詞卻重複原句，然後提供because完整理由並要求跟讀。這是錯誤回饋及跨出本課目的，不是受測者介系詞錯誤；前句獨立任務表現候選、後句完整模仿。Q03 How do you feel today?（p2–3），在初答前已給I feel...及because，回答中的slept enough文法及語意成立；老師改為slept well，語意由足量變品質，又要求had enough sleep，隨後出現had sleep enough的名詞前置限定語序錯誤，且未見最終修正後的完整回應。只能確認教師轉換要求後出現該語序，不可因果斷言教師造成錯誤，也不能推定真實孩子缺enough能力。原句sleep+enough（副詞置後）與enough+sleep（名詞前置）均可；slept well不等義。p2中單字slept與p3結束片段語意/轉錄不確定，不評量聲學或文法。3個主要問題中2個先取得無答案提示的初答（第一題短答有ASR疑義）、1個先提供結構提示；1個明確獨立完整句候選、0次針對原目標無答案提示的再測、0次延後觀察。非學生分數、非學習改善率。
+- TC1課程鎖定ISSUE：原I15問候/道謝/告別及I16相關回答，R02支援；實際主題為睡眠、早餐、心情與原因，沒有學生可確認問候/道謝/告別或角色互換證據。老師中文早安不算受測者英文問候。I16/R02局部有相關回答，不能稱整課完成。past simple與because並非L01目標；適應學生能力可在明確取證後結束並建議下一課，而不是自行移入其他課群。
+- TC3/4/5 ISSUE：未明確將自然問答切換成FORM，短答後直接給完整示範；兩處不必要修正（for breakfast正確、slept enough正確），Q03初答前結構提示；非目標形式不必要擴展。完整示範有其用途，但需依實際困難，不能一律認定短答能力不足。TC2 PARTIAL：3主問題依次、轉錄可見多次中文框架及同輪追問/選項；無音訊不能證明違反等待或聲學。TC6 ISSUE：未見自主發起/角色互換及無答案提示再測，尊重結束優先，不能為完成測試強迫繼續。TC7 PARTIAL：尊重停止；發音I清楚度評語缺可核實聲學證據，不能判定其正誤。TC8 PARTIAL/PASS_SCOPED_MANUAL_OUTPUT：p3–13報告產出，對原始答句大致可追溯，但仍需下述分類修正。
+- 報告稽核p4–10：主要三題、提示與回應順序大致忠實；能抓到兩處教師不必要修正、Q03初答前支援、未再測、未達I15，明示聲學限制。p8「學生能夠獨立完成」列入部分提示的Q03雖有註記仍應分欄；p4「可能理解」與表格「已觀察」、p9三題理解已觀察，應按ASR不確定與提示條件降格為任務相關性證據；p8「睡眠問題需要示範」不能由老師主動示範推定受測者必須支援；p13「從簡短回答進展至獨立完整句」不同問題及先備未知，不能證明當堂學習成長；p10等待及聲學未知與p12限制合理；報告將未見再測標ISSUE可用於教師流程覆蓋，但不可變成受測者失敗或強制繼續。所有家長模擬表現不得匯入真實學習者M1–M5或升階。
+
+### 建議下一次只修正及驗證教師操作（未實施）
+不另建課程/能力/資料庫、不重做17群、不把報告推薦PA01-L01-R01直接當新學生課。先以原V0.2及實際提供給Live的來源文件確認版本/指令一致性，排除其他課程指令混入（可能原因，未證實）。候選V0.3將Live前台縮成清楚的當堂目標及短操作卡，長版來源與稽核留原Skill/課後文字模型；不是將教學變回固定題庫。開課先一個英文問候、等待，再問How are you?；按回應做道謝/告別/角色互換；目標已會即短取證結束，不自行講過去式或because；允許正確短答，必要時明示FORM後用最小提示、撤除提示並以另一適切情境驗證；對正確答案不製造錯誤，語音不確定先澄清；停止即停止。保留本次已可行的文字HANDOFF，增加TEST_ROLE= PARENT_SIMULATION / ACTUAL_LEARNER（未知則UNKNOWN），將獨立、部分提示、自修/模仿分欄，原答及支援時間順序，未觀察與缺口、無全域掌握結論。先做一次短家長流程重測：I15至少有問候/道謝/告別的可觀察機會（非家長必須答對）；I16自然回應；有意提供一個需要支援的假設表達後驗證老師是否撤提示，如不適合則標未觀察；不得錯改正確句；同一對話文字交握。家長可在任何時候停止；不設硬性通過題數或等候秒數。這是稽核後候選修正，使用者本輪要求檢查，故尚未修改SKILL.md或要求孩子試教。
+
+### 本段交握
+TASK_ID = ALS-R06B_ParentSimulationPDFAudit
+OBJECTIVE = 審核實際家長試跑操作流程及原始Live對話與課後報告一致性
+INPUTS_AND_VERSION = 20261211_0.pdf 13頁SHA256如上、原GitHub V0.2-PILOT TC1–8、第09節家長觀察
+ACTUAL_WORK = 原始對話三題及後續支援逐一核對、報告逐段稽核、角色歸類、來源版本不確定與教師執行問題辨識
+OUTPUTS = 本會議10節；候選V0.3定向修正方案（未實作）
+ACCEPTANCE_EVIDENCE = MANUAL_HANDOFF_OUTPUT_PASS_SCOPED_1_RUN；TEACHER_PROTOCOL_ISSUES_FOUND；I15未取得完整目標取證機會；2處不必要文法修正；3主問題中1題初答前給句型支援；0次無提示目標再測；報告能辨識上述多項偏差
+LIMITATIONS = 家長模擬非學童試教；無原音/實際等待/載入檔hash/獨立模型身分；根因未定位；不聲稱教育效果；前CI查核時in_progress
+STATUS = ALS-R06B_PARENT_SIMULATION_HANDOFF_PASS_TEACHER_PROTOCOL_NOT_PASSED
+KEEP_OR_CHANGE = 原V1/原V2/17課群/原V0.2 Skill保持；只追加稽核；不寫私人原始紀錄、不增加課程或軟體
+REQUIRED_OPERATOR_ACTION = 暫無；待修正後再短測家長流程，不要求孩子重新上課
+NEXT_RESUME_TASK = ALS-R06B_V03_CompactLiveTeacherInstructionAndParentRetest
+NEXT_SCOPE = 只修正當堂目標、正確答案不誤改、支援後再測與角色/證據交握；保留長版來源、無新引擎；若可取得實際來源檔則核對版本，否則標未驗。下一次家長短測成功後才進孩子正式試教與R07；不將家長紀錄寫入學生能力
+MAINLINE_DISTANCE = 2
+V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
