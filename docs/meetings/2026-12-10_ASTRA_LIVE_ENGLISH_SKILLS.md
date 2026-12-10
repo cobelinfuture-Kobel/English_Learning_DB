@@ -215,3 +215,83 @@ NEXT_RESUME_TASK = ALS-R03_PrerequisiteAndLearningProgression
 NEXT_SCOPE = 以21項候選功能及已定位構件推導必要先備、可用chunk提前學習、可平行發展、不同學生入口及Pre-A1→A1→A1+橋接→A2終點範圍；提供有證據的順序/反例與可觀察轉階標準。優先初階互動、語言提取、語音及識字雙軌；不按舊Unit排列，不將21功能固定成21堂課，不增加資料庫schema；R04才研究教學方法，R05才分課。
 MAINLINE_DISTANCE = 5（R03–R07尚未結案）
 V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
+
+
+## 05｜ALS-R03｜Prerequisite and Learning Progression
+
+### 輸入與證據
+
+前文件head 4f01a0b93b04ff160e845e0487627deb55080029，CI 48560947415 SUCCESS，PR749 OPEN unmerged。直接回讀第04節完整21項矩陣。原研究head bdde56fde45d59db0b609f48ec9f2eb877f4e9a5 FREEZE。保持R01統計、R02 12 SOURCE/9 PARTIAL，未取得新正文的缺口不自動關閉。無新程式、正式教材、課數或Skills。
+- 重新讀取原EGP Data列44/48/173/206/286/311/346/489/491/493/496/724/938/940/956/970/971/1023/1027/1030/1133/1186/1188/1196/1197/1216（25筆，均A1，保留原id與Guideword/Can-do），如493=ABILITY、489=QUESTION、496=REQUESTS、724=CAN'T、206=BE INTERROGATIVE、346=POSSESSIVE DETERMINERS；這些是可使用的形式/功能，不是研究已證實的嚴格習得先後。回讀safe chunks 000147 good morning、000161 thank you、000776 Excuse me、001454 How are you?、002197/003345 would like sth/to do sth（同模板）、002924 see you；均A1。SAFE_CHUNK_000776本身僅表示Excuse me，不能當成完整要求重述的直接證據；I19仍PARTIAL。RAZ A7/A11/A12原候選使用R01B來源及本對話可見正文，未升格。
+- S/M/F Cambridge官方能力頁重讀：https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/starters/ 、https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/movers/ 、https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/flyers/ 。Starters包括理解簡單指令/提問、命名、描述、短故事、拼寫抄寫與簡答；Movers包括簡單對話、簡短同意不同意、看圖故事、標示/短文字、簡單提問與書寫。CEFR官方descriptor search https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search 及口語質性量表 https://www.coe.int/en/web/common-european-framework-reference-languages/table-3-cefr-3.3-common-reference-levels-qualitative-aspects-of-spoken-language-use ：A1可短且主要為預組表達、依賴重述；A2仍可能停頓及犯基本錯誤，使用簡單連接詞；不將流暢度定為速度或無錯。這些標準提供能力目標而不直接規定課程順序。
+- Boers & Lindstromberg (2012), Experimental and Intervention Studies on Formulaic Sequences in a Second Language，https://www.cambridge.org/core/journals/annual-review-of-applied-linguistics/article/abs/experimental-and-intervention-studies-on-formulaic-sequences-in-a-second-language/A2ACDF54604CFAC4443240748360C403 ，查閱公開研究索引/摘要；doi短鏈開頁未成功。支持研究語塊教學，非證明所有兒童固定走formula→pattern→creative的單一路徑。
+- IES/WWC 2016 (2019 revised) Foundational Skills to Support Reading for Understanding K–3 https://ies.ed.gov/ncee/wwc/PracticeGuide/21 ，重讀建議2/3強證據（音素與字母連結、解碼/字詞）、4中等證據（連貫文本）；適用來源為K–3，不直接外推成台灣EFL課時。IES/WWC 2014 Teaching Academic Content and Literacy to English Learners https://ies.ed.gov/ncee/wwc/PracticeGuide/19 ，公開索引支持口語和文字整合。Kim & Webb (2022) spacing meta-analysis https://doi.org/10.1111/lang.12479 ，公開摘要支持分散練習與延後保留、效果依任務而異；未定固定複習天數。研究來源支持設計原則，沒有驗證本方案21項的習得順序。
+
+### 學習路徑契約（候選）
+
+必要先備只針對某個具體任務的獨立完成（如該詞義、指涉、語用目標、對應媒介的解碼或表達構件）；不作全課程的硬解鎖，不要求教學前全部具備，可在該課提供支援。Chunk提前入口允許理解並使用固定表達，不把固定句答對當成新語句生成、文法泛化。SUPPORTS為可共同發展的能力，不當硬先備；口語及識字平行而非等任一軌完結。R03選擇以功能行為與局部構件表示依賴，不另建圖譜/程式schema。
+
+三條同步工作路徑（研究分組，非三個必修單元）：口語理解與產出(R01–03,P06–12)；互動與資訊轉達(I15–20,M21，M21跨媒介)；識字、閱讀、寫作(R04–05,P13–14，R05亦可聽故事)。R05和M21跨路徑，不能重複計為新功能。從第一階段即安排基本互動，口語不受完整phonics限制；自主閱讀需文字辨認/解碼與語言理解，自主寫作需實際文字證據。
+
+### 21項功能的入口／必要構件／發展操作
+| ID | 可開始的入口 | 獨立任務必要構件（局部而非全單元） | 下一步取證 | 發展範圍 |
+|---|---|---|---|---|
+| R01 | 熟悉動作指令＋實物/示範 | 辨認本次指令的動作與物件；若有位置要求還需辨認關係 | 撤除動作示範，改物件或指令；保留正常慢速 | Pre-A1→A1 |
+| R02 | 熟悉個人或物件問題 | 辨認問句所求資訊，不必能自行造問句 | 換問法或指涉，回答/選擇相符資訊 | Pre-A1→A1 |
+| R03 | 辨認名字、數量、位置或時間 | 理解當次資訊與對應概念（如時間表示） | 新短訊息中抽取所需資訊；不先提示答案 | Pre-A1→A1 |
+| R04 | 熟悉印刷詞、圖文配對 | 文字辨認或解碼＋該詞義/文本關鍵資訊 | 新文字、撤除猜圖線索；標示/短訊息理解 | Pre-A1→A1 |
+| R05 | 聽短故事或圖文共讀 | 聽故事需口語理解；獨立閱讀另需文字解碼；追蹤本次事件與指涉 | 不同短故事辨認角色、主要事件、順序；分開聽/讀 | Pre-A1→A1 |
+| P06 | 實物命名或圖像命名 | 對象與詞義建立關聯；主動提取本次詞 | 換同類實例自主命名；不需先說完整句 | Pre-A1→A1 |
+| P07 | 固定個人介紹、所有物語塊 | 理解所表達資訊與稱謂/所有關係；固定表達即可 | 替換人物/物件而保持意思，再觀察新組合 | Pre-A1→A1 |
+| P08 | 單一物件或人物的簡單描述 | 掌握本次性質/位置詞義與可用表達；不需先掌握所有BE | 變換對象、性質、空間關係；觀察指涉和適切表達 | Pre-A1→A1 |
+| P09 | I can…等固定語塊＋熟悉動作 | 辨認能力意義與動作；自由組合需modal+verb構件 | 換主詞與動作，依真實情境表達can/can't；再分能力/可能性 | A1；語塊可提前 |
+| P10 | 常見日常活動及眼前動作表達 | 當次動作詞義與時間語意；若要區別習慣/進行需相應形式控制 | 同動作比較平日與當下；不以背誦定義代替運用 | A1→A2終點 |
+| P11 | 熟悉喜好或需求語塊 | 理解選項/需求，能提取適切表達 | 真實換選項與需求，能自主表達並在適合時延伸 | A1；固定語塊可提前 |
+| P12 | 圖像提示下兩個相關訊息或很短故事 | 理解事件關係，能提取相關語言；需連貫時才檢查指涉與連接 | 換事件/圖像，連接資訊並保持語意；不固定句數 | A1圖像支援→A2終點 |
+| P13 | 字母音/詞形、抄寫或熟詞拼寫 | 自主寫詞需相應音形/正字法；寫句另需意義與組合 | 分開抄寫、聽寫、自主造句，實際留文字 | Pre-A1→A1 |
+| P14 | 短訊息與簡單描述 | 本次讀者/目的/資訊要求＋可用寫詞/寫句能力 | 換讀者或情境，書寫完整所需資訊；敘事擴展另驗 | A1→A2終點 |
+| I15 | 問候、道謝固定表達 | 辨認當下社交情境及表達意義 | 換對話者/時機能適切發起或回應 | Pre-A1→A1 |
+| I16 | 自然短答或簡短完整句 | 理解本次問題與相關資訊；完整句只在形式目標時要求 | 新問題自然回答，明確區別溝通/形式證據 | Pre-A1→A1 |
+| I17 | 固定個人問句、熟悉資訊缺口 | 知道自己想知道什麼及可用問句；不需先會所有問句倒裝 | 老師持有未告知資訊，學生自行提出相關問題；換資訊缺口 | Pre-A1固定→A1 |
+| I18 | 請求/提供物件或協助的固定語塊 | 能辨認需求與對方角色，適切提出請求/提供協助 | 換物件/需求，達成實際交換；擴展句型另驗 | A1；語塊可提前→A2終點 |
+| I19 | 簡單表示不懂、固定求重述用語 | 察覺理解困難；能發出可辨識修復訊號 | 真正未知資訊時主動澄清，重述後確認理解 | A1不理解→A2澄清終點 |
+| I20 | 熟悉選擇、同意、不同意與簡短接話 | 理解對方上一輪資訊及當次選項/立場 | 角色互換、不同意見，觀察接話與交棒；不要求長對談 | A1→A2終點 |
+| M21 | 聽/讀熟悉簡單資訊後告訴另一人 | 理解來源＋能用口語或文字重述必要資訊；兩者按媒介分開 | 未接觸原訊息的接收者能取得所需資訊；不等同直接答題 | Pre-A1/A1→A2終點 |
+
+以第04節21個ID集合實際比對，21/21唯一對應、0缺列、0新ID、所有入口/構件/取證/發展範圍有值。這是文件完整性檢查，不等於習得順序經實驗證實。所有行仍為候選，R02素材證據分類不變。
+
+### 四個發展範圍及升階證據
+
+Pre-A1入口：熟悉詞與固定表達、簡短指令、個人問答、命名/簡單描述、圖像支持短故事及基礎拼寫抄寫。可正常使用圖像、慢速、重述；示範答案後跟說要記錄支援，不是自主表達。
+A1：在熟悉不同實例中理解、主動提問與作答、描述及簡短寫句/讀短文本；以當次目標觀察意思、形式及互動，不要求每次長句或無錯。語言組合可逐步拓展到單/複數、指涉、位置、肯否定、簡單連接。
+A1+（專案內橋接標記，不是本研究新增官方級別）：已有多個A1功能的穩定證據後，提高同一功能的變化度（詞彙/情境/對話者）、自主組合、相關資訊連接、主動提問/修復、延後保持；使用不同情境與課次取證，保留各能力差異，不以單一總分或固定百分比全域升級。允許在A1尚有局部缺口時進行較強能力的橋接活動。正式級別需獨立四技能評量。
+A2終點對照：常規資訊交換、簡單連貫表達、較完整敘事及訊息；現階段只用於方向及覆蓋檢視，A2_UNLOCKED=false，不要求先達A2才教日常互動。
+
+沿用原M1–M5（理解/辨識、支援、獨立、遷移、延後保留），M5為時間維度不是必須先通過的線性題序。記錄當次任務、初答/行為、語言構件、媒介、支援種類、是否已曝光、獨立新任務與延後證據；正常慢速/重述是標準允許的互動條件，不等於老師提供答案；若判斷聲學/辨音，不能只依語音轉錄。未知/未觀察不等於不會。一次正確僅支持該任務，跨情境/跨次穩定才建議提升挑戰。複習間隔與題量留R04/R05，無人為掌握百分比。
+
+### 反例與不同學習者入口（紙面決策驗證，非真人測試）
+
+1. 不會解釋BE疑問句但適切使用How are you?（SAFE_CHUNK_001454；EGP206/1023）。I15/I17固定語塊可開始，語法新問句待驗；不可要求重學全部BE。
+2. RAZ A7的can能力固定形式可先理解及使用；換主詞/動作、can/can't或詢問能力需各自證據（EGP493/724/489）。不能因學生背會My dog can…推定can多功能、所有問句已掌握。RAZ A11 candidate1/5單複數介紹同理，不需先完成整個冠詞/複數單元。
+3. 能口頭說但不認字：先持續P07/P08/I16/I17等合適口語；平行補R04/P13的音形/解碼。反向能朗讀但不能解釋，不判R05理解已會；保留口語和閱讀證據區別。
+4. 文法填空正確但自然對話只答單字：先比較R02理解與I16相關短答是否成立，再觀察P06詞彙提取及P07/P08自主組句；必要時選語塊替換及撤除示範，後續I17資訊差提問。不可直接判BE不會或退回Unit01。自然短答在MEANING任務可成功，在FORM目標則另記句型尚未證明。
+5. 能說兩句描述但從不主動提問：P12可繼續發展，I17以未知資訊、I19以真實溝通困難另測；不能用句數代替互動。Spoken360零問號結果僅證據缺口，非學習者能力測試。
+
+候選入口四型：初接觸英文→R01/R02/P06/I15/I16及平行識字；閱讀較強而口語弱→口語提取、P07/P08/I16/I17，不重學已會識字；口語較強而閱讀弱→保持口語＋R04/P13；可自主組句但互動/連貫不足→I17/I19/I20/P12/M21，文字另驗。均先用少量當次證據定位；不預設特定學生程度。以上五反例均有可開始路徑且無全單元硬阻斷，為研究者紙面推演，非獨立模型或學生實驗。
+
+### 本段交握
+
+TASK_ID = ALS-R03
+OBJECTIVE = 將R02功能清單變成可從不同入口同步發展的教學路徑，不重回V1文法單元
+INPUTS_AND_VERSION = 第04節完整矩陣、原EGP 25列、7 safe chunk IDs、R01B及既有RAZ來源、CEFR/Cambridge與教學研究公開頁
+ACTUAL_WORK = 逐項推導21功能入口與任務必要構件/下一步取證；四範圍、三同步路徑、四學生入口、五反例紙面檢視
+OUTPUTS = 本會議05節；原21項逐項發展矩陣與升階/證據契約
+ACCEPTANCE_EVIDENCE = 實際集合對照21/21、0新增ID、0缺列；五反例無全單元阻斷（紙面設計檢視）
+LIMITATIONS = 無獨立Astra、Live、真人學習試驗；非已證明習得序列；缺音訊/phonics/完整閱讀寫作/互動來源沿用R02；資料及研究僅有界查閱，未全篇系統性研究。A1+橋接、三路徑、四入口為本輪設計候選，待核准/試教，不是官方固定分級
+STATUS = ALS-R03_COMPLETE_SCOPED_CANDIDATE_PROGRESSION
+KEEP_OR_CHANGE = V1/原V2/舊會議KEEP、原21功能與12 SOURCE/9 PARTIAL保持；不新增圖譜/程式/題庫/正式Skills
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_RESUME_TASK = ALS-R04_TeacherCoreAndTeachingMethodResearch
+NEXT_SCOPE = 直接把已定候選路徑轉成可交給GPT-Live的教師教學方法：有效口語輪流、等待、理解/提取/組句、精準回饋、支援撤除、自然短答與形式練習、語音與文字分工、課後紀錄及延後複習；用研究與KET既有教師方法定位支持，不再盤點或重建能力；先定Teacher Core及少量可重用方法的候選契約，R05才分課，R06才封裝試教。
+MAINLINE_DISTANCE = 4（R04–R07尚未結案）
+V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
