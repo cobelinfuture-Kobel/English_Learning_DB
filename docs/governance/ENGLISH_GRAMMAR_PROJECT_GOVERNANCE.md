@@ -487,3 +487,35 @@ reassessment, review-to-remediation closure, duplicate punctuation) must
 remain tracked and become acceptance cases in the applicable R05 comparison
 and any later authorized implementation. Do not rewrite R04 or open a new
 mainline merely to adopt this standard.
+
+### 11.5 Headless-first observation policy
+
+For subsequent browser QA implementations, use headless Chrome (or the already
+approved compatible browser) by default. Record actual launch mode, browser
+version, viewport, device scale and applicable rendering conditions. Headed
+operation is an explicit diagnostic option, not an acceptance requirement.
+Do not introduce fixed slow-motion delays solely for human viewing. Wait for
+the relevant DOM/application state and render readiness within bounded timeouts;
+do not weaken browser security or bypass CSP or environment policy.
+
+Extend the existing QA matrix rather than add a second visual QA platform.
+Enumerate expected observation identities by scenario, action, state and
+meaningful event. Require each identity to have its corresponding evidence,
+not merely a matching aggregate screenshot count. Link captures to visible
+content, state and action traces; preserve the last available screen and
+failure evidence when feasible. For streaming text, asynchronous feedback,
+interruptions, loading, error/recovery or other dynamic journeys, add event
+observations where the instructional risk warrants them. Include distinct
+intermediate states when required, with event ordering and bounded rendering
+checks. Record unobserved or failed captures explicitly. Use video only for
+important dynamic journeys where still captures are insufficient.
+
+Report expected/observed node coverage, integrity/decode, direct visual
+inspection coverage, semantic audit and actual baseline comparison separately.
+A complete fixed-node matrix does not imply exhaustive event observation or
+100% visual-semantic review. Exploratory visual testing is incremental and
+must not claim autonomy or coverage beyond actual evidence. Maintain CPU-first
+resource awareness, risk-based scope and consolidated local verification.
+Do not rerun a previously passed immutable browser matrix solely to change
+launch mode. This policy guides the next applicable runner revision; adoption
+of the policy is not evidence that event capture or recording is implemented.
