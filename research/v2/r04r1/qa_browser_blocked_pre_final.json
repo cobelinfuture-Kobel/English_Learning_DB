@@ -1,0 +1,28 @@
+{
+  "schema": "R04R1-BROWSER-UAT-1",
+  "platform": "linux",
+  "evidence_type": "SYNTHETIC_BROWSER_QA_NOT_LEARNER",
+  "html_sha256": "0490c192ed6a34813ca3268ff58cfb38ac95fa7c528340accd0afca33d7dae69",
+  "plan_sha256": "72755240a32008fbc12d50cb74791d120b03647aa5fd0acf64d0216e2a5e5123",
+  "status": "FAIL_OR_BLOCKED",
+  "learner_outcome": "NOT_TESTED",
+  "mastery_claim": false,
+  "transfer_claim": false,
+  "started": "20261210_042658_323555",
+  "browser_version": "144.0.7559.96",
+  "planned_submissions": 73,
+  "completed_scenarios": [],
+  "verified_submissions": 0,
+  "screenshots": 0,
+  "errors": [
+    {
+      "scenario": "R1S01_direct",
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:34667/V2_R04R1_EnglishTutor.html\nCall log:\n  - navigating to \"http://127.0.0.1:34667/V2_R04R1_EnglishTutor.html\", waiting until \"load\"\n",
+      "traceback": "Traceback (most recent call last):\n  File \"/mnt/data/r04_successor/run_uat_r1.py\", line 34, in main\n    pg.goto(base+HTML.name,wait_until='load',timeout=12000);require(loc('answer').is_visible(),'missing answer UI')\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py\", line 9050, in goto\n    self._sync(\n    ~~~~~~~~~~^\n        self._impl_obj.goto(\n        ^^^^^^^^^^^^^^^^^^^^\n            url=url, timeout=timeout, waitUntil=wait_until, referer=referer\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        )\n        ^\n    )\n    ^\n  File \"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ~~~~~~~~~~~^^\n  File \"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py\", line 552, in goto\n    return await self._main_frame.goto(**locals_to_params(locals()))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py\", line 153, in goto\n    await self._channel.send(\n        \"goto\", self._navigation_timeout, locals_to_params(locals())\n    )\n  File \"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py\", line 69, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py\", line 559, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:34667/V2_R04R1_EnglishTutor.html\nCall log:\n  - navigating to \"http://127.0.0.1:34667/V2_R04R1_EnglishTutor.html\", waiting until \"load\"\n\n",
+      "page_errors": [],
+      "requests": []
+    }
+  ],
+  "screenshot_visual_semantic_audit": "PENDING_MODEL_REVIEW",
+  "ended": "2026-12-10T04:27:00.016534+00:00"
+}

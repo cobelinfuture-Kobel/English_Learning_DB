@@ -1,0 +1,489 @@
+{
+  "pilot_id": "V2-R04-TEXT-01",
+  "source_sha256": {
+    "r03": "0c41bf2a77949a67be8d3f287ec52decde865160a0aecd9d4fdcf5b21966585c",
+    "sentence_pool": "a4c33d7c2a460ad5a81397d7ab184b682bc456359fae7c286d168c352258835d"
+  },
+  "tasks": [
+    {
+      "id": "B01",
+      "scene": "school",
+      "phase": "initial",
+      "kind": "phrase",
+      "prompt": "首次介紹：一本書。寫出英文名詞片語（含不定冠詞）。",
+      "noun": "book",
+      "adj": "",
+      "article": "a",
+      "model": "a book",
+      "source_ids": [
+        "U01-SENT-10A62FAB4B579AA8"
+      ],
+      "egp_refs": [
+        {
+          "row": 311,
+          "id": "1741163708789x105964971324936210"
+        }
+      ],
+      "evp_rows": [
+        233,
+        10862,
+        10875
+      ],
+      "container": null,
+      "probe": "R01",
+      "generated_prompt": true,
+      "model_original_asset": false,
+      "source_assets": [
+        {
+          "id": "U01-SENT-10A62FAB4B579AA8",
+          "text": "This is a book.",
+          "scene_ref": "U01-MA-SCH-04",
+          "admission": "ADMITTED"
+        }
+      ],
+      "target_scope": "indefinite_article_selection",
+      "authority": "RESEARCH_ONLY_NOT_FORMAL_ADMISSION"
+    },
+    {
+      "id": "B02",
+      "scene": "school",
+      "phase": "initial",
+      "kind": "phrase",
+      "prompt": "首次介紹：一本舊書。寫出英文名詞片語（含不定冠詞）。",
+      "noun": "book",
+      "adj": "old",
+      "article": "an",
+      "model": "an old book",
+      "source_ids": [
+        "U01-SENT-1EB67EEC79567373"
+      ],
+      "egp_refs": [
+        {
+          "row": 313,
+          "id": "1741163708789x344483096716751800"
+        }
+      ],
+      "evp_rows": [
+        233,
+        10862,
+        10875,
+        6073
+      ],
+      "container": null,
+      "probe": "R02",
+      "generated_prompt": true,
+      "model_original_asset": false,
+      "source_assets": [
+        {
+          "id": "U01-SENT-1EB67EEC79567373",
+          "text": "This is an old book.",
+          "scene_ref": "U01-C1-CLASSROOM-BAG",
+          "admission": "ADMITTED"
+        }
+      ],
+      "target_scope": "indefinite_article_selection",
+      "authority": "RESEARCH_ONLY_NOT_FORMAL_ADMISSION"
+    },
+    {
+      "id": "B03",
+      "scene": "school",
+      "phase": "initial",
+      "kind": "clause",
+      "prompt": "我看見一枝紅色的筆。請自行寫一個完整英文句子。",
+      "noun": "pen",
+      "adj": "red",
+      "article": "a",
+      "model": "I can see a red pen.",
+      "source_ids": [
+        "U01-SENT-C8826F8CEB3B828F"
+      ],
+      "egp_refs": [
+        {
+          "row": 313,
+          "id": "1741163708789x344483096716751800"
+        }
+      ],
+      "evp_rows": [
+        6630,
+        7741,
+        10862,
+        10875
+      ],
+      "container": null,
+      "probe": "R03",
+      "generated_prompt": true,
+      "model_original_asset": true,
+      "source_assets": [
+        {
+          "id": "U01-SENT-C8826F8CEB3B828F",
+          "text": "I can see a red pen.",
+          "scene_ref": "U01-C1-CLASSROOM-BAG",
+          "admission": "ADMITTED"
+        }
+      ],
+      "target_scope": "article_and_complete_clause",
+      "authority": "RESEARCH_ONLY_NOT_FORMAL_ADMISSION"
+    },
+    {
+      "id": "B04",
+      "scene": "school",
+      "phase": "initial",
+      "kind": "location",
+      "prompt": "已知這本書及這個書包。請用完整句子表達：這本書在書包裡。",
+      "noun": "book",
+      "adj": "",
+      "article": "the",
+      "model": "The book is in the bag.",
+      "source_ids": [
+        "U01-SENT-1C29ABFD5F33C42D"
+      ],
+      "egp_refs": [
+        {
+          "row": 311,
+          "id": "1741163708789x105964971324936210"
+        },
+        {
+          "row": 938,
+          "id": "1741163713112x603850914179882600"
+        },
+        {
+          "row": 1186,
+          "id": "1741163715288x539616242661052000"
+        },
+        {
+          "row": 1216,
+          "id": "1741163715608x123988758899529200"
+        }
+      ],
+      "evp_rows": [
+        233,
+        639,
+        10978,
+        11177,
+        11097
+      ],
+      "container": "bag",
+      "probe": "R04",
+      "generated_prompt": true,
+      "model_original_asset": true,
+      "source_assets": [
+        {
+          "id": "U01-SENT-1C29ABFD5F33C42D",
+          "text": "The book is in the bag.",
+          "scene_ref": "U01-MA-SCH-04",
+          "admission": "ADMITTED"
+        }
+      ],
+      "target_scope": "location_meaning_and_complete_clause",
+      "authority": "RESEARCH_ONLY_NOT_FORMAL_ADMISSION"
+    },
+    {
+      "id": "T01",
+      "scene": "box",
+      "phase": "transfer",
+      "kind": "phrase",
+      "prompt": "新的盒子情境：第一次介紹一顆蘋果。寫出含不定冠詞的英文名詞片語。",
+      "noun": "apple",
+      "adj": "",
+      "article": "an",
+      "model": "an apple",
+      "source_ids": [
+        "U01-SENT-07F90D25F8B71937"
+      ],
+      "egp_refs": [
+        {
+          "row": 311,
+          "id": "1741163708789x105964971324936210"
+        }
+      ],
+      "evp_rows": [
+        418,
+        10862,
+        10875
+      ],
+      "container": null,
+      "probe": null,
+      "generated_prompt": true,
+      "model_original_asset": false,
+      "source_assets": [
+        {
+          "id": "U01-SENT-07F90D25F8B71937",
+          "text": "I can see an apple.",
+          "scene_ref": "U01-MA-FOOD-03",
+          "admission": "ADMITTED"
+        }
+      ],
+      "target_scope": "indefinite_article_selection",
+      "authority": "RESEARCH_ONLY_NOT_FORMAL_ADMISSION"
+    },
+    {
+      "id": "T02",
+      "scene": "box",
+      "phase": "transfer",
+      "kind": "location",
+      "prompt": "已知這顆蘋果和這個盒子。請自行寫完整句子：這顆蘋果在盒子裡。",
+      "noun": "apple",
+      "adj": "",
+      "article": "the",
+      "model": "The apple is in the box.",
+      "source_ids": [
+        "U01-SENT-07F90D25F8B71937",
+        "U01-SENT-416E1059CA40AAB0",
+        "U01-SENT-1C29ABFD5F33C42D"
+      ],
+      "egp_refs": [
+        {
+          "row": 311,
+          "id": "1741163708789x105964971324936210"
+        },
+        {
+          "row": 938,
+          "id": "1741163713112x603850914179882600"
+        },
+        {
+          "row": 1186,
+          "id": "1741163715288x539616242661052000"
+        },
+        {
+          "row": 1216,
+          "id": "1741163715608x123988758899529200"
+        }
+      ],
+      "evp_rows": [
+        418,
+        646,
+        10978,
+        11177,
+        11097
+      ],
+      "container": "box",
+      "probe": null,
+      "generated_prompt": true,
+      "model_original_asset": false,
+      "source_assets": [
+        {
+          "id": "U01-SENT-07F90D25F8B71937",
+          "text": "I can see an apple.",
+          "scene_ref": "U01-MA-FOOD-03",
+          "admission": "ADMITTED"
+        },
+        {
+          "id": "U01-SENT-416E1059CA40AAB0",
+          "text": "I can see a box.",
+          "scene_ref": "U01-MA-HOME-05",
+          "admission": "ADMITTED"
+        },
+        {
+          "id": "U01-SENT-1C29ABFD5F33C42D",
+          "text": "The book is in the bag.",
+          "scene_ref": "U01-MA-SCH-04",
+          "admission": "ADMITTED"
+        }
+      ],
+      "target_scope": "location_meaning_and_complete_clause",
+      "authority": "RESEARCH_ONLY_NOT_FORMAL_ADMISSION"
+    },
+    {
+      "id": "R01",
+      "scene": "school",
+      "phase": "reassessment",
+      "kind": "phrase",
+      "prompt": "新物件：第一次介紹一個書包。寫出含不定冠詞的英文名詞片語。",
+      "noun": "bag",
+      "adj": "",
+      "article": "a",
+      "model": "a bag",
+      "source_ids": [
+        "U01-SENT-03EED5589DC38906"
+      ],
+      "egp_refs": [
+        {
+          "row": 311,
+          "id": "1741163708789x105964971324936210"
+        }
+      ],
+      "evp_rows": [
+        639,
+        10862,
+        10875
+      ],
+      "container": null,
+      "probe": null,
+      "generated_prompt": true,
+      "model_original_asset": false,
+      "source_assets": [
+        {
+          "id": "U01-SENT-03EED5589DC38906",
+          "text": "I can see a bag.",
+          "scene_ref": "U01-MA-SHOP-02",
+          "admission": "ADMITTED"
+        }
+      ],
+      "target_scope": "indefinite_article_selection",
+      "authority": "RESEARCH_ONLY_NOT_FORMAL_ADMISSION"
+    },
+    {
+      "id": "R02",
+      "scene": "school",
+      "phase": "reassessment",
+      "kind": "phrase",
+      "prompt": "新組合：第一次介紹一個小書包。寫出含不定冠詞的英文名詞片語。",
+      "noun": "bag",
+      "adj": "small",
+      "article": "a",
+      "model": "a small bag",
+      "source_ids": [
+        "U01-SENT-173EA86597EACE79"
+      ],
+      "egp_refs": [
+        {
+          "row": 313,
+          "id": "1741163708789x344483096716751800"
+        }
+      ],
+      "evp_rows": [
+        639,
+        10862,
+        10875,
+        9335
+      ],
+      "container": null,
+      "probe": null,
+      "generated_prompt": true,
+      "model_original_asset": false,
+      "source_assets": [
+        {
+          "id": "U01-SENT-173EA86597EACE79",
+          "text": "This is a small bag.",
+          "scene_ref": "U01-MA-OSOC-01",
+          "admission": "ADMITTED"
+        }
+      ],
+      "target_scope": "indefinite_article_selection",
+      "authority": "RESEARCH_ONLY_NOT_FORMAL_ADMISSION"
+    },
+    {
+      "id": "R03",
+      "scene": "school",
+      "phase": "reassessment",
+      "kind": "clause",
+      "prompt": "新組合：我看見一個舊書包。自行寫完整英文句子。",
+      "noun": "bag",
+      "adj": "old",
+      "article": "an",
+      "model": "I can see an old bag.",
+      "source_ids": [
+        "U01-SENT-03EED5589DC38906",
+        "U01-SENT-1EB67EEC79567373",
+        "U01-SENT-1148DC1ECCFD9A6F"
+      ],
+      "egp_refs": [
+        {
+          "row": 313,
+          "id": "1741163708789x344483096716751800"
+        }
+      ],
+      "evp_rows": [
+        639,
+        10862,
+        10875,
+        6073
+      ],
+      "container": null,
+      "probe": null,
+      "generated_prompt": true,
+      "model_original_asset": false,
+      "source_assets": [
+        {
+          "id": "U01-SENT-03EED5589DC38906",
+          "text": "I can see a bag.",
+          "scene_ref": "U01-MA-SHOP-02",
+          "admission": "ADMITTED"
+        },
+        {
+          "id": "U01-SENT-1EB67EEC79567373",
+          "text": "This is an old book.",
+          "scene_ref": "U01-C1-CLASSROOM-BAG",
+          "admission": "ADMITTED"
+        },
+        {
+          "id": "U01-SENT-1148DC1ECCFD9A6F",
+          "text": "I can see a book.",
+          "scene_ref": "U01-MA-SHOP-01",
+          "admission": "ADMITTED"
+        }
+      ],
+      "target_scope": "article_and_complete_clause",
+      "authority": "RESEARCH_ONLY_NOT_FORMAL_ADMISSION"
+    },
+    {
+      "id": "R04",
+      "scene": "school",
+      "phase": "reassessment",
+      "kind": "location",
+      "prompt": "新組合：已知這枝筆和這個書包。請寫完整句子：這枝筆在書包裡。",
+      "noun": "pen",
+      "adj": "",
+      "article": "the",
+      "model": "The pen is in the bag.",
+      "source_ids": [
+        "U01-SENT-C8826F8CEB3B828F",
+        "U01-SENT-1C29ABFD5F33C42D"
+      ],
+      "egp_refs": [
+        {
+          "row": 311,
+          "id": "1741163708789x105964971324936210"
+        },
+        {
+          "row": 938,
+          "id": "1741163713112x603850914179882600"
+        },
+        {
+          "row": 1186,
+          "id": "1741163715288x539616242661052000"
+        },
+        {
+          "row": 1216,
+          "id": "1741163715608x123988758899529200"
+        }
+      ],
+      "evp_rows": [
+        6630,
+        639,
+        10978,
+        11177,
+        11097
+      ],
+      "container": "bag",
+      "probe": null,
+      "generated_prompt": true,
+      "model_original_asset": false,
+      "source_assets": [
+        {
+          "id": "U01-SENT-C8826F8CEB3B828F",
+          "text": "I can see a red pen.",
+          "scene_ref": "U01-C1-CLASSROOM-BAG",
+          "admission": "ADMITTED"
+        },
+        {
+          "id": "U01-SENT-1C29ABFD5F33C42D",
+          "text": "The book is in the bag.",
+          "scene_ref": "U01-MA-SCH-04",
+          "admission": "ADMITTED"
+        }
+      ],
+      "target_scope": "location_meaning_and_complete_clause",
+      "authority": "RESEARCH_ONLY_NOT_FORMAL_ADMISSION"
+    }
+  ],
+  "boundaries": {
+    "effective": false,
+    "a2_unlocked": false,
+    "learner_mastery_claim": false,
+    "audio_tested": false,
+    "delayed_retention_tested": false,
+    "source_scene_reuse": "sentence text only, new scenario not original scene evidence",
+    "scoring": "bounded patterns, unknown requires review; no general language grading"
+  }
+}

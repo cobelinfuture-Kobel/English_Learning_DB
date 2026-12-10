@@ -1,0 +1,2073 @@
+{
+  "schema": "R04-UAT-PLAN-1",
+  "scenarios": [
+    {
+      "id": "S01_direct",
+      "steps": [
+        {
+          "task_id": "B01",
+          "answer": "a book",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B02",
+          "answer": "an old book",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B03",
+          "answer": "I see a red pen.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B04",
+          "answer": "It is in the bag.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "T01",
+          "answer": "an apple",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "T02",
+          "answer": "The apple is in the box.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "COMPLETE",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        }
+      ],
+      "expected_review": []
+    },
+    {
+      "id": "S02_hint",
+      "steps": [
+        {
+          "task_id": "B01",
+          "answer": "an book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "注意冠詞：先判斷是否首次介紹，再留意冠詞後第一個發音。",
+          "review_required": []
+        },
+        {
+          "task_id": "B01",
+          "answer": "a book",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "在支援下完成；不計為獨立達標，接著用不同題目重新驗證。",
+          "review_required": []
+        },
+        {
+          "task_id": "R01",
+          "answer": "a bag",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B02",
+          "answer": "a old book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "注意冠詞：先判斷是否首次介紹，再留意冠詞後第一個發音。",
+          "review_required": []
+        },
+        {
+          "task_id": "B02",
+          "answer": "an old book",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "在支援下完成；不計為獨立達標，接著用不同題目重新驗證。",
+          "review_required": []
+        },
+        {
+          "task_id": "R02",
+          "answer": "a small bag",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B03",
+          "answer": "a red pen",
+          "category": "CLAUSE_INCOMPLETE",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "意思已表達。這次目標是完整句子，請確認有主詞、動詞及必要資訊。",
+          "review_required": []
+        },
+        {
+          "task_id": "B03",
+          "answer": "I see a red pen.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "在支援下完成；不計為獨立達標，接著用不同題目重新驗證。",
+          "review_required": []
+        },
+        {
+          "task_id": "R03",
+          "answer": "I can see an old bag.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B04",
+          "answer": "The book are in the bag.",
+          "category": "BE_AGREEMENT",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "檢查主詞是單數還是複數，以及相符的 BE 動詞。",
+          "review_required": []
+        },
+        {
+          "task_id": "B04",
+          "answer": "It is in the bag.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "在支援下完成；不計為獨立達標，接著用不同題目重新驗證。",
+          "review_required": []
+        },
+        {
+          "task_id": "R04",
+          "answer": "The pen is in the bag.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "T01",
+          "answer": "an apple",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "T02",
+          "answer": "The apple is in the box.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "COMPLETE",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        }
+      ],
+      "expected_review": []
+    },
+    {
+      "id": "S03_model",
+      "steps": [
+        {
+          "task_id": "B01",
+          "answer": "an book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "注意冠詞：先判斷是否首次介紹，再留意冠詞後第一個發音。",
+          "review_required": []
+        },
+        {
+          "task_id": "B01",
+          "answer": "an book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "MODEL",
+          "feedback": "示範：a book。請再試一次；這次屬模仿練習。",
+          "review_required": []
+        },
+        {
+          "task_id": "B01",
+          "answer": "a book",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "MODEL",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "在支援下完成；不計為獨立達標，接著用不同題目重新驗證。",
+          "review_required": []
+        },
+        {
+          "task_id": "R01",
+          "answer": "a bag",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B02",
+          "answer": "a old book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "注意冠詞：先判斷是否首次介紹，再留意冠詞後第一個發音。",
+          "review_required": []
+        },
+        {
+          "task_id": "B02",
+          "answer": "a old book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "MODEL",
+          "feedback": "示範：an old book。請再試一次；這次屬模仿練習。",
+          "review_required": []
+        },
+        {
+          "task_id": "B02",
+          "answer": "an old book",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "MODEL",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "在支援下完成；不計為獨立達標，接著用不同題目重新驗證。",
+          "review_required": []
+        },
+        {
+          "task_id": "R02",
+          "answer": "a small bag",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B03",
+          "answer": "a red pen",
+          "category": "CLAUSE_INCOMPLETE",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "意思已表達。這次目標是完整句子，請確認有主詞、動詞及必要資訊。",
+          "review_required": []
+        },
+        {
+          "task_id": "B03",
+          "answer": "a red pen",
+          "category": "CLAUSE_INCOMPLETE",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "MODEL",
+          "feedback": "示範：I can see a red pen.。請再試一次；這次屬模仿練習。",
+          "review_required": []
+        },
+        {
+          "task_id": "B03",
+          "answer": "I see a red pen.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "MODEL",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "在支援下完成；不計為獨立達標，接著用不同題目重新驗證。",
+          "review_required": []
+        },
+        {
+          "task_id": "R03",
+          "answer": "I can see an old bag.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B04",
+          "answer": "The book are in the bag.",
+          "category": "BE_AGREEMENT",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "檢查主詞是單數還是複數，以及相符的 BE 動詞。",
+          "review_required": []
+        },
+        {
+          "task_id": "B04",
+          "answer": "The book are in the bag.",
+          "category": "BE_AGREEMENT",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "MODEL",
+          "feedback": "示範：The book is in the bag.。請再試一次；這次屬模仿練習。",
+          "review_required": []
+        },
+        {
+          "task_id": "B04",
+          "answer": "It is in the bag.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "MODEL",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "在支援下完成；不計為獨立達標，接著用不同題目重新驗證。",
+          "review_required": []
+        },
+        {
+          "task_id": "R04",
+          "answer": "The pen is in the bag.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "T01",
+          "answer": "an apple",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "T02",
+          "answer": "The apple is in the box.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "COMPLETE",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        }
+      ],
+      "expected_review": []
+    },
+    {
+      "id": "S04_fail",
+      "steps": [
+        {
+          "task_id": "B01",
+          "answer": "an book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "注意冠詞：先判斷是否首次介紹，再留意冠詞後第一個發音。",
+          "review_required": []
+        },
+        {
+          "task_id": "B01",
+          "answer": "an book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "MODEL",
+          "feedback": "示範：a book。請再試一次；這次屬模仿練習。",
+          "review_required": []
+        },
+        {
+          "task_id": "B01",
+          "answer": "an book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "MODEL",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "示範後仍需補強；保留紀錄，改用不同題目檢查。",
+          "review_required": [
+            "B01"
+          ]
+        },
+        {
+          "task_id": "R01",
+          "answer": "an bag",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "NEXT",
+          "feedback": "注意冠詞：先判斷是否首次介紹，再留意冠詞後第一個發音。 本次保留待複核，不把它算作獨立達標。",
+          "review_required": [
+            "B01",
+            "R01"
+          ]
+        },
+        {
+          "task_id": "B02",
+          "answer": "a old book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "注意冠詞：先判斷是否首次介紹，再留意冠詞後第一個發音。",
+          "review_required": [
+            "B01",
+            "R01"
+          ]
+        },
+        {
+          "task_id": "B02",
+          "answer": "a old book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "MODEL",
+          "feedback": "示範：an old book。請再試一次；這次屬模仿練習。",
+          "review_required": [
+            "B01",
+            "R01"
+          ]
+        },
+        {
+          "task_id": "B02",
+          "answer": "a old book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "MODEL",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "示範後仍需補強；保留紀錄，改用不同題目檢查。",
+          "review_required": [
+            "B01",
+            "R01",
+            "B02"
+          ]
+        },
+        {
+          "task_id": "R02",
+          "answer": "an small bag",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "NEXT",
+          "feedback": "注意冠詞：先判斷是否首次介紹，再留意冠詞後第一個發音。 本次保留待複核，不把它算作獨立達標。",
+          "review_required": [
+            "B01",
+            "R01",
+            "B02",
+            "R02"
+          ]
+        },
+        {
+          "task_id": "B03",
+          "answer": "a red pen",
+          "category": "CLAUSE_INCOMPLETE",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "意思已表達。這次目標是完整句子，請確認有主詞、動詞及必要資訊。",
+          "review_required": [
+            "B01",
+            "R01",
+            "B02",
+            "R02"
+          ]
+        },
+        {
+          "task_id": "B03",
+          "answer": "a red pen",
+          "category": "CLAUSE_INCOMPLETE",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "MODEL",
+          "feedback": "示範：I can see a red pen.。請再試一次；這次屬模仿練習。",
+          "review_required": [
+            "B01",
+            "R01",
+            "B02",
+            "R02"
+          ]
+        },
+        {
+          "task_id": "B03",
+          "answer": "a red pen",
+          "category": "CLAUSE_INCOMPLETE",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "MODEL",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "示範後仍需補強；保留紀錄，改用不同題目檢查。",
+          "review_required": [
+            "B01",
+            "R01",
+            "B02",
+            "R02",
+            "B03"
+          ]
+        },
+        {
+          "task_id": "R03",
+          "answer": "an old bag",
+          "category": "CLAUSE_INCOMPLETE",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "NEXT",
+          "feedback": "意思已表達。這次目標是完整句子，請確認有主詞、動詞及必要資訊。 本次保留待複核，不把它算作獨立達標。",
+          "review_required": [
+            "B01",
+            "R01",
+            "B02",
+            "R02",
+            "B03",
+            "R03"
+          ]
+        },
+        {
+          "task_id": "B04",
+          "answer": "The book are in the bag.",
+          "category": "BE_AGREEMENT",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "檢查主詞是單數還是複數，以及相符的 BE 動詞。",
+          "review_required": [
+            "B01",
+            "R01",
+            "B02",
+            "R02",
+            "B03",
+            "R03"
+          ]
+        },
+        {
+          "task_id": "B04",
+          "answer": "The book are in the bag.",
+          "category": "BE_AGREEMENT",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "MODEL",
+          "feedback": "示範：The book is in the bag.。請再試一次；這次屬模仿練習。",
+          "review_required": [
+            "B01",
+            "R01",
+            "B02",
+            "R02",
+            "B03",
+            "R03"
+          ]
+        },
+        {
+          "task_id": "B04",
+          "answer": "The book are in the bag.",
+          "category": "BE_AGREEMENT",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "MODEL",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "示範後仍需補強；保留紀錄，改用不同題目檢查。",
+          "review_required": [
+            "B01",
+            "R01",
+            "B02",
+            "R02",
+            "B03",
+            "R03",
+            "B04"
+          ]
+        },
+        {
+          "task_id": "R04",
+          "answer": "The pen is under the bag.",
+          "category": "LOCATION_MEANING",
+          "meaning": "FAIL",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "NEXT",
+          "feedback": "重新確認情境是「在裡面」，而不是其他位置。 本次保留待複核，不把它算作獨立達標。",
+          "review_required": [
+            "B01",
+            "R01",
+            "B02",
+            "R02",
+            "B03",
+            "R03",
+            "B04",
+            "R04"
+          ]
+        },
+        {
+          "task_id": "T01",
+          "answer": "a apple",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "NEXT",
+          "feedback": "注意冠詞：先判斷是否首次介紹，再留意冠詞後第一個發音。 本次保留待複核，不把它算作獨立達標。",
+          "review_required": [
+            "B01",
+            "R01",
+            "B02",
+            "R02",
+            "B03",
+            "R03",
+            "B04",
+            "R04",
+            "T01"
+          ]
+        },
+        {
+          "task_id": "T02",
+          "answer": "The apple is on the box.",
+          "category": "LOCATION_MEANING",
+          "meaning": "FAIL",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "COMPLETE",
+          "feedback": "重新確認情境是「在裡面」，而不是其他位置。 本次保留待複核，不把它算作獨立達標。",
+          "review_required": [
+            "B01",
+            "R01",
+            "B02",
+            "R02",
+            "B03",
+            "R03",
+            "B04",
+            "R04",
+            "T01",
+            "T02"
+          ]
+        }
+      ],
+      "expected_review": [
+        "B01",
+        "R01",
+        "B02",
+        "R02",
+        "B03",
+        "R03",
+        "B04",
+        "R04",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S05_unknown",
+      "steps": [
+        {
+          "task_id": "B01",
+          "answer": "a novel",
+          "category": "MANUAL_REVIEW",
+          "meaning": "UNKNOWN",
+          "target_form": "UNKNOWN",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "NEXT",
+          "feedback": "這個回答可能合理，但超出原型可判定範圍，交由人工複核。",
+          "review_required": [
+            "B01"
+          ]
+        },
+        {
+          "task_id": "B02",
+          "answer": "a worn book",
+          "category": "MANUAL_REVIEW",
+          "meaning": "UNKNOWN",
+          "target_form": "UNKNOWN",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "NEXT",
+          "feedback": "這個回答可能合理，但超出原型可判定範圍，交由人工複核。",
+          "review_required": [
+            "B01",
+            "B02"
+          ]
+        },
+        {
+          "task_id": "B03",
+          "answer": "I spot a red pen.",
+          "category": "MANUAL_REVIEW",
+          "meaning": "UNKNOWN",
+          "target_form": "UNKNOWN",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "NEXT",
+          "feedback": "這個回答可能合理，但超出原型可判定範圍，交由人工複核。",
+          "review_required": [
+            "B01",
+            "B02",
+            "B03"
+          ]
+        },
+        {
+          "task_id": "B04",
+          "answer": "The book rests inside the bag.",
+          "category": "MANUAL_REVIEW",
+          "meaning": "UNKNOWN",
+          "target_form": "UNKNOWN",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "NEXT",
+          "feedback": "這個回答可能合理，但超出原型可判定範圍，交由人工複核。",
+          "review_required": [
+            "B01",
+            "B02",
+            "B03",
+            "B04"
+          ]
+        },
+        {
+          "task_id": "T01",
+          "answer": "an apple",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": [
+            "B01",
+            "B02",
+            "B03",
+            "B04"
+          ]
+        },
+        {
+          "task_id": "T02",
+          "answer": "The apple is in the box.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "COMPLETE",
+          "feedback": "本題目標達成。",
+          "review_required": [
+            "B01",
+            "B02",
+            "B03",
+            "B04"
+          ]
+        }
+      ],
+      "expected_review": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ]
+    },
+    {
+      "id": "S06_unknown_prompt",
+      "steps": [
+        {
+          "task_id": "B01",
+          "answer": "an book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "注意冠詞：先判斷是否首次介紹，再留意冠詞後第一個發音。",
+          "review_required": []
+        },
+        {
+          "task_id": "B01",
+          "answer": "a novel",
+          "category": "MANUAL_REVIEW",
+          "meaning": "UNKNOWN",
+          "target_form": "UNKNOWN",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "NEXT",
+          "feedback": "這個回答可能合理，但超出原型可判定範圍，交由人工複核。",
+          "review_required": [
+            "B01"
+          ]
+        },
+        {
+          "task_id": "B02",
+          "answer": "a old book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "注意冠詞：先判斷是否首次介紹，再留意冠詞後第一個發音。",
+          "review_required": [
+            "B01"
+          ]
+        },
+        {
+          "task_id": "B02",
+          "answer": "a worn book",
+          "category": "MANUAL_REVIEW",
+          "meaning": "UNKNOWN",
+          "target_form": "UNKNOWN",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "NEXT",
+          "feedback": "這個回答可能合理，但超出原型可判定範圍，交由人工複核。",
+          "review_required": [
+            "B01",
+            "B02"
+          ]
+        },
+        {
+          "task_id": "B03",
+          "answer": "a red pen",
+          "category": "CLAUSE_INCOMPLETE",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "意思已表達。這次目標是完整句子，請確認有主詞、動詞及必要資訊。",
+          "review_required": [
+            "B01",
+            "B02"
+          ]
+        },
+        {
+          "task_id": "B03",
+          "answer": "I spot a red pen.",
+          "category": "MANUAL_REVIEW",
+          "meaning": "UNKNOWN",
+          "target_form": "UNKNOWN",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "NEXT",
+          "feedback": "這個回答可能合理，但超出原型可判定範圍，交由人工複核。",
+          "review_required": [
+            "B01",
+            "B02",
+            "B03"
+          ]
+        },
+        {
+          "task_id": "B04",
+          "answer": "The book are in the bag.",
+          "category": "BE_AGREEMENT",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "檢查主詞是單數還是複數，以及相符的 BE 動詞。",
+          "review_required": [
+            "B01",
+            "B02",
+            "B03"
+          ]
+        },
+        {
+          "task_id": "B04",
+          "answer": "The book rests inside the bag.",
+          "category": "MANUAL_REVIEW",
+          "meaning": "UNKNOWN",
+          "target_form": "UNKNOWN",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "NEXT",
+          "feedback": "這個回答可能合理，但超出原型可判定範圍，交由人工複核。",
+          "review_required": [
+            "B01",
+            "B02",
+            "B03",
+            "B04"
+          ]
+        },
+        {
+          "task_id": "T01",
+          "answer": "an apple",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": [
+            "B01",
+            "B02",
+            "B03",
+            "B04"
+          ]
+        },
+        {
+          "task_id": "T02",
+          "answer": "The apple is in the box.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "COMPLETE",
+          "feedback": "本題目標達成。",
+          "review_required": [
+            "B01",
+            "B02",
+            "B03",
+            "B04"
+          ]
+        }
+      ],
+      "expected_review": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ]
+    },
+    {
+      "id": "S07_unknown_model",
+      "steps": [
+        {
+          "task_id": "B01",
+          "answer": "an book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "注意冠詞：先判斷是否首次介紹，再留意冠詞後第一個發音。",
+          "review_required": []
+        },
+        {
+          "task_id": "B01",
+          "answer": "an book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "MODEL",
+          "feedback": "示範：a book。請再試一次；這次屬模仿練習。",
+          "review_required": []
+        },
+        {
+          "task_id": "B01",
+          "answer": "a novel",
+          "category": "MANUAL_REVIEW",
+          "meaning": "UNKNOWN",
+          "target_form": "UNKNOWN",
+          "assistance_level": "MODEL",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "NEXT",
+          "feedback": "這個回答可能合理，但超出原型可判定範圍，交由人工複核。",
+          "review_required": [
+            "B01"
+          ]
+        },
+        {
+          "task_id": "B02",
+          "answer": "a old book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "注意冠詞：先判斷是否首次介紹，再留意冠詞後第一個發音。",
+          "review_required": [
+            "B01"
+          ]
+        },
+        {
+          "task_id": "B02",
+          "answer": "a old book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "MODEL",
+          "feedback": "示範：an old book。請再試一次；這次屬模仿練習。",
+          "review_required": [
+            "B01"
+          ]
+        },
+        {
+          "task_id": "B02",
+          "answer": "a worn book",
+          "category": "MANUAL_REVIEW",
+          "meaning": "UNKNOWN",
+          "target_form": "UNKNOWN",
+          "assistance_level": "MODEL",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "NEXT",
+          "feedback": "這個回答可能合理，但超出原型可判定範圍，交由人工複核。",
+          "review_required": [
+            "B01",
+            "B02"
+          ]
+        },
+        {
+          "task_id": "B03",
+          "answer": "a red pen",
+          "category": "CLAUSE_INCOMPLETE",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "意思已表達。這次目標是完整句子，請確認有主詞、動詞及必要資訊。",
+          "review_required": [
+            "B01",
+            "B02"
+          ]
+        },
+        {
+          "task_id": "B03",
+          "answer": "a red pen",
+          "category": "CLAUSE_INCOMPLETE",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "MODEL",
+          "feedback": "示範：I can see a red pen.。請再試一次；這次屬模仿練習。",
+          "review_required": [
+            "B01",
+            "B02"
+          ]
+        },
+        {
+          "task_id": "B03",
+          "answer": "I spot a red pen.",
+          "category": "MANUAL_REVIEW",
+          "meaning": "UNKNOWN",
+          "target_form": "UNKNOWN",
+          "assistance_level": "MODEL",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "NEXT",
+          "feedback": "這個回答可能合理，但超出原型可判定範圍，交由人工複核。",
+          "review_required": [
+            "B01",
+            "B02",
+            "B03"
+          ]
+        },
+        {
+          "task_id": "B04",
+          "answer": "The book are in the bag.",
+          "category": "BE_AGREEMENT",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "檢查主詞是單數還是複數，以及相符的 BE 動詞。",
+          "review_required": [
+            "B01",
+            "B02",
+            "B03"
+          ]
+        },
+        {
+          "task_id": "B04",
+          "answer": "The book are in the bag.",
+          "category": "BE_AGREEMENT",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "MODEL",
+          "feedback": "示範：The book is in the bag.。請再試一次；這次屬模仿練習。",
+          "review_required": [
+            "B01",
+            "B02",
+            "B03"
+          ]
+        },
+        {
+          "task_id": "B04",
+          "answer": "The book rests inside the bag.",
+          "category": "MANUAL_REVIEW",
+          "meaning": "UNKNOWN",
+          "target_form": "UNKNOWN",
+          "assistance_level": "MODEL",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "NEXT",
+          "feedback": "這個回答可能合理，但超出原型可判定範圍，交由人工複核。",
+          "review_required": [
+            "B01",
+            "B02",
+            "B03",
+            "B04"
+          ]
+        },
+        {
+          "task_id": "T01",
+          "answer": "an apple",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": [
+            "B01",
+            "B02",
+            "B03",
+            "B04"
+          ]
+        },
+        {
+          "task_id": "T02",
+          "answer": "The apple is in the box.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "COMPLETE",
+          "feedback": "本題目標達成。",
+          "review_required": [
+            "B01",
+            "B02",
+            "B03",
+            "B04"
+          ]
+        }
+      ],
+      "expected_review": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ]
+    },
+    {
+      "id": "S08_lexical_location",
+      "steps": [
+        {
+          "task_id": "B01",
+          "answer": "a pen",
+          "category": "MEANING_OR_LEXICAL_REVIEW",
+          "meaning": "FAIL",
+          "target_form": "UNKNOWN",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "先確認物件或描述是否符合中文提示；可能需要核對詞義，不能只從這個答案判定原因。",
+          "review_required": []
+        },
+        {
+          "task_id": "B01",
+          "answer": "a book",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "在支援下完成；不計為獨立達標，接著用不同題目重新驗證。",
+          "review_required": []
+        },
+        {
+          "task_id": "R01",
+          "answer": "a bag",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B02",
+          "answer": "an old bag",
+          "category": "MEANING_OR_LEXICAL_REVIEW",
+          "meaning": "FAIL",
+          "target_form": "UNKNOWN",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "先確認物件或描述是否符合中文提示；可能需要核對詞義，不能只從這個答案判定原因。",
+          "review_required": []
+        },
+        {
+          "task_id": "B02",
+          "answer": "an old book",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "在支援下完成；不計為獨立達標，接著用不同題目重新驗證。",
+          "review_required": []
+        },
+        {
+          "task_id": "R02",
+          "answer": "a small bag",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B03",
+          "answer": "I can see a small pen.",
+          "category": "MEANING_OR_LEXICAL_REVIEW",
+          "meaning": "FAIL",
+          "target_form": "UNKNOWN",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "先確認物件或描述是否符合中文提示；可能需要核對詞義，不能只從這個答案判定原因。",
+          "review_required": []
+        },
+        {
+          "task_id": "B03",
+          "answer": "I see a red pen.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "在支援下完成；不計為獨立達標，接著用不同題目重新驗證。",
+          "review_required": []
+        },
+        {
+          "task_id": "R03",
+          "answer": "I can see an old bag.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B04",
+          "answer": "The book is on the bag.",
+          "category": "LOCATION_MEANING",
+          "meaning": "FAIL",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "重新確認情境是「在裡面」，而不是其他位置。",
+          "review_required": []
+        },
+        {
+          "task_id": "B04",
+          "answer": "It is in the bag.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "在支援下完成；不計為獨立達標，接著用不同題目重新驗證。",
+          "review_required": []
+        },
+        {
+          "task_id": "R04",
+          "answer": "The pen is in the bag.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "T01",
+          "answer": "an apple",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "T02",
+          "answer": "The apple is in the box.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "COMPLETE",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        }
+      ],
+      "expected_review": []
+    },
+    {
+      "id": "S09_missing_and_negation",
+      "steps": [
+        {
+          "task_id": "B01",
+          "answer": "book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "注意冠詞：先判斷是否首次介紹，再留意冠詞後第一個發音。",
+          "review_required": []
+        },
+        {
+          "task_id": "B01",
+          "answer": "a book",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "在支援下完成；不計為獨立達標，接著用不同題目重新驗證。",
+          "review_required": []
+        },
+        {
+          "task_id": "R01",
+          "answer": "a bag",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B02",
+          "answer": "old book",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "注意冠詞：先判斷是否首次介紹，再留意冠詞後第一個發音。",
+          "review_required": []
+        },
+        {
+          "task_id": "B02",
+          "answer": "an old book",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "在支援下完成；不計為獨立達標，接著用不同題目重新驗證。",
+          "review_required": []
+        },
+        {
+          "task_id": "R02",
+          "answer": "a small bag",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B03",
+          "answer": "I can see red pen.",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "注意冠詞：先判斷是否首次介紹，再留意冠詞後第一個發音。",
+          "review_required": []
+        },
+        {
+          "task_id": "B03",
+          "answer": "I see a red pen.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "在支援下完成；不計為獨立達標，接著用不同題目重新驗證。",
+          "review_required": []
+        },
+        {
+          "task_id": "R03",
+          "answer": "I can see an old bag.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B04",
+          "answer": "The book is not in the bag.",
+          "category": "MEANING_REVIEW",
+          "meaning": "FAIL",
+          "target_form": "UNKNOWN",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "重新確認句子的意思是否符合情境。",
+          "review_required": []
+        },
+        {
+          "task_id": "B04",
+          "answer": "It is in the bag.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "在支援下完成；不計為獨立達標，接著用不同題目重新驗證。",
+          "review_required": []
+        },
+        {
+          "task_id": "R04",
+          "answer": "The pen is in the bag.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "T01",
+          "answer": "an apple",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "T02",
+          "answer": "The apple is in the box.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "COMPLETE",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        }
+      ],
+      "expected_review": []
+    },
+    {
+      "id": "S10_definite_and_incomplete",
+      "steps": [
+        {
+          "task_id": "B01",
+          "answer": "a book",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B02",
+          "answer": "an old book",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B03",
+          "answer": "I see a red pen.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B04",
+          "answer": "The book is in bag",
+          "category": "ARTICLE_SELECTION",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "這些物件已經介紹過，請檢查指涉已知物件的限定詞。",
+          "review_required": []
+        },
+        {
+          "task_id": "B04",
+          "answer": "It is in the bag.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "在支援下完成；不計為獨立達標，接著用不同題目重新驗證。",
+          "review_required": []
+        },
+        {
+          "task_id": "R04",
+          "answer": "The pen is in the bag.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "T01",
+          "answer": "an apple",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "T02",
+          "answer": "The apple is in the box.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "COMPLETE",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        }
+      ],
+      "expected_review": []
+    },
+    {
+      "id": "S11_short_location",
+      "steps": [
+        {
+          "task_id": "B01",
+          "answer": "a book",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B02",
+          "answer": "an old book",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B03",
+          "answer": "I see a red pen.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B04",
+          "answer": "in the bag",
+          "category": "CLAUSE_INCOMPLETE",
+          "meaning": "PASS",
+          "target_form": "FAIL",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "HINT",
+          "feedback": "意思已表達。這次目標是完整句子，請確認有主詞、動詞及必要資訊。",
+          "review_required": []
+        },
+        {
+          "task_id": "B04",
+          "answer": "It is in the bag.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "PROMPT",
+          "independent": false,
+          "independent_target_evidence": false,
+          "action": "REASSESS_NEW_ITEM",
+          "feedback": "在支援下完成；不計為獨立達標，接著用不同題目重新驗證。",
+          "review_required": []
+        },
+        {
+          "task_id": "R04",
+          "answer": "The pen is in the bag.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "T01",
+          "answer": "an apple",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "T02",
+          "answer": "The apple is in the box.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "COMPLETE",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        }
+      ],
+      "expected_review": []
+    },
+    {
+      "id": "S12_transfer_unknown",
+      "steps": [
+        {
+          "task_id": "B01",
+          "answer": "a book",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B02",
+          "answer": "an old book",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B03",
+          "answer": "I see a red pen.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "B04",
+          "answer": "It is in the bag.",
+          "category": "TARGET_MET",
+          "meaning": "PASS",
+          "target_form": "PASS",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": true,
+          "action": "NEXT",
+          "feedback": "本題目標達成。",
+          "review_required": []
+        },
+        {
+          "task_id": "T01",
+          "answer": "a fruit",
+          "category": "MANUAL_REVIEW",
+          "meaning": "UNKNOWN",
+          "target_form": "UNKNOWN",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "NEXT",
+          "feedback": "這個回答超出原型規則，需人工複核。 本次保留待複核，不把它算作獨立達標。",
+          "review_required": [
+            "T01"
+          ]
+        },
+        {
+          "task_id": "T02",
+          "answer": "The apple rests inside the box.",
+          "category": "MANUAL_REVIEW",
+          "meaning": "UNKNOWN",
+          "target_form": "UNKNOWN",
+          "assistance_level": "NONE",
+          "independent": true,
+          "independent_target_evidence": false,
+          "action": "COMPLETE",
+          "feedback": "這個回答超出原型規則，需人工複核。 本次保留待複核，不把它算作獨立達標。",
+          "review_required": [
+            "T01",
+            "T02"
+          ]
+        }
+      ],
+      "expected_review": [
+        "T01",
+        "T02"
+      ]
+    }
+  ]
+}
