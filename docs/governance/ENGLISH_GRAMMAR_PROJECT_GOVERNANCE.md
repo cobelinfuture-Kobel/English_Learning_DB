@@ -362,3 +362,128 @@ Use the existing docs-only status when no executable test applies; never
 substitute historical CI for a new validation. Record the audited scope and
 any limitations. This procedure is a standing human/AI workflow, not a claim
 that a machine enforcement mechanism has been implemented.
+
+
+## 11. AI-QA-LOOP V1 — English Teaching Quality Assurance
+
+Authorization: operator instruction on 2026-12-10 to adapt the supplied
+educational software QA method to this English project, following PT-R38/39.
+This section extends section 10 and the existing content production, admission,
+CI and scope gates. It applies to subsequent affected English Grammar and
+explicitly approved A1/A1+ four-skill/V2 research and implementation work.
+It does not change CEFR levels, curriculum authority, learner mastery
+thresholds, A2 locks, release authorization or the approved R00–R05 scope.
+V1 verified assets remain reusable and unchanged unless an authorized,
+evidence-backed affected milestone requires a revision.
+
+### 11.1 Three roles and five evidence layers
+
+Keep the existing developer, recorder/auditor and meeting workflow. Assign
+three QA responsibilities, not three necessarily independent models:
+developer maintains the product, fixtures and executable tests; automated
+operator performs actual learner-facing UI actions and preserves evidence;
+supervising auditor checks evidence, domain criteria and scope, and may reject
+a gate. The recorder responsibility remains mandatory under section 10.
+Record actual model, script, tool and reviewer identities. GPT-6.2 performing
+multiple roles is not independent human review. Deterministic Playwright
+automation is not a deployed autonomous LLM agent.
+
+1. Program tests: unit/integration/contract checks for approved source identity,
+   grammar and morphology rules, item constraints, scoring, transitions,
+   persistence, and safety/level locks.
+2. E2E: operate the actual application as a learner would, including submitting
+   responses, hint/model actions, reassessment, navigation, recovery and export.
+   Direct evaluator calls or DOM manipulation that bypasses learner actions do
+   not substitute for UI tests.
+3. Evidence: preserve relevant real screenshots, visible text/DOM, action trace,
+   errors, exports and applicable persisted state. Compare approved visual
+   baselines for actual visual regression when available; screenshots without a
+   baseline comparison are visual evidence, not a visual regression PASS.
+4. Domain oracle: fixed expectations from approved canonical sources, grammar
+   constraints, independently specified acceptable answers/meaning and scoring
+   contracts. Compare implementation outputs against these expectations, not
+   against values copied from that implementation. Where possible use an
+   independently implemented checker; replay with the same engine establishes
+   consistency, not independent correctness.
+5. Teaching semantic audit: assess task/response meaning, target form,
+   naturalness, level fit, ambiguity, answerability, hint correctness and answer
+   leakage, exact error-to-remediation alignment, unsupported diagnostic claims,
+   independent/transfer/delayed evidence and learner-facing feedback. A rubric
+   and known-good, known-bad, ambiguous examples must be available for judgments;
+   record source, actual reviewer/model and rationale. Unknown, disputed, or
+   unsupported results require review, not automatic rejection or PASS.
+
+### 11.2 Standing QA contracts
+
+| ID | Contract |
+| --- | --- |
+| QA-01 | Program, E2E, domain/semantic, actual learner and modality-specific evidence are separate gates; no substitution. |
+| QA-02 | Stable, reproducible risk-based matrices cover all defined relevant critical states, positive and negative paths, and known defects; pin item/source versions, initial synthetic state, seed if applicable, assistance, actions and expected outcomes. Report actual denominator and omitted combinations. |
+| QA-03 | Capture actual screenshots for meaningful initial, response, hint/model, remediation, retest, error/review and completion states where a UI exists; correlate each required capture with action IDs, visible text and logs. Report screenshot integrity, direct visual review scope and baseline comparison separately. For non-UI tasks mark N/A with reason. |
+| QA-04 | Use independently specified English domain oracles for rules, target/acceptable variants, identity, scoring and state. EGP/EVP/CEFR/YLE and approved JSON have different authority roles; frequency and historical candidate metadata are not admission or mastery. Preserve source IDs and scope; never derive expected labels from product output alone. |
+| QA-05 | Audit hints, models, feedback, language form, meaning, task success and teaching purpose. Distinguish partial meaning, valid alternatives and unknown answers; diagnose with evidence, not a single surface error. Assisted answers are not independent proof. Reassessment must target the specific failed operation with controlled prerequisites and different combinations, with contrast if useful. |
+| QA-06 | Exploratory testing may discover realistic learner mistakes, alternate wording, ambiguous questions, prompt leakage and unexpected UI states. Reproduce, classify, source-check and convert confirmed defects into persistent regression cases within the affected scope. Do not invent proof or claim a deployed exploratory agent. |
+| QA-07 | Fix proven in-scope defects via existing bounded FullFix, preserve failing evidence, then rerun the same affected cases and necessary cross-impact regressions against the new version. Changes to test expectations require a justified, traceable contract decision, not making failed tests pass. |
+| QA-08 | Supervising auditor can reject affected gates even when CI or scripts pass. Record calibrated examples and unresolved disputes; neither deterministic rules nor LLM-as-a-Judge alone establishes general teaching correctness. Expert review/learner testing must be reported as NOT_VERIFIED when absent. |
+| QA-09 | EDU-FIRST: use risk partitions, boundary cases, representative combinations, known-defect regressions and coverage accounting rather than Cartesian-product explosion. Only add tests needed for the current milestone or actual risk. No parallel QA platform, authority database or full course rebuild. |
+| QA-10 | Batch small changes under the approved milestone: use scoped automated checks during development, targeted E2E on changed behavior, and consolidated full applicable regression at integration/release gates. Do not request repeated identical manual Windows sessions or rerun unchanged blocked environments. Never waive an applicable required gate or conceal failure; do not impose a fixed number of tests or local runs. |
+
+### 11.3 English domain matrix and acceptance policy
+
+Select applicable dimensions, not every possible combination:
+- knowledge target and source sense/operation, CEFR and admitted scope,
+  prerequisites and modality (listening, speaking, reading, writing);
+- response types: fully correct, acceptable natural paraphrase, partial meaning,
+  form error with intact meaning, meaning error with valid form, spelling,
+  reference/context ambiguity, unknown/unscorable, blank and invalid input;
+- assistance: none, permitted context, prompt, model, answer; separate
+  task-authorized context from revealing the target answer;
+- first attempt, error feedback, repeated errors, hint/model, withdrawal of
+  support, distinct matched reassessment, pending review and review resolution;
+- independent, controlled, transfer and delayed evidence, prior exposure and
+  lexical/phonological prerequisites; do not infer mastery from finishing tasks;
+- navigation, reset, export, restart/persistence, level and promotion locks
+  when applicable. Text answers do not prove listening or oral pronunciation;
+  audio, speech and learner retention need their own actual evidence.
+
+Use a source-grounded task-specific oracle. For a closed form, validate the
+target operation and allowed alternatives using approved knowledge rules. For
+open expression, check communicative meaning, requested form, context and
+naturalness separately; allow partial/unknown or review dispositions rather
+than forced binary grading. A valid short answer can succeed communicatively
+without meeting an explicitly required complete-sentence form. Do not score
+all English with exact-string matches, penalize accent by default, or treat
+ASR transcription as pronunciation proof. The auditor's judgments supplement
+rules, not replace them. A model judge must be evaluated on known-good,
+known-bad and ambiguous cases and record disagreements; no new production
+LLM judge, API integration or numerical mastery policy is authorized here.
+
+### 11.4 Evidence and release discipline
+
+Extend the existing QA evidence package and meeting record rather than create
+a second registry. When applicable preserve test matrix and version, synthetic
+initial learner state, item/source IDs, action trace, screenshot manifest and
+images, actual feedback, oracle expected/actual values, raw exports, persisted
+state check, semantic audit, defect/retest lineage and final gate. File names
+and formats may reuse existing packages; do not require empty files for
+inapplicable modalities. Protect private learner data; only synthetic/minimized
+evidence and approved metadata may enter repository records. Large/private
+artifacts stay in authorized private storage, with hashes and locators.
+
+Report program/CI, E2E, screenshot integrity, direct visual review coverage,
+visual regression (if a baseline comparison exists), oracle independence and
+coverage, semantic audit, actual learner results, modality evidence and release
+gate independently. PASS_SCOPED identifies the tested denominator, not full
+language correctness or product readiness. An unresolved required defect blocks
+its affected gate; non-blocking findings stay visible with a rationale. The
+existing AUD01–10 and single NEXT_SHORT_STEP remain the governing closeout.
+
+Initial reference: PT-R38/39 R04 12 browser scenarios, 136 submissions,
+289 image integrity checks, 12 full same-engine export replays, 19 distinct
+feedback strings and 25 directly inspected representative images. These are
+synthetic browser QA evidence, not learner mastery or independent oracle
+proof. The four R04 findings (partial event meaning, matched article
+reassessment, review-to-remediation closure, duplicate punctuation) must
+remain tracked and become acceptance cases in the applicable R05 comparison
+and any later authorized implementation. Do not rewrite R04 or open a new
+mainline merely to adopt this standard.
