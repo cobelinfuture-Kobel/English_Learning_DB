@@ -153,3 +153,65 @@ NEXT_RESUME_TASK = ALS-R02_LanguageFunctionAndCapabilityExtraction
 NEXT_SCOPE = 以已有CEFR/YLE標準研究、EGP/EVP/Chunks及本輪實際語料/教學策略提取可追溯的語言功能與能力；按理解/自主產出/互動與必要語言構件分類，先核對官方能力描述再定能力範圍；標記初階與A2終點、語料缺口、不確定性，不沿用Unit順序、不另造數百節點、不先定課數。研究模型使用本對話身分；若需真正獨立Astra另行以可用產品模式實測，不能冒稱已調用。R02完成才進R03先備/順序推導。
 MAINLINE_DISTANCE = 6（R02–R07尚未結案；不是產品進度百分比）
 V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
+
+
+## 04｜ALS-R02｜Language Function and Capability Extraction
+
+### 原主線與正式來源
+
+前文件head af7b499f672b74fc45ea02f9c09735668bf27ea1，CI 48554754847 SUCCESS，PR749未合併；原V2 research bdde56fde45d59db0b609f48ec9f2eb877f4e9a5 FREEZE。使用者續跑；不修改舊Unit、舊會議、原始資料，不增加正式題目或Skills。研究主體以語言活動為先；EGP形式、EVP詞義、Chunks為語言構件，而非上課順序。
+- C = Council of Europe, CEFR Companion Volume 2020，https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=40 。本輪實際核對頁48、62、72的表格文字及頁面截圖：口語理解、產出、互動。第89頁clarification及第93頁relaying specific information透過文件文字核對，兩頁截圖工具未成功。CEFR四類活動reception, production, interaction, mediation；另有語言、社會語言與語用能力。Pre-A1已有固定式個人問答；A1可用簡短片語且互動允許重述；A2短對話與連續表達，不要求持續自由長對話。C89區分A1表示不理解與A2簡單要求重複/澄清，不能提前聲稱完整A2能力。頁碼為原印刷頁。
+- S = Cambridge Pre A1 Starters 官方說明：https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/starters/ ；M = A1 Movers：https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/movers/ ；F = A2 Flyers：https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/flyers/ 。均實讀各頁What ... can help children learn to do。S/M/F為年齡適合的測評能力參考，非完整CEFR量表、非官方授課順序。A2仍只作終點，不解鎖。A1+暫不另設級別，留R03定義橋接證據。
+- 本輪實讀原EGP Data工作表109筆A1的Guideword/Can-do欄、選定EVP A1義項的Base Word/Guideword/POS、generator-safe A1功能性Chunks；沿用R01A原始檔身份。以下EGP、EVP數字為實際Excel工作表列號（含表頭），不是官方descriptor ID；EGP來源原id仍可由列定位，EVP同詞多義不合併。KET四技能報告本輪重讀相關SPK/R/KW條目；屬既有教師知識化成果而非CEFR標準；實際RAZ候選與Pattern/Spoken來源取自R01B已讀正文及本輪可見原始RAZ記錄。不得把RAZ候選提升為核准資產。
+- 每項能力含標準對照、具體語言構件、現有素材或方法、可觀察成果。以下為本輪提出的21項可組合功能（非CEFR官方固定21項、非課程數、非舊V2 20節點替代版）；SOURCE=已有直接相關語言來源或明確方法候選，仍須驗證教材准入與實際教學效果；PARTIAL=有來源方向但缺重要實際材料/任務證據。級別為候選入口/發展範圍，並非全功能等級判定，特別標記一般CEFR描述與EGP具體用法的差別。
+
+### 候選功能矩陣（21項）
+| ID | 可觀察能力 | 級別候選 | 官方對照 | 既有來源／構件 | 驗收操作（設計候選，未試教） | 素材證據 |
+|---|---|---|---|---|---|---|
+| R01 | 理解簡短指令 | Pre-A1→A1 | S；C48 | EVP列5263/5264；實際指令語料待補 | 聽指令後選物或做動作；不靠跟讀 | PARTIAL |
+| R02 | 理解熟悉的提問 | Pre-A1→A1 | S；C48/72 | EVP10786/11244/11294/11302；Pattern360 E001 C；SPK-07 | 不展示文字，回答所問資訊 | SOURCE |
+| R03 | 辨識時間、地點及具體資訊 | Pre-A1→A1 | C48；M | EGP82/938/940/803；Pattern360 E001；KET聽力L1行193–204 | 聽短訊息，選出正確地點或時間 | SOURCE |
+| R04 | 閱讀常見詞、標示與簡短資訊 | Pre-A1→A1 | S；M | EVP233/6698；R1-01/02/03；標示原件待補 | 看新文字指出用途或關鍵資訊 | PARTIAL |
+| R05 | 理解簡短故事與人物指涉 | Pre-A1→A1 | S；M | RAZ A 7/11/12 逐頁候選；R3-04/05；EGP1024/1030；完整敘事樣本待補 | 以圖文或閱讀材料指出人物、事件及順序 | PARTIAL |
+| P06 | 命名熟悉人物、物件 | Pre-A1→A1 | S；C62 | EGP778/311；EVP233/1866/6776；RAZ A11候選1–4 | 換物件後獨立說出名稱 | SOURCE |
+| P07 | 介紹自己、家人及所有物 | Pre-A1→A1 | C62；S | EGP346/751/1030/1186；EVP5091；RAZ A11候選1–8 | 說出自己的真實資訊；不要求公開地址 | SOURCE |
+| P08 | 描述外觀、性質、位置及狀態 | Pre-A1→A1 | S；M；C62 | EGP44/48/938/940/1186/1216；RAZ A12候選1–7；Pattern360 E001 A/B | 改變對象或位置，給出符合情境的描述 | SOURCE |
+| P09 | 描述能力與可能性 | A1候選（固定chunk可提前） | M；C62（一般描述） | EGP488/490/493/497/724；EVP10858/10879；RAZ A7候選1–8 | 換動作後表達能/不能；區別能力與可能性 | SOURCE |
+| P10 | 描述動作、習慣及日常活動 | A1→A2 | M；F；C62 | EGP87/128/956/970/971/1188；Spoken360 U05-NEB-E001–002；動作進行/習慣對比樣本待補 | 說現在正在做什麼或平日做什麼，依情境區分 | PARTIAL |
+| P11 | 表達喜好、願望及需求 | A1→A2 | C72（即時需求）；F（活動） | EGP84/672/1196/1197；EVP5352/9981；SAFE_CHUNK_002197/003345（重複來源模板） | 表達真實選擇或需求，不只重述示範 | SOURCE |
+| P12 | 連接資訊、描述簡短事件或故事 | A1圖像支援→A2終點 | M；F；C62 | EGP173/241/286/887/889；EVP7/8/12/13/9665；SPK-11/12/13、KW-401/501；完整故事素材待補 | 依圖說事件，再換圖驗證連貫；不固定句數 | PARTIAL |
+| P13 | 拼寫、抄寫及自主寫簡單句 | Pre-A1→A1 | S；M | EGP777/787/179；EVP10346；實際紙筆/識字資料待補 | 區分照抄、聽寫、自主寫句，保存文字原答 | PARTIAL |
+| P14 | 寫簡單訊息、描述與故事 | A1短句→A2終點 | M；F | KW-101/103/105/201/203/401/501；EGP173/286/1024；實際完整訊息素材待補 | 依讀者目的交付必要資訊；A2不啟用 | PARTIAL |
+| I15 | 問候、道謝及社交回應 | Pre-A1→A1候選 | C72（固定表達/熟悉互動） | EVP10968/9318/11119；SAFE_CHUNK_000147/000161/001454/002924 | 在適切時機主動或自然回應；不只朗讀 | SOURCE |
+| I16 | 回答問題及提供相關資訊 | Pre-A1→A1 | S；C72 | Pattern360 E001 C/D；SPK-09/10/11 | 自然短答可完成溝通；完整句訓練另外記錄 | SOURCE |
+| I17 | 主動提出問題、獲得未知資訊 | Pre-A1個人固定問答→A1 | C72；M | EGP206/489/1023/1027/1133；Pattern360 E001 C/D；RAZ A12候選8；Spoken360 0問號缺口 | 有真實資訊差，學生自行提問，不由老師代問 | SOURCE |
+| I18 | 請求、提供協助與物件交換 | A1候選→A2常規交換 | C72（即時需求）；EGP具體功能 | EGP491/496/672；EVP10827/10828/3817；SAFE_CHUNK_000776/002197 | 透過語言完成請求或提供協助；非文法填空 | SOURCE |
+| I19 | 表示沒懂、要求重複及澄清 | A1表示不理解；A2簡單要求重複/澄清（可提前教固定chunk） | C89（文字抽取核對，該頁截圖本輪未取成功） | SPK-08；EVP9318；SAFE_CHUNK_000776；初階澄清原句待補 | 遇聽不懂時主動發出修復訊號；確認老師重述後的理解 | PARTIAL |
+| I20 | 確認、選擇、同意及輪流 | A1簡單同意/不同意→A2短交換 | M；C72；F | Pattern360 E001 D/G；EGP285/291；SPK-24/25/26 | 針對對方資訊回應並有機會交棒；非背稿 | SOURCE |
+| M21 | 轉達具體資訊 | Pre-A1/A1簡單資訊→A2短訊息 | C93（文字抽取核對，該頁截圖本輪未取成功） | R1-03、SPK-13為間接支援；原始轉達任務未取得 | 聽/讀一則資訊後告知未看到來源者；區別直接回答 | PARTIAL |
+
+實際計數：理解R=5、產出P=9（含書面）、互動I=6、轉達M=1，合計21；SOURCE=12、PARTIAL=9，21/21有標準對照及可追溯來源或部分證據，0/21真人驗收，0/21正式教材准入；不可將SOURCE比例當作完整CEFR覆蓋率。矩陣不是對109筆EGP/784筆EVP的逐項完整映射；未映射列保留，不推定可刪。原21 ID僅研究索引，非新增軟體schema或能力圖譜實作。
+
+### 跨功能的語言支援與測量
+
+- 音韻/語音辨識、可理解發音、詞義理解與提取、自然語塊、形態句法、指涉/連接與流暢度是多項活動共用支援；不能用一次完整句或跟讀判定掌握。Phonics、字母音、解碼、拼寫及真實音訊辨識缺充分原始教學/聲學證據，保留缺口。閱讀/寫作需文字/紙筆，不用Live口頭轉述冒充實際書寫證據；Live語音轉錄與原聲也不能等同。R03需區分「完成該語言行動所需構件」與「可在教學中提供的支援」，不要求先掌握全部文法。R04才正式研究方法及教師契約。
+- 例一：RAZ_A_7_CAND_000001 原文My dog can jump. (p3,120–2350ms) 與EGP列493/EVP列10858支援P09。可以先用固定語塊表達能力，再驗換動作、換主詞、肯否定及I17提問；這些後續操作是候選，不代表原RAZ有全部問答、音訊已聽或真人已會。例二：RAZ A11 candidate1與5（p3、p7）提供單/複數的物件介紹素材，並非要先完成名詞複數單元；A12 candidate8 (p10)是疑問句，支援I17的提問來源，但閱讀問句不等於自主發問。例三：Pattern360 E001 C/D問答可以支援I16/I17，若老師直接給出問題及答案，只可作示範/支援證據；需有未告知資訊才測自主提問。
+- 既有E1–E5/M1–M5證據觀念可保留，不另造評分系統。各能力區分接收、模仿、支援下完成、獨立完成、遷移及延後保留；允許CEFR本來承認的互動支援（重述/慢速/圖像），不得把其全部等同提示答案，也不以是否長句作唯一標準。學習者自己請求重述可成為I19證據；老師給答案仍屬直接支援。
+- 不把KET考試固定字數、時限、模板硬套到Pre-A1/A1；不以360場景/201993句子/109文法列數量推定課堂數。舊教材保留可重用價值。本輪由目前GPT-6.2研究及確定性資料讀取，未獨立Astra、未Live試教。
+
+### 本段交握
+
+TASK_ID = ALS-R02
+OBJECTIVE = 以官方能力描述及實際既有來源建立可組合語言功能候選清單
+INPUTS_AND_VERSION = R01A/B原來源、CEFR Companion Volume 2020、Cambridge S/M/F官方頁、EGP/EVP實際列號、Chunks/KET/RAZ/Reader來源
+ACTUAL_WORK = 官方四類活動核對、109筆A1 EGP實讀、選定EVP/Chunk及來源對照、21項功能與可觀察驗收操作
+OUTPUTS = 本會議04節矩陣及21項候選ID；不新增平行文件或程式
+ACCEPTANCE_EVIDENCE = 21/21標準與來源/部分證據對照、4活動類型5/9/6/1、SOURCE 12/PARTIAL 9；只屬有界研究
+LIMITATIONS = 官方全部descriptor未逐項映射；EGP/EVP非全量功能映射；語音/Phonics/完整真實互動及部分閱讀寫作轉達素材缺口，C89/93截圖未成功（文字已讀）；未獨立Astra、未真人/Live試教
+STATUS = ALS-R02_COMPLETE_SCOPED_CANDIDATE_FUNCTION_INVENTORY
+KEEP_OR_CHANGE = V1與原V2/舊會議保持；21項只作研究候選，不是正式能力/課程准入，無新題庫、無新程式、無新Skills
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_RESUME_TASK = ALS-R03_PrerequisiteAndLearningProgression
+NEXT_SCOPE = 以21項候選功能及已定位構件推導必要先備、可用chunk提前學習、可平行發展、不同學生入口及Pre-A1→A1→A1+橋接→A2終點範圍；提供有證據的順序/反例與可觀察轉階標準。優先初階互動、語言提取、語音及識字雙軌；不按舊Unit排列，不將21功能固定成21堂課，不增加資料庫schema；R04才研究教學方法，R05才分課。
+MAINLINE_DISTANCE = 5（R03–R07尚未結案）
+V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
