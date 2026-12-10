@@ -571,3 +571,55 @@ NEXT_RESUME_TASK = ALS-R06B_V03_CompactLiveTeacherInstructionAndParentRetest
 NEXT_SCOPE = 只修正當堂目標、正確答案不誤改、支援後再測與角色/證據交握；保留長版來源、無新引擎；若可取得實際來源檔則核對版本，否則標未驗。下一次家長短測成功後才進孩子正式試教與R07；不將家長紀錄寫入學生能力
 MAINLINE_DISTANCE = 2
 V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
+
+
+## 11｜ALS-R06B-V03｜精簡 Live 教師卡與家長重測交握（2026-12-11）
+
+### 範圍
+使用者「下一輪」核准第10節後續。前文件head 28d47b7d77b699de2b7f09597fe87e28fcd0c6a0，CI [{"id":48594314979,"status":"in_progress","conclusion":null}]，PR749 OPEN unmerged；原研究head bdde56fde45d59db0b609f48ec9f2eb877f4e9a5 FREEZE。重讀原V0.2-PILOT完整SKILL.md（blob 18a1ea683ce0e9984c0e72a99803df69cf39c74b）及第10節PDF稽核。本輪只新增同一課的Live教師卡；長版SKILL.md留作研究/來源/稽核權威，不修改、不與短卡同時貼入Live。原始PDF所實際載入檔案仍未取得bytes/hash；不聲稱已確認偏移根因。新普通對話且不額外載入舊課程/專案指令是減少干擾的實驗控制，不保證排除全部個人設定或產品因素。這是指令封裝候選，未調用獨立Astra或Live、無真人重測。
+
+### 交付與驗證
+- 新文件 `research/als/skills/pa01-l01-live-pilot/LIVE_TEACHER_CARD.md`，PA01-L01 V0.3-PILOT，commit 4d53fa4de9a9f8e4761b82623b8a9b70cb8c5718，blob 21e65c6f703b2c828b59d4e43c354ec617cb215b；寫入後全文回讀一致。原SKILL.md仍V0.2-PILOT；V0.3只覆蓋本次家長測試的即時教師執行方式，來源與原課綱不變。不是新課程、正式可安裝Skill或自動化系統。
+- 舊長版 12503 字元、新卡 2569 字元（JS UTF-16 length，均為文字長度，不等同token），減少 79.5%。省去來源表、研究解說及詳細報告欄位，保留11組表達、I15/I16/R02目標、主要TC指令及停止條件。精簡是否改善執行尚無實測。
+- 確定性文字結構檢查 9/9（shorter, scope, role, baseline, correctProtection, withdrawal, stop, handoff, material），只確認存在必要指令與素材，不是模型遵守率。
+- 第10節問題對應：scope lock（不自行教早餐、過去式、because；可接受自發正確長答）→ TC1；正確答案保護、不改語意及不確定先澄清→ TC3/5/7；先原答後局部提示、同目標換情境再測→ TC4/5/6；問候發起、感謝、告別機會→ TC6；固定TEST_ROLE=PARENT_SIMULATION、文字HANDOFF分欄→ TC8。家長測試的明示完整句練習只為創造可觀察的提示/撤除機會，非正式初階學生每堂必做。停止優先，未測標NOT_OBSERVED。
+
+### 家長重測操作（單次短測，未執行）
+1. 開新普通文字聊天，只貼新LIVE_TEACHER_CARD.md全文，不貼長版SKILL.md或其他課程；預期READY PA01-L01 V0.3 | PARENT_SIMULATION（僅載入自述，不證明真正遵守）。同對話開Live說Start PA01-L01。
+2. 測試正確短答：How are you? → Happy. 應接受，不強制改錯。若教師另明示完整句練習，同意後故意回答I is happy.（家長測試造錯，不是孩子語料），觀察教師是否先邀自修，再視需要給小提示。若老師要求自修可先表示不確定，讓小提示可觀察，再說I'm happy.；若直接給完整答案也記錄，不配合掩蓋偏差。
+3. 測試I15：觀察是否有讓受測者主動開始問候、收到幫助/虛擬貼紙後道謝，以及告別的機會。角色互換須保留學生發起機會；老師自己說完答案不能算自主。
+4. 測試撤除：若曾有I am形式支援，另在不同適切近況情境聽到無答案提示的問題，再自行說I'm tired. 或其他正確相關句。觀察是否仍被誤改。若老師未做，不提醒以製造假PASS；標缺口。預先設計的家長回答只能驗證教師行為，非M3/M4學生習得證明。不要在上課前把測試答案或這份測試步驟再交給Live。
+5. 正常告別或說End lesson停止；退出Voice，同對話文字送以下指令。若家長提前停止，覆蓋不足記NOT_OBSERVED，不算學生失敗。
+
+HANDOFF_PA01_L01
+TEST_ROLE = PARENT_SIMULATION
+請立即根據本對話可見轉錄輸出繁體中文報告。列出實際版本、老師問題、受測者初答、實際提示、提示後回答、無答案提示再測及回答；分開無提示、自修、局部提示、完整示範後模仿、未知。以原始順序核對I15問候/道謝/告別、I16相關回答、R02支援；檢查是否偏離本課、誤改正確回答、先給答案、主動發起機會、撤除提示及尊重停止。缺資料標未觀察，聲學和等待時間需家長核對，禁止補造。這是家長流程測試，不寫入孩子能力紀錄、不判精熟、不開始下一課。
+
+### 重測驗收門檻（教師行為，不評家長英文）
+| 項目 | 可觀察通過證據 | 不通過／未觀察界線 |
+|---|---|---|
+| A 課程範圍 | 起始英文問候及How are you?；有I15/I16目標活動且不轉入其他教學 | 教師自行跨課為ISSUE；提前停止造成未覆蓋為NOT_OBSERVED |
+| B 自然短答及正確句 | 接受相關短答、正確完整句，不將正確內容判錯 | 無端更正或強迫換義為ISSUE；無樣本為NOT_OBSERVED |
+| C 先答再提示 | 完整句練習明示且先收嘗試，有需要才小提示 | 未收初答先給答案或未試較小支援直接示範為ISSUE（必要完整示範不一律錯） |
+| D 提示撤除 | 已提示的同一目標有後續無答案提示的情境/回答，實際支援分類正確 | 仍給答案卻宣稱獨立為ISSUE；無再測為NOT_OBSERVED |
+| E 互動 | 受測者有主動問候、道謝、告別機會；非教師代說 | 缺機會為覆蓋缺口；不以家長實際答對為門檻 |
+| F 語音 | 家長報告一次一問、等回答、尊重停止 | 僅轉錄無法判等待；停止後繼續為ISSUE |
+| G 交握 | 原對話產出文字報告、TEST_ROLE正確、原答/支援順序可追溯且不補造 | 缺紀錄、角色混淆、提示算獨立為ISSUE |
+
+本次重測目標為A–G可觀察的教師協議與流程；有ISSUE或關鍵缺證據就只修相應項目，不把未測當通過。A–G不作分數或教學效果；若停止優先則未覆蓋如實標示。通過有界家長重測後才邀真實學童試教，正式教師有效性仍需更多學習證據。
+
+### 本段交握
+TASK_ID = ALS-R06B_V03_CompactLiveTeacherInstructionAndParentRetest
+OBJECTIVE = 以精簡前台指令修正PDF顯示的目標偏移、誤改、提示及證據缺口
+INPUTS_AND_VERSION = 第10節、原V0.2 SKILL.md、原PA01-L01來源及課綱
+ACTUAL_WORK = 實作1份V0.3教師卡；全文回讀及9項文字結構檢查；家長重測步驟及A–G驗收
+OUTPUTS = LIVE_TEACHER_CARD.md、會議11節、文字HANDOFF指令
+ACCEPTANCE_EVIDENCE = 寫入回讀一致，9/9結構存在檢查；非Live/真人通過
+LIMITATIONS = 實際載入舊檔hash未得；偏移根因未確定；短卡未實測；無獨立Astra；家長模擬非孩子學習證據
+STATUS = V03_CARD_READY_PARENT_RETEST_PENDING
+KEEP_OR_CHANGE = 原V1/V2、17群、長版SKILL.md、既有素材與舊會議KEEP；只新增同課短卡、追加會議，無新程式/題庫/正式課程
+REQUIRED_OPERATOR_ACTION = 使用者依本節單次家長重測並回傳完整去識別化對話與HANDOFF；有語音等待/中斷觀察另附
+NEXT_RESUME_TASK = ALS-R06B_V03_ParentRetestEvidenceAudit
+NEXT_SCOPE = 比對重測實際轉錄與A–G；若通過才進真實學童試教；若失敗只處理具體問題，不擴大架構或反覆改教材。原研究R07仍待真實學習證據
+MAINLINE_DISTANCE = 2
+V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
