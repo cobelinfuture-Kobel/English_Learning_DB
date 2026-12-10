@@ -1219,3 +1219,12 @@ NEXT_SHORT_STEP = U01_Canonical23_R2R1_ExactHeadResultReadback_Then_FinalAccepta
 - 可直接執行的課程：D1出示一本/兩本書問 What can you see?，接受自然短答；D2兩本書放入書包問 Where are the books?；L1只朗讀 Put two pens in the bag.、L2 Put a book on the desk.，學生動作、記錄是否重聽；R1閱讀 I have two books. The books are in my bag. They are not on the desk.，問數量/位置/They指涉。F1 book→books、F2 books/two排序、F3 They is in the bag. 自修（先確定指涉）。S1持兩枝筆要求完整句告知持有物件，I have two pens.等自然等義句可接受；S2再描述所在位置兩句；W1不提供句首，寫兩句書在書包、不在桌上。T1兩個書包放椅子下，已知bag/chair/under才使用，無句首/選項/示範，觀察數量、位置、否定；若學生曾曝光，不能當陌生題。R2隔日或約一週另換實物無提示再測，時間是試行選擇，不是研究硬性門檻。流暢度以已熟悉口頭任務練習，不以速度當掌握。
 - 7個實際錯誤處理示例：two book→One book, two ...?；S1 two pens→請完整句（溝通已達成、形式未完成）；They is→檢查BE；It is（兩枝筆）→One pen or both pens?先澄清；They are on the desk（實際在包內）→位置語意而非BE問題；少否定資訊→Where are they not?；I don't know→先確認詞彙再支援，不直接判文法不會。提示、選項、句首、完整示範均記支援；同題修正不等於獨立，使用自然變體不判錯；若明確名詞替代they，溝通可過但代名詞證據未取得。
 - 記錄每題日期/原回答或動作/目標技能/內容/形式/指涉/支援/自修/新情境/延後再測。至少分辨未教、未觀察、需支援、獨立成功與延後保留；不建立任意掌握百分比。一個樣例只能提供局部學習證據，不是整個A1四技能驗收。教案設計完成，有實際原始素材對照；真人試教0、音訊實測0、模型推論0，完整U03–05 authority未取得。下一輪 ELAI-R03 = MySchoolBag_LearnerTrialAndErrorEvidence（可由家長實物＋真人朗讀或AI口語對話帶領，記錄初答／引導後／陌生題回答；如未取得真人資料，僅能教案試行設計/來源補驗，不能宣稱學習成效）。不生成800題、不擴大研究架構。
+
+
+## 67. 追加交握｜ELAI-R03｜2026-12-10｜歷史真人書面證據回溯與有界試教入口
+
+- 使用者「下一輪」。實際回讀前輪 ELAI_R02_My_School_Bag.md（9810 bytes；本輪讀全文），保持原13活動及教師答案隔離。前文件head 5e27f4e73159a74fe15b6896a1f571df7186a5cf，CI [{"id":48514768308,"status":"completed","conclusion":"success"}]，PR749未合併；research bdde56fde45d59db0b609f48ec9f2eb877f4e9a5 FREEZE，模型接入PAUSE，V1 KEEP。無新題庫/程式/API。
+- 從既有 Korbel_Unit05_練習歷史對話找回2026-10-25 Unit05 Lesson4 Q1–Q3原始學生作答，Q4來自既有專案對話上下文。四個三句翻譯任務共12句；屬回溯書面翻譯證據，非新My School Bag教案試教、非口語/聽力、非獨立無支援已驗。資料為使用者提交的答句紀錄，非助手示範。原Q1三句皆正確；Q2身分複數補語friend誤單數、classroom拼字；Q3 happy拼字；Q4所有格his大小寫。4個可見錯誤分布於4句，8/12句無可見錯誤。避免把大小寫當成代名詞語法不會。
+- 分項人工式回溯計數：12/12 BE agreement、8/8 主詞代名詞及指涉（含並列主詞中的代名詞）、4/4否定句、7/7位置介系詞（不把拼字誤算位置語意錯）、3/4身分描述名詞補語數一致、8/12整句無可見錯誤。分母是樣本中實際可觀察機會、相互重疊，無全A1百分比、無掌握判定；沒有足夠證據證明拼字錯是穩定弱點而非打字失誤。Q2→Q3後續出現friends正確，僅相鄰題正確表現，無法證明批改造成持久學習；Q2自修未見，Q3/Q4自修未取得，延後保留/自主口語/真實聽力NOT_TESTED。
+- 教學決策：先針對身分補語單複數安排無句首的新書面翻譯情境，不重複全部BE題。保留初答，必要時先引導one friend / two friends，再以未曝光且已知詞彙的新題觀察無直接支援產出。拼字先查是否偶發，提示後自修與隔日另測分開；his大小寫只做局部提醒。以既有 My School Bag D1/D2、S1/S2、W1、T1/R2後續實物課驗證從翻譯到真實互動；本輪沒有實際新學生回答，不假造試教或學習成效。新情境候選為「那兩個男孩是我的同學。他們不在教室裡。他們在圖書館裡很開心。」只在學生已知boy/classmate/library時使用；不展示答案，若不熟詞彙需換已學詞或記支援。這是有界診斷任務，不是正式教材准入或全新陌生題證明。
+- ELAI-R03 RETROSPECTIVE_WRITTEN_AUDIT=COMPLETE_SCOPED；NEW_LEARNER_TRIAL=NOT_TESTED；MODEL_CALLS=0；NEXT_RESUME_TASK=ELAI-R03_LiveLearnerInitialResponseAndTargetedRemediation。等待真人初答，非繼續重複工程或新增模擬案例。只追加此會議紀錄。
