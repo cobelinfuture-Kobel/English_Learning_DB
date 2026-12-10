@@ -11,9 +11,40 @@ def read(p):return json.loads(p.read_text(encoding='utf-8'))
 def put(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2),encoding='utf-8')
 def require(x,m):
  if not x:raise AssertionError(m)
+def verify_shadow_export(d,tasks):
+ sh=d['shadow']
+ require(sh['schema']=='V2-R56-SHADOW-1' and sh['shadow_only'] is True and sh['effective'] is False and sh['execution_allowed'] is False and sh['independent_model_claim'] is False,'shadow locks')
+ require(len(sh['attempts'])==len(d['attempts']),'shadow attempt count')
+ events=[]
+ intervention_types={'CUE','EXPAND','MODEL','RECAST','CLARIFY'}
+ def keys(x):
+  if isinstance(x,dict):
+   return set(x).union(*(keys(v) for v in x.values()))
+  if isinstance(x,list):
+   return set().union(*(keys(v) for v in x))
+  return set()
+ for i,(rec,a) in enumerate(zip(d['attempts'],sh['attempts']),1):
+  aid=f'A{i:04d}';tid=rec['task_id'];t=tasks[tid]
+  require(a['attempt_id']==aid and a['task_id']==tid,'shadow attempt identity')
+  require(a['effective'] is False and a['status']=='NOT_EVALUATED_NO_PROVIDER' and a['source']=='NONE' and a['model_output'] is None and a['semantic_audit']=='NOT_TESTED','unexpected live model or evaluation claim')
+  require(a['baseline']=={k:rec[k] for k in ['meaning','target_form','communication','task_met']},'baseline mismatch')
+  prior=[dict(e,relation_to_current_target='RELATED' if e['target_scope']==t['target_scope'] else 'UNKNOWN') for e in events]
+  direct='NONE' if rec['assistance_level']=='NONE' else 'MODEL' if rec['assistance_level']=='MODEL' else 'PROMPT'
+  h=a['history']
+  require(h['attempt_id']==aid and h['task_id']==tid and h['prior_interventions']==prior and h['current_direct_assistance']==direct and h['current_independent']==(direct=='NONE') and h['mastery_claim'] is False,'F02 history')
+  q=a['request']
+  require(set(q)=={'request_id','task','learner_answer','prior_events','candidate_retests'} and q['request_id']==aid and q['learner_answer']==rec['answer'] and q['prior_events']==prior,'request identity')
+  require(q['task']=={k:t.get(k) for k in ['id','prompt','goal','kind','target_scope','referent_known','source_ids','egp_refs','evp_rows']},'request task allowlist')
+  ids=[] if t['goal']=='MEANING' else ['R02V','R02'] if tid=='B02' else ['R03','R03A'] if tid=='B03' else [t['probe']] if t.get('probe') else []
+  require(q['candidate_retests']==[{k:tasks[r][k] for k in ['id','target_scope','phase']} for r in ids if r in tasks],'candidate scope')
+  require(not keys(q).intersection({'model','expected','source_assets','article','noun','adj','container','probe'}),'oracle field in request')
+  if rec['behavior'] in intervention_types:
+   events.append(dict(event_id='E'+aid,origin_attempt_id=aid,origin_task_id=tid,target_scope=t['target_scope'],intervention_type=rec['behavior'],answer_revealed=rec['behavior'] in {'MODEL','RECAST'},relation_to_current_target='RELATED',source='BASELINE_SELECTED_FEEDBACK',feedback=rec['feedback']))
+ require(sh['intervention_events']==events,'F02 event ledger')
+ return {'attempts':len(sh['attempts']),'events':len(events)}
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--browser',choices=['chrome','msedge','local-chromium'],default='chrome');ap.add_argument('--headless',action='store_true');a=ap.parse_args()
- stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d_%H%M%S_%f');out=P.parent/f'R04R1_UAT_EVIDENCE_{stamp}';out.mkdir();pics=out/'screenshots';pics.mkdir();server=None;errors=[];steps=[];images=[];done=[];planned=0
+ stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d_%H%M%S_%f');out=P.parent/f'R04R1_UAT_EVIDENCE_{stamp}';out.mkdir();pics=out/'screenshots';pics.mkdir();server=None;errors=[];steps=[];images=[];done=[];planned=0;shadow_checks=[]
  report={'schema':'R04R1-BROWSER-UAT-1','platform':sys.platform,'evidence_type':'SYNTHETIC_BROWSER_QA_NOT_LEARNER','html_sha256':sha(HTML),'plan_sha256':sha(P/'plan.json'),'status':'FAIL_OR_BLOCKED','learner_outcome':'NOT_TESTED','mastery_claim':False,'transfer_claim':False,'started':stamp}
  try:
   for k,v in read(P/'delivery_identity.json').items():require(sha(P/k)==v,'delivery mismatch '+k)
@@ -52,6 +83,7 @@ def main():
      require([r['task_id'] for r in d['reviews']]==s['expected_review'],'review list mismatch')
      for id,ids in s['expected_recheck'].items():
       r=next(r for r in d['reviews'] if r['task_id']==id);require(r['original_review']=='PENDING_HUMAN' and [x['task_id'] for x in r['rechecks']]==ids,'recheck linkage wrong')
+     shadow_checks.append({'scenario':sid,**verify_shadow_export(d,tasks)})
      if sid=='R1S01_direct':
       pg.once('dialog',lambda d:d.dismiss());loc('reset').click();require(loc('completed').is_visible(),'reset cancel lost progress');snap('reset_cancel')
       pg.once('dialog',lambda d:d.accept());loc('reset').click();require(loc('answer').is_visible() and '作答 0 次' in val('summary'),'reset incorrect');snap('reset_confirm')
@@ -68,11 +100,11 @@ def main():
      except Exception:pass
     finally:ctx.close()
    browser.close()
-  report['status']='PASS_SCOPED_BROWSER_UAT' if len(done)==len(plan) and len(steps)==planned and not errors else 'FAIL_OR_BLOCKED'
+  report['status']='PASS_SCOPED_BROWSER_UAT' if len(done)==len(plan) and len(steps)==planned and sum(x['attempts'] for x in shadow_checks)==planned and len(shadow_checks)==len(plan) and not errors else 'FAIL_OR_BLOCKED'
  except Exception as ex:errors.append({'error':str(ex),'traceback':traceback.format_exc()})
  finally:
   if server:server.shutdown();server.server_close()
-  report.update(planned_submissions=planned,completed_scenarios=done,verified_submissions=len(steps),screenshots=len(images),errors=errors,screenshot_visual_semantic_audit='PENDING_MODEL_REVIEW',ended=datetime.datetime.now(datetime.timezone.utc).isoformat());put(out/'report.json',report);put(out/'step_log.json',steps);put(out/'screenshot_manifest.json',images)
+  report.update(planned_submissions=planned,completed_scenarios=done,verified_submissions=len(steps),screenshots=len(images),shadow_verified_attempts=sum(x['attempts'] for x in shadow_checks),shadow_verified_events=sum(x['events'] for x in shadow_checks),shadow_checks=shadow_checks,errors=errors,screenshot_visual_semantic_audit='PENDING_MODEL_REVIEW',ended=datetime.datetime.now(datetime.timezone.utc).isoformat());put(out/'report.json',report);put(out/'step_log.json',steps);put(out/'screenshot_manifest.json',images)
   archive=out.with_suffix('.zip')
   with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
    for f in sorted(out.rglob('*')):
