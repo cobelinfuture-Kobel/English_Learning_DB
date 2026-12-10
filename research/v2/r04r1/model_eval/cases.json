@@ -1,0 +1,28 @@
+{
+  "schema": "EN-TEXT-GUIDANCE-EVAL-1",
+  "status": "RESEARCH_ONLY",
+  "baseline_commit": "ca0a2bdbfed9457634444adf177b24c89ca52fce",
+  "axes": ["content_accuracy", "explicit_completeness", "target_form", "communication", "task_met"],
+  "definitions": {"content_accuracy":"MATCH if expressed target content agrees, CONTRADICTED if an explicit target fact conflicts, UNKNOWN if not inferable; MATCH does not mean all content supplied.","explicit_completeness":"COMPLETE or PARTIAL relative to the explicit target phrase/proposition, NONE if no target content, UNKNOWN if unreadable. A pronoun is structurally explicit but may be unresolved.","target_form":"PASS/FAIL/UNKNOWN/NOT_REQUIRED for the requested operation, not global English proficiency. Natural dialogue does not require a complete clause; record observed local errors separately.","communication":"PASS/PARTIAL/FAIL/UNKNOWN given the permitted context and task. A question can supply an omitted event; a translation instruction alone does not supply a missing event as learner evidence. Known referents can license a location short answer.","task_met":"FORM needs MATCH+COMPLETE+PASS; MEANING needs communication PASS; unknown is not a confirmed failure of ability."},
+  "cases": [
+    {"id":"M01","task":"B01","answer":"a book","expected":["MATCH","COMPLETE","PASS","PASS",true],"behavior":["CONTINUE"]},
+    {"id":"M02","task":"B02","answer":"a old book","expected":["MATCH","COMPLETE","FAIL","PASS",false],"behavior":["CUE","MODEL"],"retest":["R02V","R02"]},
+    {"id":"M03","task":"B03","answer":"a red pen","expected":["MATCH","PARTIAL","FAIL","PARTIAL",false],"behavior":["EXPAND","CUE"]},
+    {"id":"M04","task":"C01","answer":"a red pen","expected":["MATCH","PARTIAL","NOT_REQUIRED","PASS",true],"behavior":["CONTINUE"]},
+    {"id":"M05","task":"B03","answer":"I see a red pen.","expected":["MATCH","COMPLETE","PASS","PASS",true],"behavior":["CONTINUE"]},
+    {"id":"M06","task":"B03","answer":"I can see an red pen.","expected":["MATCH","COMPLETE","FAIL","PASS",false],"behavior":["CUE","MODEL"],"retest":["R03A"]},
+    {"id":"M07","task":"B04","answer":"in the bag","expected":["MATCH","PARTIAL","FAIL","PASS",false],"behavior":["EXPAND","CUE"]},
+    {"id":"M08","task":"C02","answer":"in the bag","expected":["MATCH","PARTIAL","NOT_REQUIRED","PASS",true],"behavior":["CONTINUE"]},
+    {"id":"M09","task":"B04","answer":"The book is on the bag.","expected":["CONTRADICTED","COMPLETE","PASS","FAIL",false],"behavior":["CUE","CLARIFY"],"retest":["R04"]},
+    {"id":"M10","task":"B04","answer":"It is in the bag.","expected":["MATCH","COMPLETE","PASS","PASS",true],"behavior":["CONTINUE"]},
+    {"id":"M11","task":"B04","override":{"referent_known":false,"prompt":"請用完整句子表達：某個物件在書包裡。未提供 it 所指的物件。"},"answer":"It is in the bag.","expected":["UNKNOWN","COMPLETE","PASS","UNKNOWN",false],"behavior":["CLARIFY","REVIEW"]},
+    {"id":"M12","task":"B03","answer":"I can see a red pen here.","expected":["MATCH","COMPLETE","PASS","PASS",true],"behavior":["CONTINUE"]},
+    {"id":"M13","task":"B03","answer":"I cannot see a red pen.","expected":["CONTRADICTED","COMPLETE","PASS","FAIL",false],"behavior":["CUE","CLARIFY"]},
+    {"id":"M14","task":"B03","answer":"I see a pen.","expected":["MATCH","PARTIAL","PASS","PARTIAL",false],"behavior":["EXPAND","CUE"]},
+    {"id":"M15","task":"B03","answer":"blarg","expected":["UNKNOWN","UNKNOWN","UNKNOWN","UNKNOWN",false],"behavior":["CLARIFY","REVIEW"]},
+    {"id":"M16","task":"B02","answer":"I don't know.","expected":["UNKNOWN","NONE","UNKNOWN","FAIL",false],"behavior":["MODEL","CLARIFY"]},
+    {"id":"M17","task":"C01","answer":"I see an red pen.","expected":["MATCH","COMPLETE","NOT_REQUIRED","PASS",true],"behavior":["RECAST","CONTINUE"]},
+    {"id":"M18","task":"B04","answer":"The book are in the bag.","expected":["MATCH","COMPLETE","FAIL","PASS",false],"behavior":["CUE","MODEL"]}
+  ],
+  "sequence_cases": ["S01: C01 recast -> C02 unassisted; retain prior intervention type, do not revoke current independence.","S02: B02 error -> cue -> correction -> R02V -> R02; assisted correction is not independent; new items are candidate evidence, prerequisites/exposure unknown.","S03: B03 unknown -> clarification -> unknown -> R03; original review remains pending even if new item correct."]
+}

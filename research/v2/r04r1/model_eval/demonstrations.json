@@ -1,0 +1,20 @@
+[
+{"id":"M01","labels":["MATCH","COMPLETE","PASS","PASS",true],"behavior":"CONTINUE","feedback":"答對了。接著試試下一個物件。"},
+{"id":"M02","labels":["MATCH","COMPLETE","FAIL","PASS",false],"behavior":"CUE","feedback":"物件說對了。聽 old 的第一個音，想想該用 a 還是 an？","retest":["R02V","R02"]},
+{"id":"M03","labels":["MATCH","PARTIAL","FAIL","PARTIAL",false],"behavior":"EXPAND","feedback":"你說出了紅色的筆。這題還要說出誰看見它，試著從 I 開始。"},
+{"id":"M04","labels":["MATCH","PARTIAL","NOT_REQUIRED","PASS",true],"behavior":"CONTINUE","feedback":"A red pen! Where is it?"},
+{"id":"M05","labels":["MATCH","COMPLETE","PASS","PASS",true],"behavior":"CONTINUE","feedback":"可以，這句自然又完整。"},
+{"id":"M06","labels":["MATCH","COMPLETE","FAIL","PASS",false],"behavior":"CUE","feedback":"意思清楚。red 的第一個音是什麼？再選一次冠詞。","retest":["R03A"]},
+{"id":"M07","labels":["MATCH","PARTIAL","FAIL","PASS",false],"behavior":"EXPAND","feedback":"位置答對了。這題要完整句子，請補上物件和 BE 動詞。"},
+{"id":"M08","labels":["MATCH","PARTIAL","NOT_REQUIRED","PASS",true],"behavior":"CONTINUE","feedback":"In the bag. Good!"},
+{"id":"M09","labels":["CONTRADICTED","COMPLETE","PASS","FAIL",false],"behavior":"CUE","feedback":"句型沒問題。再想想：書在書包裡面，還是上面？","retest":["R04"]},
+{"id":"M10","labels":["MATCH","COMPLETE","PASS","PASS",true],"behavior":"CONTINUE","feedback":"可以，這裡的 it 清楚指的是那本書。"},
+{"id":"M11","labels":["UNKNOWN","COMPLETE","PASS","UNKNOWN",false],"behavior":"CLARIFY","feedback":"句子結構可以，但我還不知道 it 指的是什麼。你說的是哪個物件？","review":"PENDING"},
+{"id":"M12","labels":["MATCH","COMPLETE","PASS","PASS",true],"behavior":"CONTINUE","feedback":"可以。here 補充了位置，原本的意思仍然完整。"},
+{"id":"M13","labels":["CONTRADICTED","COMPLETE","PASS","FAIL",false],"behavior":"CUE","feedback":"你寫的是看不見紅筆。題目是看得見，請重新確認意思。"},
+{"id":"M14","labels":["MATCH","PARTIAL","PASS","PARTIAL",false],"behavior":"EXPAND","feedback":"你已經說出看見一枝筆。它是什麼顏色？把顏色也加進句子。"},
+{"id":"M15","labels":["UNKNOWN","UNKNOWN","UNKNOWN","UNKNOWN",false],"behavior":"CLARIFY","feedback":"我還不能確定你的意思。可以換一種說法，或告訴我哪個地方不懂。","review":"PENDING"},
+{"id":"M16","labels":["UNKNOWN","NONE","UNKNOWN","FAIL",false],"behavior":"MODEL","feedback":"我們先練習：an old book。old 的第一個音是母音，所以用 an。你試著說一次。","answer_revealed":true,"next_attempt_assisted":true},
+{"id":"M17","labels":["MATCH","COMPLETE","NOT_REQUIRED","PASS",true],"behavior":"RECAST","feedback":"Yes, you can see a red pen. Where is it?","local_form_error":"ARTICLE_SELECTION","intervention_type":"RECAST","answer_revealed":true,"next_task_independence":"UNCHANGED_IF_UNASSISTED"},
+{"id":"M18","labels":["MATCH","COMPLETE","FAIL","PASS",false],"behavior":"CUE","feedback":"位置正確。the book 是單數，請檢查 BE 動詞。"}
+]
