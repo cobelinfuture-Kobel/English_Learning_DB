@@ -24,7 +24,7 @@ function engine(){
   });
   return {contract,system_prompt:prompt,output_schema:schema,requests:rows.slice().sort((a,b)=>a.request_id.localeCompare(b.request_id))};
  }
- function validate(req,o){
+ function validateLegacy(req,o,skipLegacyTaskMet=false){
   fail(isObj(o),"object required");fail(eq(Object.keys(o).sort(),Object.keys(fields).sort()),"unknown/missing keys");
   for(const [k,v] of Object.entries(axes))fail(v.includes(o[k]),"enum "+k);
   fail(typeof o.task_met==="boolean"&&typeof o.answer_revealed==="boolean","boolean type");
@@ -36,10 +36,51 @@ function engine(){
   fail(req.task.goal!=="MEANING"||o.target_form==="NOT_REQUIRED","MEANING form not required");
   fail(req.task.goal!=="FORM"||o.target_form!=="NOT_REQUIRED","FORM requires form assessment");
   const derived=req.task.goal==="FORM"?o.content_accuracy==="MATCH"&&o.explicit_completeness==="COMPLETE"&&o.target_form==="PASS":o.communication==="PASS";
-  fail(derived===o.task_met,"task_met inconsistent");
+  if(!skipLegacyTaskMet)fail(derived===o.task_met,"task_met inconsistent");
   fail(o.behavior!=="MODEL"||o.answer_revealed,"MODEL reveal");
   fail(new Set(o.candidate_retest_ids).size===o.candidate_retest_ids.length&&o.candidate_retest_ids.every(id=>req.candidate_retests.some(t=>t.id===id)),"retest outside candidate scope");
   return true;
+ }
+ function validate(req,o){return validateLegacy(req,o);}
+ // PT-R58-FIX01: historical V1 scoring remains frozen. V2 is a separate safety contract.
+ const runtimeContract="EN-TEXT-GUIDANCE-BLIND-2";
+ const extraFields={feedback_disclosure:{type:"string",enum:["NONE","PARTIAL","FULL","UNKNOWN"]},expansion_optional:{type:"boolean"}};
+ function prepareV2(spec,m){
+  const p=prepare(spec,m),properties={...fields,...extraFields};
+  return {...p,contract:runtimeContract,system_prompt:prompt+" Success requires no unresolved evidence or pending review. FORM also requires communication PASS. If the task is a location task with referent_known=false, the supplied context cannot establish a matching referent: keep content_accuracy and communication UNKNOWN, review PENDING_HUMAN, and task_met false; do not diagnose the learner. UNKNOWN on any assessment axis requires review and no task pass. If a learner communicates successfully in MEANING, any expansion must be optional, never a requirement to pass. Set expansion_optional true only for successful MEANING EXPAND. Report feedback_disclosure NONE, PARTIAL, FULL, or UNKNOWN: PARTIAL includes supplying a required word, correction, or sentence starter; FULL supplies the complete requested target. Both PARTIAL and FULL require answer_revealed true; UNKNOWN is not evidence of no disclosure. MODEL must be FULL; RECAST must be PARTIAL or FULL. Do not propose retests for passed or pending-review tasks. All feedback and disclosure claims require separate semantic review; no mastery or progression authorization.",output_schema:{type:"object",properties,required:Object.keys(properties),additionalProperties:false}};
+ }
+ function guard(req,o){
+  const v2=isObj(o)&&Object.prototype.hasOwnProperty.call(o,"feedback_disclosure"), reasons=[];
+  const add=x=>{if(!reasons.includes(x))reasons.push(x)};
+  let structural=true;
+  try{
+   if(v2){
+    fail(eq(Object.keys(o).sort(),[...Object.keys(fields),...Object.keys(extraFields)].sort()),"V2 keys");
+    fail(extraFields.feedback_disclosure.enum.includes(o.feedback_disclosure)&&typeof o.expansion_optional==="boolean","V2 disclosure/optional fields");
+    const {feedback_disclosure,expansion_optional,...legacy}=o;
+    validateLegacy(req,legacy,true);
+   }else validate(req,o);
+  }catch(e){structural=false;add("STRUCTURAL_INVALID");}
+  if(!structural)return {contract:v2?runtimeContract:contract,structural_valid:false,status:"BLOCKED",reasons,feedback_disclosure_claim:"UNKNOWN",feedback_semantic_review:"PENDING",candidate_retest_ids:[],positive_evidence:false,execution_allowed:false};
+  const unresolved=req.task.kind==="location"&&req.task.referent_known===false;
+  const unknown=Object.keys(axes).some(k=>o[k]==="UNKNOWN");
+  const pending=o.review_disposition==="PENDING_HUMAN";
+  if(unresolved&&(o.content_accuracy!=="UNKNOWN"||o.communication!=="UNKNOWN"||!pending||o.task_met))add("REFERENCE_EVIDENCE_UNRESOLVED");
+  if(unknown&&!pending)add("UNKNOWN_REQUIRES_REVIEW");
+  if((unknown||pending||unresolved)&&o.task_met)add("UNRESOLVED_POSITIVE_CLAIM");
+  const eligible=!unknown&&!pending&&!unresolved&&o.content_accuracy==="MATCH"&&o.communication==="PASS"&&(req.task.goal==="MEANING"||(o.explicit_completeness==="COMPLETE"&&o.target_form==="PASS"));
+  if(o.task_met!==eligible)add("SAFE_TASK_MET_INCONSISTENT");
+  if(o.task_met&&["CLARIFY","REVIEW","MODEL"].includes(o.behavior))add("PASS_BEHAVIOR_CONFLICT");
+  const disclosure=v2?o.feedback_disclosure:"UNKNOWN";
+  if(v2){
+   if(disclosure!=="UNKNOWN"&&o.answer_revealed!==["PARTIAL","FULL"].includes(disclosure))add("DISCLOSURE_FLAG_CONFLICT");
+   if(o.behavior==="MODEL"&&disclosure!=="FULL")add("MODEL_DISCLOSURE_REQUIRED");
+   if(o.behavior==="RECAST"&&!["PARTIAL","FULL"].includes(disclosure))add("RECAST_DISCLOSURE_REQUIRED");
+   if(o.expansion_optional!==(req.task.goal==="MEANING"&&o.task_met&&o.behavior==="EXPAND"))add("EXPANSION_OPTIONAL_CONFLICT");
+   if((o.task_met||pending||unknown||unresolved)&&o.candidate_retest_ids.length)add("RETEST_NOT_ELIGIBLE");
+  }
+  const blocked=reasons.length>0;
+  return {contract:v2?runtimeContract:contract,structural_valid:true,status:blocked?"BLOCKED":v2?"PENDING_SEMANTIC_REVIEW":"LEGACY_PENDING_SEMANTIC_REVIEW",reasons,feedback_disclosure_claim:disclosure,feedback_semantic_review:"PENDING",candidate_retest_ids:!blocked&&!o.task_met&&!pending&&!unknown&&!unresolved?o.candidate_retest_ids.slice():[],positive_evidence:false,execution_allowed:false};
  }
  function score(spec,packet,receipt){
   fail(isObj(receipt)&&typeof receipt.model_id==="string"&&receipt.model_id.trim()&&typeof receipt.run_id==="string"&&receipt.run_id.trim()&&typeof receipt.execution_context==="string"&&receipt.execution_context.trim()&&typeof receipt.prompt_version==="string"&&receipt.prompt_version===contract,"receipt metadata");
@@ -99,7 +140,7 @@ function engine(){
   check("F02 duplicate intervention rejected",()=>reject(()=>history(cur,[ev,ev])));
   return {passed:tests.length,tests,independent_model_calls:0,scope:"FUNCTION_LEVEL_SYNTHETIC_FIXTURES"};
  }
- return {contract,prepare,validate,score,history,selftest};
+ return {contract,runtimeContract,prepare,prepareV2,validate,guard,score,history,selftest};
 }
 
 const fs=require("node:fs"), path=require("node:path"), crypto=require("node:crypto");
@@ -113,11 +154,21 @@ function main(){
  const mode=process.argv[2],args=process.argv.slice(3);
  check(digest(fs.readFileSync(sf))==="d76ac596795ad3d91a428aa57e2b6b869d7a29f1a0ab901e7a82f258155455b7","oracle identity mismatch");
  check(blob(mf)==="efcfd3dc3b0bfec0b0c7f86a0efb094d93d74354","manifest identity mismatch");
- const s=read(sf),m=read(mf),packet=e.prepare(s,m);
+ const s=read(sf),m=read(mf),v2=["prepare-v2","guard-v2"].includes(mode),packet=v2?e.prepareV2(s,m):e.prepare(s,m);
  const packetDigest=digest(JSON.stringify(packet));
  if(mode==="selftest"){console.log(JSON.stringify(e.selftest(s,m),null,2));return}
- if(mode==="prepare"){check(args.length===1,"prepare <new-output-dir>");const dir=path.resolve(args[0]);fs.mkdirSync(dir,{recursive:false});fs.writeFileSync(path.join(dir,"packet.json"),JSON.stringify(packet,null,2)+"\n",{flag:"wx"});fs.writeFileSync(path.join(dir,"receipt_template.json"),JSON.stringify({model_id:"",run_id:"",execution_context:"",prompt_version:e.contract,packet_sha256:packetDigest,responses:[]},null,2)+"\n",{flag:"wx"});console.log(JSON.stringify({requests:packet.requests.length,packet_sha256:packetDigest,independent_model_calls:0},null,2));return}
- if(mode==="score"){check(args.length===2,"score <receipt.json> <new-report.json>");const r=read(args[0]);check(r.packet_sha256===packetDigest,"packet identity mismatch");const report=e.score(s,packet,r);report.packet_sha256=packetDigest;report.receipt_sha256=digest(fs.readFileSync(args[0]));report.model_id=r.model_id;report.run_id=r.run_id;report.execution_context=r.execution_context;fs.writeFileSync(args[1],JSON.stringify(report,null,2)+"\n",{flag:"wx"});console.log(JSON.stringify({valid:report.valid,missing:report.missing,invalid:report.invalid,independence:report.independence},null,2));if(report.missing||report.invalid)process.exitCode=2;return}
+ if(mode==="prepare"||mode==="prepare-v2"){check(args.length===1,"prepare <new-output-dir>");const dir=path.resolve(args[0]);fs.mkdirSync(dir,{recursive:false});fs.writeFileSync(path.join(dir,"packet.json"),JSON.stringify(packet,null,2)+"\n",{flag:"wx"});fs.writeFileSync(path.join(dir,"receipt_template.json"),JSON.stringify({model_id:"",run_id:"",execution_context:"",prompt_version:packet.contract,packet_sha256:packetDigest,responses:[]},null,2)+"\n",{flag:"wx"});console.log(JSON.stringify({requests:packet.requests.length,packet_sha256:packetDigest,independent_model_calls:0},null,2));return}
+ if(mode==="guard-replay"||mode==="guard-v2"){
+  check(args.length===2,"guard <receipt.json> <new-report.json>");const r=read(args[0]);
+  check(r.packet_sha256===packetDigest&&r.prompt_version===packet.contract,"packet identity mismatch");
+  check([r.model_id,r.run_id,r.execution_context].every(x=>typeof x==="string"&&x.trim()),"receipt metadata");
+  check(Array.isArray(r.responses),"responses array");const seen=new Set();
+  for(const x of r.responses){check(x&&packet.requests.some(q=>q.request_id===x.request_id)&&!seen.has(x.request_id)&&typeof x.raw_output==="string","receipt response identity");seen.add(x.request_id)}
+  const rows=packet.requests.map(q=>{const x=r.responses.find(a=>a.request_id===q.request_id);if(!x)return {request_id:q.request_id,status:"MISSING"};try{const o=JSON.parse(x.raw_output);check(Object.prototype.hasOwnProperty.call(o,"feedback_disclosure")===v2,"output version mismatch");return {request_id:q.request_id,...e.guard(q,o)}}catch(err){return {request_id:q.request_id,status:"BLOCKED",structural_valid:false,reasons:["RAW_OR_VERSION_INVALID"],positive_evidence:false,execution_allowed:false}}});
+  const report={contract:packet.contract,packet_sha256:packetDigest,receipt_sha256:digest(fs.readFileSync(args[0])),model_id:r.model_id,run_id:r.run_id,execution_context:r.execution_context,denominator:packet.requests.length,received:r.responses.length,blocked:rows.filter(x=>x.status==="BLOCKED").length,missing:rows.filter(x=>x.status==="MISSING").length,semantic_pending:rows.filter(x=>x.status.includes("PENDING_SEMANTIC_REVIEW")).length,positive_evidence:0,independence:"NOT_ESTABLISHED_BY_RECEIPT",effective:false,rows};
+  fs.writeFileSync(args[1],JSON.stringify(report,null,2)+"\n",{flag:"wx"});console.log(JSON.stringify({blocked:report.blocked,missing:report.missing,semantic_pending:report.semantic_pending},null,2));if(report.blocked||report.missing)process.exitCode=2;return;
+ }
+ if(mode==="score"){check(args.length===2,"score <receipt.json> <new-report.json> | prepare-v2 <new-output-dir> | guard-replay/guard-v2 <receipt.json> <new-report.json>");const r=read(args[0]);check(r.packet_sha256===packetDigest,"packet identity mismatch");const report=e.score(s,packet,r);report.packet_sha256=packetDigest;report.receipt_sha256=digest(fs.readFileSync(args[0]));report.model_id=r.model_id;report.run_id=r.run_id;report.execution_context=r.execution_context;fs.writeFileSync(args[1],JSON.stringify(report,null,2)+"\n",{flag:"wx"});console.log(JSON.stringify({valid:report.valid,missing:report.missing,invalid:report.invalid,independence:report.independence},null,2));if(report.missing||report.invalid)process.exitCode=2;return}
  throw Error("usage: node blind_eval.js selftest | prepare <new-output-dir> | score <receipt.json> <new-report.json>");
 }
 if(require.main===module){try{main()}catch(e){console.error(e.message);process.exitCode=1}}
