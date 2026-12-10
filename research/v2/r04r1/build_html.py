@@ -22,4 +22,4 @@ $('switchMode').addEventListener('click',()=>restart($('mode').value));$('reset'
 '''
 m=json.loads((P/'manifest.json').read_text(encoding='utf-8'));scripts=['const MANIFEST = '+json.dumps(m,ensure_ascii=False,separators=(',',':'))+';', (P/'legacy_engine.js').read_text(encoding='utf-8'),(P/'model_eval'/'blind_eval.js').read_text(encoding='utf-8').split('const fs=require("node:fs")')[0],(P/'successor.js').read_text(encoding='utf-8'),ui]
 assert all('</script' not in s.lower() for s in scripts)
-(P/'V2_R04R1_EnglishTutor.html').write_text(head+body+''.join('<script>'+s+'</script>' for s in scripts)+'</body></html>',encoding='utf-8')
+(P/'V2_R04R1_EnglishTutor.html').write_text(head+body+''.join('<script>'+s+'</script>' for s in scripts)+'</body></html>',encoding='utf-8',newline='\n')
