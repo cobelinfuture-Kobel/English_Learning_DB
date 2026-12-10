@@ -79,3 +79,77 @@ NEXT_RESUME_TASK = ALS-R01B_UsageCorpusAndTeachingEvidenceStatistics
 NEXT_SCOPE = 優先讀取既有RAZ/KET教學來源與Current360/Spoken360/Pattern360等實際語料的可取得正文，統計語言功能/句型/詞彙搭配及教學方式，保留來源ID/頁碼/字幕時間戳與分母；不再重算本段已核對的五檔。若原文缺件，精準記錄並以已取得資料完成有界研究，不把歷史索引當正文。完成R01後才開始R02功能萃取，不新增題庫、不預先決定幾堂課。
 MAINLINE_DISTANCE = 7個原定研究階段尚未全部結案（R01進行中），非百分比或時間預估
 V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
+
+
+## 03｜ALS-R01B｜語言使用語料與既有教學證據統計
+
+### 範圍與來源分層
+
+使用者「下一輪」。延續第02節，不重算EGP/EVP/NGSL/Chunks，不重新建立V1課程，不新增題庫/程式/Skills，不重跑18題。前文件head 6cf38310111faa54cd95680f107df16c75f48497，CI [{"id":48552051804,"status":"completed","conclusion":"success"}]；原研究head bdde56fde45d59db0b609f48ec9f2eb877f4e9a5 FREEZE；PR749 OPEN unmerged。本輪以實際可取得正文、既有歷史報告、歷史來源索引三層分開統計；由本對話GPT-6.2及確定性工具完成，非獨立Astra或Live實測。
+
+### A. Unit04 Pattern360及其內附Current360正文：全量統計
+
+原檔 Unit04_Pattern360_360(1).json，Project/Library file_0000000037ac8207bbec4cf512fe01cb（原檔大小metadata 566928）；原始bytes materialization未獲授權，未重算原始檔hash。Files直接分17段完整讀取1–16692行，無缺行，拼接JSON成功解析。schema a1fs.v1.u04.reader360.pattern_sentence_family_reader.v1，revision GPT5_6_SOL_PATTERN360_READER_FULL_E001_E360_V1，原status FULL_STAGING_E001_E360_NOT_RUNTIME_CONSUMABLE。只作歷史研究語料，不改正式准入。360個unique source_episode_id、360個不同passage字串、36 micro-scene、12 life_domain各30；108 effective_base與252 extension；原Current360 passage保留於同一JSON，不能再視為獨立語料相加。未重新逐篇比對最新Current360 PDF或最新正式main。
+
+| 原pattern family | 有該family條目 | 英文表達列 |
+|---|---:|---:|
+| A SCENE_DESCRIPTION | 360 | 389 |
+| B POSSESSIVE_OR_PERSONAL_DESCRIPTION | 360 | 366 |
+| C WHERE_QA | 360 | 720 |
+| D CONFIRMATION_QA | 360 | 720 |
+| E THOUGHT_OR_UNCERTAINTY | 360 | 360 |
+| F ACTION_PLUS_LOCATION | 360 | 360 |
+| G CONTRAST_OR_COMPARISON | 360 | 720 |
+| 合計 | 2520 family-entry incidences | 3635 |
+
+英文表達trim+lower字串去重1642（不是語義等價群）；passages按/[a-z]+(?:'[a-z]+)?/g且lower統計10801 token/449 type，patterns 25551 token/363 type；姓名、屈折、所有格與縮寫仍在，非EVP義項/lemma/學習詞彙。原標註target_relations出現於episode的多標籤計數：on264、near187、inside160、under155、between121、behind100、at56、in40；分母360 episodes，不能加總成360或當真實日常頻率。原12 domain為HOME/CLASSROOM/SCHOOL/PARK/SHOP/TRANSPORT/PUBLIC_PLACE/FOOD/CLOTHES/TOYS/ANIMALS/DAILY_ROUTINE。原始標註示例PROBLEM_SOLUTION33、FINDING_SOMETHING21、PICTURE_OBSERVATION10；只引原標籤，不當獨立語言功能驗收。E001 Family C Where are his shoes? / They're near the door. 與D確認、E想法、G選擇可提供多種口語互動種子；不是老師必須逐條朗讀的課程。此360篇為位置導向選材，不能用其BE/介系詞頻率推斷一般A1課程排序。
+
+### B. Unit05 Spoken360 真實正文：全量可讀文字統計
+
+Drive直接fetch https://drive.google.com/file/d/1iTd3DZPP3045huOdPfl3q_25yzWszwcj/view?usp=drivesdk ，title unit05_spoken360_cards_60p.pdf，modified 2026-09-26T08:28:36.271Z。取得118167字符的完整可讀文字，移除重複頁眉後依Card與Episode ID解析，360/360順序一致U05-NEB-E001–E360，每卡6輪，共2160個speaker turns、1846個trim/lower不同turn字串、14381英文token、526不同詞形（與A同token規則）。359個interaction trigger字串（TWO_BUSES_NEAR_STATION重複2次）；trigger是場景標籤不是359種能力。直接計數帶問號的turn=0/2160、帶問號card=0/360；不能推斷所有句子語用上均無詢問，也不否定此教材的描述/應答/肯否定價值，但目前版本不能單靠scripted dialogue證明學生主動提問、澄清及自由對話能力已覆蓋。E001 SCHOOL_READINESS_REMINDER等既有自然場景適用Live角色互動候選；需重新設計有資訊缺口的教師互動方法，而不是另造360篇。未取得獨立Unit04 Spoken360正文或最新正式版本對照；本次PDF為Drive可讀文字解析，非原始bytes hash/逐頁視覺驗收。
+
+### C. RAZ A–W：既有全級歷史報告 + 實際原始抽取樣本
+
+Drive定位 https://drive.google.com/drive/folders/15P1dahD12t9Hsht1cPKIEj8K0oPc6Noz ，列出全部23級目錄；derived/reports中重新取得實際JSON bytes並parse：
+- raz_aw_normalized_count_reconciliation.json（Drive 1DM2QxjpooU_a_2H-whiCxGYObEZZ44GM，SHA256 52cb012202889ba07950a8d56fc08d82d5bad94de7e3e582e459af7914e34f77，RAZ-AW-S3C1 status PASS）及raz_aw_enriched_count_reconciliation.json（Drive 1qL1gxZw33nD7yBYupyx84X4wS6g8_Z3y，SHA256 4f949939bd85125ef4ae2e60782263a3ec33f929c87bffc28fd8f6c930ee8b81，RAZ-AW-S3D1 status PASS）。實際重加總23級均一致：1959本、201993句子列、22632 page units、19332 reuse units，enriched units=41964（page+reuse，不能再加為新句子）。A–F 566本/7487句/4925頁/2010reuse；A–I 830本/15818句/7957頁/4690reuse。為既有歷史驗收報告分母，非本輪201993逐句語意/權威審查或全庫當前可讀性。RAZ等級不直接等同CEFR。
+- 原run_summary.json（Drive 1fVFcTLHxzlkwnyLWsuPmD7uc7xYeMR99，SHA256 1e8948dd7866058ac0b3292c46a24b4bd182ea8a3ab85ee0065a55b3b833c0ed）是2026-06-25失敗批次：success0/failed290/skipped10，不能代替全級成功清單。raz_tagging_summary.json（Drive 1VSvFfp9iMFbczA2Y034HOZ6yh0Dtw33e，SHA256 d0b0b2220ff97116de5f58d57b99b063f3167d636f14f7bbb41eb24644fd2231）只涵蓋Level I 88本/3341句/1087頁/1000reuse/2627 warnings，不能擴稱A–W語義驗收。
+- 直接讀取Level A三本原始audio timeline extraction JSON：book7 My Dog（Drive 1JTokFhucFCpI1NJFUWtq5KfWDbFl6d1j；SHA256 13c536783353b4a66980747f02961c1eab21fe7e84f5a42e080ee9fc5d819c0e），book11 My Room（Drive 1KhGevFCvggEA1Zn5TfwZdso-uPlDHlhf；SHA256 7bc8905cbab77b3de2dba1a36037ffb71e594d534b945e27b5c1f8cc71b64ee6），book12 My Hair（Drive 1iV_pcYdS7O8Ahd0RKrmqtjQ08AuqzTIB；SHA256 37cb9d6a73ff7de97e8397aa1199edb8c63814fd8a3a87b1c7d64447b1c37643）。均8個story page 3–10、各8句、總24 unique candidate IDs、原word_count加總98、24/24 cue_end_ms>cue_start_ms、原summary皆8 valid timings；皆candidate_only/not_promoted/pending，無multi-sentence page/reuse unit；音訊本身未播放，不聲稱聲學/時間對齊已驗。實際句型種子為能力描述my dog can、物品介紹here is my、外觀my hair is；只保留來源ID與功能統計，不上傳原文到repo。樣本是三本便利抽樣，不外推RAZ全級句型分布。RAZ A–I適合後續有界初階語言功能探索，不把此分段定為正式級別。
+
+### D. KET四技能教學方法：實讀四份既有知識化報告＋兩份原始TXT
+
+| 來源報告 | 實際ID／分類計數 | 歷史來源範圍（本輪未全讀原SRT） |
+|---|---:|---|
+| KET口語SRT知識化試驗報告.md | 28 unique SPK IDs | 導學+8課 |
+| KET閱讀SRT知識化試驗報告.md | 35 unique Rn-nn IDs | 導學+10課，報告8308 cues |
+| KET寫作SRT知識化試驗報告.md | 48 unique KW IDs | 導學+6課 |
+| KET聽力SRT知識化試驗報告.md | 10跨Part技能家族 | 導學+10課，報告L3 SRT空檔 |
+
+4份報告原始bytes SHA256依序：96e62e729d215c6b6f4ebb8a01446205b9cb8a5fef3c93501956443b369292a3、05f3f9a9d0c967783eb160519d8ccb7bff39ffdeaf3f7c208c8b64d3be014da8、f04cf2676891281cf1d77f3319d6686ebf9f26832802d9630c81f49405ab7ae9、b9b66709660d00509b2ff735e9ab71cef8922b110b0c02fd185ea2e2ed801dda。前三項是報告所列原子ID，聽力是粗粒度技能家族，禁止相加成121個等價原子能力或全部正式准入。全部來源為既有衍生研究，不是官方考試規範或本輪重新驗證全部引用。
+- SPK-07/08/09/10/11/12/13/19/24/25/26：辨識問題、要求重複、相關回答、完整句訓練、一步延伸、理由與人時地、可理解語音、回應同伴、交棒與輪流。例SPK-11原source P01 12:52–15:30；SPK-25 P05 18:00–22:30；這些時間碼屬報告記錄，本輪未回聽。固定兩句或10–15秒是教師鷹架，不是自由口語硬規則；ART不是官方術語。
+- R1-01/02/03/04、R2-05、R3-04/05/07：文本類型、溝通目的、資訊提取、指涉、證據定位、主旨/細節、上下文猜詞。KW-101/103/105/201/203/401/501：讀者目的、資訊完整性、連貫、指涉與事件順序；正式KET字數/評分等只作A2終點參考。
+- 聽力10家族：任務理解、聽前預測、定位、語篇訊號、同義改寫、干擾排除、工作記憶、第二遍檢查、書寫支援、後設學習。語音聲學、連讀弱讀、原始音訊與完整題本仍缺，不能將試題策略當完整聽力發展。
+- 實讀原始[P10]KET聽力L1.ai-zh.txt 1015行（SHA256 c2bec6de482c0c59668054a3845383bbe92c844a04a6b91cd0f97258d54b83ba），原行193、199、202、204支持畫關鍵詞/預測/圖片判別，263、276、285、290支持選擇/標記/第二遍檢查；全文字串出現行數畫關鍵5、預測9、第二遍7、標記11，非獨立教學事件數。實讀[P21]KET寫作L1.ai-zh.txt 768行（SHA256 e0cafb2c8bc5e921f8fafd9500a5c33eb01c0cbda27f9ae5753a9bc98ef6c06f），40、56–89、103–110等原行支持內容/讀者/相關性，relevant3行、fully3行、讀者3行，非獨立能力數；兩份TXT無時間碼，來源保留行號、ASR文字不自動校正為權威例句。其他四技能SRT/音訊未全文核對。KET99 Drive精確搜尋未命中，保留R01A之99份/64798 cues歷史索引，正文未取得，不宣稱重新抽取或缺失。
+
+### E. 對新Skills的研究意義（候選，不是新課綱）
+
+1. 語料統計顯示「語言資產很多」但「可自由互動的功能覆蓋」與素材數不同。Pattern360位置/問答密集；Unit05 Spoken360大量完整陳述及回應，帶問號的turn為零，需在Teacher Core/Method Skills加入真實提問、澄清、資訊交換、輪流，不是再生固定台詞。
+2. RAZ三本展示語塊+替換與圖文/聽讀結合的來源，可先練理解/自主提取，再由研究模型推導語言功能及組合，不強制先完整學冠詞/代名詞/BE/can單元。樣本有限、語料出現不等於教學優先級。
+3. KET報告保留教學方法與能力證據來源，區分日常初階可移植策略、需先備後才可教的A2技能、純考試操作，避免提前引入固定答題字數/考試時間/套話。
+4. 不等RAZ全20萬句重審或KET99全部字幕重新取得才前進；進R02採已有有界證據，保留缺口，需要時精準補取，不宣稱全庫完整。
+
+### 本段交握
+
+TASK_ID = ALS-R01B
+OBJECTIVE = 量化已有使用語料與四技能教學證據，區別來源容量、功能、可重用教學方法
+INPUTS_AND_VERSION = 上述實讀資料/來源ID、原ALS-R01A保持；前會議commit與CI已核對
+ACTUAL_WORK = Pattern360全16692行、360 passages與3635表達；Unit05 Spoken360全360 cards/2160 turns；RAZ兩份全級歷史reconciliation重加總與3本24句原始抽取；4份KET報告與2份TXT
+OUTPUTS = 本會議03節及分母、來源ID、原始bytes SHA256（可取得者）、缺口與教學研究意義
+ACCEPTANCE_EVIDENCE = 360 unique episodes/2520 family-entry/3635 lines；360 unique cards/6 turns each/2160 turns；RAZ 23級逐欄合計與兩份報告一致；24 candidate IDs/24有效時間範圍；KET報告ID計數與兩份TXT原行定位
+LIMITATIONS = 未全量RAZ正文與音訊、KET99原文、其他四技能原字幕、獨立Unit04 Spoken360及最新main教材對照；Pattern360為staging；來源內容/教學方法分類未獨立審查；無獨立Astra、無Live試教
+STATUS = ALS-R01_COMPLETE_SCOPED_WITH_RETAINED_GAPS（完成來源統計研究里程碑，不是全庫覆蓋完成）
+KEEP_OR_CHANGE = V1、原V2、原會議與既有原始來源不改；無新正式題庫、無新增程式、無新Skills
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_RESUME_TASK = ALS-R02_LanguageFunctionAndCapabilityExtraction
+NEXT_SCOPE = 以已有CEFR/YLE標準研究、EGP/EVP/Chunks及本輪實際語料/教學策略提取可追溯的語言功能與能力；按理解/自主產出/互動與必要語言構件分類，先核對官方能力描述再定能力範圍；標記初階與A2終點、語料缺口、不確定性，不沿用Unit順序、不另造數百節點、不先定課數。研究模型使用本對話身分；若需真正獨立Astra另行以可用產品模式實測，不能冒稱已調用。R02完成才進R03先備/順序推導。
+MAINLINE_DISTANCE = 6（R02–R07尚未結案；不是產品進度百分比）
+V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
