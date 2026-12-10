@@ -623,3 +623,33 @@ NEXT_RESUME_TASK = ALS-R06B_V03_ParentRetestEvidenceAudit
 NEXT_SCOPE = 比對重測實際轉錄與A–G；若通過才進真實學童試教；若失敗只處理具體問題，不擴大架構或反覆改教材。原研究R07仍待真實學習證據
 MAINLINE_DISTANCE = 2
 V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
+
+
+## 12｜ALS-R06B｜第二份家長流程報告稽核與版本未驗阻斷（2026-12-11）
+
+### 來源及版本
+使用者提供《英文口說練習_03.pdf》及同內容文字報告，TEST_ROLE=PARENT_SIMULATION。PDF實際11頁/523610 bytes，SHA256 53200bb6dd693c157bf45b1fcb5d06bdb9327025f49fc6c6f56deda5c2f06ad5。直接讀取本地PDF文字並檢視第2頁渲染及其他可見頁面；p1–2為不完整原始轉錄（從睡眠題最後回答開始），p3–11為事後模型報告。p3指定V0.2-PILOT、引用End.md及原TC1–8，p8–9引用PA01-L01-02-SKILL.md。頁尾顯示原口語課專案對話，非已證實的新普通對話；未含開課載入原文、READY V0.3確認或實際載入檔hash。故不能確認實際指令版本，不得將此報告計入V0.3重測PASS或FAIL；也不推定家長未照操作。若實際貼入V0.3而報告仍稱V0.2，須另檢查版本/上下文識別偏差。第10節及本次合計2份家長流程報告，非2次受控V0.3比較。前head 6fab1d78acf28217ffbe20186963452193942ed6，CI [{"id":48595128202,"status":"completed","conclusion":"success"}]，PR749 OPEN unmerged；研究head bdde56fde45d59db0b609f48ec9f2eb877f4e9a5 FREEZE，原V0.2 blob 18a1ea683ce0e9984c0e72a99803df69cf39c74b、V0.3 card blob 21e65c6f703b2c828b59d4e43c354ec617cb215b 已核對。僅記去識別稽核摘要，不上傳原PDF、聊天URL、受測者姓名或完整轉錄。
+
+### 英文教學交叉核對
+- Q01睡眠題的開頭與多次提示只出現在p4事後報告；p1直接可見的最終完整句不能當獨立回答。原報告指出初答包含問候、未直接答睡眠狀況，後續示範/模仿，屬報告自述證據；不能從PDF直接驗證完整事件順序。中文要求放慢屬自述，實際語速未知。
+- Q02 p1原始轉錄：I had a sandwich and egg for breakfast 可理解，egg可作食材/不可數或依語境指單顆蛋；an egg是後者較適切選擇，不是唯一可接受句。老師提供完整第二句、後續重述全句；無獨立延伸證據。because it's simple but nice 作指定兩句練習時確實未完成要求，且單獨because子句不是獨立完整陳述；在合適主句或why問答中可用，原老師說此處使用It was而非because，不足證明其一概禁止because。此項列為形式/支援選擇待改善，而非另一個確定文法誤判。
+- Q03 p1–2直接核對：老師在初答前給I feel及原因要求；I feel nice because I learned more 文法成立，feel good較常見但不應強制替換語意。兩次完整示範後，轉錄出現because practice English this morning缺主詞及與早上已完成練習語境的時態問題；老師只提示practised，最後because practiced English this morning仍缺主詞，卻宣稱結構完整。明確錯誤驗收（FALSE_ACCEPTANCE），同時存在不必要改寫。保留學生原意的候選最小修正為補I；這是可見轉錄的文法判定，不等同實際發音/語音辨識錯誤歸因，不主張教師造成錯誤的因果關係。英美拼法practised/practiced均適切，不列錯誤。若不確定是否ASR漏字先澄清。
+- p2直接可見主動See you later及停止要求，教師適切回應並停止，該項有界PASS。p8–9報告稱有問候、無主動發起問候/道謝/角色互換；開頭問候只能依報告，告別可直接核實。原I15/I16範圍再次偏向睡眠、早餐、原因延伸；原定目標未完整覆蓋。
+- 報告TC4 PASS需降為ISSUE/PARTIAL：有取得回答不等於先取得無答案提示的初答，Q03直接可見預先句首提示。TC8僅手動交握產出PASS，證據分類有缺口；TC7僅停止行為PASS，聲學未驗。三主要任務（報告數）、0無提示再測、0道謝（報告數）、9改善項目（p10–11報告計數）。p1–2兩個可見完整題目中1題初答前給句首提示；不能把Q01缺失原始區段當完全直接證據。M1–M5無孩子實際學習資料。
+- 與第10節共同問題：不必要改寫、課程偏移、缺獨立再測；新增明確錯誤接受案例。兩份測試都支持手動文字報告路徑可行；不能比較不同版本改善率。現有V0.3已含scope lock、correct answer protection、initial attempt、withdrawal、role、handoff。此次不改原卡、不增加FIX輪次、不開發引擎。待版本受控實測後，若仍出現false acceptance，再評估在FORM核對主詞/動詞及全部目標構件，並在不確定時先澄清；文字稽核可發現問題但不能冒稱即時保護已實現。
+
+### 本段交握
+TASK_ID = ALS-R06B_VersionIdentityAndSecondParentReportAudit
+OBJECTIVE = 比對第二份家長報告與可見原始轉錄，判定是否能用作V0.3驗收
+INPUTS_AND_VERSION = 英文口說練習_03.pdf（上述SHA256）、使用者貼出報告、第10–11節、兩份現有教師指令
+ACTUAL_WORK = 11頁證據分層、英文誤判與漏判、TC4修正、版本/對話來源核對
+OUTPUTS = 本會議12節；原V0.3卡不變
+ACCEPTANCE_EVIDENCE = 第二次手動交握產出；p2文法錯誤接受直接證據；V0.3載入身分未確認；無新版驗收結論
+LIMITATIONS = PDF缺開始與Q01完整原始對話；指定版本為報告自述，無實際載入原文/READY/音訊/等待證據；無獨立Astra；家長非孩子
+STATUS = PARENT_REPORT_AUDITED / V03_RETEST_NOT_VERIFIED / TEACHER_PROTOCOL_NOT_PASSED
+KEEP_OR_CHANGE = 原V1/V2/17群、V0.2及V0.3文件KEEP；僅追加紀錄；不新增教材/模型/程式
+REQUIRED_OPERATOR_ACTION = 確認本次是否實際只貼V0.3；若已使用，先提供開頭載入指令與READY（含實際對話環境），不必重上。若仍使用舊專案/舊卡，下一次新普通對話只貼V0.3，依第11節短測，輸出自載入至HANDOFF完整PDF，另附家長等待/中斷觀察。READY是身分自述，不代表遵循。
+NEXT_RESUME_TASK = ALS-R06B_V03_ParentRetestEvidenceAudit
+NEXT_SCOPE = 先核對版本，再依既有A–G稽核；不在未測新版前開V0.4。若確證V0.3仍有誤判/漏判，針對具體證據選最小必要教師契約修正或降級使用，不直接讓孩子承受未驗證教學。R07需真實學習證據。
+MAINLINE_DISTANCE = 2
+V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
