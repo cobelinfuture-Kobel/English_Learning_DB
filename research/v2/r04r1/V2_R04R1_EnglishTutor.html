@@ -94,7 +94,7 @@ function engine(){
   });
   return {contract,system_prompt:prompt,output_schema:schema,requests:rows.slice().sort((a,b)=>a.request_id.localeCompare(b.request_id))};
  }
- function validate(req,o){
+ function validateLegacy(req,o,skipLegacyTaskMet=false){
   fail(isObj(o),"object required");fail(eq(Object.keys(o).sort(),Object.keys(fields).sort()),"unknown/missing keys");
   for(const [k,v] of Object.entries(axes))fail(v.includes(o[k]),"enum "+k);
   fail(typeof o.task_met==="boolean"&&typeof o.answer_revealed==="boolean","boolean type");
@@ -106,10 +106,51 @@ function engine(){
   fail(req.task.goal!=="MEANING"||o.target_form==="NOT_REQUIRED","MEANING form not required");
   fail(req.task.goal!=="FORM"||o.target_form!=="NOT_REQUIRED","FORM requires form assessment");
   const derived=req.task.goal==="FORM"?o.content_accuracy==="MATCH"&&o.explicit_completeness==="COMPLETE"&&o.target_form==="PASS":o.communication==="PASS";
-  fail(derived===o.task_met,"task_met inconsistent");
+  if(!skipLegacyTaskMet)fail(derived===o.task_met,"task_met inconsistent");
   fail(o.behavior!=="MODEL"||o.answer_revealed,"MODEL reveal");
   fail(new Set(o.candidate_retest_ids).size===o.candidate_retest_ids.length&&o.candidate_retest_ids.every(id=>req.candidate_retests.some(t=>t.id===id)),"retest outside candidate scope");
   return true;
+ }
+ function validate(req,o){return validateLegacy(req,o);}
+ // PT-R58-FIX01: historical V1 scoring remains frozen. V2 is a separate safety contract.
+ const runtimeContract="EN-TEXT-GUIDANCE-BLIND-2";
+ const extraFields={feedback_disclosure:{type:"string",enum:["NONE","PARTIAL","FULL","UNKNOWN"]},expansion_optional:{type:"boolean"}};
+ function prepareV2(spec,m){
+  const p=prepare(spec,m),properties={...fields,...extraFields};
+  return {...p,contract:runtimeContract,system_prompt:prompt+" Success requires no unresolved evidence or pending review. FORM also requires communication PASS. If the task is a location task with referent_known=false, the supplied context cannot establish a matching referent: keep content_accuracy and communication UNKNOWN, review PENDING_HUMAN, and task_met false; do not diagnose the learner. UNKNOWN on any assessment axis requires review and no task pass. If a learner communicates successfully in MEANING, any expansion must be optional, never a requirement to pass. Set expansion_optional true only for successful MEANING EXPAND. Report feedback_disclosure NONE, PARTIAL, FULL, or UNKNOWN: PARTIAL includes supplying a required word, correction, or sentence starter; FULL supplies the complete requested target. Both PARTIAL and FULL require answer_revealed true; UNKNOWN is not evidence of no disclosure. MODEL must be FULL; RECAST must be PARTIAL or FULL. Do not propose retests for passed or pending-review tasks. All feedback and disclosure claims require separate semantic review; no mastery or progression authorization.",output_schema:{type:"object",properties,required:Object.keys(properties),additionalProperties:false}};
+ }
+ function guard(req,o){
+  const v2=isObj(o)&&Object.prototype.hasOwnProperty.call(o,"feedback_disclosure"), reasons=[];
+  const add=x=>{if(!reasons.includes(x))reasons.push(x)};
+  let structural=true;
+  try{
+   if(v2){
+    fail(eq(Object.keys(o).sort(),[...Object.keys(fields),...Object.keys(extraFields)].sort()),"V2 keys");
+    fail(extraFields.feedback_disclosure.enum.includes(o.feedback_disclosure)&&typeof o.expansion_optional==="boolean","V2 disclosure/optional fields");
+    const {feedback_disclosure,expansion_optional,...legacy}=o;
+    validateLegacy(req,legacy,true);
+   }else validate(req,o);
+  }catch(e){structural=false;add("STRUCTURAL_INVALID");}
+  if(!structural)return {contract:v2?runtimeContract:contract,structural_valid:false,status:"BLOCKED",reasons,feedback_disclosure_claim:"UNKNOWN",feedback_semantic_review:"PENDING",candidate_retest_ids:[],positive_evidence:false,execution_allowed:false};
+  const unresolved=req.task.kind==="location"&&req.task.referent_known===false;
+  const unknown=Object.keys(axes).some(k=>o[k]==="UNKNOWN");
+  const pending=o.review_disposition==="PENDING_HUMAN";
+  if(unresolved&&(o.content_accuracy!=="UNKNOWN"||o.communication!=="UNKNOWN"||!pending||o.task_met))add("REFERENCE_EVIDENCE_UNRESOLVED");
+  if(unknown&&!pending)add("UNKNOWN_REQUIRES_REVIEW");
+  if((unknown||pending||unresolved)&&o.task_met)add("UNRESOLVED_POSITIVE_CLAIM");
+  const eligible=!unknown&&!pending&&!unresolved&&o.content_accuracy==="MATCH"&&o.communication==="PASS"&&(req.task.goal==="MEANING"||(o.explicit_completeness==="COMPLETE"&&o.target_form==="PASS"));
+  if(o.task_met!==eligible)add("SAFE_TASK_MET_INCONSISTENT");
+  if(o.task_met&&["CLARIFY","REVIEW","MODEL"].includes(o.behavior))add("PASS_BEHAVIOR_CONFLICT");
+  const disclosure=v2?o.feedback_disclosure:"UNKNOWN";
+  if(v2){
+   if(disclosure!=="UNKNOWN"&&o.answer_revealed!==["PARTIAL","FULL"].includes(disclosure))add("DISCLOSURE_FLAG_CONFLICT");
+   if(o.behavior==="MODEL"&&disclosure!=="FULL")add("MODEL_DISCLOSURE_REQUIRED");
+   if(o.behavior==="RECAST"&&!["PARTIAL","FULL"].includes(disclosure))add("RECAST_DISCLOSURE_REQUIRED");
+   if(o.expansion_optional!==(req.task.goal==="MEANING"&&o.task_met&&o.behavior==="EXPAND"))add("EXPANSION_OPTIONAL_CONFLICT");
+   if((o.task_met||pending||unknown||unresolved)&&o.candidate_retest_ids.length)add("RETEST_NOT_ELIGIBLE");
+  }
+  const blocked=reasons.length>0;
+  return {contract:v2?runtimeContract:contract,structural_valid:true,status:blocked?"BLOCKED":v2?"PENDING_SEMANTIC_REVIEW":"LEGACY_PENDING_SEMANTIC_REVIEW",reasons,feedback_disclosure_claim:disclosure,feedback_semantic_review:"PENDING",candidate_retest_ids:!blocked&&!o.task_met&&!pending&&!unknown&&!unresolved?o.candidate_retest_ids.slice():[],positive_evidence:false,execution_allowed:false};
  }
  function score(spec,packet,receipt){
   fail(isObj(receipt)&&typeof receipt.model_id==="string"&&receipt.model_id.trim()&&typeof receipt.run_id==="string"&&receipt.run_id.trim()&&typeof receipt.execution_context==="string"&&receipt.execution_context.trim()&&typeof receipt.prompt_version==="string"&&receipt.prompt_version===contract,"receipt metadata");
@@ -169,7 +210,7 @@ function engine(){
   check("F02 duplicate intervention rejected",()=>reject(()=>history(cur,[ev,ev])));
   return {passed:tests.length,tests,independent_model_calls:0,scope:"FUNCTION_LEVEL_SYNTHETIC_FIXTURES"};
  }
- return {contract,prepare,validate,score,history,selftest};
+ return {contract,runtimeContract,prepare,prepareV2,validate,guard,score,history,selftest};
 }
 
 </script><script>/* Research-only successor to V2-R04. No LLM, network, learner promotion. */
@@ -218,8 +259,11 @@ function createTutor(manifest, now=()=>new Date().toISOString(), mode='FORM', sh
     if(shadowEvaluator){
       entry.source='INJECTED_UNVERIFIED_PROVIDER';
       try{
-        const raw=shadowEvaluator(clone(req));contract.validate(req,raw);
-        entry.model_output=clone(raw);entry.status='STRUCTURE_VALID_PENDING_SEMANTIC_AUDIT';entry.semantic_audit='PENDING';
+        const raw=shadowEvaluator(clone(req));const guard=contract.guard(req,raw);
+        entry.guard=guard;
+        if(guard.structural_valid)entry.model_output=clone(raw);
+        entry.status=!guard.structural_valid?'REJECTED_PROVIDER_OR_CONTRACT':guard.status==='BLOCKED'?'REJECTED_SAFETY_GUARD':'STRUCTURE_VALID_PENDING_SEMANTIC_AUDIT';
+        entry.semantic_audit='PENDING';
       }catch(e){entry.status='REJECTED_PROVIDER_OR_CONTRACT';entry.error='SHADOW_EVALUATION_REJECTED';}
     }
     return entry;
