@@ -68,7 +68,7 @@ function createTutor(manifest, now=()=>new Date().toISOString(), mode='FORM', sh
     else{review(t,r.category);action=endMain(t,priorError);behavior='REVIEW';feedback='目前仍需補強，保留原回答與後續新題證據。';}
     Object.assign(rec,{action,feedback,behavior});
     s.shadow.attempts.push(shadow);
-    if(['CUE','EXPAND','MODEL','RECAST','CLARIFY'].includes(behavior))s.shadow.intervention_events.push({event_id:'E'+shadow.attempt_id,origin_attempt_id:shadow.attempt_id,origin_task_id:t.id,target_scope:t.target_scope,intervention_type:behavior,answer_revealed:['MODEL','RECAST'].includes(behavior),relation_to_current_target:'RELATED',source:'BASELINE_ACTUALLY_DISPLAYED',feedback});
+    if(['CUE','EXPAND','MODEL','RECAST','CLARIFY'].includes(behavior))s.shadow.intervention_events.push({event_id:'E'+shadow.attempt_id,origin_attempt_id:shadow.attempt_id,origin_task_id:t.id,target_scope:t.target_scope,intervention_type:behavior,answer_revealed:['MODEL','RECAST'].includes(behavior),relation_to_current_target:'RELATED',source:'BASELINE_SELECTED_FEEDBACK',feedback});
     return {rec,action,feedback};
   }
   function exportEvidence(){return JSON.parse(JSON.stringify({...s,summary:{attempts:s.attempts.length,independent_target_evidence:s.attempts.filter(a=>a.independent_target_evidence).length,assisted_attempts:s.attempts.filter(a=>!a.independent).length,communicative_success:s.attempts.filter(a=>a.communication==='PASS').length,review_required:s.reviews.map(x=>x.task_id),transfer_first_pass:s.attempts.filter(a=>a.phase==='transfer').map(a=>({task_id:a.task_id,pass:a.independent_target_evidence})),vocabulary_prerequisites:'NOT_VERIFIED',learner_outcome:'NOT_VERIFIED',mastery_claim:false,transfer_claim:false,delayed_retention:'NOT_TESTED'}}))}
