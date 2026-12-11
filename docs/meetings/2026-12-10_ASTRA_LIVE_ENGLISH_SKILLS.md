@@ -688,3 +688,53 @@ NEXT_RESUME_TASK = ALS-R06B_BoundedLiveInteractionAndTextTeacherRoleSplit
 NEXT_SCOPE = 若核准，單課精簡口語陪練卡與文字教師交握的有限對照，不增加全域架構、不重做17群；若再失敗則降級Live用途。不推定文字模型已可靠或課後稽核等同即時保護
 MAINLINE_DISTANCE = 2
 V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
+
+
+## 14｜ALS-R06B｜GPT-Live 口語陪練九圖參考與課綱保全（2026-12-11）
+
+### 使用者決議與來源
+使用者提供九張「GPT Live 練口語15分鐘完整教程」圖片，明示「這個當做對GPT-Live的參考。但不改原本的課綱」。本輪直接閱讀九圖（依頁面01–09排序，非附件上傳順序），確認原始檔可讀、均750×1334，計算SHA256如下。作者、原始發布網址、有效性研究未提供，定位為操作經驗參考，非官方產品規範、教育研究或新教材權威。僅記來源與摘要，不上傳原圖。前head 6296806fa13b19b2d49dcf25e03ec3ae5051ddcd，CI [{"id":48679832779,"status":"completed","conclusion":"success"}]，PR749 OPEN unmerged；原研究 bdde56fde45d59db0b609f48ec9f2eb877f4e9a5 FREEZE。
+| 頁次 | 附件 | SHA256 |
+|---|---|---|
+| 01 | IMG_5209.png | 48c81cca79ca7173c418df51bc84ac78d6d6e2b95e919850c0778114eb2e5b0c |
+| 02 | IMG_5210.png | 10ef43d0bb9c493133d40f99120d187b6ba071cbc8f66c291ab1ae8ce660045d |
+| 03 | IMG_5211.png | 2b972a9f01bf657b346fc9ab2b5247a0d2dda3caf70071250a5d37391b56cdcf |
+| 04 | IMG_5212.png | 7855e3634ade177572c9d2dd4adeac60c29ccbf9ddab7d132afd26fa97483385 |
+| 05 | IMG_5213.png | c27898d2f4acba0cef704390c8b8bbebb4bac801450fc82ccac378c29ddf7b5c |
+| 06 | IMG_5214.png | 54868a1856e8fe6096716420f3cbfc12dd5a149fb372ee561ee7f69f7302fbed |
+| 07 | IMG_5215.png | 29767cbcd3de19011b99e0c3a5f5b7d8193495087738c806fade303420d601d5 |
+| 08 | IMG_5216.png | 31971b0e1c671f599d7227463cf208598d1a9aae7300fd8cb959f88432dab243 |
+| 09 | IMG_5217.png | 8b821a204af9a2d1707f06421947a4f85a5e9cf71341c230896179a2ca85a772 |
+
+### 九圖內容與適配決策（候選操作，不改課綱）
+| 頁 | 原圖方法 | ALS處理 |
+|---|---|---|
+| 01 | 15分鐘：1定目標、8對話、5復盤、1保存 | 可作日常時間參考；本輪下一次家長對照仍3–5分鐘候選，不強制時間 |
+| 02 | 一次設定：獨立口語Project、固定規則、固定存檔位置 | 採分離全域指令與當課內容概念；Project是否傳遞指令仍未驗，先沿用普通對話對照；保存用既有去識別化紀錄，不另建Obsidian/Notion或資料庫 |
+| 03 | Speaking coach、B1、慢速短回應、每輪一問、停頓等5秒、發言中不糾錯、Review time、按需中文 | 採用精簡陪練角色、一次一問、慢速及不打斷；B1不適用本課，兩句上限/5秒只是可調請求非技術保證；不在Live執行正式Review，退出Voice交文字模型 |
+| 04 | 每次僅Topic＋Focus，例如work update/past tense | 優先參考；Topic由原課群選，Focus由當課1個主要操作目標選；不引入圖中成人工作/旅行話題或改動原雙主功能配置 |
+| 05 | 8分鐘自由對話、5分鐘集中復盤、1分鐘保存 | 優先參考對話與正式糾錯分段；自由對話仍受當課目標約束；即時可澄清語意，不判文法、不給錯誤稱讚 |
+| 06 | Review time後固定Markdown七欄 | 合併原HANDOFF而非增加平行報告；文字模型依可見轉錄輸出，缺原句/時長標未知；最多3項實際重要錯誤或自然表達，不為湊數製造錯誤 |
+| 07 | session、good、fix、better、sentence、score、next | 可用七欄簡化呈現，但保留原答、支援、再測、M1–M5及來源/角色。四項各10分不採為正式評量；語音流暢度未取得可信聲學證據則未知；每次一個下一步可執行目標 |
+| 08 | 原句→修正→原因→自然說法/新例→30秒練習 | 納入文字模型補救教學候選；Yesterday I go to the gym改went是示例，worked out語意更具體並非等義修正；先保留原意、分真錯/可接受變體/選擇性自然表達，再以無答案提示的新任務取證；不將過去式示例加入PA01 |
+| 09 | 日期命名、錯誤標籤、7天後複習；同標籤3次為下週專項、上次focus_next作今日Focus | 參考既有TM06、M5與課後交握；7天/3次只是候選排程或觀察信號，不是已驗證掌握門檻。重複錯誤看獨立機會分母、任務/提示、轉錄可信度及錯誤是否同構件；不可直接計數成能力缺陷 |
+
+### 與第13節角色分工的整合（尚未實作）
+沿用原ALS-R05 V0.1的17課程群、21功能、109 EGP列主承載、3路徑、8 TC、6 TM、M1–M5。保留既有長版SKILL.md與V0.3原卡。新參考只作用於Live交付操作層：文字研究模型選定原課目標與素材→固定簡短陪練規則＋當課Topic/Focus→Live自然交流、聽說、角色互換、必要澄清，不負責正式語法驗收→Review time/End lesson後退出Voice→文字模型以既有HANDOFF核對原答、區分實際錯誤與自然變體、提出最小修正與新例→無提示新任務及延後複習需實際再取證→去識別化存檔與下一課單一優先目標。可合併報告欄位，不新增評分系統；文字模型亦須受語言證據核對，不假設正確。Live不承擔跨模型即時驗證或內部持久記錄。課後文字回饋有延遲且依賴轉錄，仍需家長監督。家長模擬不得寫入孩子紀錄。
+本輪只納入參考並追加會議紀錄，尚未建立陪練卡、不改Teacher Core、原課綱、任何課程、現有Skills或評量標準。下一輪若核准，僅使用原PA01-L01進行一次有限分工試驗，應用Topic+Focus與分段復盤；不重做課綱、不啟動V0.4、不導入成人B1課程、不要求固定15分鐘或新工具。可用Topic=Greeting and saying goodbye，Focus=appropriate independent social responses作候選；道謝仍屬原課範圍，不因示例省略。一次測試觀察語音是否按課、是否擅自糾錯、主動互動機會、停止、文字回饋是否正確及證據分類。若仍嚴重偏移或誤導，停止Live獨立教師用途方向；正式學童試教與R07尚未啟動。
+
+### 本段交握
+TASK_ID = ALS-R06B_LiveSpeakingGuideReferenceIntake
+OBJECTIVE = 納入使用者提供九圖的Live陪練操作參考，保全原課綱
+INPUTS_AND_VERSION = 九張來源圖及SHA256、第13節角色分工提案、原ALS-R05 V0.1/TC/TM/Skills
+ACTUAL_WORK = 9/9圖閱讀、原檔可讀與雜湊核對、逐頁方法適配及不採用項目辨識
+OUTPUTS = 本會議14節；不新增其他文件
+ACCEPTANCE_EVIDENCE = 9/9參考方法有處置；僅來源閱讀及設計決策，非試教效益
+LIMITATIONS = 圖片作者/原網址/教育效益未驗；Project指令相容性、語音等待、角色分工尚未實測；無獨立Astra或學童學習證據
+STATUS = REFERENCE_INCORPORATED / CURRICULUM_KEEP / ROLE_SPLIT_PROPOSED
+KEEP_OR_CHANGE = 原V1/V2/17群/21功能/109 EGP配置/3路徑/8 TC/6 TM/M1–M5、兩個現有Skill文件、舊會議全部KEEP；只追加參考
+REQUIRED_OPERATOR_ACTION = NONE（本輪參考收錄）；下一次有限分工測試待核准
+NEXT_RESUME_TASK = ALS-R06B_BoundedLiveInteractionAndTextTeacherRoleSplit
+NEXT_SCOPE = 同一PA01-L01，精簡陪練規則＋Topic/Focus與文字HANDOFF的單次家長對照；不增課綱/評分/程式/自動化；不把操作參考當正式教育證據
+MAINLINE_DISTANCE = 2
+V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
