@@ -738,3 +738,34 @@ NEXT_RESUME_TASK = ALS-R06B_BoundedLiveInteractionAndTextTeacherRoleSplit
 NEXT_SCOPE = 同一PA01-L01，精簡陪練規則＋Topic/Focus與文字HANDOFF的單次家長對照；不增課綱/評分/程式/自動化；不把操作參考當正式教育證據
 MAINLINE_DISTANCE = 2
 V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
+
+
+## 15｜ALS-R06B｜OpenAI 官方 Live Prompting 指南適配與前後端分工（2026-12-11）
+
+### 來源及適用邊界
+使用者提供 https://developers.openai.com/zh-Hant/api/docs/guides/live-prompting 並詢問如何結合。延續第14節明確課綱保全契約。繁中URL直接開啟失敗；透過網路搜尋取得英文官方原版的可讀正文 https://developers.openai.com/api/docs/guides/live-prompting ，實讀 Recommended prompt structure、Delegation、Context and exact wording、Backchannels、Interruptions、Patience、Silence and background noise、教師示例。另核對 https://developers.openai.com/api/docs/guides/live-delegation 、https://developers.openai.com/api/docs/guides/live 、https://developers.openai.com/api/docs/guides/live-migration 之官方可讀正文（查閱日2026-12-11）。這是API技術文件，不是教育研究或ChatGPT消費版功能保證。前head b39650b16c2c13d54cd9f7bec08f23b1211246ae，CI [{"id":48683819714,"status":"in_progress","conclusion":null}]，PR749 OPEN unmerged；原research bdde56fde45d59db0b609f48ec9f2eb877f4e9a5 FREEZE；原V0.2 18a1ea683ce0e9984c0e72a99803df69cf39c74b、V0.3 21e65c6f703b2c828b59d4e43c354ec617cb215b保持。
+
+### 對照及設計決策（候選，未實作）
+- 官方將語音對話與後端推理/工具流程分離，與第13–14節方向一致。session.instructions為角色、表達及委派條件；詳細程序放後端。採此分層，不再把完整教育研究、資料表、所有能力與規則塞入Live。不能推論已定位前次版本矛盾、誤判或偏移根因。
+- 官方gpt-live-1.1模板保留Backchannel policy、Interruption policy、Delegation policy三標題。適配：Backchannel以中性安靜為主、偶爾簡短確認，不把mm-hm/Good當正確性判定；Interruption聽到學生要求等待或停止即讓出發言，容許思考停頓及未完成語句，不能用提示詞保證固定5秒或精確停止；Patience與慢語速分開；不把咳嗽/旁人對話當新指令。必要時一次只提供一個提示，等待學生完成；但本階段Live不主動做正式文法驗收。
+- 第14節固定陪練規則＋當課Topic/Focus繼續使用；PA01-L01只問候、道謝、告別及適切回應，不改課群或引入過去式/because。自然短答接受，未知意思先澄清，不自動判分。家長模擬使用TEST_ROLE=PARENT_SIMULATION；無學生能力證據。
+- 手動路徑（現有ChatGPT）：語音陪練→Review time或End lesson停止→退出Voice→原對話以文字HANDOFF整理可見轉錄→研究文字模型核對語意/形式/互動、正確變體、最小修正及下一步→按需要安排後續短再測。手動路徑不宣稱已接入API委派或能在同一語音回合自動調用Astra。遇學生要求正式文法分析，先說稍後文字複核或由家長切換，不謊稱後端已開始或已完成。保留七欄復盤呈現及M1–M5實際證據，不能用延後回饋冒充即時保護。
+- API候選路徑（尚未核准/開發）：官方Responses delegation可選支援的Responses模型，由Live觸發委派並取得結果；client delegation由應用程式連接自己的agent或服務。可把現有Teacher Core、課綱/素材來源、診斷及補救流程放後端；Live只接收本回合所需簡短結果。可設委派觸發：學生要求解釋/判定文法、語意/形式不確定、需課程切換或補救判斷；日常問候、已確認內容重述不委派。需在說出依賴後端的判定前取得結果；不以口頭聲稱已查核取代真正工具事件。API delegation.responses.model/instructions/tools可設定；不宣稱ChatGPT Astra一定為可選API模型或已具帳戶權限；模型ID、費用及延遲須未來實查。API文件session.thinking.append提供精簡靜默上下文；session.instructions.append可要求逐字說指定內容，仍需驗證音訊；精確播放需應用控制。session.commentary.append是應用送入語音進度，不是後端工作成功證據。可用官方Live Console作日後最小API驗證候選，不在本輪安裝、開通、付費或開發。
+- 分工測試應分開驗收：語音是否正確接話/等待/尊重停止；課程範圍是否一致；有無無依據判錯或宣稱正確；文字後端是否正確辨認來源轉錄與語法/語意、提示及再測；API若未來接入，需另核對實際委派觸發、後端回傳與最終播放，不能只核對文字。缺聲學證據標未知。兩次家長報告不等於此分工驗收。
+- 目前仍按第13節只做一次有界同課家長分工測試為主線；不因官方API存在而重啟網站、引擎、工具鏈、大規模模型整合或課綱重做。先以不付費的手動交握驗證是否符合實際教育需求。若需即時後端回饋，另由使用者核准API小型驗證並比較錯誤、等待、成本；不預設一定需要。保留先前失敗停損條件及A2鎖定。
+
+### 本段交握
+TASK_ID = ALS-R06B_OfficialLivePromptingReferenceIntegration
+OBJECTIVE = 結合九圖日常流程與官方Live前後端分工，保持課綱
+INPUTS_AND_VERSION = 第13–14節、原V0.2/V0.3、官方4份API指南可讀正文
+ACTUAL_WORK = 官方指令結構、語音等待/聆聽、上下文及委派機制對照；手動與API路徑適用邊界
+OUTPUTS = 本會議15節；未修改原卡或新增程式
+ACCEPTANCE_EVIDENCE = 官方來源與候選設計可追溯；僅文件研究，非實測
+LIMITATIONS = 繁中頁直接開啟失敗，使用英文搜尋可讀正文；API權限/模型/費用/延遲與ChatGPT內建Voice自動委派均未驗；未執行獨立Astra/Live/真人新測試；技術根因仍未確定
+STATUS = OFFICIAL_REFERENCE_INCORPORATED / CURRICULUM_KEEP / ROLE_SPLIT_PROPOSED
+KEEP_OR_CHANGE = V1/V2/17群/21功能/109 EGP/3路徑/8 TC/6 TM/M1–M5/現有兩卡KEEP；只追加參考及適用邊界
+REQUIRED_OPERATOR_ACTION = NONE（本輪研究）；下一次有限分工試驗待核准；API不得未經核准啟用
+NEXT_RESUME_TASK = ALS-R06B_BoundedLiveInteractionAndTextTeacherRoleSplit
+NEXT_SCOPE = 依官方3個policy標題概念與九圖Topic+Focus，製作手動口語陪練及文字教學交握，單次家長PA01-L01短測；不要將手動流程寫成自動API委派，不增課綱，不開發API。若仍失敗，按原停損或另提經核准的最小API測試，不無限重試。
+MAINLINE_DISTANCE = 2
+V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
