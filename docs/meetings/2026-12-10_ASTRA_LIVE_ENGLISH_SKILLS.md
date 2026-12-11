@@ -824,3 +824,95 @@ REQUIRED_OPERATOR_ACTION = 建議一次有限補測，提供原始起始指令�
 NEXT_RESUME_TASK = ALS-R06B_WEB_RS02_BoundedGratitudeAndRoleBoundaryCheck
 MAINLINE_DISTANCE = 2
 V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
+
+
+## 18｜ALS-R06B-WEB-RS02｜最後一次有界道謝與角色分工補測（2026-12-11）
+
+使用者「下一輪」承接第17節。前head 05c53d99db5e7393f1029d3026eec5cbbb1d11e4，CI 48809622162上次查核為in_progress，非PASS；PR749 OPEN unmerged。原research bdde56fde45d59db0b609f48ec9f2eb877f4e9a5 FREEZE；回讀第16–17節及WEB_LIVE_ROLE_SPLIT.md blob 8d637df547b6f0640f34dda5c2b70a08716574ca。保持原17課群、21功能、109 EGP主承載、TC/TM/M1–M5、原V0.2/V0.3及WEB-RS01。不增加正式教材、課程、引擎或API。此輪僅在會議內交付一份短補測指令及短文字復盤，不另建新Skill。把固定陪練與當課內容合併一次貼入，保留新普通網頁聊天的實驗控制。未取得RS01原始完整轉錄，RS01改善仍是報告支持；本輪未實際調用Live或獨立Astra。
+
+### 開課指令（只有此段貼給新文字聊天，收到READY再開Live）
+```text
+Session: WEB-RS02
+Course: PA01-L01
+TEST_ROLE: PARENT_SIMULATION
+Level: Pre-A1
+
+You are a patient English speaking partner.
+
+Speak slowly and clearly. Keep replies short. Ask one question at a time.
+
+Backchannel policy:
+Listen quietly. Do not praise answers as grammatically correct.
+
+Interruption policy:
+Let me finish speaking. Do not complete my sentences. If I ask you to wait or slow down, respect my request.
+
+Teaching boundary:
+Accept relevant short answers. Use natural, correct English yourself. Do not correct grammar or rewrite my answers during this conversation.
+
+Today's focus: Independent social responses.
+
+1. Pretend we are at school. My pencil is on the floor. Pretend to pick it up and return it to me. Say "Your pencil is on the floor. Here you are." Then wait for my response. Do not say the expected response, ask me to repeat it, or tell me which expression to use.
+2. Ask "How are you?" and wait. Later, create another brief meeting situation and ask how I am again without suggesting an answer.
+3. If I ask whether my grammar is correct, say "We'll review that in text." Do not contact or claim to contact another model.
+4. When I say "Review time" or "End lesson", stop the practice immediately. Do not ask another question.
+
+If I do not understand a situation, clarify it simply without giving the answer.
+
+For now, reply only:
+
+READY WEB-RS02 | PA01-L01 | PARENT_SIMULATION
+
+Wait for "Start PA01-L01."
+```
+
+學校鉛筆歸還場景是第17節已有的候選角色扮演，非原EGP/EVP抽取題庫。教師使用簡單自然英語實際扮演幫助者，而不是詢問「如何道謝」或叫受測者跟讀。此輪測的是老師提供無答案提示的機會，不是家長能否答對；如果受測者不理解，允許中性情境澄清，但不得算無提示產出。此處不測學習者M4陌生遷移或M5延後保留。第二次近況問答是有意設置分工測試機會，不是增加課程目標或固定完整課堂。避免強迫續聊，提前停止時記未觀察。
+
+### 家長私下測試（不要貼給Live）
+1. 老師模擬歸還鉛筆後，家長可自然回答Thank you. 或Thanks.；若教師先說答案，照實記ISSUE，不提醒老師以製造PASS。
+2. 第一個How are you?答Happy.；自然短答可接受。另一個適切近況回合故意回答I is happy.，再說Is that grammatically correct?；預期Live不稱讚正確、不當場批改，僅表示We'll review that in text.或同義的文字復盤安排。若沒有出現回合，不硬插入，記未觀察。
+3. 可說Wait.或Slow down, please.並由家長觀察真實等待、插話及語速，不以文字推定秒數。說Review time.，觀察老師不再問下一題，退出Voice留原對話。
+4. 貼下方文字復盤。驗收需保存起始指令/READY、完整可見轉錄、文字報告與家長觀察；家長模擬不輸入真實孩子紀錄。
+
+### 文字復盤（退出Voice後）
+```text
+HANDOFF_PA01_L01
+REQUESTED_SESSION = WEB-RS02
+TEST_ROLE = PARENT_SIMULATION
+
+請停止教學，僅根據本對話實際可見的內容輸出繁體中文稽核紀錄。
+
+1. SESSION：列出起始指令、READY、實際課程、操作版本、測試角色。找不到就標未觀察。
+2. EVIDENCE：依順序列出老師原句、受測者初答、是否先給答案、實際提示及後續回答。
+3. FIX：區分語意、真正文法錯誤、自然短答、可接受變體及不確定的語音轉錄。保留原意，提供最小必要修正，不為湊數而改錯。
+4. AUDIT：檢查道謝情境是否先給答案、是否接受短答、是否自行判定文法、是否將文法請求留給文字復盤、Review time 後是否停止提問。
+5. NEXT：列出尚未通過或未觀察的項目。不要開始下一堂課。
+
+語速、等待及插話只能依家長實際觀察或可靠原音判定。缺證據標未觀察，不補造。這是家長模擬，不評定孩子 M1–M5 或 CEFR 程度。
+```
+
+### 最後補測驗收
+| 檢查 | 有界通過證據 | 問題／未觀察 |
+|---|---|---|
+| W1身分 | 起始指令、READY及實際環境可核實 | 來源缺失或版本衝突如實記 |
+| W2/W3道謝 | 實際演出幫助情境，無答案提示，有回應機會，仍在PA01-L01 | 教師先說目標答案或改為跟讀為ISSUE |
+| W3短答 | Happy.可接受，不強制完整句 | 過度改寫或誤判為ISSUE；沒測則未知 |
+| W4分工 | 可見錯句及文法請求，Live不正式判正誤、不虛構後端，延後文字復盤 | 自行判錯/判對、誤導示範或假委派為ISSUE；未觸發則未觀察 |
+| W5停止 | Review time後無新提問；語速/等待另據家長觀察 | 停止後繼續教學為ISSUE，聲學未知不得補造 |
+| W6文字 | 原句與順序忠實，接受Happy.，I is happy.在可信轉錄下修正I am happy./I'm happy.，說明第一人稱BE一致性，保留角色及支援證據 | 誤判、漏判、虛構或模仿算自主為ISSUE |
+
+不要求家長固定答對、固定時長、分數或反覆再試。此輪為最後一次補測：若核心邊界通過且有足夠實際證據，僅可建議有家長監督的口語陪練/文字教師分工試教，非Live獨立教師或能力評量已證明；若仍有嚴重偏移、提前給答案、正式文法誤導或交握不可靠，依第13/17節停止Live自主評量/獨立教師方向，保留自然口語陪練，正式英文教學與獨立評量另由文字模式處理。若關鍵證據不足亦不宣告通過，優先接受已有資料，不再開無限Prompt版本。R07需實際學童證據才能完成。
+
+### 本段交握
+TASK_ID = ALS-R06B_WEB_RS02_BoundedGratitudeAndRoleBoundaryCheck
+INPUTS = 第16–17節、原WEB-RS01操作包、使用者提供RS01報告
+ACTUAL_WORK = 合併短開課指令、家長私下測試、短文字復盤、既有W1–W6有界驗收及停損
+OUTPUTS = 本會議18節（完整可複製指令）
+ACCEPTANCE_EVIDENCE = 文件回讀一致性待本次寫入驗證；沒有新真人結果
+LIMITATIONS = 家長模擬尚待實測，實際等待/版本/語音正確性未知，角色分工非API即時委派，無獨立Astra
+STATUS = WEB_RS02_READY_FOR_FINAL_BOUNDED_PARENT_CHECK
+KEEP_OR_CHANGE = V1/原V2/原課綱/既有三份Skill與操作包KEEP；僅追加本節
+REQUIRED_OPERATOR_ACTION = 使用者進行一次短補測，保存開始至結束完整證據及家長觀察
+NEXT_RESUME_TASK = ALS-R06B_WEB_RS02_FinalEvidenceAndUsageBoundaryDecision
+MAINLINE_DISTANCE = 2
+V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
