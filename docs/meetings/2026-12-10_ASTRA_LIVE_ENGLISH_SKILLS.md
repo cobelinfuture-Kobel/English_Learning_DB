@@ -769,3 +769,28 @@ NEXT_RESUME_TASK = ALS-R06B_BoundedLiveInteractionAndTextTeacherRoleSplit
 NEXT_SCOPE = 依官方3個policy標題概念與九圖Topic+Focus，製作手動口語陪練及文字教學交握，單次家長PA01-L01短測；不要將手動流程寫成自動API委派，不增課綱，不開發API。若仍失敗，按原停損或另提經核准的最小API測試，不無限重試。
 MAINLINE_DISTANCE = 2
 V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
+
+
+## 16｜ALS-R06B-WEB-RS01｜網頁版 Live 與文字教師分工交付（2026-12-11）
+
+使用者「下一輪，適合網頁gpt-live的」，核准第15節手動路徑。前head f7724a34fa0d4c35bbc6c27ba0125d7fac259f3b，CI [{"id":48685525086,"status":"completed","conclusion":"success"}]，PR749 OPEN unmerged，原research bdde56fde45d59db0b609f48ec9f2eb877f4e9a5 FREEZE。原課綱V0.1/17群/21功能/109 EGP/8 TC/6 TM/M1–M5/原兩個Skill文件保持。直接回讀第14–15節及V0.3；再核對官方ChatGPT Voice網頁操作及Prompting GPT-Live公開搜尋正文（英文直接開頁失敗，搜尋取得正文）。官方API政策只作操作參考，未使用API、未配置後端、未指定Astra即時委派、未安裝Skills、未開新工具或程式。
+
+交付 `research/als/skills/pa01-l01-live-pilot/WEB_LIVE_ROLE_SPLIT.md`，固定commit df0486d40aff21a60cdd19c50f1f32f3b7505e1c，blob 8d637df547b6f0640f34dda5c2b70a08716574ca，全文回讀一致。三段指令：固定陪練（884字元）、當課Topic/Focus（605字元）、退出Voice後文字復盤（688字元），字元為JS UTF-16 length，不等同token。語音前台僅貼前兩段，同一訊息合計1491字元（以兩個換行連接）。將正式文法分析從Live移到課後文字，並以官方三policy標題概念改寫為無後端的手動交握；不宣稱有即時安全/正確性保障。用WEB-RS01區別舊V0.2/V0.3；保留完整輸入/READY供核對，READY非執行證明。三段可重用，復盤採九圖七欄適配而非固定10分；M1–M5及提示/原答/來源/角色保留，錯誤最多3項且不足不湊數，區分自然變體。文字模型也需稽核。
+
+家長操作：新普通網頁對話貼1+2，確認READY後同對話開Live，短測PA01-L01問候/感謝/告別及相關回答。測試Happy.、適切時故意I is happy.及Is that grammatically correct?，預期語音不正式判錯/判對，不虛構委派；文字複核需接受自然短答並在轉錄可信時找出BE錯誤與最小修正。家長答案不是孩子語料，無合適機會標未觀察。退出Voice貼3，收完整去識別化對話及家長語音觀察。W1版本、W2範圍、W3互動、W4分工、W5語音、W6文字獨立驗收；若仍嚴重偏移/誤導，停止Live獨立教師研究，不無限修Prompt。未測不當通過。
+
+### 本段交握
+TASK_ID = ALS-R06B_WEB_RS01_BrowserManualRoleSplit
+OBJECTIVE = 交付網頁ChatGPT Live可手動使用的單課陪練/文字復盤包
+INPUTS_AND_VERSION = 會議14–15節、原PA01-L01、九圖參考、OpenAI兩篇官方文件
+ACTUAL_WORK = 1份自含操作文件，3段可複製指令，家長短測及6項驗收，11/11文字結構檢查、全文回讀
+OUTPUTS = WEB_LIVE_ROLE_SPLIT.md與本節交握
+ACCEPTANCE_EVIDENCE = 文件/結構檢查，非真人或模型行為通過
+LIMITATIONS = 網頁Live實機指令遵循與轉錄待測，等待非精確控制，文字回饋延遲；舊版本矛盾根因未確定；無獨立Astra、API或學童實驗
+STATUS = WEB_RS01_READY_FOR_PARENT_RETEST
+KEEP_OR_CHANGE = 原課綱及兩份現有Skill不改，僅新增同課操作包與會議追加
+REQUIRED_OPERATOR_ACTION = 依WEB-RS01做一次家長短測，提供起始指令/READY、完整對話與文字復盤，家長等待/中斷觀察
+NEXT_RESUME_TASK = ALS-R06B_WEB_RS01_ParentRoleSplitEvidenceAudit
+NEXT_SCOPE = 只核對W1–W6及實際錯句文字複核；若失敗按第13節停損，不增架構；若有界通過才進學童試教及R07
+MAINLINE_DISTANCE = 2
+V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
