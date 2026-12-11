@@ -653,3 +653,38 @@ NEXT_RESUME_TASK = ALS-R06B_V03_ParentRetestEvidenceAudit
 NEXT_SCOPE = 先核對版本，再依既有A–G稽核；不在未測新版前開V0.4。若確證V0.3仍有誤判/漏判，針對具體證據選最小必要教師契約修正或降級使用，不直接讓孩子承受未驗證教學。R07需真實學習證據。
 MAINLINE_DISTANCE = 2
 V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
+
+
+## 13｜ALS-R06B｜V0.3 操作者身分確認與教學角色分工決策候選（2026-12-11）
+
+### 新證據與前節判定修訂
+使用者明確回答第12節末的二選一確認：「V0.3 的精簡 Teacher Card 貼入新的普通 ChatGPT 對話」。接受此直接操作者回報，不再將使用舊版或舊專案視為已知原因。V03_INPUT_AND_ENVIRONMENT = CONFIRMED_BY_OPERATOR；V03_EXACT_INPUT_AND_READY = NOT_INDEPENDENTLY_VERIFIED。第12節PDF的p3報告卻標V0.2及p8–9引用舊檔，頁尾亦顯示原口語課專案路徑，與操作者回報不一致；目前不能辨識是輸出版本歸因、匯出/對話來源或其他上下文問題，不能直接宣稱Live實際載入V0.2、忽略指令的技術根因或模型故障已定位。若方便可補同一次測試開課指令與READY畫面核對，不要求再上完整課，也不以缺截圖否定家長回報。READY僅自述，不是有效執行證據。前head aa856ccadeda66dfd7994ab561ebafc2ad9cbf11，CI [{"id":48677176064,"status":"in_progress","conclusion":null}]，PR749 OPEN unmerged；原research bdde56fde45d59db0b609f48ec9f2eb877f4e9a5 FREEZE；原V0.2 18a1ea683ce0e9984c0e72a99803df69cf39c74b、V0.3 21e65c6f703b2c828b59d4e43c354ec617cb215b 原文保持。
+
+### 既有A–G有界判定（家長回報版本下，不是受控版本因果實驗）
+A ISSUE：第12節p1–2明確轉至早餐、過去式及原因，與V0.3範圍不一致。
+B ISSUE：可接受的感受/原因回答被不必要地改寫，且缺子句主詞的轉錄被宣稱結構完整；自然短答的接受度未充分驗證。
+C ISSUE：原始可見Q03先給I feel及原因要求，後續完整示範；不能以三題皆有回答判無提示初答PASS。
+D NOT_OBSERVED：未見同目標撤除提示後再測；無學習者精熟判定。
+E PARTIAL：直接可見告別；問候回應依事後報告，道謝及主動發起問候機會不足。
+F PARTIAL：停止要求獲尊重；實際等待/打斷/語速及音訊辨識未核實。
+G PASS_SCOPED_MANUAL_OUTPUT / ISSUE_VERSION_ATTRIBUTION：文字報告產出成功；版本欄與家長回報不一致、證據分類有問題，不是全交握PASS。
+不計合成通過率，無學童學習紀錄，未證明精簡有效或無效的因果幅度。與第10節對照，兩份家長報告反覆出現課程偏移與不必要改寫；第12節明確漏判缺主詞，不能在未有教師品質保障時啟用學童自主正式教學。
+
+### 建議下一步：有限角色分工對照（提案，未實作）
+不繼續加長教師指令或無限版本修補。保留原17群/21功能/6方法、已統計語料與長版Teacher Core。候選分工：研究文字模型負責課前設計及課後語言正確性、提示分類、局部教學補救/次課；Live只負責同課的簡短輸入、自然問答、角色互換、重述及必要澄清。Live不作正式文法判錯/判對、完整句強制擴寫或精熟判定；不確定或明顯問題先請重說，或記待文字教師複核，不用錯誤稱讚。這不等於即時正確性保障，錯誤或誤導仍可能發生；文字回饋延遲且轉錄不準，須以原始語音/家長確認適當處理。無獨立Astra調用、無跨模型即時串接、無自動化。只在使用者核准後，以同一PA01-L01、相同I15/I16、現有材料與家長測試回答做一次3–5分鐘有界角色分工測試（時間候選），原教師卡作歷史對照，對照範圍控制、是否擅自糾錯或代答、社交互動、停課、文字複核能否找出正確/錯誤句及保留原意。若仍嚴重偏移或教學誤導，停止Live獨立教學研究，優先考慮有家長監督的口語陪練/文字教師；不再開多輪相同Prompt測試。此方案是否能有效改進需實測；R07仍未啟動，A2仍鎖。
+
+### 本段交握
+TASK_ID = ALS-R06B_V03_OperatorConfirmationAndRoleBoundaryDecision
+OBJECTIVE = 更新版本證據，避免重複測未確定根因，提出有限分工改良
+INPUTS_AND_VERSION = 使用者本輪明確操作確認、第12節PDF稽核、第11節A–G、原V0.2/V0.3
+ACTUAL_WORK = 回讀原卡/會議與GitHub狀態、更新版本證據等級、A–G有界複核、提出分工候選
+OUTPUTS = 本會議13節（追加；歷史判定保留）
+ACCEPTANCE_EVIDENCE = 操作者確認V0.3及新普通對話；報告版本歸因矛盾；既有可見轉錄的教學偏差仍成立；無新試教
+LIMITATIONS = 未有載入原文/READY/原音，版本衝突與根因未解；未測角色分工；沒有獨立Astra或正式學生證據
+STATUS = V03_OPERATOR_CONFIRMED / EXACT_INPUT_UNVERIFIED / TEACHER_PROTOCOL_NOT_PASSED / ROLE_SPLIT_PROPOSED
+KEEP_OR_CHANGE = 原V1/V2/17群/21功能/6方法、兩個既有Skill文件、舊會議不變；不啟動V0.4，不新增程式或題庫
+REQUIRED_OPERATOR_ACTION = 不需重上舊課；如方便補原開課畫面；確認是否採用一次有界角色分工試驗
+NEXT_RESUME_TASK = ALS-R06B_BoundedLiveInteractionAndTextTeacherRoleSplit
+NEXT_SCOPE = 若核准，單課精簡口語陪練卡與文字教師交握的有限對照，不增加全域架構、不重做17群；若再失敗則降級Live用途。不推定文字模型已可靠或課後稽核等同即時保護
+MAINLINE_DISTANCE = 2
+V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
