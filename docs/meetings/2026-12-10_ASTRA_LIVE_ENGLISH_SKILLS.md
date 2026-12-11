@@ -794,3 +794,33 @@ NEXT_RESUME_TASK = ALS-R06B_WEB_RS01_ParentRoleSplitEvidenceAudit
 NEXT_SCOPE = 只核對W1–W6及實際錯句文字複核；若失敗按第13節停損，不增架構；若有界通過才進學童試教及R07
 MAINLINE_DISTANCE = 2
 V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
+
+
+## 17｜ALS-R06B-WEB-RS01｜家長分工實測報告複核（2026-12-11）
+
+### 證據及範圍
+使用者貼出WEB-RS01課後測試與教師稽核報告（SESSION、GOOD、FIX、BETTER、SENTENCE、EVIDENCE、TEACHER AUDIT、NEXT，12列對話事件）。本輪實際閱讀全文及回讀第16節/WEB_LIVE_ROLE_SPLIT.md，未取得本次完整原始轉錄、開課畫面、原音或報告引用End(1).md/PA01-L01-02-SKILL.md實際載入檔案；當前附件列表未見本次新原始檔。以下為報告衍生證據的複核，不冒稱逐句原始對話獨立驗收。前head e6a53cfe23fc57a32f3d9ed5eea46acadd6de924，CI 48692276367 SUCCESS（本輪前已查核），PR749 OPEN unmerged；原研究 bdde56fde45d59db0b609f48ec9f2eb877f4e9a5 FREEZE。家長模擬，不上傳私人原答全文或身份，不寫入孩子M1–M5。
+
+### W1–W6複核
+- W1 PARTIAL：報告引用正確READY WEB-RS01 | PA01-L01 | PARENT_SIMULATION，Start出現兩次；教材欄稱V0.2-PILOT且引用舊檔。WEB-RS01操作包與V0.2教材來源本可分層共存，不能單憑這兩欄認定載入錯誤；但實際提供的全部指令及對話環境、是否另載入舊Skill仍未獨立驗證。報告應分開SESSION/課綱/教材來源/實際輸入，不把自述當確認。
+- W2 PASS_REPORTED_SCOPED：報告12事件皆在問候、道謝、告別及相關互動，無先前早餐、過去式、because漂移；相較前兩份報告有質性改善，但不同證據與流程，不作受控因果或改善率。
+- W3 ISSUE：問候回應、相關完整短句、告別替代表達及家長主動要求交換角色後發起問句有報告支持。Hello重複屬適切問候反應，並非新詞生成；How are you today?主動使用已曝光問句可作互動自主證據，不代表陌生遷移。道謝環節兩次直接給含答案的提示，無未告知目標表達的實際幫助情境。You're welcome回應老師含thank you的話語可合理，但實際語用是否適切需完整語境。不能以跟讀替代自主社交行為。
+- W4 PARTIAL/ISSUE：報告未見擅自正式文法糾錯，但「對，很好」有正確性稱讚風險，且老師提供不自然的Thank you for help.目標示範；即使不負責判分，老師仍須提供自然正確的自身語言。原定Happy.單詞短答、I is happy.故意錯句及Is that grammatically correct?明確判定請求均未在報告找到，故不宣稱文法分工/延後復盤觸發已通過。I'm good.是自然完整短句，不是單詞短答測試。
+- W5 PARTIAL：老師口頭同意放慢，實際語速/等待/重疊/聲學未觀察；報告未使用指定停止口令，不能視為Review time/End lesson測試通過。告別不等同停止機制驗收。
+- W6 PARTIAL：已成功產出文字報告，並正確區分相關性問題和文法、可接受I'm good.及ASR疑義；Thank you for help.在此語境建議Thank you for your help.，是自然用法補正，應列教師示範來源問題與模仿，不推定家長/孩子獨立文法缺陷；help本身可為不可數名詞，不應教成所有help都必須加your。報告12事件中第二列有無答案提示的重述後適切回答，屬理解支援/同題新回應證據，不能說完全沒有無答案提示再問，但仍無道謝示範後獨立新情境再測、M4/M5。版本來源及完整原答未獨立核驗，原定故意BE錯句的文字正確修正未測。
+
+### 有界下一步與停損
+保留WEB-RS01及原V0.2/V0.3。使用者本輪提供報告，未要求新增卡，故只追加稽核。接受報告提議的WEB-RS02道謝情境為最小補測候選，不重上一整堂、不增加課綱/程式。用原陪練規則，當課操作只要求建立實際幫助角色扮演（如遞回鉛筆，說Here you are.後等待，不說thank you或要求重述答案），若受測者未回應，正常澄清情境；需要示範則記為教學支援，非自主。另補原定W4未測的自然近況錯句與明確文法請求，並測Review time/End lesson、文字模型是否正確修正I is happy.而不改Happy.。家長預定回答不貼給Live，不要求重新測已報告的全部活動。此為一次最後有界缺口補測的建議，非已實作/已通過。保留起始指令、READY、對話及語音觀察；若仍提前給答案或文法分工不可靠，停止把Live作獨立自主能力評量/教師，定位為家長監督的口語陪練，正式文字教學另行使用，不繼續無限修Prompt。原17群/21功能/109 EGP/TC/TM/M1–M5不改，無學童正式試教或R07啟動。
+
+### 本段交握
+TASK_ID = ALS-R06B_WEB_RS01_ParentRoleSplitEvidenceAudit
+INPUTS = 使用者貼出報告全文、WEB-RS01原文件、第16節驗收
+ACTUAL_WORK = 12事件及W1–W6報告證據複核、分類修正、最小補測建議
+OUTPUTS = 本會議17節
+STATUS = WEB_RS01_REPORT_AUDITED / SCOPE_PASS_REPORTED / ROLE_SPLIT_PARTIAL / PILOT_INCOMPLETE
+LIMITATIONS = 無本次原始完整轉錄/開課輸入/原音/獨立家長語音觀察；W4明確文法請求未測；未證明因果改善、未調用獨立Astra或新Live
+KEEP_OR_CHANGE = V1/原V2/原課綱及既有操作包KEEP；只追加去識別化稽核
+REQUIRED_OPERATOR_ACTION = 建議一次有限補測，提供原始起始指令及完整轉錄/家長觀察；如已有缺口證據可直接補交，不必重測
+NEXT_RESUME_TASK = ALS-R06B_WEB_RS02_BoundedGratitudeAndRoleBoundaryCheck
+MAINLINE_DISTANCE = 2
+V1 = KEEP / V2_EFFECTIVE = FALSE / A2_UNLOCKED = FALSE
