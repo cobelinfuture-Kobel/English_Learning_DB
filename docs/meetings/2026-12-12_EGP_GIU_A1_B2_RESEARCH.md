@@ -135,3 +135,71 @@ DOCS_ONLY_CI_NOT_VERIFIED：本輪沒有執行程式或教材測試，無適用�
 
 NEXT_SHORT_STEP = EGP-GIU-S02_GrammarAuthorityVersionReconciliation
 唯一動作：重新讀取兩版 EGP 原始 Excel，核對版本、欄位、條目/分類/等級分母及逐條候選映射，保留 canonical ID 並標示未配對、衝突及待審語意；不修改正式 authority；完成後追加 EGP-GIU-MR-002。
+
+## EGP-GIU-MR-002｜2026-12-12（Asia/Taipei）｜S02 EGP 版本對照
+
+### 1. 交握與本輪範圍
+
+使用者「下一輪」；實際回讀 MR-001（blob db0e2e5430a565b11176982bf04ca0f4efb5193d），承接 D01–D10 與研究契約。PR750 fixed head e5048c38cc0a20242032b2b1cd3a81e6954b8f6c，CI48978130628 completed/success；本輪 squash merge 成 main b034f2600f7141f9fdef4bafecae6ebb39267bbe；main 會議檔 blob 相同，postmerge CI48978365747 completed/success。前輪 AUD10 已完成結構回讀（未宣稱逐字獨立審查）。本輪限新舊 EGP 原始 Excel 核對、精確重複及候選版本映射；不修改正式教材、canonical authority、validator、runtime，不解鎖 A2。沿用 MR-001 已讀治理與相關歷史決議；本輪未重新全面掃描歷史。
+
+### 2. 原始證據與機械重算
+
+本輪直接開啟專案/對話內已下載的兩份原始 XLSX，不沿用前輪摘要。以 Python XML 解析 ZIP 中工作表及 sharedStrings（唯讀），兩檔 ZIP CRC 無錯；欄位 A:H 分別為來源 ID/流水號、大分類、子分類、Level、Lexical Range、Guideword、Can-do statement、Example。
+
+| 來源 | 工作表 | SHA-256 | 有效資料 |
+| --- | --- | --- | ---: |
+| English Grammar Profile Online.xlsx | Data | 2d3f59db3192e322fc2308cae780ac389e1cf72f95c4cbdeaa087598a08bef36 | 1222 |
+| English_Grammar_profile.xlsx | English Grammar Profile Online | 67d649388584ea816cd0549ef4a99b0209854e115ddeb5cc269886b640f4b7a1 | 1239 |
+
+舊表3列Level帶尾空格（Excel row555 B1、664 A2、1054 B1），計數時 trim，不改原檔；新版 row1241 空白不計。兩檔來源ID各自唯一。舊表七個非ID欄位精確重複額外列0；新表17組完全相同的 could 條目（非ID七欄位逐字一致）。新版#1206–1239均為相鄰兩列成對重複，研究代表取較小流水號，保留另一ID為 alias，非新 canonical ID。A2 6組、B1 4組、B2 5組、C1 1組、C2 1組。
+
+| Level | 舊版 | 新版原始 | 精確重複額外列 | 新版精確去重 |
+| --- | ---: | ---: | ---: | ---: |
+| A1 | 109 | 109 | 0 | 109 |
+| A2 | 291 | 297 | 6 | 291 |
+| B1 | 338 | 342 | 4 | 338 |
+| B2 | 243 | 248 | 5 | 243 |
+| C1 | 129 | 130 | 1 | 129 |
+| C2 | 112 | 113 | 1 | 112 |
+| Total | 1222 | 1239 | 17 | 1222 |
+
+**追加更正 MR-001/SRC01、§5：** 前輪996是新版 A1–B2 原始列數，非去重後能力分母；S02確認981個精確去重研究條目（109+291+338+243），C1–C2 241保留；同級同類別計數一致不能證明完全語意等同。17新增列全是已確認精確重複的額外列，並非17個新增能力。原記錄保留；今後以981作研究條目分母，不將其宣稱為981個完全不同的教學能力或更改既有正式權威分母。前輪1197/25/42為初步候選，本輪採更完整規則取代其研究狀態。
+
+### 3. 完整候選對照與差異
+
+按以下規則依序對尚未配對資料做唯一的一對一匹配：先精確去重新版；七欄 NFKC、曲引號轉普通引號、casefold、空白折疊；每步雙邊鍵各自唯一才配對。先七欄，再 category+subcategory+level+guideword+can-do，再 level+can-do（單獨can-do步無新增匹配）；對剩餘列測試舊曲引號/省略號替換為問號的損壞假說，再最後 category+level+guideword。問號替換只用於候選比對，未修寫來源。
+
+| Basis | Count |
+| --- | ---: |
+| ALL_7_FIELDS_NORMALIZED_UNIQUE | 1046 |
+| CATEGORY_LEVEL_GUIDEWORD_CANDO_UNIQUE | 80 |
+| LEVEL_CANDO_UNIQUE | 71 |
+| PUNCTUATION_DAMAGE_HYPOTHESIS | 24 |
+| CATEGORY_LEVEL_GUIDEWORD_ONLY_REVIEW | 1 |
+| Total candidate pairs | 1222 |
+
+其中原始七欄完全相同1041；正規化七欄一致1046；其他176標記 CANDIDATE_REVIEW_REQUIRED。舊/新版去重後未配對各0；所有候選CEFR Level、大分類、Lexical Range 正規化差異0。19大類；正規化差異欄位 Example87、SubCategory68、Can-do25、Guideword9（重疊不可加總）。68子分類差異：ADVERBS types and meanings→modifiers 31，反向15；PREPOSITIONS prepostions→prepositions 15；FUTURE present simple for future use→present continuous for future use 7。後7及副詞分類須以實際能力、例句核對，不以新版分類直接替換。Can-do 24條符合標點轉換假說（如新版#1177 can?t，#1179 didn?t，#1194 neither ? nor，#772 no sooner ? than）；不能證明匯出根因。#552 needn't 文字位置修訂候選，仍須語意核對。A1 109/109候選配對，其中92七欄正規化一致、5同分類等級Guideword/Can-do、11同等級Can-do、1標點候選；A1受影響17條（子分類11、例句5、Can-do 1，互不重疊），故「A1數量相同」不代表內容不變。176條待審按等級：A1 17、A2 33、B1 51、B2 41、C1 19、C2 15。
+
+Python 斷言：兩版本有效列全部由候選pair/未配對/重複 alias 計入；1222個舊ID及1222個新代表ID一對一無重用；代表與alias不重疊；通過。未驗證正式repo內 canonical grammar ID映射（本輪保存原舊Excel來源ID，不冒稱其必然等於canonical ID）。未做真人測試或正式教材准入。
+
+### 4. 產物、稽核與下一步
+
+EGP_GIU_S02_reconciliation.json，729946 bytes，SHA-256 f0ae7d431a320f65f45235c83759dd5c70f6c39d6fb407b56dde7292fd6592b1。對話交付完整1222候選映射、17重複群組、來源hash/列號、變更欄位、分類矩陣及未配對清單；所有 mapping canonical_write=false。未將原始XLSX或大JSON提交GitHub；本輪GitHub只追加本累積會議紀錄。原來源與本輪方法可重算。S02機械版本對照完成，176差異的逐條語意審核仍未通過，不可視為正式語意或權威准入完成。
+
+| AUD | 結果 | 依據 |
+| --- | --- | --- |
+| AUD01 | PASS scoped | 證據優先，精確重複不灌分母。 |
+| AUD02 | PASS scoped | 回讀MR-001、D01–10，追加更正不刪舊紀錄。 |
+| AUD03 | PASS scoped | 兩原始檔、工作表、hash、欄位、列號已核，研究文獻全文不在本輪。 |
+| AUD04 | NOT_VERIFIED | 176差異尚無全量語意/分類驗收；候選非正式等同。 |
+| AUD05 | N/A | 本輪只做版本對照，無教學/評量執行。 |
+| AUD06 | PASS scoped | 原A1FS與正式權威未修改。 |
+| AUD07 | PASS scoped | 只產研究映射、追加既有紀錄，未建新平台。 |
+| AUD08 | PASS scoped | A1–B2研究，A2 runtime仍鎖。 |
+| AUD09 | PASS scoped | 機械斷言與語意、CI、真人效果分開。 |
+| AUD10 | NOT_VERIFIED at authoring | 追加後須GitHub實際回讀；本輪交握報告實際狀態。 |
+
+同GPT-6.2分階段研究/紀錄/稽核，不是獨立第三方。已確認資料缺陷為17額外重複列、3個原表Level尾空格及25 Can-do差異（含24符合損壞假說）；這些不是已確認教材錯誤。正式教材改動0，歷史決策衝突及全域教材缺陷未量測。研究主線：S02機械對照完成但語意差異待審，S03–S10尚有8個階段、S01精確驗收仍待核；產品距離UNKNOWN。CI與合併按本輪實際PR readback，不以PR750歷史成功代替。
+
+NEXT_SHORT_STEP = EGP-GIU-S02_ChangedRowSemanticAndClassificationReview
+唯一動作：對176條差異按原始列號逐條核對語意、例句及子分類，區分字元損壞/拼字/可採納修訂/真實衝突，保留來源及處置；不改 canonical authority。完成後才進S03語法框架萃取。
