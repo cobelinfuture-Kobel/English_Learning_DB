@@ -1,0 +1,137 @@
+# EGP / Grammar in Use A1–B2 文法課程研究｜累積會議紀錄
+
+## EGP-GIU-MR-001｜2026-12-12（Asia/Taipei）
+
+### 1. 會議範圍與決策
+
+使用者先要求分析 EGP、Grammar in Use A1A2/B1B2 及如何從 A1→A2→B1→B2 系統學習，提供新增來源，說明 B1B2 Unit16/18、FCE 教師字幕無法提供、Kevin 語法精講多數無字幕；再詢問研究推導方法與依據，最後明確要求「先整理為會議記錄, 以後可檢閱, 每一輪都要」。
+
+本輪僅持久化前述會議決議與研究契約，不執行 S02、不修改正式教材、程式、authority、validator、既有 Unit01–24 或解鎖 A2。A1–B2 是研究範圍，不是擴大產品實作授權。研究方法與具體課程順序仍是候選，須驗證及依治理核准。
+
+既有依據（本輪已讀 GitHub main）：
+- [AGENTS.md](../../AGENTS.md)，blob 43726547da6a6939ec1c367560bc0fa8fd56d9ba。
+- [English Grammar Project Governance](../governance/ENGLISH_GRAMMAR_PROJECT_GOVERNANCE.md)，第9、10節：GPT-6.2 授權及每輪會議紀錄、主動稽核；延續既有規則。
+- [2026-12-04 歷史會議紀錄](2026-12-04_PERSONAL_TUTOR_01_02.md)，相關 PT01-01、02、08–14、研究來源 R01–13。保留標準化課程先於適性調整、無依據固定10課已被取代、教材與評量分離、歷史權威與既有資產重用。
+- [任務擴張控制](../governance/PROJECT_TASK_EXPANSION_CONTROL_POLICY.md) 為既有上位規則（本輪未重讀全文）。
+
+| ID | 決議或提案 | 狀態 |
+| --- | --- | --- |
+| D01 | 每一實質工作輪，包括 read-only research、QA、失敗及 blocked handoff，必須追加紀錄並稽核，交握前回讀驗證；後續輪開始時主動回讀相關歷史。 | OPERATOR_REQUIRED；沿用治理 §10 |
+| D02 | 教育研究、CEFR/Cambridge、可驗證成果為教學總綱；AI 不自創權威。 | 既有 APPROVED |
+| D03 | A1–B2 跨等級文法研究，先建立證據，再提出學習順序；A1+/A2+/B1+ 僅專案內部分段。 | RESEARCH_SCOPE；非產品擴張 |
+| D04 | EGP 保留主要文法分級證據；新舊版本 reconciliation，不直接覆蓋 ID。 | KEEP；待 S02 |
+| D05 | GIU、Kevin 提供教學例證、句法、對比、錯因；不能直接變成正式 validator 或獨立權威。 | PROPOSED_REFERENCE_ONLY |
+| D06 | KET/PET/FCE 提供能力、題型及評量參考；不以文法覆蓋等同四技能達標。 | PROPOSED_REFERENCE_ONLY |
+| D07 | 先備依賴、等級、教學順序須有來源與驗收；教材順序不等於習得順序。 | 既有治理＋研究提案 |
+| D08 | 缺字幕留缺口；可靠替代來源另記，不能宣稱原教師內容已取得。 | 研究處理方案；使用者已說無法提供 |
+| D09 | 現有 Unit01–24、Q01–Q10、ULGA、Grammar Skill Tree、累積語言資產 KEEP；只對證實缺口提出有界修訂。 | KEEP |
+| D10 | A2 runtime LOCKED；無 canonical promotion、發布、重建或四技能新引擎授權。 | KEEP |
+
+### 2. 來源清冊與已知限制
+
+以下數量為本次對話前輪的盤點報告值，**本輪為會議紀錄，不重新計數、下載或核實 SHA**。正式 S02/S03 應重新回讀來源及核對版本。原始私有資料不上傳 GitHub；只存必要來源指標及衍生研究證據。
+
+| ID | 來源 | 前輪報告與限制 |
+| --- | --- | --- |
+| SRC01 | [English_Grammar_profile.xlsx](https://docs.google.com/spreadsheets/d/1mkk83_UJPD6ENsT69q6Il2GW2Lqh28UV/edit) | 新 1239 條，A1 109 / A2 297 / B1 342 / B2 248 / C1 130 / C2 113；A1–B2 分母 996（待 S02 重算）。 |
+| SRC02 | 專案原始 English Grammar Profile Online.xlsx | 舊 1222 條；前輪文字/等級候選配對 1197，舊未配對25、新未配對42；不能等同語意已驗。 |
+| SRC03 | [Grammar_in_usr_A1A2.zip](https://drive.google.com/file/d/1d-hxvQQQIfVX6h6_6nMMgNuwbb5vP5nG/view) | 116 影片分段：115正式+1補充；字幕軌去重。 |
+| SRC04 | [Grammar_in_usr_B1B2.zip](https://drive.google.com/file/d/1uGsyVXnvkf1mrLcNIMWDesN7Ch91nypg/view) | 152分段：143不同正式+9補充；Unit16、18原字幕缺。 |
+| SRC05 | [Grammar_IN_Use_語法框架.zip](https://drive.google.com/file/d/1VojQn8qYlrKLtOqAwbc-e0xGFD0G1D1G/view) | 2逐字稿+1圖；詞性、句子成分、五大句型、從句與意群；概述不是完整精講。 |
+| SRC06 | [KET_FourSkill_Subscribe.zip](https://drive.google.com/file/d/1t6-4mWAaCS_ZiLtm1OTo1rqBTAIGxswU/view) | 140分段；與既有 KET99/四技能來源先查重。 |
+| SRC07 | [PET_FourSkill_Subscribe.zip](https://drive.google.com/file/d/1BNUowL9BcaCAJqqcBPEy7wBqDfk5dYZ2/view) | 158分段；需萃取及核對官方評量。 |
+| SRC08 | Kevin 完整語法精講系列.zip（使用者本對話上傳） | 20檔，4主題5分段；01基本句型截斷；02時態及補充、05關係子句、07倒裝有正文；其他缺。 |
+| SRC09 | [Cambridge B2 First preparation](https://www.cambridgeenglish.org/exams-and-tests/qualifications/first/preparation/) / [format](https://www.cambridgeenglish.org/exams-and-tests/qualifications/first/format/) | FCE官方資料可作替代研究，不等同第三方教學逐字稿；待正式萃取。 |
+
+Drive 集中來源：[研究資料目錄](https://drive.google.com/drive/folders/1TY9FdYI3kzM5cMrs9GH5UdECaZ_ZS_jB)。前輪清冊 EGP_GIU_initial_source_inventory.json 在對話交付，非宣稱其已進 repo。568分段為前輪四套ZIP合計（116+152+140+158及語法框架2，共568），加 Kevin 5分段得573個候選文字教學分段；跨套重複仍待查，非獨立課數。修正前輪「四套合計」可能的口徑歧義：四套實為566，另加語法框架2；同一來源字幕版本不重複。前輪 EGP 19分類細表與總數需 S02 逐類重新核算，不能直接定為正式分母。
+
+缺口：B1B2 Unit16 past perfect continuous、Unit18 used to；前輪提出 Kevin02、A1A2 Unit36 及 Cambridge/British Council 替代證據，實際充分性待核。Kevin 未有完整字幕、FCE 無第三方教師字幕；不要求使用者繼續盲目補料。自動字幕可能誤辨詞、遺漏圖片/音訊，教師分析體系可能與其他文法體系不一致。任何替代或修訂記錄來源與限制。
+
+### 3. 研究依據與用途
+
+以下為前輪討論及既有 PT01 歷史紀錄的起始書目。本輪未重新查核研究全文，不把書目存在視為具體教學效果證明。
+
+| ID | 文獻/官方來源 | 適用與限制 |
+| --- | --- | --- |
+| REF01 | [O’Keeffe & Mark (2017), EGP methodology](https://doi.org/10.1075/ijcl.14086.oke) | 語料庫能力分級，不是固定 syllabus。 |
+| REF02 | [CEFR Companion Volume / descriptors](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search) | 行動導向能力與評量，不規定唯一文法次序。 |
+| REF03 | [British Council / EAQUALS Core Inventory](https://www.eaquals.org/resources/the-core-inventory-for-general-english/) | 課綱、功能、篇章參考；交叉驗證。 |
+| REF04 | [Pienemann (1989)](https://doi.org/10.1093/applin/10.1.52) | 發展準備度；不提供996條的既定依賴圖。 |
+| REF05 | Larsen-Freeman (2003), Teaching Language: From Grammar to Grammaring | Form–Meaning–Use；不只教形式。 |
+| REF06 | [Norris & Ortega (2000)](https://doi.org/10.1111/0023-8333.00136) | 顯性／針對性 L2 教學證據；不證明固定課數。 |
+| REF07 | [Kim & Webb (2022)](https://doi.org/10.1111/lang.12479) | 間隔學習；具體間隔需實測。 |
+| REF08 | [Cambridge English qualifications](https://www.cambridgeenglish.org/exams-and-tests/) | YLE/KET/PET/FCE四技能標準與任務。 |
+| REF09 | [Nation (2007), The Four Strands](https://doi.org/10.2167/illt039.0) | 承接 PT01-10 / R01，課程層級四軌，不強制每堂25%。 |
+| REF10 | [Spada & Tomita (2010)](https://doi.org/10.1111/j.1467-9922.2010.00562.x) | 承接 R02；文法教學方式及適用範圍。 |
+| REF11 | [Lyster & Saito (2010)](https://doi.org/10.1017/S0272263109990520) | 承接 R03；口語修正性回饋。 |
+
+證據按用途分類：官方能力、學習者語料、課綱、教材、教師實務、教育研究及學習實測；不是機械的權重排名。不得把同模型兩次審查當獨立研究。研究文獻須在實質採用時核原文、對象、限制與相關性。
+
+### 4. 研究與資料推導契約（候選方法，非新增正式 authority）
+
+1. 原始來源版本、hash、課號、時間或文字位置可追溯；新舊 EGP保留ID、比對新增/修訂/重新分類/未配對。
+2. GPT-6.2逐課讀正文、抽取 Knowledge Point/Subskill/Syntax/Form/Meaning/Use/Pattern/Transformation/Contrast/Example/Error/Remediation/Prerequisite/Teaching Method。Python只做機械清點、去重候選、ID、結構、覆蓋及檢查；不能自行生成受保護的正式英文或語意准入。
+3. 正規化時保留來源術語、語意差異、原文位置；等同與相關不混淆，禁止因關鍵字相同強制映射。EGP mapping逐條核對 form/meaning/use/lexical range/level。
+4. 建立跨等級能力矩陣，保留19原始大類；12教學主軸為前輪候選組織（名詞限定詞、代名詞、句子建構、時態體、疑問否定、情態、形容詞副詞、介系詞、非限定動詞、從句連接、被動引語、篇章溝通），不另建權威或課程。
+5. 依賴圖候選：REQUIRES、BUILDS_ON、EXTENDS、CONTRASTS_WITH、RECYCLES、CO_TEACHABLE；明定方向與必要性。僅硬先備邊做DAG檢查；對比與共教不當成硬依賴。區分接觸、教學、獨立產出及精熟，不能以教材先後推出唯一習得順序。
+6. 螺旋學習：新學、深化、複習、對比、遷移；Pre-Learning→guided→independent→transfer→delayed review 可跨課，承接 PT01-09/11/13；保留已核准知識及教材，不能用題數或固定課數代替能力。
+7. 四技能 mapping 使用既有 KET 前置、RAZ/EVP/NGSL 等權威、PET/FCE官方評量。評量與教學分離，區分有提示/無提示、材料機會與實際學生表現。
+8. 證據狀態：SOURCE_CONFIRMED、CROSS_VALIDATED、LINGUISTIC_INFERENCE、PEDAGOGICAL_CANDIDATE、LEARNER_VALIDATED、CONFLICTED、MISSING_EVIDENCE。任何正式改動仍走既有准入/CI/核准，沒有自動 promotion。
+
+代表案例（前輪分析，未在本輪重開來源）：新EGP現在進行式#851–852 A1、#853–857 A2、#858–860 B1、#861 B2。A2 #855 已包含有限頻率副詞用法，不可把所有不滿語氣一律列B2。主詞辨識/BE agreement/V-ing 對基本現在進行式的關係是候選結構依賴；不宣稱學習者必須先完全精熟才能接觸固定表達。前輪BE例句、12主軸與跨級示範均為教學提案，不是正式准入。
+
+### 5. 驗收條件與單一主線
+
+- 原始來源可追溯100%；每一分段有處理狀態（含缺漏/重複/衝突），不灌水計數。
+- A1–B2 EGP 996/996（待S02確認分母）逐條審查；審查完成不等同充分覆蓋。分開記 source coverage、mapping status、candidate admission、learning outcome。
+- 未知來源正式知識點、未審核正式硬依賴、硬依賴循環、無證據等級修改及隱藏缺口，目標均為0，未量測不得填0。
+- 所有實質修訂記原不足、來源、目的、先備、驗收及對既有架構影響；真人試教、獨立產出、遷移與延後重測獨立報告，不能用CI取代。
+- 最終課綱資料沿用既有資料架構；十種邏輯視圖（來源、EGP、知識點、跨級、先備、順序、教法、四技能、補救、缺口）不等同十個新系統或獨立任務。
+
+| 階段 | 事項 | 本次會議狀態 |
+| --- | --- | --- |
+| S01 | 來源清冊與去重 | 前輪初步完成，待精確核對 |
+| S02 | 新舊 EGP 完整版本對照 | 前輪部分；下一步 |
+| S03 | 語法框架與Kevin萃取 | 前輪初查；待正式萃取 |
+| S04 | GIU A1A2 全量萃取 | PENDING |
+| S05 | GIU B1B2 全量萃取 | PENDING |
+| S06 | KET/PET/FCE能力映射 | PENDING |
+| S07 | EGP逐條覆蓋 | PENDING |
+| S08 | 依賴與教學順序 | PENDING |
+| S09 | 既有 A1FS Unit01–24 差異 | PENDING |
+| S10 | Grammar Master Curriculum V1 | PENDING |
+
+上述為已討論研究路線，不授權一次開發全部階段。S02–S10 九個階段尚待結案，S01精確驗收亦未完成；不能以此估算產品完成率。
+
+### 6. 每輪強制工作紀律
+
+沿用治理 §10。後續每次實質工作輪：
+- 開始：GPT-6.2研究/開發角色回讀本檔最新相關決議、既有治理、歷史相關紀錄與本輪權威。記錄確切回讀的ID及版本；發現矛盾先處理，不任意重新開始。
+- 執行：只做當前核准步驟，保存來源、輸出、版本、測試與真實狀態。
+- 結束：紀錄員追加唯一ID EGP-GIU-MR-002、003…（不覆寫歷史、不另開第二套日誌）；若是其他研究主線以既有對應紀錄追加。記錄原決策與新提案、實作／研究結果、已知缺口、修正、延後事項。
+- 稽核員在交握前按 AUD01–10 審查本輪及相關歷史；發現已證實文書錯誤追加更正，實質缺陷依有界 FullFix。紀錄持久化於既有 GitHub docs/meetings 及授權 branch/PR，精確回讀；不能寫入或回讀即明示 blocker。
+- 回報必含會議ID、實際路徑/commit/PR、稽核結果、缺口、真實剩餘gate、唯一 NEXT_SHORT_STEP。過程中純進度訊息無須另立紀錄；實質失敗/阻塞也必須留存。非背景任務、非自動排程。
+
+後續追加欄位：日期/ID；本輪任務；讀取歷史ID及版本；來源指標；使用者核准與候選提案；實際變更、驗收與版本；AUD01–10；矛盾/缺口/更正；下一步。更正引用原ID、舊主張、新主張及理由/來源，不能刪除失敗歷史。
+
+### 7. 本輪主動稽核與交握
+
+GPT-6.2 同模型依序研究紀錄與稽核，非獨立第三方。稽核只限本次會議及相關治理，未重做教材或全文研究。
+
+| Gate | 結果 | 說明 |
+| --- | --- | --- |
+| AUD01 | PASS scoped | 既有總綱與研究目的相符。 |
+| AUD02 | PASS scoped | 明確核准與候選分開，承接PT01-01/02/08–14。 |
+| AUD03 | NOT_VERIFIED | 來源連結與用途記錄；本輪未重開各教材/研究全文、重算資料或核hash。 |
+| AUD04 | NOT_VERIFIED | 尚未逐條驗證文法分級、句法依賴或語意。 |
+| AUD05 | NOT_VERIFIED | 無本輪真實教學、題目或學習驗收。 |
+| AUD06 | PASS scoped | 承接既有 Q01–10/ULGA/Unit01–24，不改其契約。 |
+| AUD07 | PASS scoped | 只追加同目錄會議檔，重用既有稽核制度。 |
+| AUD08 | PASS scoped | 只記錄；沒有正式教材或A2 unlock。 |
+| AUD09 | PASS scoped | 前輪盤點與本輪查驗分離，不宣稱CI或真人PASS。 |
+| AUD10 | NOT_VERIFIED at authoring | 需實際提交後精確回讀；以交握報告為準。 |
+
+DOCS_ONLY_CI_NOT_VERIFIED：本輪沒有執行程式或教材測試，無適用測試命令；CI及merge按實際PR證據。整體研究稽核 NOT_VERIFIED（非全域PASS）。歷史決策衝突、教學缺陷及重複開發全量數量 UNKNOWN，未計數；本輪無正式教材變更，已知來源缺口保留。研究主線距離：S02–S10九個階段待結案，S01精確驗收待核；產品主線距離 UNKNOWN。
+
+NEXT_SHORT_STEP = EGP-GIU-S02_GrammarAuthorityVersionReconciliation
+唯一動作：重新讀取兩版 EGP 原始 Excel，核對版本、欄位、條目/分類/等級分母及逐條候選映射，保留 canonical ID 並標示未配對、衝突及待審語意；不修改正式 authority；完成後追加 EGP-GIU-MR-002。
