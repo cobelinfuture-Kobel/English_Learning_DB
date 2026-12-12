@@ -245,3 +245,58 @@ NEXT_SHORT_STEP = EGP-GIU-S02_ChangedRowSemanticAndClassificationReview
 
 NEXT_SHORT_STEP = EGP-GIU-S03_SyntaxFrameworkAndKevinEvidenceExtraction
 唯一動作：確認本輪紀錄PR gate後，直接讀取語法總框架兩份逐字稿/圖及 Kevin 5個分段，按來源位置萃取句法概念、教學方法、對比與先備候選；截斷字幕保留缺口，不改既有正式課程；追加 MR-004。
+
+## EGP-GIU-MR-004｜2026-12-12（Asia/Taipei）｜S02-FullFix R01 全域機械掃描與A1初審
+
+### 1. 交握與新決議
+
+使用者明確指定：「共同存在的錯誤, 就是靠官網或者論文來做佐證, 若真的找不到就靠大數據統計」，並要求下一輪。承接前輪提出的 FullFix 全域稽核；研究資料清理，不改正式 Grammar Authority、不改 CEFR 等級、不解鎖 A2、不提前進 S03。已回讀 MR-001–003（blob 5fb2603ce12d5fcc518fb3c141873efdbb8b4aed）；PR752 head dbee1519caf41b4dc1885be8e5121ec76868679f、CI48982542778 completed/success，squash merge main c13837745498727806af6000d5ae337c6375609b，main會議blob一致，postmerge CI48983427591 completed/success。承接既有治理 §10 與 D01–D10，不重掃全歷史。
+
+D11（OPERATOR_REQUIRED）：共同缺陷先尋 EGP 官方原始條目/官方文法；次用可追溯研究論文；不足才以合法可取得大型語料作可重現統計。模型判斷只能提出疑點，不能獨立作為正式修正依據。統計需記語料版本、授權、查詢式、樣本分母、每百萬詞頻率、獨立學習者分布、正確率及語境，分開母語者使用證據與學習者級別習得證據。無足夠證據 HOLD；不得以搜尋引擎命中數或AI生成句作大型語料證明。正式修訂及等級變更仍須既有准入。
+
+### 2. 實際讀取及全量機械掃描
+
+本輪用 artifact_tool 唯讀開啟兩原始 XLSX、重算 SHA-256，與 MR-002 完全一致（舊 2d3f59db3192e322fc2308cae780ac389e1cf72f95c4cbdeaa087598a08bef36；新 67d649388584ea816cd0549ef4a99b0209854e115ddeb5cc269886b640f4b7a1）。重開 S02 reconciliation 與 changed row review JSON，核對 reconciliation hash；逐對核實舊來源ID、新流水ID、Excel列號、等級及17別名，Python assert PASS。保持1222/981原始去重研究列分母。原始Can-do非空1218（A1–B2 978），4列空白且Example也無實質內容，不可直接宣稱981個有效已證習得能力。
+
+| Level | 研究列 | 非空Can-do | 例句文字區塊 | 本輪逐條初步語意閱讀 |
+| --- | ---: | ---: | ---: | ---: |
+| A1 | 109 | 109 | 331 | 109 |
+| A2 | 291 | 291 | 866 | 0（另有個別問題核對） |
+| B1 | 338 | 336 | 1045 | 0（另有個別問題核對） |
+| B2 | 243 | 242 | 719 | 0（另有個別問題核對） |
+| C1 | 129 | 129 | 361 | 0 |
+| C2 | 112 | 111 | 290 | 0（另有個別問題核對） |
+| Total | 1222 | 1218 | 3612 | 109 |
+
+文字區塊按舊Example非空文字以空白行切分，不等於句子數或獨立學習者。85個Fail字樣分布75個來源列，是考試成績metadata，不是85個文法錯句；A1為6個標記/4列。未全量驗證每句的正確性/target coverage。機械掃描含非空欄位、來源身份、版本去重及時態標籤/描述特定regex、重複相鄰字詞；不是完整自然語言驗證。全A1 109條Can-do與331個例句文字區塊本輪實際顯示/閱讀，建立初步風險紀錄（31列有明示發現或範圍備註，包含非錯誤提示）；不宣稱109條均已獲官方逐條證明。其他級別1113列全量語意閱讀仍待辦；非A1個別問題已核查，不能計為完成整級。
+
+### 3. 本輪證據與處置
+
+- #883：兩版PRESENT/present simple B2，Can-do誤指past simple、原例do/does；[Cambridge inversion with not only](https://dictionary.cambridge.org/grammar/british-grammar/not-only-but-also) 及 [present simple forms](https://dictionary.cambridge.org/us/grammar/british-grammar/present-simple) 支持研究描述改為present simple，非已取得EGP官方勘誤。#552採新引號界線，Cambridge [need](https://dictionary.cambridge.org/es/diccionario/ingles-espanol/need) 支持bare infinitive。#1077 A1原描述稱兩形式沒有意義差異；[Cambridge hate, like, love and prefer](https://dictionary.cambridge.org/uk/grammar/british-grammar/hate-like) 說明細微語意與重點差異；保留原A1能力和原描述，另加研究限制註解，非全部語境絕對等義。
+- #212（B1 WHICH/WHOSE）、#372（B2 future perfect continuous negative）、#735（C2 present perfect continuous comment）、#895（B1 possessive General comment）兩版Can-do空白，Example空白或純空格。EGP原始網站本輪無法開啟逐條查詢。#212有[Cambridge interrogative pronouns](https://dictionary.cambridge.org/us/grammar/british-grammar/interrogative-pronouns)一般文法證據，無法推出原B1條目確切範圍；#735/#895為comment型標籤，原註記未取得。全部 HOLD_UNASSERTED，不填造Can-do、不刪ID。
+- #372的重要佐證：[EGP研究者 Geraldine Mark 2015 Cambridge 官方文章](https://www.cambridge.org/elt/blog/2015/11/16/introducing-english-grammar-profile-2-whats-use-egp/) 實際搜尋取得文章正文，說明 future perfect continuous 低頻及縮約形式無結果、否定使用證據不足；[Cambridge future perfect continuous grammar](https://dictionary.cambridge.org/uk/grammar/british-grammar/future-perfect-continuous) 說明否定形式可構成。故此空白有研究限制的合理解釋，不能認定必然匯出bug，也不能把語法可構成等同B2能力證明。未直接回讀原始EGP #372 comment。
+- 全庫重複相鄰字詞regex實測4列：#98 really really 是目標表達，KEEP；#138 verb verb、#506 such as as、#820 with with 為文字修訂候選（#138另有助動詞倒裝表述待核，#506按原例將as放進引號）。不是等級變更。
+- 學習者例句：MR-003 #420 clock time on→at [Cambridge at/on/in](https://dictionary.cambridge.org/grammar/british-grammar/at-on-in-time)，#722 doesn't means（Cambridge present simple base form）；本輪A1新明示 #84 a classical music [Cambridge music](https://dictionary.cambridge.org/dictionary/english/music)、#298 because is very nice 缺主詞、#130 I not working [Cambridge clauses](https://dictionary.cambridge.org/grammar/british-grammar/clauses-)。原語料保持，全部不得未審先成教學句。另21個A1例句風險初篩（部分僅標記標點、搭配、語境、不完整摘錄，尚未外部逐項佐證，不視為已確認bug）、6個A1能力適用範圍備註，均在JSON按ID記錄。
+- 新研究：Verratti-Souto, Sagirov & Chen (2025), [NLP-powered quantitative verification of the EGP's structure-level assignment](https://www.cambridge.org/core/journals/annual-review-of-applied-linguistics/article/nlppowered-quantitative-verification-of-the-english-grammar-profiles-structurelevel-assignment/8323F1AD466EF982EA47DEFBB0D740D5)，2025-07-25線上發表。實際檢閱摘要/方法及限制：原EGP建立含正確使用率等多項條件，統計頻率本身不足以證明習得級別。承接[O'Keeffe & Mark 2017](https://www.benjamins.com/catalog/ijcl.14086.oke)；[EFCAMDAT Cambridge官方資源](https://ef-lab.mml.cam.ac.uk/EFCAMDAT.html) 作備用語料候選，尚未下載、授權確認或執行外部語料查詢；本輪沒有大數據統計實驗，不宣稱已執行。
+
+### 4. 研究清理候選產物與驗收
+
+EGP_CLEAN_RESEARCH_V1_candidate.json，3657795 bytes，SHA-256 9b49e9017d1de4b9bffe6f3a805273d19e72471072002730b85d2c21c3e62cdb。對話交付；保存1222舊/新原始列、17 aliases、既有176差異處置、派生研究視圖、來源指標、逐列掃描狀態和43列本輪明示發現（含KEEP、範圍註記及待驗，非43個bug）；23列/23處派生編輯：3級別空格、15拼字顯示、5個Can-do文字修訂候選（#552/883/138/506/820）。不改原始資料、不改正式分類identity、不改CEFR、不將Example修寫為正式句。#1077僅註解；4空白保留HOLD。Python斷言1222唯一舊/新代表、17 aliases、981 A1–B2、3612區塊、331 A1、4空白、JSON可重讀 PASS；正式教材准入0。大型私有衍生資料不寫repo。Research candidate NOT_FINAL；非全量語意PASS。沒有要求使用者補字幕或下載語料。
+
+| AUD | 結果 | 理由 |
+| --- | --- | --- |
+| AUD01 | PASS scoped | 採用使用者D11、證據與模型候選分離 |
+| AUD02 | PASS scoped | 回讀MR-001–003，延續原權威與鎖 |
+| AUD03 | PASS scoped / limitation | 原始XLSX hash、來源列號、官方文法及論文；EGP逐條網站回讀不可用，語料未執行 |
+| AUD04 | NOT_VERIFIED global | 1222機械全量、A1初步閱讀；全量語意、例句正確性及官方逐項證據仍未完成 |
+| AUD05 | N/A | 無教學實驗或題目生成 |
+| AUD06 | PASS scoped | 既有Unit01–24/authority未改 |
+| AUD07 | PASS scoped | 延用S02映射和原紀錄 |
+| AUD08 | PASS scoped | 只做已要求FullFix研究，不進S03 |
+| AUD09 | PASS scoped | 機械掃描、初審、證據、缺口及正式准入分開 |
+| AUD10 | NOT_VERIFIED at authoring | GitHub寫入與readback後依交握結果 |
+
+同GPT-6.2非獨立第三方；全域缺陷數UNKNOWN。全量機械1222/1222，初步語意109/1222，其餘1113（A2–B2 872、C1–C2 241）尚待整級語意閱讀，A1逐條證據及例句准入仍未完成。正式教材及runtime改動0。研究主線 S02-FullFix未結案，S03–S10八階段待辦，S01精確來源驗收待核；產品進度不在此推估。
+
+NEXT_SHORT_STEP = EGP-GIU-S02-FullFix_R02_A2SemanticAndExampleEvidenceReview
+唯一動作：續用本輪candidate與D11，逐條閱讀A2 291條及866例句區塊，疑點優先官方/論文，無足夠證據則HOLD或合法語料統計；保留A1待驗狀態，不重跑已完成機械掃描。完成後追加MR-005。S03仍待FullFix研究gate。
