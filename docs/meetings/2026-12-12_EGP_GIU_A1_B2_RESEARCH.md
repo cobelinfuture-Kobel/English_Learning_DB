@@ -596,3 +596,34 @@ NEXT_SHORT_STEP = EGP-GIU-S04_EssentialGrammarInUseA1A2_SourceExtraction
 
 NEXT_SHORT_STEP = EGP-GIU-S04_B02_Units10To20_PastAndPresentPerfectSourceExtraction
 唯一動作：確認MR-012 PR及CI後，延用B01源清冊與S03/R07，讀P13–P23（Unit10–20）原始繁體ASR，逐條萃取過去式、現在完成式、時間詞及對比，保留附錄/ASR限制與原行索引；不重做B01、不進S05、不改正式authority。追加MR-013。
+
+## EGP-GIU-MR-013｜2026-12-13（Asia/Taipei）｜S04-B02 初級 Grammar in Use：Unit10–20
+
+- 使用者「下一輪／繼續」，承接MR-012、D11/D12/D13。前一續跑已實際回讀MR-011/012及相關歷史，PR761 fixed head 5c4a65c6efc2500696fbca2c5048d398d30db7b4、CI49000227101 completed/success，squash merge main 4dc7d837b53755190927e1c2e22c9f5fae93417e；本輪回讀main會議blob bc9ccd3f4667a76349f74476cdb9e99e92470a55，postmerge CI49000405352 completed/success。只執行B02，不重做B01、不進S05/S07、不改正式教材、CEFR或runtime。C1/C2 DEFERRED。
+- 實際開啟 Grammar_in_usr_A1A2.zip，SHA256 e10dc793573be6ba53bbf57f291f7cc328a3b48b416dc7b5dd5a644f369571cd，CRC PASS；依B01清冊核對P13–P23的member hash、unit與原始行數，實際分段閱讀全部11份繁體ASR正文3902行（工具截斷的P14 90–180及P19 36–105另讀）。字幕都有收尾，非完整影音、原書或替代軌等義驗證。B01 ZIP SHA256 a4a7a6ddb24e48591934f532d316664460d5257fc9a1483d2cc302a93fdebe8c、S03 ZIP 69df3442d1d06dcbf6de9264a582c4a398fb6968c2e582d4811176cceac9e576、R07 ZIP 9a5ca18fdaa3cdb1d7a1bda508c44e241c61c17898f9fc2878943abe23c524ad，hash及CRC PASS；B01 extraction與ZIP內member逐byte相同。重用S03 ID、B01跨批次端點及R07 859/122分區，不作S07覆蓋驗收或解除隔離。
+- B02實際產出50筆來源概念occurrences、14教學方法候選、20銜接關係、18來源限制、18本輪查得官方文法URL；非50個新canonical技能。概念/方法人工語意萃取，Python只封裝及檢查。B02檔案只含本輪紀錄，source_registry累積並保留B01狀態；B01原檔不改。正式硬依賴及正式准入皆0。
+
+| 來源 | 單元 | 原始行 | 萃取筆數 | 主題 |
+| --- | --- | ---: | ---: | --- |
+| P13 | U10 | 455 | 5 | was/were、肯否問答 |
+| P14 | U11 | 350 | 5 | 一般過去、規則與不規則詞形、三欄回想 |
+| P15 | U12 | 369 | 5 | BE與實義動詞對照、did否定/疑問/短答 |
+| P16 | U13 | 288 | 5 | 過去進行式、詞形、背景 |
+| P17 | U14 | 400 | 3 | 一般過去與過去進行式、when/while |
+| P18 | U15 | 495 | 6 | 完成式形式、V3、現在結果與時間參照 |
+| P19 | U16 | 335 | 4 | just/already/yet |
+| P20 | U17 | 314 | 4 | 經驗、ever/never、次數、been/gone |
+| P21 | U18 | 442 | 5 | 持續狀態、how long、完成進行 |
+| P22 | U19 | 185 | 4 | for/since/ago及起點/期間 |
+| P23 | U20 | 269 | 4 | finished time、過去事件問句及完成式對照 |
+| 合計 | 11 | 3902 | 50 | B02 |
+
+- 教學銜接實證：P13 40–82重用BE一致性、357–378重用短答；P14 7–77重用U05一般現在，215–306先介紹三欄詞形與遮蔽回想；P15 19–129回顧BE/實義動詞、270–337由資訊缺口生成疑問；P16 129–144重用was/were與現在進行形式；P17 16–148以同事件不同焦點對照；P18 224–245及258–305回想U11的V3；P20 295–307明示從just/already/yet延伸ever/never等；P21 25–101明確修正早先「完成式必然結束」的理解；P22 151–167同情境對照When/ago與How long/for；P23 163–255總結過去時及現在完成式。本輪20關係只是RECYCLES/EXTENDS/BUILDS_ON/CONTRASTS_WITH候選，非固定精熟先修。
+- D11官方交叉核對採實際取得Cambridge搜尋結果摘錄（非全部全文或EGP勘誤）：[BE](https://dictionary.cambridge.org/grammar/british-grammar/verb-be)、[past simple](https://dictionary.cambridge.org/grammar/british-grammar/past-simple-i-worked)、[irregular verbs](https://dictionary.cambridge.org/grammar/british-grammar/irregular-verbs)、[basic forms](https://dictionary.cambridge.org/grammar/british-grammar/verbs-forms)、[wh questions](https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions)、[interrogative pronouns](https://dictionary.cambridge.org/grammar/british-grammar/interrogative-pronouns)、[past continuous](https://dictionary.cambridge.org/us/grammar/british-grammar/past-continuous-i-was-working)、[past contrast](https://dictionary.cambridge.org/us/grammar/british-grammar/past-simple-or-past-continuous)、[when/while](https://dictionary.cambridge.org/grammar/british-grammar/when-or-while)、[present perfect](https://dictionary.cambridge.org/grammar/british-grammar/present-perfect-simple-i-have-worked)、[present perfect continuous](https://dictionary.cambridge.org/uk/grammar/british-grammar/present-perfect-i-have-been)、[perfect contrast](https://dictionary.cambridge.org/grammar/british-grammar/present-perfect-simple-or-continuous)、[yet](https://dictionary.cambridge.org/grammar/british-grammar/yet)、[been/gone](https://dictionary.cambridge.org/grammar/british-grammar/been-or-gone)、[ever in superlative](https://dictionary.cambridge.org/uk/grammar/british-grammar/comparison-adjectives-bigger)、[for/since](https://dictionary.cambridge.org/us/grammar/british-grammar/for-or-since)、[ago](https://dictionary.cambridge.org/grammar/british-grammar/ago)、[past/perfect contrast](https://dictionary.cambridge.org/us/grammar/british-grammar/past-simple-or-present-perfect-2)。
+- 重要限制：P17 156–210不採「明確時間段必用進行式」；一般過去可表示已完成的期間。P18 124–150與P21 25–101共同讀取，simple perfect可表延續；P21 281–313/403–431完成進行亦可表示剛停止而有現在結果。P22 33–55日期口數不當實際經過時間，需明確時間戳；for不限完成式。P13/23 this morning、today依說話時間判斷時間框架；P23 15/33、64–75等ASR術語與next/last矛盾保留，不自行還原原書。P19 just/already/yet非完成式專用、yet位置非絕對；P20 ever不限問句、gone未必仍在途中；P15 what可能作object，不是一律副詞；P17 while為時間從屬連接詞；P16 is非原形。P14附錄2/3/5無原頁及實際音訊，三欄詞形回想方法有來源但成效未實測；不強制全部背熟或每天固定數量。P13/18/19/20/23 ASR漏字及正負矛盾保留，僅來源片段及明確規則，不重建缺失的課本例題。沒有新外部大型語料統計，沒有新的EGP正式分級或勘誤。
+- 交付 EGP_GIU_S04_B02_research_package.zip（48074 bytes，SHA256 98f186576e72074cfcd443db9cf335a4226972d1cf6bbb03c255e704971d8116），含 EGP_GIU_S04_B02_extraction.json（185301 bytes，SHA256 b9c4c24696a7d3237eaf429852d8d11c169c68b742cabb49715e95e213388e3e）、EGP_GIU_S04_B02_audit.json（SHA256 12f04303b6626070a3a926ab2983c72e362a206c0475ccbaac1d09b0ab8840e7）、EGP_GIU_S04_B02_readme.md（SHA256 a134b820565934b97d5b1f5122cf7fc7dc03e4b82a38c032c51776b03b8f35c9）。實測assert PASS：原ZIP CRC、先前資料hash/CRC、B01清冊未變、116來源身份及115唯一unit、11 member hash/行數、所有本輪證據區間/首尾/hash重算、概念ID唯一且不撞B01、S03概念/方法ID、跨批次關係端點、官方參考ID、准入false、JSON roundtrip、輸出ZIP CRC與member逐byte一致。原始來源、B01與正式教材未改；只對話交付研究包，repo追加紀錄。
+- AUD01/02 PASS scoped（總綱、歷史及D11–13）；AUD03 PASS scoped with limitation（實際原字幕、證據索引與18官方摘錄，無原書/音訊及全文全驗）；AUD04 NOT_VERIFIED formal（來源萃取、限制與候選並非正式語意准入）；AUD05 NOT_VERIFIED（無真人學習驗證）；AUD06–08 PASS scoped（重用S03/R07/B01，只做B02）；AUD09 PASS scoped（本地測試證據、研究及教學效果分離）；AUD10依實際GitHub寫入/回讀。GPT-6.2同模型依序作研究/紀錄/稽核，非獨立第三方。全域缺陷、歷史衝突及重複開發數UNKNOWN；正式內容改動0，scope expansion 0；既有七個產品進度面向KEEP、全域狀態未重驗；CI/Readback Sync依本輪PR。
+- 累積S04：正式單元20/115，準備1/1，分段21/116，原始行6664，知識點occurrences 88、方法25、關係35、限制35（累積筆數尚未去重），剩95正式單元。S04–S10七研究階段待結案，S01精確全來源驗收仍待核；產品進度UNKNOWN。C1/C2維持DEFERRED，A2仍鎖。
+
+NEXT_SHORT_STEP = EGP-GIU-S04_B03_Units21To24_PassiveAndVerbFormsSourceExtraction
+唯一動作：確認MR-013 PR及CI後，沿用B02累積清冊及既有B01/S03/R07，讀P24–P27（Unit21–24）原始繁體ASR，萃取被動語態、動詞形式及不規則詞形之來源證據與教學銜接；不重做B01/B02、不進S05、不改正式authority。追加MR-014。
