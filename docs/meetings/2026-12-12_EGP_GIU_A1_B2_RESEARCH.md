@@ -319,3 +319,35 @@ NEXT_SHORT_STEP = EGP-GIU-S02-FullFix_R02_A2SemanticAndExampleEvidenceReview
 
 NEXT_SHORT_STEP = EGP-GIU-S02-FullFix_R03_B1SemanticAndExampleEvidenceReview
 唯一動作：確認本輪紀錄PR gate後，沿用R02候選，逐條閱讀B1 338列及1045例句文字區塊（含原已知2空白Can-do），依D11提出有界證據與處置；不重跑A1/A2、不改正式authority。追加MR-006。
+
+## EGP-GIU-MR-006｜2026-12-12（Asia/Taipei）｜S02-FullFix R02F A1/A2 證據裁決與隔離
+
+- 使用者詢問A2剩餘疑點如何結案，並要求「下一輪」，承接提出的 R02F，不提前執行原 MR-005 的 B1。新增執行決議 D12：先完成每個既有發現的有界裁決及來源例句用途分類；不足證據可隔離，不強行改寫、不將隔離視為證實。回讀 MR-001–005 相關治理與 MR-005 最新交握（blob 82860ba4732779f91d146aa3cdfd34c245a6fbc3）。PR754 fixed head d15c6fe77accfde5f43b01d65efd9c395fcb6413、CI48985056953 completed/success；squash merge main 49c3b6dd0f19f42446e224f06c2550475e998078，文件blob相同；postmerge CI48987704802 completed/success。本輪僅研究資料，正式authority/教材/CEFR/runtime不改，A2仍鎖。
+- 來源回讀：EGP_CLEAN_RESEARCH_V1_candidate_R02.json，3839170 bytes，SHA256 ee7ee59522a2c668bd2a1e28e6425618634b0519f4694031720d7f065d23f5e7，與MR-005一致。直接讀取其中 A1/A2 400列及已有 findings、指涉Can-do與原始例句文字；逐項對照原有112筆發現（A1 31，A2 81；A2本輪前79+歷史2）。對A1缺少區塊索引的既有發現補對應原文字區塊。並未重新逐條驗收全部1197區塊為可直接教學。
+- D11優先官方文法：本輪實際查閱 Cambridge English Grammar Today、Cambridge Dictionary、Purdue OWL 網頁搜尋結果與相關官方語料庫說明。所有112筆已有明確處置，106筆附外部參考（包括僅支持一般原則/資料限制的連結，不等於106筆官方EGP勘誤證明），6筆依來源內部對照或不足證據保留。結果如下：
+
+| 發現裁決 | A1 | A2 | 合計 |
+| --- | ---: | ---: | ---: |
+| STANDARD_WRITING_RISK_CONFIRMED | 14 | 43 | 57 |
+| KEEP_SCOPE | 6 | 6 | 12 |
+| CONTEXT_HOLD | 9 | 12 | 21 |
+| VALID_VARIANT_CONTEXT | 1 | 4 | 5 |
+| TARGET_MISMATCH | 0 | 4 | 4 |
+| EDITORIAL_FIX | 0 | 5 | 5 |
+| SOURCE_IDENTITY_HOLD | 1 | 2 | 3 |
+| LEARNER_EVIDENCE_HOLD | 0 | 3 | 3 |
+| DESCRIPTOR_FIX | 0 | 1 | 1 |
+| REGISTER_RESTRICTED | 0 | 1 | 1 |
+| Total | 31 | 81 | 112 |
+
+- 57筆標準書寫風險含拼字、標點、句界、句法、搭配；不是57個EGP能力錯誤或正式可用錯題。例：[Purdue OWL run-ons](https://owl.purdue.edu/owl/general_writing/punctuation/independent_and_dependent_clauses/runonsentences.html)、[Cambridge punctuation](https://dictionary.cambridge.org/grammar/british-grammar/commas)、[clauses](https://dictionary.cambridge.org/grammar/british-grammar/clauses-)。#207、#944、#958、#1178的目標對應與實際原例不同；保留原例，不強映射。
+- 修訂過度判定：#117 after可作副詞、afterwards較常見（[Cambridge](https://dictionary.cambridge.org/grammar/british-grammar/after)）；#1054 statement question可用陳述語序（[Cambridge](https://dictionary.cambridge.org/uk/grammar/british-grammar/questions-statement-questions)）；#1102/1103 because片段可作上下文回答（[ellipsis](https://dictionary.cambridge.org/grammar/british-grammar/ellipsis)）；#690多個並列子句可構成列表式協調（[conjunctions](https://dictionary.cambridge.org/grammar/british-grammar/conjunctions-subordinating)）；#93 here/there可接在介系詞後，但特定walk to there搭配自然度仍不足（[here and there](https://dictionary.cambridge.org/grammar/british-grammar/here)）。#1098 plural there's僅限語域（[Cambridge](https://dictionary.cambridge.org/grammar/british-grammar/there-is-there-s-and-there-are)）。保留來源，撤回一律判錯的推論。
+- 6筆描述/編輯處置中，本輪實際新增5處研究投影文字修正：#223 subject,.→subject.；#320 quantifier + of + possessive determiner + noun（[官方詞序](https://dictionary.cambridge.org/grammar/british-grammar/determiners-position-and-order)）；#400 補描述連接用to（[going to](https://dictionary.cambridge.org/grammar/british-grammar/going-to)）；#971 premodifers→premodifiers（[premodifier](https://dictionary.cambridge.org/dictionary/english/premodifier)）；#1028 QUESTONS→QUESTIONS。#820 with with已在R01派生view修正，首次套用測試因期望重複詞仍存在而assert失敗，核對後改為驗證保留既有修正，不重複計數。所有新修改僅r02f.research_projection，不覆蓋舊research_view或raw新舊資料，不宣稱取得官方EGP勘誤。
+- 27筆仍有實質未解疑點，已隔離：21語境/自然度（A1 9/A2 12）、3身份相近/權威對應（#302/303/382）、3口語習得證據（#306/309/313）。另外5項可接受變體仍需上下文才能當獨立教材。不是27個可直接修正bug，也不是將其改名為PASS。官方一般語法可支持指示詞，但不能代替A2學習者口語分級證據。
+- 實際查核外部語料取得與適用性：[EFCAMDAT](https://ef-lab.mmll.cam.ac.uk/EFCAMDAT.html) 為寫作、下載需申請核准；[Trinity Lancaster](https://www.trinitycollege.com/about-us/research/Trinity-corpus) B1–C2不直接覆蓋A2；[Speak & Improve Corpus 2025](https://researchdatasets.cambridge.org/datasets/speak-and-improve-corpus-2025) 有分級語音但需遵守授權、原資料分享及衍生統計發布限制；[ICNALE SD v1.4](https://language.sakura.ne.jp/icnale/download.html) 包含A2編碼、看圖描述與角色扮演、4250 samples/約160萬tokens（官方全級模組數，不是A2樣本數），下載需註冊取得解壓密碼。[ICNALE Online](https://language.sakura.ne.jp/icnale/online.html) 官方2026-06-01說明免註冊、但內容不再更新；本輪實際點擊查詢端點 https://icnale.por.jp/top.php 回傳不可存取，未獲查詢資料。A2–C1口語流暢與準確研究 [Huang & Gráf](https://pubmed.ncbi.nlm.nih.gov/41452080/) 不直接證明三個指示詞能力。沒有下載、接受授權、執行語料查詢或外部統計；不能用候選語料介紹冒稱實證。已留下#306/309/313具體查詢計畫：A2_0 learner speech排除考官，檢索that/these/those，逐例區分指示/連接詞/關係詞及指涉語境，記正確使用、獨立學習者、任務、分母與PMW。待有合適且合法可用語料才執行；缺資料不判定無能力。
+- 1197原始文字區塊均有用途及hash索引：REFERENCE_ONLY 1091（未逐一正向教學准入，以保守預設不使用）、ERROR_EXAMPLE_CANDIDATE 57（非正式錯題准入）、CONTEXT_REQUIRED 34、TARGET_MISMATCH 10、INSUFFICIENT_EVIDENCE 3（placeholder）、REGISTER_RESTRICTED 2。以上為互斥用途分類，不等同1197區塊逐句正式語意驗收。正向教材准入0；可在後續正式教材生成時按目標選取並個別驗收，未查證原始語料不直接流入generator。400 Can-do研究處置：377保留來源未准入、12保留並附範圍註記、5新增研究修訂候選、3身份HOLD、3學習者證據HOLD。既有#820修訂保留。所有原始資料、原始ID、等級、既有R02欄位完整保留。
+- 交付 EGP_CLEAN_RESEARCH_V1_candidate_R02F.json，4836582 bytes，SHA256 7cbf00b83ada4e2ae32e356ed5bd3e899503a39deb5f58cf7d1c7f14d1b15f58。完整1222列、17別名；A1/A2逐項finding裁決、400列來源用途、1197區塊hash、5處新投影、27明確HOLD、語料取得檢查與查詢計畫。實際本地assert：112唯一finding索引無漏、1197區塊索引合法、400列、5處修改、1222全庫、17別名、所有既有row欄位逐值不變、JSON重讀相等 PASS。原始及大型衍生資料不入repo，只追加紀錄。正式資料寫入/等級修改/教材准入0。
+- AUD01/02/03 PASS scoped（D11/12、歷史、來源hash與可追溯官方參考；官方EGP逐條勘誤/外部語料未取得）；AUD04 NOT_VERIFIED global（112已裁決或隔離，27仍缺證據；全部例句正向准入未完成）；AUD05 N/A；AUD06/07/08/09 PASS scoped（延用原權威、既有資料、單一範圍，區分來源證據與可教性）；AUD10 待GitHub寫入與回讀，依本輪交握報告。同GPT-6.2分階段，非獨立第三方。R02F處置台帳完成，非所有疑點證據結案、非400條正式准入。建議採明確隔離的研究結案方式，後續B1–C2在同輪初審與裁決，不再回頭重做A1/A2；HOLD只在取得新證據或相關正式能力准入前重開。未對全部研究條目另作獨立證據驗收。S02-FullFix仍未結案；B1–C2 822列/2415區塊尚未整級初審，S03–10八個階段待辦，S01精確驗收待核。全域教學缺陷/歷史衝突數UNKNOWN；產品主線距離UNKNOWN。
+
+NEXT_SHORT_STEP = EGP-GIU-S02-FullFix_R03_B1SemanticAndEvidenceDisposition
+唯一動作：確認MR-006 PR及CI後，續用R02F候選，處理B1 338列/1045文字區塊（包括2空白Can-do），在同一階段完成初審、發現證據裁決及來源用途隔離；不得把待驗項或未驗例句直接准入。若取得合法新語料再對A1/A2相關HOLD做限定補驗，不重跑整級。下一輪追加MR-007。
