@@ -566,3 +566,33 @@ NEXT_SHORT_STEP = EGP-GIU-S03_SyntaxFrameworkAndKevinEvidenceExtraction
 
 NEXT_SHORT_STEP = EGP-GIU-S04_EssentialGrammarInUseA1A2_SourceExtraction
 唯一動作：確認MR-011 PR及CI gate後，實際讀取已盤點的Grammar_in_usr_A1A2.zip（115單元與1準備分段），沿用S03研究概念及D11/D12/D13，按原課/分段、來源位置萃取知識點、形式/語意/用途、例示、對比、方法及缺口；按可核實批次交付，避免將課號直接等同CEFR或提前生成正式教材。追加MR-012。
+
+## EGP-GIU-MR-012｜2026-12-13（Asia/Taipei）｜S04-B01 初級 Grammar in Use：準備分段及Unit01–09
+
+- 使用者「下一輪」，承接MR-011及D11/D12/D13。實際回讀MR-010/011及相關MR-009（blob c7e672a66033e387c5ce2aaf7c59476525e7486f），沿用已驗治理。PR760 fixed head 1ad61b51db6616f779ddc6b04b0ef5ce26877913、CI48999150847 completed/success；squash merge main 9cc2d29eca3fe394a4bae3c3b383d8e0b982f0f3，會議blob一致，postmerge CI48999577537 completed/success。本輪僅做S04第一個完整主題區塊（現在式），不進S05、不重做S02/S03、不修改正式權威、教材、CEFR、runtime。C1/C2 DEFERRED。
+- 實際開啟 Grammar_in_usr_A1A2.zip（924774 bytes，SHA256 e10dc793573be6ba53bbf57f291f7cc328a3b48b416dc7b5dd5a644f369571cd），ZIP CRC PASS。全236個TXT member依P編號盤點，116個主繁體ASR分段含準備1及正式Unit01–115各一次；116簡體替代軌、另4個替代語言/文字軌全部保留member/hash，不宣稱替代軌語意一致。實際顯示與閱讀P02/P04–P12全部2762原始行，截斷顯示部分另讀（P05首80行、P04尾195–238行）；均有字幕收尾，非完整影音驗證。其餘106正式單元只作來源索引，NOT_REVIEWED，不計入萃取完成。
+- 重開S03研究ZIP及R07研究ZIP，SHA256分別69df3442d1d06dcbf6de9264a582c4a398fb6968c2e582d4811176cceac9e576、9a5ca18fdaa3cdb1d7a1bda508c44e241c61c17898f9fc2878943abe23c524ad，CRC PASS；讀取S03概念/方法ID及R07 859 mapping candidates、122 quarantined records。沿用既有研究概念及方法，不新建正式權威，未進S07 EGP映射/覆蓋驗收。981分母與隔離維持，未解除任何HOLD。
+- 本輪38筆知識點來源萃取（是occurrences，非38個獨立或新增canonical能力）、11個教學方法候選、15條教學銜接候選、17項來源限制、13個本輪查得的官方參考URL。教師講解的形式/語意/用途與研究備註分離，例句片段僅保留可讀部分、正常化大小寫標點；ASR不明不強行還原。人工語意萃取、Python只封裝、索引及驗證。批次邊界由研究者依教師P12第5–9行明示現在式區塊結束決定；非使用者另行核准的正式課序。
+
+| 來源 | 單元 | 原始行 | 萃取筆數 | 主題 |
+| --- | --- | ---: | ---: | --- |
+| P02 | 準備 | 353 | 4 | 初中級重心、SVO/SVC、修飾及框架 |
+| P04 | U01 | 238 | 5 | BE人稱數、肯否、縮寫及名詞主語 |
+| P05 | U02 | 373 | 4 | BE一般/資訊疑問、簡短回答、did額外預覽 |
+| P06 | U03 | 247 | 4 | 現在進行肯否、-ing、初步對比 |
+| P07 | U04 | 209 | 3 | 進行式一般/資訊疑問、重用簡短回答 |
+| P08 | U05 | 281 | 4 | 一般現在三單、詞形、用途、頻率副詞 |
+| P09 | U06 | 176 | 2 | do/does否定、主要動詞原形 |
+| P10 | U07 | 348 | 4 | do/does一般/資訊疑問、頻率副詞、短答 |
+| P11 | U08 | 276 | 3 | 當下/習慣對照、狀態動詞 |
+| P12 | U09 | 261 | 5 | have/have got肯否疑問/短答、義務額外對比 |
+| 合計 | 9正式+1準備 | 2762 | 38 | S04-B01 |
+
+- 實際發現教學序列：P05 1–68直接承接P04 BE肯定→疑問；P07 1–24/188–200重用P06肯定及P05短答；P08 24–79重用人稱數辨認；P09 44–98和P10 11–26將第三人稱標記置於does而主要動詞還原；P11 13–260集中對比習慣與正在發生；P12 118–240重用do/does及have/has問答。15條關係為BUILDS_ON/RECYCLES/CONTRASTS_WITH/EXTENDS候選，正式硬依賴0。
+- D11官方核對（實際檢索官方搜尋摘錄，未逐頁全文/音訊/原教材驗證）：[BE](https://dictionary.cambridge.org/grammar/british-grammar/verb-be)、[present continuous](https://dictionary.cambridge.org/uk/grammar/british-grammar/present-continuous-) 支持助動詞BE + V-ing，不將P06 48–77/124–150老師SVC分析改成正式規則；[wh-questions](https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions)、[interrogative pronouns](https://dictionary.cambridge.org/grammar/british-grammar/interrogative-pronouns) 支持P07 what為賓語而非疑問副詞，P10非主語提問限定，保留ASR錯聽而不重建句子；[present simple](https://dictionary.cambridge.org/grammar/british-grammar/present-simple) 支持P08/09三單與do-support，does後原形只限同一動詞片語、不限制that從句的動詞；[adverb position](https://dictionary.cambridge.org/grammar/british-grammar/adverbs-and-adverb-phrases-position) 支持P08頻率副詞常用位置而非唯一；[British Council stative verbs](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/stative-verbs)及[tense contrast](https://dictionary.cambridge.org/uk/grammar/british-grammar/present-simple-or-present-continuous) 限制P11「絕對不能-ing」；[have got](https://dictionary.cambridge.org/grammar/british-grammar/have-got)、[have got to](https://dictionary.cambridge.org/grammar/british-grammar/have-got-to)、[have](https://dictionary.cambridge.org/grammar/british-grammar/have)、[BrE/AmE](https://dictionary.cambridge.org/grammar/british-grammar/british-english) 限定P12持有/關係/特徵/病況的相近用法，義務與其他have用途另分。P06附錄5.3/P08附錄5.1原文缺，僅記教師實講拼字示例；P02 because詞類及必要補語沿用S03限制；P10每日100遍僅教師個人建議，不作固定門檻。P05問句語調未驗音訊、P12原書中英文版差異僅教師自述。無外部大型語料統計，未取得新EGP官方勘誤。
+- 實際交付 EGP_GIU_S04_B01_research_package.zip（40911 bytes，SHA256 a4a7a6ddb24e48591934f532d316664460d5257fc9a1483d2cc302a93fdebe8c），含 EGP_GIU_S04_B01_extraction.json（158686 bytes，SHA256 c07aa1f6f0a3e9898ef19c6bf0503d3a9c2aa27fc38ed3f8b00113bae542a839）、EGP_GIU_S04_B01_readme.md（SHA256 bb38bff03f7caed858dfbbd05715d4176e89434d289dfc845e7e8129bfc73c54）、EGP_GIU_S04_B01_audit.json（SHA256 844851675464d5e4d0b26a31bff699a936978a3b1e6eb2c192669f41def4af02）。本地實際assert PASS：原ZIP CRC、236 member盤點、115唯一單元身份、S03/R07來源hash及CRC、所有萃取來源行區間/首尾/hash重算、概念ID與S03連結、方法連結、關係端點、reference ID合法、正式准入全false、JSON roundtrip、輸出ZIP CRC與各member逐byte對照。資料對話交付，GitHub僅追加累積會議紀錄；不把原書或原始逐字稿全文入repo。
+- AUD01/02 PASS scoped（原總綱、D11/D12/D13、歷史）；AUD03 PASS scoped with limitation（實際來源、逐行證據、13官方摘錄；未驗音訊/原書/全部外部全文）；AUD04 NOT_VERIFIED formal（初步萃取與候選限制，不是正式語意准入）；AUD05 NOT_VERIFIED（方法具候選驗收但無真人學習）；AUD06–08 PASS scoped（既有S03/R07重用、只做S04首批）；AUD09 PASS scoped（本地實測與正式效果分離）；AUD10依GitHub實際寫入回讀。GPT-6.2同模型依序萃取、紀錄、稽核，非獨立第三方。全域缺陷/歷史衝突/重複開發數UNKNOWN，正式內容改動0，scope expansion 0。既有Grammar Authority、Pattern Authority、Question/Practice Contract、Validation Layer、Practice Generation、Practice Export、Production Readiness本輪均KEEP且全域狀態未重驗；CI/Readback Sync依本輪實際PR。
+- S04第一批完成初步來源萃取，正式單元9/115，準備1/1，分段10/116；尚有106正式單元。S04–S10七個研究階段未結案，S01精確全來源驗收仍待核。產品進度UNKNOWN。不將批次或來源萃取數宣稱正式CEFR能力覆蓋。C1/C2不得自動開發。
+
+NEXT_SHORT_STEP = EGP-GIU-S04_B02_Units10To20_PastAndPresentPerfectSourceExtraction
+唯一動作：確認MR-012 PR及CI後，延用B01源清冊與S03/R07，讀P13–P23（Unit10–20）原始繁體ASR，逐條萃取過去式、現在完成式、時間詞及對比，保留附錄/ASR限制與原行索引；不重做B01、不進S05、不改正式authority。追加MR-013。
