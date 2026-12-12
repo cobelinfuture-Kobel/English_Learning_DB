@@ -203,3 +203,45 @@ EGP_GIU_S02_reconciliation.json，729946 bytes，SHA-256 f0ae7d431a320f65f45235c
 
 NEXT_SHORT_STEP = EGP-GIU-S02_ChangedRowSemanticAndClassificationReview
 唯一動作：對176條差異按原始列號逐條核對語意、例句及子分類，區分字元損壞/拼字/可採納修訂/真實衝突，保留來源及處置；不改 canonical authority。完成後才進S03語法框架萃取。
+
+## EGP-GIU-MR-003｜2026-12-12（Asia/Taipei）｜S02 差異語意與分類審核
+
+- 使用者「下一輪」，承接 MR-002。實際回讀累積會議紀錄 blob b2b202cbc4c2a1e8d516fb9c506dc6bc44da18c9（MR-001/002）；PR751 head bd4508d944d9c91fa208dd5507d6f310e80c2835，CI48978837266 completed/success，squash merge main f02ab9b7f50baea1fe0ab68abfcac639c006de77；main 文件 blob 相同，postmerge CI48982229207 completed/success。沿用 MR-001 D01–D10及既有治理，未重新掃描全歷史。只審查 S02 已識別差異，不改正式 authority、教材、validator、runtime。
+- 本輪實際重新以 XML 唯讀解析兩份原始 XLSX，SHA-256 均與 MR-002 一致（舊 2d3f59db3192e322fc2308cae780ac389e1cf72f95c4cbdeaa087598a08bef36；新 67d649388584ea816cd0549ef4a99b0209854e115ddeb5cc269886b640f4b7a1）。重開 EGP_GIU_S02_reconciliation.json；逐一核對 1222 對的雙邊 Excel 列號/ID，取176條 normalized_changed_fields 非空的資料。閱讀差異片段、全部分類變動的 Can-do，以及涉及時態和 needn't 的原例；按欄位機械證明及語法判讀分類。未把全部1222條的全部語料例句作為本輪語意審核分母。
+- 審查結果：176/176條各有差異處置，189/189處 normalized 欄位差異已分類。六類分類如下，條目數可重疊，不直接加總。
+
+| 類別 | 欄位數 | 涉及條目 | 處置 |
+| --- | ---: | ---: | --- |
+| PUNCTUATION_LOSS_PATTERN | 117 | 106 | 舊曲引號、刪節號、破折號等逐位換問號後，新舊正規化完全相同；保留舊文，不全域替換問號；匯出根因未驗 |
+| ADVERB_TAXONOMY_SWAP | 46 | 46 | #80–125 的 USE 與 FORM/FORM-USE 組分類互換；保留舊來源分類，研究可另標語義與句法功能；補語不一律視為修飾語 |
+| SUBCATEGORY_SPELLING | 15 | 15 | #836–850 prepostions→prepositions；僅顯示名稱修正候選，原分類 identity 保留 |
+| FUTURE_SUBCATEGORY_MISMATCH | 7 | 7 | #418–424 Can-do 明示 present simple，新版標成 present continuous；拒用新版標籤；#423 speech act verb 後子句形式需個別解釋 |
+| HTML_ESCAPE | 3 | 3 | #232/655 Example、#1111 Guideword；解碼後正規化相同 |
+| DESCRIPTOR_QUOTE_BOUNDARY | 1 | 1 | #552 舊引號涵蓋 needn't to，新版將 to 放在引號外；符合原例 needn't wear/worry，接受為研究修訂候選 |
+
+117欄包含 Example85、Can-do24、Guideword8；HTML Example2、Guideword1。#552 唯一非上述標點轉換模式的 Can-do 文字修訂，原意仍是缺乏義務。所有欄位均保留原始新舊值、來源ID及列號，沒有覆寫來源。A1–B2 差異142條，C1–C2 34條；研究分母維持981，不新增或刪除能力。各級差異17/33/51/41/19/15。
+
+### 新發現的共同來源缺陷（非版本新增）
+
+- 新版流水 #883，兩版均列 PRESENT/present simple，但 Can-do 誤寫 past simple，原例用 do/does；#803 為 PAST/past simple 且用 did。候選修正 #883 描述中的 past simple→present simple，保留原 B2 等級，待正式來源/authority admission；不能由此直接修改資料庫。此前差異比對只注意標點，本輪追加共同缺陷。
+- #420 原例有 begins on 8 o’clock，時間點通常為 at；#722 某語料例標記 Fail 且包含 doesn't means。原始語料保存，禁止未經審核直接成為教材例句；只記本輪實見的2個例句風險，不聲稱已全量掃描所有原例。學習者語料的 Pass/Fail 不等同每句文法准入。
+- 外部交叉核對（本輪實際搜尋 Cambridge English Grammar Today）：[present simple](https://dictionary.cambridge.org/grammar/british-grammar/present-simple-i-work.)（時刻表/未來時間從句）；[need](https://dictionary.cambridge.org/us/grammar/british-grammar/need)（needn't）；[not only … but also](https://dictionary.cambridge.org/grammar/british-grammar/not-only-but-also)（do/does/did 倒裝）。支持語法判斷，不等同 EGP 官方版本更正或 CEFR 重新分級。副詞分類保留屬保守研究決策，未核官方歷史分類變更原因。
+- 產物 EGP_GIU_S02_changed_row_review.json，313181 bytes，SHA-256 42109ec32c564ac90f0b6202541322d8a1e4fc19674905d66583ef7a13aa387a；對話交付，原始私有資料及大型衍生 JSON 不提交 GitHub。實際 Python 斷言：176條唯一舊ID、每筆所有 changed fields 均有處置、總189欄、各類無漏，PASS；每筆 canonical_write=false，canonical_admission=false。S02 版本差異審核結案（研究候選層），不代表全量語意、正式權威准入、所有例句驗收。正式 repo canonical ID 交叉映射仍待正式修改前驗證。
+
+| AUD | 結果 | 理由 |
+| --- | --- | --- |
+| AUD01 | PASS scoped | 版本證據及保守分類處置 |
+| AUD02 | PASS scoped | 讀MR-001/002，保留981及既有授權 |
+| AUD03 | PASS scoped | 原始Excel hash、列號/ID及外部語法參照 |
+| AUD04 | PASS scoped | 176差異全部處置；共同缺陷、教材例句風險未正式准入；全量語意 NOT_VERIFIED |
+| AUD05 | N/A | 無教學或評量執行 |
+| AUD06 | PASS scoped | 既有課綱與權威不變 |
+| AUD07 | PASS scoped | 延用原對照，不新建權威 |
+| AUD08 | PASS scoped | 只完成 S02，未執行 S03 |
+| AUD09 | PASS scoped | 研究差異、語料、CI、教學效果分開 |
+| AUD10 | NOT_VERIFIED at authoring | GitHub寫入回讀後按交握報告 |
+
+同 GPT-6.2 研究、紀錄、稽核，非獨立第三方。正式教材改動0，A2仍鎖；全域教學缺陷、歷史衝突及重複開發數量 UNKNOWN（未全量測）。主線距離 S03–S10 八個階段待結案，S01精確全來源驗收待核；非產品完成率。CI/merge 本輪以實際新PR狀態為準。
+
+NEXT_SHORT_STEP = EGP-GIU-S03_SyntaxFrameworkAndKevinEvidenceExtraction
+唯一動作：確認本輪紀錄PR gate後，直接讀取語法總框架兩份逐字稿/圖及 Kevin 5個分段，按來源位置萃取句法概念、教學方法、對比與先備候選；截斷字幕保留缺口，不改既有正式課程；追加 MR-004。
