@@ -495,3 +495,38 @@ NEXT_SHORT_STEP = EGP-GIU-S02-FullFix_R04_B2SemanticAndEvidenceDisposition
 
 NEXT_SHORT_STEP = EGP-GIU-S02-FullFix_R07_A1B2UnifiedResearchDatasetAndConsistencyGate
 唯一動作：確認MR-009 PR與CI後，以R04候選既有research_view、r02f/r03/r04層整合唯一有效研究投影，核對981來源列/2961用途、修訂前後、原始ID與別名、HOLD/缺口不外流、978非空Can-do、正式准入仍0；保留C1/C2原文且排除當前消費範圍。不得重做A1–B2整級研究或進S03，追加MR-010。
+
+## EGP-GIU-MR-010｜2026-12-13（Asia/Taipei）｜S02-FullFix R07 A1–B2 統一研究投影與一致性驗收
+
+- 使用者「下一輪」，承接MR-009；實際回讀MR-006–009相關決議與最新交握（blob f6633ff4b1f574b22b75c1b633a369a2bbc16e03）。D11/D12/D13生效，C1/C2繼續DEFERRED。PR758 fixed head 104b3db9f9082a4861cc2e8755713cc7cb581494、CI48995386741 completed/success；squash merge main f770e928c8df8e8a8bdf45dd0512c9692f09de52，會議blob一致，postmerge CI48996847002 completed/success。本輪只整合R07，未重做A1–B2初審、未重啟C1/C2、未執行S03、不修改正式authority、教材、CEFR及runtime。
+- 實際重開 EGP_CLEAN_RESEARCH_V1_candidate_R04.json，6386169 bytes，SHA256 c88f69bce5043ebab8ffb95d7a9c25de4e9600d0ed16a167227672770ea2a4c5，與MR-009一致。Python標準函式庫驗證全1222個舊/新來源代表ID、17個別名及分組一致性、原列CEFR與新舊ID、逐欄修訂鏈及各層原文。對A1/A2採r02f、B1採r03、B2採r04的完整研究投影；歷史research_view、raw_old/raw_new不覆寫。驗證22次在範圍內的基礎編輯、5次r02f、13次r03、18次r04，共58個編輯步驟、57個不同來源欄位、56個來源列。#138同一欄跨兩輪編輯，以最新r04描述為準。C1/C2歷史基礎編輯不計入58次。
+- 發現一致性檢查的兩項技術問題：初次腳本對null Example呼叫strip失敗，改為只在切分運算中將null視為空文字，不改來源值。對全部2961區塊採空白行切分並重算原split與strip後SHA-256；初次單用trim出現15個不符，定位為邊界空白口徑差異。全量確認2909個兩口徑相同、37個歷史採trim（r03 19、r04 18）、15個歷史採raw split（r02f），2961歷史hash全部可重現，無失配。每區塊保留historical_sha256、historical_hash_mode、raw_split_sha256、unified_trimmed_sha256、原用途及finding IDs；校正檢查器而非修改語料。實際驗證索引範圍、區塊數、finding引用及未准入旗標。
+- 354筆累積處置ID皆唯一，102個HOLD ID與R02F/R03/R04摘要集合完全相等。102個HOLD實際涉及98個來源列（A1 10/A2 16/B1 34/B2 38）；B2另24個無HOLD的STANDARD_WRITING_RISK_CANDIDATE來源列。研究者採保守資料層隔離決策：任何HOLD或未確認風險候選涉及的整列不進mapping_candidates，包含僅例句層的疑點；這是資料使用限制而非刪除能力、改級別、確認錯誤或使用者另行核准正式課程。859研究映射候選均無上述阻擋標記，仍必須同時讀取finding_annotations及version_review_notes，且不得當已外部證實或准入的能力。#1077保留原描述與KEEP_SCOPE限制，不忽略其語意差異。後續S07仍須以981為來源覆蓋分母，122隔離列作明示缺口，不能用859改小總分母。D11證據不足仍HOLD；本輪未新取得官方EGP勘誤、未做外部語料統計、未執行正式runtime消費器阻擋測試。
+
+| Level | 來源列 | 非空Can-do | 來源區塊 | 研究映射候選 | 有HOLD的來源列 | 其他未確認風險隔離 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A1 | 109 | 109 | 331 | 99 | 10 | 0 |
+| A2 | 291 | 291 | 866 | 275 | 16 | 0 |
+| B1 | 338 | 336 | 1045 | 304 | 34 | 0 |
+| B2 | 243 | 242 | 719 | 181 | 38 | 24 |
+| A1–B2 | 981 | 978 | 2961 | 859 | 98 | 24 |
+| C1/C2 | 241 | 不列入當前分母 | 651 | 0 | 不作本輪稽核 | DEFERRED |
+
+- 統一資料保持3個空白Can-do #212/#372/#895 的HOLD，不填造描述。原始區塊用途重算：REFERENCE_ONLY 2674、ERROR_EXAMPLE_CANDIDATE 149、CONTEXT_REQUIRED 116、TARGET_MISMATCH 13、INSUFFICIENT_EVIDENCE 7、REGISTER_RESTRICTED 2，合計2961。所有例句正式准入0。有效研究descriptor不含原始Example全文；原文留於R04封存，以原始ID/列號/區塊hash定位。mapping_candidates 859、quarantined_records 122為互斥集合；deferred_index 241只有封存定位與DEFERRED狀態，禁止自動重啟。保留15個active aliases與2個deferred aliases。正式repo canonical ID映射尚未驗證，不宣稱舊Excel ID等於canonical。
+- 實際交付 EGP_CLEAN_RESEARCH_V1_R07.zip（956119 bytes，SHA256 9a5ca18fdaa3cdb1d7a1bda508c44e241c61c17898f9fc2878943abe23c524ad），內含 EGP_CLEAN_RESEARCH_V1.json（3464878 bytes，SHA256 7d624411f79ad624d6d05042cf7c588da8a4ab7455a5cd6867c0390cb58f4bf8）、EGP_R07_consistency_audit.json（5485 bytes，SHA256 a62a63c52dfda151858775361707c1b6bfcbd2762f576baea979f31eaf226）、原R04封存（byte-identical）、build_egp_r07.py（14083 bytes，SHA256 cfd3f64ea5f2e743bec91fd570428adeb0caeba95602f477e77dd35d10d3a0c2）、EGP_R07_README.txt。只對話交付，GitHub本輪追加會議與證據摘要，不將原始語料/大型資料入repo或另建正式權威。
+- 本地assert實際PASS：1222唯一ID及17別名；D13範圍；981最新投影與Example不變；58編輯步驟/57欄；354唯一finding/102 HOLD；2961歷史與統一hash/索引/引用；859與122及241互斥分區；已知修訂及HOLD regression（#138/320/883/584/1018/1149/1150/236/716，#212/895/372/302/303/306/309/313/521）；所有canonical_write/admission、teaching_admitted=false；JSON重讀與來源hash不變。另以獨立暫存目錄重跑腳本，統一JSON及audit JSON逐位元組完全一致，ZIP CRC與內部檔案逐位元組驗證PASS。資料層規則未接入正式程式，不能宣稱production runtime已防漏。
+
+| AUD | 結果 | 理由 |
+| --- | --- | --- |
+| AUD01/02 | PASS scoped | D11/D12/D13、承接MR-009，未新增教學權威 |
+| AUD03 | PASS scoped | R04實際hash、原始身份、修訂鏈與2961區塊重算；前輪外部證據限制保留 |
+| AUD04 | NOT_VERIFIED formal | 研究資料一致性PASS；未重新驗收全量文法語意、102 HOLD與其他風險未解決，無正式准入 |
+| AUD05 | N/A | 未執行真人教學/測驗 |
+| AUD06/07/08 | PASS scoped | 既有資料重用，C1/C2凍結、正式架構不變 |
+| AUD09 | PASS scoped | 實際斷言、可重現重建、ZIP證據；區分研究候選與正式能力 |
+| AUD10 | NOT_VERIFIED at authoring | 依本輪GitHub提交及回讀交握 |
+
+同GPT-6.2分階段研究/紀錄/稽核，非獨立第三方。R07本地資料一致性gate PASS，S02在A1–B2研究處置範圍完成，紀錄CI/合併gate依實際PR狀態；正式語意/教材及runtime gate未完成。A1–B2初審981/981及用途2961/2961為繼承並驗證的處置數，不是全量語意PASS；C1/C2未恢復。S03–S10八階段待辦，S01精確來源驗收仍待核；產品距離、全域教學缺陷及真實學習成效UNKNOWN。無新增平台或正式教材改動。
+
+NEXT_SHORT_STEP = EGP-GIU-S03_SyntaxFrameworkAndKevinEvidenceExtraction
+唯一動作：確認MR-010 PR/CI及合併gate，沿用EGP_CLEAN_RESEARCH_V1之有效研究投影及隔離清單，讀取語法總框架兩份逐字稿/圖與Kevin五分段，萃取句法概念、教學方法、對比與先備候選，保留原始來源位置、字幕截斷與不足證據；不直接生成正式教材、不得提前解鎖A2，C1/C2保持DEFERRED。追加MR-011。
