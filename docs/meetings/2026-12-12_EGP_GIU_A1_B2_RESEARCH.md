@@ -445,3 +445,53 @@ NEXT_SHORT_STEP = EGP-GIU-S02-FullFix_R04_B2SemanticAndEvidenceDisposition
 
 NEXT_SHORT_STEP = EGP-GIU-S02-FullFix_R04_B2SemanticAndEvidenceDisposition
 唯一動作：確認本輪MR-008紀錄PR gate後，沿用原R03候選，僅完成B2 243列/719區塊的初審、證據裁決及用途隔離；追加MR-009。C1/C2不得自動續跑。
+
+## EGP-GIU-MR-009｜2026-12-12（Asia/Taipei）｜S02-FullFix R04 B2 語意初審與證據處置
+
+- 使用者「下一輪」，承接MR-008/D13及D11/D12。實際回讀MR-006–008相關內容，blob 8b0510544e3afd18d5cc13ffb8038c608ac44147；PR757 fixed head f318275cde368aee069adec4075b772a89d5d912、CI48991928340 completed/success，squash merge main 82ca76c518493a05d67ca9035059dc2949386167，會議blob一致，postmerge CI48994604701 completed/success。本輪只做B2，C1/C2 DEFERRED，不進S03、不修改正式教材/Authority/CEFR/runtime。
+- 實際重開 EGP_CLEAN_RESEARCH_V1_candidate_R03.json，SHA256 c6ade39816752db5fe86b13742f720df83ccd20b8da2ed31ae2d9444b3304700，與MR-007一致。由已驗來源快照分批顯示/閱讀B2 243個描述（242非空，#372空白）與719個原始例句文字區塊；工具輸出截斷部分另行分段讀取。顯示時去除部分考試metadata，未改原文。非重新開啟兩Excel或重新取得EGP官網全部條目。文字區塊不是獨立句子或學習者數。
+- 115筆本輪處置（涉及97列，包含歷史問題復核、交叉引用與規則範圍，不是115個新bug）。69筆附本輪官方文法/研究或大學寫作指引搜尋結果；其中部分僅為一般規則支持。46筆無新增外部參考，依原文內部對照/編輯候選或疑點保留；非證據全部解決。實際搜尋Cambridge English Grammar Today、British Council、Purdue OWL，對Cambridge研究文章、discourse markers及inversion三頁嘗試全文find均不可用，因此本輪依已返回搜尋摘錄及歷史紀錄佐證，不冒稱取得原EGP勘誤或讀取每頁全文。官方與研究證據優先，外部大型語料統計0次，MR-006取得限制仍在。
+
+| 處置 | 筆數 |
+| --- | ---: |
+| DESCRIPTOR_FIX | 9 |
+| EDITORIAL_FIX | 9 |
+| KEEP_PRIOR_RESEARCH_FIX | 3 |
+| KEEP_SCOPE | 8 |
+| KEEP_CROSS_REFERENCE | 14 |
+| STANDARD_WRITING_RISK_CANDIDATE | 31 |
+| CONTEXT_HOLD | 29 |
+| TARGET_SCOPE_HOLD | 11 |
+| HOLD_UNASSERTED | 1 |
+| 合計 | 115 |
+
+### 研究投影修訂與證據
+
+- 9處能力描述修訂：#138/#1193 never前置需subject–auxiliary/modal inversion，原例have/had I支持，[Cambridge Inversion](https://dictionary.cambridge.org/grammar/british-grammar/inversion)；#236分開who/which與只適用限定關係子句的that，[Cambridge defining/non-defining](https://dictionary.cambridge.org/grammar/british-grammar/defining-and-non-defining)；#357明示future continuous疑問式will + subject + be + -ing及原例非主詞wh問句，[Cambridge future continuous](https://dictionary.cambridge.org/us/grammar/british-grammar/future-be-)；#716修正modal perfect passive（肯定modal+have+been+past participle；否定not在modal後，含縮寫），[Cambridge passive forms](https://dictionary.cambridge.org/grammar/british-grammar/passive-forms)；#1153修正引述子句位在被引述內容中間，而非只有reporting verb，[Cambridge direct speech](https://dictionary.cambridge.org/grammar/british-grammar/reported-speech-direct-)；#432原“past infinitive”明示simple/perfect infinitive，原例to have been made支持，[Cambridge perfect infinitive](https://dictionary.cambridge.org/uk/grammar/british-grammar/perfect-infinitive-with-to-to-have-worked)；#325/#670明示s-ending複數所有格撇號，保留irregular plural不同規則，[Cambridge possessives](https://dictionary.cambridge.org/grammar/british-grammar/possessives)。
+- 9處編輯投影修訂：#325 Guideword撇號顯示、#74 premodifer、#106 happpens、#160 移除疑似原始標記.||及||、#279分開except (that), provided (that)、#364補to、#726重複逗號、#1226/#1228 Can used→Can use。共18處、17個來源列（#325兩欄），不將編輯等同文法能力錯誤。#506/#552/#883既有R01修訂保留且不重計；#138既有重複字修正之後本輪再修結構，原歷史欄位仍保留。
+- 41筆明確隔離HOLD：29語境/用法、11目標範圍、1未聲明能力。#175與#176的例句未充分支持描述中兩個主句的目標，按[Cambridge conjunctions](https://dictionary.cambridge.org/grammar/british-grammar/conjunctions-subordinating) 保留原範圍，不能用一般合法協調結構擴大EGP；#248前兩例中的after分詞形式有相對時間問題，實際是原例第1/3區塊有未來主句，[British Council participle clauses](https://learnenglish.britishcouncil.org/grammar/c1-grammar/participle-clauses) 支持相對時序但非EGP原意證明；#1141的thus/consequently等可表結果或推論，不必然是摘要，保留原能力並HOLD；#1030第4區塊使用have而非do，#1104第5區塊appears in非明確連綴補語，#1228第3區塊為could not have與肯定目標不符，僅隔離個別區塊。#372兩版空白繼續HOLD_UNASSERTED，[EGP研究者2015 Cambridge文章](https://www.cambridge.org/elt/blog/2015/11/16/introducing-english-grammar-profile-2-whats-use-egp/) 搜尋摘錄支持低頻，非直接原EGP列或完整否定習得證據。未取得可填補此缺口的分級語料。
+- 31筆書寫/文法風險候選並非正式錯題准入；例#105缺look forward to的to（[Cambridge](https://dictionary.cambridge.org/grammar/british-grammar/look-forward-to)），#722 doesn't means（[Cambridge present simple](https://dictionary.cambridge.org/grammar/british-grammar/present-simple)），#248 as many pictures you like缺比較用as（[Cambridge](https://dictionary.cambridge.org/grammar/british-grammar/as-as)），#1140 in zoo缺通常要求的限定詞（[Cambridge articles](https://dictionary.cambridge.org/grammar/british-grammar/a-an)）。其他拼字、搭配或句界風險保留原文及理由，不全部宣稱確證。14筆交叉引用保留source identity，如#40/#162、#326/#669、#953/#979；#1153第1/3原文字重複另列context hold，不以同字串證明獨立學習者樣本。
+
+| B2 Can-do 研究處置 | 列數 |
+| --- | ---: |
+| RETAIN_SOURCE_UNADMITTED | 192 |
+| RETAIN_WITH_SCOPE_NOTE | 25 |
+| RESEARCH_CORRECTION_CANDIDATE | 17 |
+| HOLD_TARGET_SCOPE | 8 |
+| HOLD_UNASSERTED | 1 |
+| Total | 243 |
+
+| B2 原始文字區塊用途 | 數量 |
+| --- | ---: |
+| REFERENCE_ONLY | 638 |
+| ERROR_EXAMPLE_CANDIDATE | 29 |
+| CONTEXT_REQUIRED | 49 |
+| TARGET_MISMATCH | 3 |
+| Total | 719 |
+
+- 實際交付 EGP_CLEAN_RESEARCH_V1_candidate_R04.json，6386169 bytes，SHA256 c88f69bce5043ebab8ffb95d7a9c25de4e9600d0ed16a167227672770ea2a4c5。保持1222列與17別名，僅B2新增r04層（243列）、頂層新增r04_summary、r04_reference_urls及active_scope_status，所有既有欄位逐值不變。Python斷言PASS：全1222列身份/原有資料不變，僅B2新增r04、A1/A2 400及B1 338歷史層數不變、115唯一finding索引、719區塊sha/索引、243描述處置、18處投影修訂、242非空描述、JSON回讀相等、所有canonical_write/admission=false。未正向准入任何例句；REFERENCE_ONLY只是保守預設不直接使用。大型資料對話交付，GitHub只追加研究會議紀錄。
+- AUD01/02 PASS scoped（D11/D12/D13、歷史決議）；AUD03 PASS scoped with limitation（R03 hash、可追溯來源、官方檢索摘錄，全文/原EGP勘誤/外部語料不足）；AUD04 NOT_VERIFIED final（初審及處置台帳、41明確HOLD與31風險候選，尚無全量正向例句准入）；AUD05 N/A；AUD06–09 PASS scoped（既有資料重用、範圍限定、區分研究及准入）；AUD10依GitHub實際提交回讀。GPT-6.2同模型分階段稽核非獨立第三方。未驗全域缺陷數/產品距離，正式教材與runtime改動0。
+- 依D13當前A1–B2初步閱讀981/981、原始區塊用途2961/2961；非空Can-do978、3空白HOLD。明確隔離紀錄累積102筆（前61+B2 41，非102個bug、非獨立知識點數）；其他候選仍未正式驗收。C1/C2 241列、651區塊維持DEFERRED，原始庫仍1222/3612，不以全庫通過。R04完成初審與處置，不等同S02-FullFix結案。R05/R06跳過，R07尚待建立單一可消費研究投影與一致性驗收；S03–S10八階段保留，S01精確來源驗收待核。
+
+NEXT_SHORT_STEP = EGP-GIU-S02-FullFix_R07_A1B2UnifiedResearchDatasetAndConsistencyGate
+唯一動作：確認MR-009 PR與CI後，以R04候選既有research_view、r02f/r03/r04層整合唯一有效研究投影，核對981來源列/2961用途、修訂前後、原始ID與別名、HOLD/缺口不外流、978非空Can-do、正式准入仍0；保留C1/C2原文且排除當前消費範圍。不得重做A1–B2整級研究或進S03，追加MR-010。
