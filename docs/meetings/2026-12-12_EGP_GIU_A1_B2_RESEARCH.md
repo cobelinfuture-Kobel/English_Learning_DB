@@ -351,3 +351,75 @@ NEXT_SHORT_STEP = EGP-GIU-S02-FullFix_R03_B1SemanticAndExampleEvidenceReview
 
 NEXT_SHORT_STEP = EGP-GIU-S02-FullFix_R03_B1SemanticAndEvidenceDisposition
 唯一動作：確認MR-006 PR及CI後，續用R02F候選，處理B1 338列/1045文字區塊（包括2空白Can-do），在同一階段完成初審、發現證據裁決及來源用途隔離；不得把待驗項或未驗例句直接准入。若取得合法新語料再對A1/A2相關HOLD做限定補驗，不重跑整級。下一輪追加MR-007。
+
+## EGP-GIU-MR-007｜2026-12-12（Asia/Taipei）｜S02-FullFix R03 B1 語意初審與證據處置
+
+- 使用者「下一輪」，承接 MR-006 / D11、D12。實際回讀累積紀錄 MR-005/006及相關MR-004內容（blob ecf7fd15caaf465989551d2f4133dd9e77b64d81），不宣稱重新掃描所有歷史。PR755 fixed head 353d320b6841f19653d4a3488c8065e52395cf5b，CI48988431024 completed/success；squash merge main 8e29f0339fa4e656919ddd4f36c7605d28f81af7，會議blob一致，postmerge CI48989447593 completed/success。本輪只做B1研究處置，不重跑A1/A2、不進B2/S03、不改正式Authority、教材、CEFR及runtime。
+- 實際讀取 EGP_CLEAN_RESEARCH_V1_candidate_R02F.json，4836582 bytes，SHA256 7cbf00b83ada4e2ae32e356ed5bd3e899503a39deb5f58cf7d1c7f14d1b15f58，與MR-006一致。從內含原始來源快照逐批顯示全部338 B1描述（336非空，#212/#895缺）及1045例句文字區塊（按空白行切分，非獨立句子或學習者數），顯示時部分考試metadata略去；原文未改。不是重新取得EGP官網逐條資料，也不是全部例句正式正向准入。
+- 本輪127筆發現裁決（涉及109列，包含對歷史缺口重核，不是127個新bug）。97筆附本輪檢索的官方文法/辭典、Purdue OWL或研究參考（不等於97個EGP官方勘誤）；30筆為來源內部佐證/候選疑點，未逐一取得外部證據。34筆HOLD已隔離，未宣稱證據全部解決。各類如下：
+
+| 發現處置 | 數量 |
+| --- | ---: |
+| DESCRIPTOR_FIX | 6 |
+| EDITORIAL_FIX | 7 |
+| STANDARD_WRITING_RISK_CONFIRMED | 62 |
+| KEEP_SCOPE | 13 |
+| KEEP_CROSS_REFERENCE | 4 |
+| VALID_VARIANT_CONTEXT | 1 |
+| CONTEXT_HOLD | 28 |
+| TARGET_SCOPE_HOLD | 3 |
+| HOLD_UNASSERTED | 2 |
+| LEARNER_EVIDENCE_HOLD | 1 |
+| Total | 127 |
+
+### 六項能力描述研究修正
+
+| 新版來源ID | 來源矛盾及候選處置 | 證據 |
+| --- | --- | --- |
+| #584 | PAST NEGATIVE guideword、原例 shouldn't have taken，Can-do卻只有 should have；明示 should not have / shouldn't have + past participle | [Cambridge should](https://dictionary.cambridge.org/grammar/british-grammar/should) |
+| #1018 | AFFIRMATIVE MAIN CLAUSES + NEGATIVE QUESTION TAGS guideword及8個區塊符合，Can-do卻寫negative main clauses；修正主句與tag極性 | [Cambridge tags](https://dictionary.cambridge.org/grammar/british-grammar/question-tags) |
+| #1149 | 8區塊引述子句在被引述內容前；原描述混用 reporting verb / reporting clause；修正為 reporting clause before reported clause | [Cambridge direct speech](https://dictionary.cambridge.org/grammar/british-grammar/reported-speech-direct-) |
+| #1150 | 7區塊引述子句在被引述內容後；同類術語問題，修正為 reporting clause after reported clause | 同上 |
+| #296 | 複數 the other 指集合其餘成員，原描述 one of a set；修正複數部分，保留單數部分 | [Cambridge other](https://dictionary.cambridge.org/grammar/british-grammar/other-others-the-other-or-another5) |
+| #1040 | 原公式 modal + not + subject 易混淆縮寫及完整形式；3原例均為縮寫，研究投影明示 modal+n’t+subject+verb 或 modal+subject+not+verb；原完整not前置詞序仍可見於非常正式語域，不宣稱絕對錯誤 | [Cambridge negative questions](https://dictionary.cambridge.org/grammar/british-grammar/questions-yes-no) |
+
+- 7項純編輯研究修正：#104 刪重複 obviously（非刪合法強調）、#278 before since補列舉逗號、#629 an limited→a limited、#756 補to、#880 an increasing a range→an increasing range、#976 premodifers→premodifiers、#1118 refer a previous→refer to a previous。13處全部僅在本輪 r03.research_projection，既有raw_old/raw_new、research_view、r02f及全部歷史欄位逐值不變；並非官方EGP勘誤或正式准入。
+- 適用範圍：#210 subject question不等於一律不用助動詞（否定、強調、進行/完成式及modal需分開，[Cambridge wh](https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions)）；#597保留兩種學習者語料，正式考試產出採 didn't use to（[Cambridge used to](https://dictionary.cambridge.org/grammar/british-grammar/used-to)）；#1019肯定主句+肯定tag為合法功能；#293零冠詞不能普遍放行普通單數可數名詞；#340 a few of 需適當限定成分；#1088 active make/let須object+bare infinitive，不能把active規則泛化至passive make。#6/#24、#366/#405為來源交叉引用、例句/能力重疊，保留身份與分母；非額外獨立課堂數。#263 不因文法體系對then分類不同即自行改EGP。
+- 62筆標準書寫風險，主要為句界/逗號拼接、拼字、動詞結構、搭配（[Purdue OWL](https://owl.purdue.edu/owl/general_writing/punctuation/independent_and_dependent_clauses/runonsentences.html)）；實例 #38/#846 缺have、#97 suggest you to take、#658 a great fun、#1113 間接疑問用疑問語序、#104 recovering of。部分句界取決於語域；稽核將#795/#1112可能的敘事並列轉為context hold，而非直接判錯；#366重複風險紀錄移除避免灌數，#49/#99/#100/#1148拼字由Cambridge辭典核對。原始例句保留，錯因候選不是已批准錯題。全部風險仍非全量錯句統計。
+- 34筆證據缺口：28語境/用法、3目標範圍、2未聲明描述、1學習者分級證據。#212/#895兩版空白保持HOLD_UNASSERTED。#521 B1 descriptor 的四個原始區塊皆標B2 VANTAGE，保留B1來源標籤但HOLD_LEARNER_EVIDENCE，不能推出B1不會此能力；#120/#173/#1011目標與原例可能不完全一致，按句法解釋保留。已實際搜尋EGP相關條目及2025年[結構分級量化研究](https://doi.org/10.1017/S0267190525100093)，未找到足以填補上述原始條目/級別的直接證據。承接MR-006語料取得限制，本輪未取得可合法使用的適合新語料，外部大型統計0；隔離不等同證實。需新來源時才針對HOLD補驗。
+
+### 來源用途與交付
+
+| B1 Can-do研究處置 | 數量 |
+| --- | ---: |
+| RETAIN_SOURCE_UNADMITTED | 309 |
+| RETAIN_WITH_SCOPE_NOTE | 13 |
+| RESEARCH_CORRECTION_CANDIDATE | 13 |
+| HOLD_UNASSERTED | 2 |
+| HOLD_LEARNER_EVIDENCE | 1 |
+| Total | 338 |
+
+| B1原始文字區塊用途 | 數量 |
+| --- | ---: |
+| REFERENCE_ONLY | 945 |
+| ERROR_EXAMPLE_CANDIDATE | 63 |
+| CONTEXT_REQUIRED | 33 |
+| INSUFFICIENT_EVIDENCE | 4 |
+| Total | 1045 |
+
+- 實際交付 EGP_CLEAN_RESEARCH_V1_candidate_R03.json，5728255 bytes，SHA256 c6ade39816752db5fe86b13742f720df83ccd20b8da2ed31ae2d9444b3304700。完整1222列與17別名；B1 338列新增r03層，含初步閱讀狀態、127處置、1045逐區塊hash、13研究投影及HOLD索引；讀取本輪狀態應以r03為準，不把歷史頂層PENDING當作最新狀態。機械assert PASS：全1222列所有既有欄位逐值相等、僅B1新增r03、發現ID唯一、區塊分母與索引合法、338描述處置、1045用途、JSON重讀相等、所有canonical_write/admission=false。945 REFERENCE_ONLY為保守用途，非正向教材驗收。正式准入0、原始資料不改，原始及大型衍生資料不入repo。全量外部語意驗收未完成。
+
+| AUD | 結果 | 理由 |
+| --- | --- | --- |
+| AUD01/02 | PASS scoped | 依D11/D12及回讀MR-006，保持權威、無任意級別變更 |
+| AUD03 | PASS scoped / limitation | R02F hash、原例位置及官方文法/研究參考；未得原EGP勘誤或外部統計 |
+| AUD04 | NOT_VERIFIED global | B1初讀及127筆有界處置，34 HOLD、未做正式全量例句准入 |
+| AUD05 | N/A | 無真實教學或測驗 |
+| AUD06/07/08 | PASS scoped | 保留既有資產、單一B1階段、無擴張 |
+| AUD09 | PASS scoped | 語料證據、語意風險、HOLD及正式准入分開 |
+| AUD10 | NOT_VERIFIED at authoring | 依實際GitHub寫入與回讀交握 |
+
+同GPT-6.2分階段初審與稽核，非獨立第三方。累積初步閱讀738/1222、2242/3612文字區塊；A1–B2 738/981。A1/A2既有27 HOLD、B1新增處置34 HOLD，合計61筆已隔離（含已知缺口重新記錄，非61個bug）。剩餘B2 243、C1 129、C2 112，共484列、1370區塊待整級初審及處置；S02-FullFix未結案，S03–10八階段待辦，S01精確驗收待核。產品主線距離UNKNOWN；全域缺陷數、真實教學成效均未驗。當前PR/CI狀態按實際交握報告。
+
+NEXT_SHORT_STEP = EGP-GIU-S02-FullFix_R04_B2SemanticAndEvidenceDisposition
+唯一動作：確認MR-007 PR及CI後，沿用R03候選，B2 243列/719區塊（含#372空白）逐條初審、證據裁決及用途隔離；依D11/D12，不重做A1–B1，不改正式authority；追加MR-008。
