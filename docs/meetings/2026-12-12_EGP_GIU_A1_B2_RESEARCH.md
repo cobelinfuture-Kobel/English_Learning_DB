@@ -530,3 +530,39 @@ NEXT_SHORT_STEP = EGP-GIU-S02-FullFix_R07_A1B2UnifiedResearchDatasetAndConsisten
 
 NEXT_SHORT_STEP = EGP-GIU-S03_SyntaxFrameworkAndKevinEvidenceExtraction
 唯一動作：確認MR-010 PR/CI及合併gate，沿用EGP_CLEAN_RESEARCH_V1之有效研究投影及隔離清單，讀取語法總框架兩份逐字稿/圖與Kevin五分段，萃取句法概念、教學方法、對比與先備候選，保留原始來源位置、字幕截斷與不足證據；不直接生成正式教材、不得提前解鎖A2，C1/C2保持DEFERRED。追加MR-011。
+
+## EGP-GIU-MR-011｜2026-12-13（Asia/Taipei）｜S03 語法框架與 Kevin 教學證據萃取
+
+- 使用者「下一輪」，承接MR-010，D11/D12/D13有效，C1/C2 DEFERRED。本輪實際回讀MR-009/010及相關MR-006–008、docs/governance/ENGLISH_GRAMMAR_PROJECT_GOVERNANCE.md（blob c869ae4eb2fabd136252047cf3e16b33a91f540b），未全面重掃歷史。PR759 fixed head bcf9ed60e977b254063d65cd07f56ded3315e649、CI48997524867 completed/success；squash merge main f22dec837599aaedd29ad292bbc6b459054a3379，會議blob 246b93e67a1ec6008237d4742cc9af131725aed2一致，postmerge CI48998163295 completed/success。本輪限S03，未進S04、未重新開啟S02全量稽核或修改正式權威、教材、runtime。
+- 實際開啟兩ZIP及R07 ZIP，CRC均無錯；Grammar_IN_Use_語法框架.zip SHA256 2f5f5e1d6a3f995457f2bcb35ed06542ff1ab69716ea90b8ee789f71b976f7ee；Kevin 完整語法精講系列.zip SHA256 4f4d2670c9bcbdc0c4bcd753719567fb93caf0339f9d5777b6300aadc65238f8。R07 ZIP SHA256 9a5ca18fdaa3cdb1d7a1bda508c44e241c61c17898f9fc2878943abe23c524ad，內部統一JSON SHA256 7d624411f79ad624d6d05042cf7c588da8a4ab7455a5cd6867c0390cb58f4bf8，均與MR-010一致。實際分段顯示/閱讀以下7份繁體ASR TXT（共3855個原始行，含片尾），另目視檢查原始框架PNG，PNG位元組與既有preview相同。SRT只核對cue數、末端及hash，保留簡體替代軌hash，未聲稱逐軌等義或音訊驗證。完整source member、hash、1-based原始TXT行號、首尾行存交付JSON。
+
+| Source | 內容 | 原始行數 | 處置 |
+| --- | --- | ---: | --- |
+| F1 | 一張圖學習方法 | 895 | 基礎/輸入/輸出、四技能、積累量、複習、用途 |
+| F2 | 語法總框架 | 1089 | 詞性、句子成分、五句型、子句、主幹分析、簡化、詞法 |
+| K1 | 07倒裝 | 463 | 來源所述倒裝與回應；高階條件倒裝僅留範圍備註 |
+| K2 | 01基本句型 | 85 | TRUNCATED；SRT末端00:02:27,560，末句「要麼是加」；五句型完整示範實來自F2 |
+| K3 | 02動詞時態 | 665 | 三參照時間×四狀態的12格教學對照及長句 |
+| K4 | 02補充 | 81 | 過去完成被動、建造與地震事件時序；完整畫面原句缺 |
+| K5 | 05關係子句 | 577 | 先行詞/角色、介系詞、所有格、限定與非限定；部分主題明示未展開 |
+| FIG1 | 一張圖原圖 | N/A | 實際目視；基礎/輸入/輸出、聽說/讀寫及循環箭頭 |
+
+- 萃取53個句法/詞法/時態等概念候選，14個教學方法候選（各有來源與候選驗收方式）、40條關係候選（含5條REQUIRES_FOR_STRUCTURAL_ANALYSIS語義的REQUIRES，僅為分析條件，不是學習者先修精熟門檻；正式硬依賴0），18項來源限制。概念及方法均以既有來源為根據，模型提出的教學應用和先備順序明示為候選，未建立第二套正式Authority或擅定CEFR等級。外部核對26個實際檢索的官方文法/研究URL，主要依搜尋摘錄及論文摘要，非全文逐頁驗證，不宣稱已證實教學效果。
+- 重要處置：F2 427–541五大句型SV/SVO/SVOO/SVC/SVOC的原示範可作基礎，但[Cambridge clauses](https://dictionary.cambridge.org/grammar/british-grammar/clauses-)及[complements](https://dictionary.cambridge.org/grammar/british-grammar/complements)區分必要補語和adjunct，不能以五句型窮舉或任意刪PP。K2 49–85「一個心臟」是有限動詞辨認比喻，非每句只能一個動詞。K3 120–191教師偏好BE+分詞補語解釋；[Cambridge be](https://dictionary.cambridge.org/grammar/british-grammar/verb-be)及[auxiliary verbs](https://dictionary.cambridge.org/grammar/british-grammar/auxiliary-verbs)支持助動詞分析，保留教師說法但不以此改正式句法。F2 645–664及K1 312–325稱because/until副詞，按[Cambridge subordinating conjunctions](https://dictionary.cambridge.org/grammar/british-grammar/subordinating-conjunctions)保留詞類更正備註。K5 61–80及後段關係詞規則內部限制不一致，依[relative pronouns](https://dictionary.cambridge.org/us/grammar/british-grammar/relative-pronouns)及[defining/non-defining](https://dictionary.cambridge.org/grammar/british-grammar/relative-clauses-defining-and-non-defining)作條件化處置。F2 778–864非限定-ing與that-clause對照非機械轉換規則。K3 252–416完成進行並非必然繼續，[Cambridge past perfect continuous](https://dictionary.cambridge.org/uk/grammar/british-grammar/past-perfect-continuous-i-had-been-doing)及[present perfect continuous](https://dictionary.cambridge.org/grammar/british-grammar/present-perfect-i-have-been)支持已停止活動等情況。K1 117–155存在句與地點倒裝分離，[dummy subjects](https://dictionary.cambridge.org/grammar/british-grammar/dummy)及[inversion](https://dictionary.cambridge.org/grammar/british-grammar/inversion)。K1 79–116直接/間接引語不只是移除引號，[reported speech](https://dictionary.cambridge.org/grammar/british-grammar/reported-speech-indirect-speech)；K1 367–430 So do I與I do so不能等義機械轉換。K1 156–215條件倒裝及[British Council C1 resource](https://learnenglish.britishcouncil.org/free-resources/grammar/c1/inversion-conditionals)只留來源備註，D13不重啟。F1圖示與[Nation 2007 Four Strands](https://doi.org/10.2167/illt039.0)概念相關但不一一等同；其個人3500詞、考試70%、半年一年等參考不作CEFR或兒童強制門檻。ASR缺字/錯聽、缺講義、缺畫面仍明示。
+- R07選定48個相關來源ID作示範性關聯（非S07全量mapping/coverage）：41個R07允許的研究候選連結，7個隔離缺口連結（#221/223/226/237/757/372/1153）為QUARANTINE_GAP_ONLY，均不准入或聲稱覆蓋。每連結保存原R07有效描述、finding_annotations、version_review_notes、source ID、CEFR及限制，後續仍需讀取；981分母、859可研究/122隔離及241 deferred不變。#755/756與K3過去完成進行背景講解有直接形式/用途相關，#757仍隔離，#762限制必然持續說法；不能把Kevin補充等同缺失GIU中級Unit16完整講授。未取得新EGP官方勘誤、未執行外部大型語料統計，D11證據缺口保留。
+- 交付 EGP_GIU_S03_research_package.zip（38042 bytes，SHA256 69df3442d1d06dcbf6de9264a582c4a398fb6968c2e582d4811176cceac9e576），含 EGP_GIU_S03_framework_extraction.json（175902 bytes，SHA256 0544ca5a949d4b80435113b4ea181cd8349a4c17b78c34fa5b73191b4b83e1ac）、EGP_GIU_S03_audit.json（SHA256 25a76be3420bb37068aac79c690a684a063adaf0621040de7bd830cc2c314024）、EGP_GIU_S03_readme.md。人工按實際逐字稿選擇來源區間及萃取內容，Python只做資料封裝、來源索引及結構驗證。實際assert PASS：兩ZIP與R07 CRC、原圖位元組、R07內外hash、來源區間合法、ID唯一、關係端點與5條結構REQUIRES候選DAG、48個EGP ID與等級/隔離、JSON重讀相等、正式准入旗標全false、輸出ZIP CRC及內部檔案逐位元組一致。未宣稱全量語意驗收或獨立稽核。大型來源及衍生資料對話交付，repo僅追加會議紀錄。
+
+| AUD | 結果 | 理由 |
+| --- | --- | --- |
+| AUD01/02 | PASS scoped | 教學總綱、歷史、D11/D12/D13及原範圍 |
+| AUD03 | PASS scoped with limitation | 實際來源ZIP/文字/圖、可追溯區間、26個官方/研究參考；缺音訊/講義、外部全文未全讀 |
+| AUD04 | NOT_VERIFIED formal | 來源萃取完成，語意/先備/正式等級與教材准入待後續 |
+| AUD05 | NOT_VERIFIED | 方法有候選驗收，不等同真人學習效果 |
+| AUD06–08 | PASS scoped | 沿用R07與既有權威，不提前S04/C1/C2 |
+| AUD09 | PASS scoped | 實測結構斷言與ZIP，區分來源證據、候選及正式驗收 |
+| AUD10 | NOT_VERIFIED at authoring | 依GitHub實際提交與回讀交握 |
+
+同GPT-6.2依序萃取、紀錄、稽核，不是獨立第三方。S03來源萃取研究範圍完成，紀錄PR gate依實際CI；S04–S10七個研究階段待辦，S01精確全來源驗收仍待核，不宣稱產品主線完成率。正式Grammar Authority、Pattern Authority、Question/Practice Contract、Validation Layer、Practice Generation、Practice Export、Production Readiness本輪均KEEP，總體狀態未重驗；CI/Readback Sync依本輪PR。歷史決策衝突、全域教學缺陷、重複開發數UNKNOWN；本輪正式改動0，scope expansion 0；18項來源限制不是18個已確認教學bug。需另外核准正式准入，A2仍鎖。
+
+NEXT_SHORT_STEP = EGP-GIU-S04_EssentialGrammarInUseA1A2_SourceExtraction
+唯一動作：確認MR-011 PR及CI gate後，實際讀取已盤點的Grammar_in_usr_A1A2.zip（115單元與1準備分段），沿用S03研究概念及D11/D12/D13，按原課/分段、來源位置萃取知識點、形式/語意/用途、例示、對比、方法及缺口；按可核實批次交付，避免將課號直接等同CEFR或提前生成正式教材。追加MR-012。
