@@ -958,3 +958,20 @@ NEXT_SHORT_STEP = EGP-GIU-S04_B20_Units100To104_HypotheticalConditionsRelativeCl
 
 NEXT_SHORT_STEP = EGP-GIU-S04_B21_Units105To109_TimeAndPlacePrepositionsSourceExtraction
 唯一動作：確認MR-031 PR及CI，沿用B20清冊及D14，實讀P108–112（U105 before/after/during/while、U106–107地點in/at/on、U108 to/in/at、U109 under/behind/opposite等），對照原書及既有構式/Chunk，不重做前批、不開Audio、不新增研究階段、不進S05、不改正式Authority，追加MR-032。
+
+## EGP-GIU-MR-032｜2026-12-13（Asia/Taipei）｜S04-B21 Unit105–109 時間與空間介詞
+
+- 使用者「下一輪」，承接MR-031與D14。PR780 merge main 2f35d913372ef66c1a5761a44f1f374a2fd2e049，postmerge CI49080771942 completed/success。本輪限B21，A2 LOCKED、C1/C2 DEFERRED、正式Authority及runtime KEEP。
+- B20、First字幕及原書ZIP共3份重開，SHA256/CRC一致，116主軌及120替代軌hash驗證。P108–112完整實讀293/213/181/222/141行共1050行；B20 44 IDs及211證據區間重驗。B01–B19/S03/R07未全量重驗，歷史累計沿用。原書第三版實體頁219–228、306–307共12頁目視核對，16練習組（4/2/2/5/3）及答案區定位，非逐題答案稽核；原音、教師確切版本、U27缺頁限制保持。
+- 41概念（10/9/7/7/8）、12方法、43候選關係、56限制（含15來源差異或適用範圍警告）、16官方參考URL。D14 EXTENDS29、CONTRASTS_WITH12；教師明示主詞非限定構式隔離，原書in/at hotel為書面補充。185本輪證據區間、41新IDs、43關係端點、18 Chunk端點、111非本批字幕清冊不變，JSON roundtrip及ZIP CRC/bytes一致，正式准入0、硬先備0。
+- 研究證據：P108 40–151時間名詞/子句及during/while，156–181期間/時長，186–271簡化與施事對應；P109 16–89範圍、91–131定位點與端點、133–207表面及附著；P110 14–101慣用地點與意群、102–166交通/樓層/途中；P111 12–132移動目的地及位置、134–162 home、164–210 arrive/get；P112 17–56鄰近/前後/對面、58–108 by/under、109–128高度逆向。原書106.1、107.1、109.1–3圖片定位題值得保留；109答案接受合法多答案，非單一字串驗收。
+- 重要限制：during + NP與while + clause為目標對照，while亦可接非限定形式；for時長，during明確時段（during the first two hours）可合法；before/after -ing共同主詞為本課安全目標，非所有非限定構式必同主詞。in/at/on依視角及慣用搭配，非大小或接觸面唯一規則；in hospital英式目標，不判其他合法變體錯；交通站立高度/平台為記憶提示非規則。to + NP非不定詞；going to非保證抵達，not at work非必然did not go to work；arrive in/at依區域/定位，get to + place與get home分開。空間關係需參照物及視角，opposite與in front of分開；by不要求接觸，under可覆蓋、above/below高低。12方法有陌生情境及延遲提取候選驗收，無真人成效。
+- 15來源差異或限制：I/所有人、while接動詞、during時段絕對化、he/his washing、同主詞絕對化、kitchen/bag/cupboard、Vicki/Jane、wall洞例教師補充、in bed缺詞、交通站立/大小推論、to do誤分類、get to缺詞、空間介詞誤稱副詞、重複is、圖像辨識不確定。保留ASR，非原音確證；版本差異不一律判錯。
+- D11官方搜尋摘錄：Cambridge Grammar Today conjunctions-time?q=While、during、when-or-while、during-or-for、prepositional-phrases、at-in-on-place、at-in-and-to-movement、house-or-home、arrive、word-choice-go-or-get、prepositions-position、in-front-of、opposite、by-time、under、below共16 URL，詳extraction external_references；非逐頁全文或正式EGP分級。
+- Chunk原始4546及generator-safe3522快照hash一致，18表層投影1精確匹配：next to（EVP_CHUNK_000149/SAFE_CHUNK_000149）。17無精確匹配非全庫缺口或語意等價；不另建Authority。
+- B21研究包 EGP_GIU_S04_B21_research_package.zip（83626 bytes，SHA256 62001dce778505b174af4c5abb1ea7b51b78dbafd2d948aacdbd250ff9e3b2fa），extraction.json SHA256 2a75dece7db9dfeca4fb4d45ccda497a57def45d1cc929ea18cb36f9e22833ee、source_index.json b8ef0eab908965d5739c61ec9fbac9cd8f721acd0b9fd3894fda62f6d66ef07c、audit.json a45c04c53fd2aa4bbcd4536551b2658e6c5fabb60f9aaa584aa25f7526bade81、readme.md 0ff2a895edd4022c2e887dfd7ce930a86a2018c8b580b4b15f1973df95ac5cdf。原3ZIP不變，GitHub僅追加會議，無原書全文/圖像。
+- B21原書清冊追加12頁及U105–109內容驗證狀態，B16歷史header-only metadata待S04 closeout核對，不重寫前批。AUD01/02 PASS scoped、AUD03 PASS scoped with limitations、AUD04/05 NOT_VERIFIED formal/learner、AUD06–09 PASS scoped、AUD10依GitHub回讀及CI；同一GPT-6.2依序研究/紀錄/稽核，非第三方獨立稽核。
+- 累積正式109/115（94.78%），準備1/1，分段110/116，原始行32359，概念704，方法220，關係887，限制678，剩6單元；非全域語意去重，整體產品進度UNKNOWN；S04–S10未結案，S01精確全來源驗收待核，D14維持，scope expansion 0。
+
+NEXT_SHORT_STEP = EGP-GIU-S04_B22_Units110To115_MovementPrepositionsAndPhrasalVerbsSourceExtraction
+唯一動作：確認MR-032 PR及CI，沿用B21清冊及D14，實讀P113–118（U110移動介詞、U111 on/at/by/with/about、U112形容詞+介詞、U113動詞+介詞、U114–115片語動詞），對照原書及既有構式/Chunk。將最後6單元集中一批是本輪批次安排，不增研究階段、不進S05、不開Audio、不改正式Authority，追加MR-033，之後按既定D14做S04 closeout。
