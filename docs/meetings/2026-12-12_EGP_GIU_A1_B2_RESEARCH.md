@@ -1261,3 +1261,20 @@ MAINLINE_DISTANCE = 5
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G02_F05_F06_EffectiveDescriptor_SemanticReconciliation
 唯一動作：回讀MR-052及最新PR/CI，取上述雲端累積包核對SHA，續做F05/F06的50來源與其既有link及初級反向查漏；保留歷史及隔離，不重做R07或擴充引擎，每輪追加同一會議主檔及Drive累積包。
+
+
+## EGP-GIU-MR-053｜2026-12-13（Asia/Taipei）｜G02 F05–F06 初步語意整合及累積交握
+
+- 使用者「下一輪」，承接MR-052及D17。回讀研究分支blob 3bd680c83abafeb2d726f3ca09ae9dd5c7a61aff、PR794 OPEN head d26a806480a67aeb26f4ad583ad642a06edd947f，CI49120781097 in_progress；不宣稱CI PASS或Main合併。實讀當前累積包 ELS_R06_G02_F03_F04.zip，883125 bytes SHA256 984a293c10c9c64497fcbe399150ccc75487d94b3fa07972c9eda369f7e9b578 與Drive metadata一致；CRC、18/18 manifest內檔hash PASS。使用當前附件而非再下載Drive。
+- 完成F05 27、F06 23，共50來源的逐項初步語意處置及134條既有link的逐筆覆核，涉及88個不同EGP列。來源為既有S04萃取紀錄（INHERITED_S04_SOURCE_EXTRACTION_RECORD），保留原source ID及行號/片段hash證據；與F00–F04的後續重建來源不同，不一律標TARGETED_TRANSCRIPT_RECONSTRUCTION。未獨立回讀原字幕或重新驗證identity。134條處置：EVIDENCE_GAP 38、SHARED_CORE 32、PARTIAL_SCOPE 25、QUARANTINE_GAP 18、SHARED_SUPPORT 8、CORE_SUBSET 13；原116條可研究及18條隔離關係保留。例：P24-VOICE不能證818/828/831雙賓被動；P24-PRESENT不證過去或否定；P25-PROG相關811/823仍隔離；BE+分詞不充分判定被動；規則V2/V3同形不等於句法功能相同；P28-TIMETABLE一般現在日程不證will；P29意圖、形式與現況預測分項；P30-FORM不能由will形式推得請求功能；P31-OFFER協助與請求分義；Shall I和Shall we語用分項。教學整理/診斷不重計能力。
+- 定向初級反查新增17條候選（CORE_SUBSET 15、SHARED_SUPPORT 2，涉及10個不同EGP列），如P24-POLARITY→205、P25-PERFQNEG→186/205、P26-DOGRID→207/1136（複習支援）、P28-NEGQ→205/1127/1135、P30-FORM→185/203/721/1139；候選只作部分範圍研究、不正式准入。累積164/753 GIU來源（剩589）、380/1415舊link（剩1035）、53新候選；132/374合資格A1/A2列至少有初步處置或候選，非覆蓋率；161列原有links全有初步處置，非語意閉合。981列逆向清冊維持原1415 links及53候選；122隔離列無新候選。
+- 交付 ELS_R06_G02_F05_F06.zip，920941 bytes，SHA256 8e1ceefb8613cf18cee854b4a1fcc476e9e3c84d80fcfc9e5041bddabedff1f1，共25檔（19歷史檔逐byte保留+6新檔G02_F05_F06_review.json、reverse_ledger.json、audit.json、review.py、README.md、manifest.json，皆用該批前綴）；最新逆向清冊為G02_F05_F06_reverse_ledger.json。實際Python執行來源集合、舊link集合、唯一性、候選資格及隔離、全量反向索引、CRC、逐byte、hash assert PASS。這是結構驗收，不是獨立語意或教學效度驗收。已實際上傳至同一Drive研究目錄 https://drive.google.com/file/d/1yT34uBlzAMOvemVlPJcqamwmjF1NgDaJ/view?usp=drivesdk ，metadata大小及SHA256回讀一致，不改歷史來源。
+- G02未閉合、G03–06待上游，MAINLINE_DISTANCE=5；scope expansion=0、canonical admission=0、hard dependencies=0、新微課/引擎/中級萃取0。研究者依家族順序選下一批F07情態、必要、建議與邀請41及F08祈使、used to、存在與形式主語31，共72來源，初級優先及原級保留；之後仍須全域未映射查漏與粒度驗收。不得將局部研究當成能力正式准入。
+
+STOP_REASON = NONE_FOR_HANDOFF
+LAST_COMPLETED_STATUS = G02_F05_F06_SCOPED_PRELIMINARY_REVIEW_AND_DRIVE_HANDOFF
+ELEMENTARY_GIU_EGP_INTEGRATION = NOT_COMPLETE
+MAINLINE_DISTANCE = 5
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G02_F07_F08_EffectiveDescriptor_SemanticReconciliation
+唯一動作：回讀MR-053及最新PR/CI，取上述累積包核對SHA，續做F07/F08的72來源與既有link及初級反向查漏；保留歷史及隔離，逐族補齊589來源與1035舊link，不重做R07、不提前進能力樹/導學/引擎，每輪追加同一會議主檔及Drive累積包。
