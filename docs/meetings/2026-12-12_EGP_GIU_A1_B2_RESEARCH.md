@@ -1431,3 +1431,20 @@ MAINLINE_DISTANCE = 5
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G02_F26_F27_EffectiveDescriptor_SemanticReconciliation
 唯一動作：回讀MR-062及最新PR/CI，取上述累積包核對SHA，續做F26/F27的75來源與既有link、初級反向查漏；逐族補齊86來源及59既有link，保留歷史及隔離，不重做R07、不提前進能力樹/導學/引擎，每輪追加同一會議主檔與Drive累積包。
+
+
+## EGP-GIU-MR-063｜2026-12-13（Asia/Taipei）｜G02 F26–F27 初步語意整合及累積交握
+
+- 使用者「下一輪」，承接MR-062及D17。實讀當前附件 ELS_R06_G02_F24_F25.zip，1616624 bytes SHA256 c494d6542d8a2e9246c26c27adb989d33d238c389fbf8ac4949bf63cf7ccc5ab 與Drive metadata一致；CRC及78/78 manifest hashes PASS。回讀研究分支blob 7472772becd8e53ff253a1d623357b5c0780d6f6、PR794 OPEN head e358c4fea4845fd137478dacab18b24cc6ac7e7c、CI49128473719 in_progress。未宣稱CI PASS或Main合併。
+- F26位置與移動43、F27介詞搭配與配價32，共75來源及36既有link逐項初步判定；36全為合資格、0隔離、0 HOLD，涉及20個EGP列，55來源原無既有link仍逐筆保留。36條處置：CORE_SUBSET 28、SHARED_CORE 1、PARTIAL_SCOPE 3、EVIDENCE_GAP 4。P111-GET_HOME→82/118不證here/there指定詞彙；P112-NEAR/SIDE→97介詞片語不證指定地點副詞；P113-ROUTE→170未證多主句逗號連詞組織，→981祈使Go along不證一般現在式陳述指路；P110-AT_FIXED→764熟悉地點語用未證；P115-PREPING→943保留原例書寫風險註記。區分位置及移動、at/in視角、on/in交通工具所在與by交通方式、to介詞與不定式、across/through/along、by施事/創作者/方式與with工具/共處/特徵；不把詞形相同視為同一功能。保留ASR缺to、off/follow、got/cut、look at/look after及fix疑誤；書面獨立補證不冒稱字幕原例。證據標記74 ASR_AND_BOOK_WITH_SCOPED_EXTERNAL_CHECK、1 BOOK_ONLY_WITH_RELATED_ASR；未重新驗原書、字幕或語音。
+- 初級定向反查31候選（CORE_SUBSET 31），涉及8列；例如P110-AT_FIXED→315、P113-INOUT→941僅out of、P113-ROUTE→184祈使、P115-ANGER/DIFF/SORRY→33、P116-LOOKAFTER/LOOKFOR/DEPEND→1169限定NP配價。排除arrive in/at直接等同詞彙性介詞動詞之弱候選。不引入隔離列、不變更原級。累積742/753來源（剩11）、1392/1415既有link（剩23）、275候選、356/374初級合資格EGP列至少一條初步處置或候選（非能力覆蓋率）；727列原有link全部初步處置（非語意閉合）。981列逆向清冊保留1415原link及275候選；F13歷史不重做。
+- 交付 ELS_R06_G02_F26_F27.zip，1687242 bytes SHA256 57feded551b04abae3559fb9ba00399a62ed69f9dda914336da29eb4b952aa35，共85檔（79歷史逐byte保留+6本輪檔G02_F26_F27前綴：review.json、reverse_ledger.json、audit.json、review.py、README.md、manifest.json）。實跑Python assert來源集合、合資格既有link逐筆集合、唯一性、候選資格、隔離、981列反向索引、CRC、逐byte/hash PASS。已上傳原Grammar_Review目錄，Drive metadata size/hash回讀一致：https://drive.google.com/file/d/1evd51Qhtw67AONjN9LJdyxa-XurwcL1w/view?usp=drivesdk 。最新反向清冊G02_F26_F27_reverse_ledger.json。仍為結構驗收及研究者初步語意判定，非獨立語意或教學效度驗收；反查非全量。
+- G02未閉合、G03–06待上游、MAINLINE_DISTANCE=5；scope expansion=0、canonical admission=0、hard dependencies=0、新微課/引擎/中級萃取0。下一批F28片語動詞11來源及剩餘23既有link；其後才進G02全域反向查漏及整合驗收，包括18筆目前尚無初步處置或候選的初級合資格EGP列、既有證據缺口、F13待查漏與跨家族關係；不將家族初步完成當G02閉合。
+
+STOP_REASON = NONE_FOR_HANDOFF
+LAST_COMPLETED_STATUS = G02_F26_F27_SCOPED_PRELIMINARY_REVIEW_AND_DRIVE_HANDOFF
+ELEMENTARY_GIU_EGP_INTEGRATION = NOT_COMPLETE
+MAINLINE_DISTANCE = 5
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G02_F28_EffectiveDescriptor_SemanticReconciliation
+唯一動作：回讀MR-063及最新PR/CI，取上述累積包核對SHA，續做F28的11來源與23既有link、初級反向查漏；家族初步處置全數完成後仍須全域驗收，不提前進能力樹/導學/引擎，每輪追加同一會議主檔與Drive累積包。
