@@ -1639,3 +1639,29 @@ MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F07_F08
 唯一動作：回讀MR-072、最新PR/CI與本輪累積包，核對固定MR-069 scope digest與guard，按MR-071全域螺旋契約處理F07/F08的72 GIU及相關尚未處置初級EGP。延續既有核心重用及擴充、獨立來源追溯、原始級別及證據限制；117僅額外補充子集，引用/方法/預覽不算新增文法核心。不重計、不重開G02，每輪實跑guard、回報1127全量進度並追加原會議主檔及Drive累積包；覆蓋與全域語意/教育驗收未證不得進G04。
+
+
+## EGP-GIU-MR-073｜2026-12-14（Asia/Taipei）｜G03 F07–F08 正規化及全域螺旋能力擴充
+
+- 使用者「下一輪」，承接MR-072、MR-071全域螺旋教學契約及MR-069固定scope lock。實讀 ELS_R06_G03_F05_F06.zip，2940455 bytes SHA256 affec8bc9b443625357f06bd2fa129468d2b1984dd76cafb80d3453f32269060 與Drive一致；166檔、165/165 manifest hashes及CRC PASS。研究分支blob a2a5332a0045899d81ca5148b8441b5ab076e634、PR794 OPEN head 4293ca1ecd15fe7f2f48fef17332247c868ad471、CI49137560029 in_progress。guard blob 1b4968d08be9f7f453149eb588d987e8dc5a41ac 與包內一致。以核准scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a 驗證全部1127來源身份及authority hash，不改鎖。
+- 逐筆讀取F07情態、必要、建議與邀請41、F08祈使、used to、存在及形式主語31，共72 GIU摘要；原反向清冊涉及62合資格初級EGP，16已處置不重計，46新增，合計118來源。72筆GIU來源索引保留，獨立evidence_origin欄缺失如實標記，不捏造種類、不重驗聲明。72→71 GIU研究紀錄（P34-PAST/P36-PAST共享had to過去必要狹義核心，保留回顧/醫療情境）；46 EGP保留各自有效描述、原級、詞彙限制與R07註記。117新增紀錄：101一般粒度、1狹義共享、13補充、2預覽（be/get used to、it外置預覽），不代表117獨立能力。13新增補充列189/192/495/515/587/633/670/675/676/707/981/1198/1200，保留原教學及驗收引用。
+- 89條非正式研究關係，沿用will情態原形到can/might等，區別能力、可行、許可、請求、可能、必要與禁止；不設may/might固定概率。mustn't禁止與don't need/have to無義務分開；had to延伸過去必要，have to沿用do-support；could過去能力非委婉請求時間義；should建議、負面建議、嵌入看法及可恢復省略分開；would like物品/活動與一般like偏好分離。祈使保留be原形、否定do及人際語境，不視為刪you陳述。used to過去習慣/狀態與be/get used to預覽不同；there存在、it回指、dummy it時間天氣及外置結構分別保留；there was/were、has/have been及will be重用既有時態。原ASR矛盾、there's複數口語變體、used to書寫及音訊風險保留。EGP 495給拒許可非徵求許可，515未來能力非單一will/can，633直接should疑問非嵌入think，670指定invite非一般would you like，981一般現在式指示非祈使。1197/1198保留R07偏好補語語意重點差異及MR-067覆層，不宣稱完全等價。原3對等價及3邊界待驗不作全域出口。
+- 202歷史引用（175既有+27候選，107初級、79較高級、16隔離）逐身份保留，正式合併、准入、新G02映射及硬依賴0。原guard實跑：TOTAL1127、NORMALIZED368、PENDING759、DEFERRED0、BLOCKED0、UNACCOUNTED0；GIU208/753、EGP160/374、額外補充38/117、GIU來源處置完成家族9/29、累積353研究紀錄。原250已處置與其餘未觸及來源、舊節點均不變。7負例全部拒絕（提前交接、縮6筆、漏補充、正式合併、改雜湊、範圍外來源、雙向追溯破壞）。G04 LOCKED，guard尚非required CI；全域螺旋教學契約保留，G05/G06實際學習覆蓋未證。
+- 交付 ELS_R06_G03_F07_F08.zip，3261778 bytes SHA256 068f9e6f35166bedd5904884e2c8e7dfe8a2cadd3267c02f3646401344e93037，共175檔（166歷史逐byte保留+9新增G03_F07_F08前綴：ledger.json、nodes.json、historical_scope_refs.json、research_relations.json、audit.json、authoring.txt、build.py、README.md、manifest.json）。實跑CRC、174/174 manifest hashes、歷史逐byte及guard PASS。Drive原Grammar_Review目錄已寫入、size/hash一致：https://drive.google.com/file/d/1D7xugU0nx0hbGTQQH6gOxopnoud7mJy-/view?usp=drivesdk 。依保存摘要、索引、有效描述及R07註記進行模型研究，未重驗原書、字幕、音訊或獨立教學效度，來源處置非最終原子化及全域語意驗收。G03原1127範圍及MAINLINE_DISTANCE=4不變。下一輪F09助動詞省略、附加及否定27、F10疑問結構、嵌入及轉述43，共70 GIU；相關未處置初級EGP依實際反向清冊取集合。
+
+STOP_REASON = NONE_FOR_RESEARCH_CONTINUATION
+LAST_COMPLETED_STATUS = G03_F07_F08_NORMALIZATION_BATCH_PASS_SCOPED
+UNIVERSAL_SPIRAL_TEACHING = ALL_TEACHING_DESIGN
+SPIRAL_IMPLEMENTATION_COVERAGE = NOT_YET_PROVEN
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+TOTAL_SCOPE = 1127
+NORMALIZED = 368
+PENDING = 759
+DEFERRED = 0
+BLOCKED = 0
+UNACCOUNTED = 0
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F09_F10
+唯一動作：回讀MR-073、最新PR/CI及本輪累積包，核對MR-069固定scope digest及guard，按MR-071全域螺旋契約處理F09/F10的70 GIU及相關尚未處置初級EGP；保留既有核心重用、語意/句法/語用邊界、原級與證據限制，117僅額外補充子集，引用/方法/預覽不計新增獨立能力。不重計、不重開G02，每輪實跑guard、回報1127全量進度、追加原會議主檔及Drive累積包；覆蓋與全域語意/教育驗收未證不得進G04。
