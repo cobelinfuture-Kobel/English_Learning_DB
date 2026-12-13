@@ -1103,3 +1103,14 @@ NEXT_SHORT_STEP = EGP-GIU-S05_B1B2_SourceInventoryPreflight_Then_FirstThematicEx
  
 NEXT_SHORT_STEP = EGP-GIU-S10_ResearchMode_AbilityContractAndLearningLoopPrototype
 唯一動作：確認MR-041 PR/CI；依R04/S07A挑少量A1直接對應候選，建立可執行、fail-closed的能力契約、導學/練習/診斷/複習閉環原型及測試；不發佈正式教材、不改既有runtime、不使用HOLD關係作先備、不要求舊Unit相容。驗證原型後沿用既定S05–S10補證、正式能力及學習路徑驗收，避免新增研究階段或無限擴張。
+
+## EGP-GIU-MR-042｜2026-12-13（Asia/Taipei）｜ELS-Evidence-V1 R01 文法能力精熟驗收研究原型
+
+- 使用者要求「下一輪直接開始新英文學習系統的能力契約與最小學習閉環原型開發 所以以目前的EGP VS GIU, 我要如何驗證把GIU學會」。承接D15，PR790 merge main 67915d681615927c2ba4327fe1ee5f3e4f48ea4c，postmerge CI49105934590 completed/success。舊Unit01–24不作開發基準，不改舊runtime。S05–10正式關卡仍待驗，距離6；不擴張研究階段。
+- 實際重開R04 ZIP SHA256 d6c44aa5937f0fad4bf1c5fe71f5f47232a05c2a5c4511a1ee09e036be114517、S07A ZIP SHA256 13d988799f1dd911bb1b118de8e12b1db81cbefb18f28db36a5280f55b902603，CRC及hash一致。逐項回讀A1原Excel row1025 PREP（七個介詞後賓格）→S04-P62-PREP P62 178–235、row1028 OBJ（六個及物動詞直接賓格，不混入it）→S04-P62-OBJ P62 95–137，兩筆原descriptor、occurrence、原字幕member及span hash驗證；M01同人物主賓格角色對照為來源方法候選，改編用途需驗。R07資格仍HOLD、canonical_admission=false、hard_dependencies=[]；不解除任何隔離。
+- 能力精熟研究設計L1辨認/L2理解/L3提取/L4產出/L5遷移/L6保留。參考 Council of Europe CEFR key concepts https://www.coe.int/en/web/common-european-framework-reference-languages/key-concepts 及 Roediger & Karpicke 2006 https://pubmed.ncbi.nlm.nih.gov/16507066/ 、2008 https://pubmed.ncbi.nlm.nih.gov/18276894/ 摘錄，支持Can-do對齊及延遲提取原理，不證明本六層、題量與門檻是唯一標準。原型L4/L5為受限完整句改寫，非獨立自由產出或真實交際遷移；L6兩次測驗。7階段各2套不同題組，PREP每套7題、OBJ每套6題，共182自編題，首次全通過91題，非GIU原題。每階段全對且無提示才升級，錯誤補救後換題、題庫耗盡停止；延遲1距遷移24h、延遲7距第一次延遲通過144h，延遲失敗重置等待。門檻暫定、小樣本原型非已校準效度。錯誤標記為假設，未實作精準根因鑑別，其他合法句型交成人審閱鎖定原作答；正規化忽略目標之外大小寫/句尾標點。無實際聽說/自由寫作、真人學習或一週保留證據。
+- 本地交付 ELS_Evidence_V1_R01.zip，14372 bytes SHA256 67741f43fb82d55faf2e5bd3ca47b8133e1b9866308800044e2c3fc8e7a6c516，engine.py SHA256 62662e7e59ae71e57b2da9f2e299c999312b504975cf3f9ce4ffc6b1a84b8c5a，bank.json SHA256 781ef11fee1c848883457a9ed8e39c0a424073cf0688d7ddf910f5f9d436c35a。Python stdlib CLI、題庫/能力契約、狀態機、測試及README，匿名代號本地記錄與續跑，成人管理答案及審閱；本機可信環境非防作弊或正式部署。9/9 unittest實跑PASS（範圍/唯一題、研究gate、模擬延遲/兩能力全流程、提示/題庫耗盡、錯題ID、人工審閱鎖定及續跑、延遲失敗重計、答案不在問題payload、狀態roundtrip）；實際CLI smoke輸入一次與退出PASS，ZIP CRC/byte回讀PASS。測試時間為模擬，未實跑Windows/真人/7天。公開repo只新增通用研究引擎 research/els_evidence_v1/engine.py 及本會議；題庫、完整來源及私人學習紀錄不公開。無正式教材准入、正式能力ID或runtime cutover。
+- 要驗證整本GIU：逐能力形式/意義/用途、教學與測驗rubric、內容覆蓋、獨立使用、陌生遷移、延遲保留，按能力記錄不以平均分掩蓋弱點。部分或未對應及HOLD要補證或維持未驗，不因教材讀完宣稱CEFR達標。原型通過只是SCOPED_TEXT_RETENTION_PASS，非整本學會。研究者決定先保留最小原型、不再大量生成，優先校準代表性自由產出、口語及診斷驗收；不強制使用者本機執行，後續正式S05–S10補證與准入維持。
+
+NEXT_SHORT_STEP = ELS-Evidence-V1_R02_IndependentProductionAndDiagnosticRubricPilot
+唯一動作：確認MR-042 PR/CI，沿用R01兩項能力；先設計真正不給句型的獨立造句/口語及陌生情境rubric、區分指涉/角色/形態錯誤的追加診斷題，再作小規模可反查的人工評分與程式回歸。沒有真人則明示未驗，不增加能力或無限題庫，保留R07及全部正式gate。之後返回既定S05–S10補證與整合。
