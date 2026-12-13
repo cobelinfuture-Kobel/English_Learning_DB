@@ -992,3 +992,17 @@ NEXT_SHORT_STEP = EGP-GIU-S04_B22_Units110To115_MovementPrepositionsAndPhrasalVe
 
 NEXT_SHORT_STEP = EGP-GIU-S04_AudioGapInventoryAndTargetedRecovery_Then_S04Closeout
 唯一動作：確認MR-033 PR/CI。以已取得11筆語法精講音檔及既有MR-011缺口清冊，優先處理01截斷與03/04/06/08/09/10六份無SRT，保留音訊hash、時間戳、轉寫及不確定標記；待大型GIU ZIP分包可讀後依116主軌清冊核對實際缺口及定點原音證據，不重做115課、不盲目擴充，不另開階段、不提前進S05或改正式Authority。完成可得來源及明示未解缺口後，按D14進S04 closeout；不得宣稱音訊已轉寫或語意PASS。
+
+## EGP-GIU-MR-034｜2026-12-13（Asia/Taipei）｜Audio-R01 定向恢復執行前置與本機交握
+
+- 使用者「下一輪」，承接MR-033。PR782 merge main 0726dd804de45d29460125f34051e827e9770d99，postmerge CI49083839925 completed/success。B01–B22初萃115/115維持，S04 closeout未完成；A2 LOCKED、C1/C2 DEFERRED、正式Authority/runtime KEEP，不新增研究階段、不重做115課、不進S05。
+- 實際重開語法精講_Audio.zip 157889288 bytes，SHA256 66bbfd7fc3e0172088f5f3e4106fb79c811985833482806d2cf1244e31cd2429、CRC PASS，沿用並讀取EGP_GIU_Audio_Gap_Preflight.json。七份優先原音逐檔hash一致並以FFmpeg 7.1.5 -v error -xerror 完整解碼第一音訊串流至null，7/7 exit 0、stderr空；非逐字原音語意驗證。其他4份現有SRT不重轉寫。第二份大型GIU ZIP仍未取得，本輪無新分包，不將其宣稱已驗。
+- ASR實際阻礙：現容器Python3.13.5無whisper/faster_whisper/transformers/vosk套件，未找到可用模型快取或專用轉寫工具，pip download faster-whisper==1.2.1（--no-deps --timeout 5 --retries 0）回No matching distribution found，未進行推論。非音檔損壞，不能用一般文法知識補寫教師原話。轉寫0/7、新來源概念0、正式准入0。
+- 交付 EGP_GIU_Audio_R01_Windows_Recovery.zip（12749 bytes，SHA256 6a1dd96ef584c3f5ec1041da829bd1af12340d3e032d9b62ebe915cb9c4a14e4；recover.py SHA256 15d7d6168eca3ae246fecbb85bc92acf534f7a64f11ebaa4679d7f62231cb636），10檔，ZIP CRC與成員逐byte回讀一致。此為可攜式研究交握工具非正式系統runtime；GitHub本輪僅追加會議紀錄，工具包對話交付。選擇Python3.12 Windows venv、faster-whisper 1.2.1、medium多語、CPU INT8、6 threads、zh及multilingual、task transcribe、word timestamps，參考https://github.com/SYSTRAN/faster-whisper 官方README及transcribe.py搜尋摘錄。模型/Windows實跑未驗；首次依賴與模型下載需網路，已下載本機模型可指定路徑。此配置是研究者選擇，非已證實最佳。
+- 本機工具範圍：01自137.560s至1175.812s（舊字幕147.560s前10秒重疊，原SRT獨立保存），03/04/06/08/09/10全檔，合計4830.370s。--pilot僅01的137.560–197.560s，獨立輸出；完整模式七份。保留來源BV/CID/part、hash、模型檔hash、配置、絕對時間戳、原始候選SRT/TXT、詞級資訊與低信心旗標，禁止自動合併舊SRT。完成檔逐份checkpoint、配置/內容不符拒絕，未完成單檔重跑，不聲稱分段續跑或音訊全覆蓋。空轉寫不判完成；輸出ASR_CANDIDATE而非語意PASS，無正式准入。
+- 真實測試：Python compile PASS；5/5 unittest（scope/overlap/SRT time/invalid cues/checkpoint拒絕篡改），純結構測試非ASR；實際原ZIP --preflight成功（原ZIP大小/SHA、11音檔及5字幕hash、CRC；7 jobs仍PENDING）。輸出包內cloud_decode_audit.json、local_preflight.json、local_tests.txt保留測試證據；未生成虛構轉寫。Windows依賴安裝、模型推論及中英混講準確度NOT_VERIFIED。
+- 操作員動作：解壓工具包，SETUP_WINDOWS.bat後，RUN_WINDOWS.bat "原語法精講_Audio.zip的路徑" --pilot；檢查並回傳output_pilot/EGP_GIU_Audio_Recovery_Evidence.zip。完整模式去掉--pilot；回傳output_full同名ZIP。可先以pilot判斷英文例句辨識，失敗回傳證據。原始ZIP不得重封；不用重上傳音檔或模型。第二份GIU ZIP仍可依MR-033分包，非當前7份恢復的前置。
+- 本輪BLOCKER=ASR_MODEL_UNAVAILABLE_IN_CURRENT_RUNTIME；S04初萃仍115/115、歷史概念759/方法234/關係929/限制754沿用，非全域去重。S04–S10仍7階段，無scope expansion。資料恢復待實際ASR候選及定向語意復核，不得以工具測試作音訊恢復證明。
+
+NEXT_SHORT_STEP = EGP-GIU-S04_AudioR01_WindowsPilotEvidenceReview_Then_TargetedRecovery
+唯一動作：確認MR-034 PR/CI，取得本機pilot真實證據，檢查01重疊、中文術語與英文例句的時間及文字品質；再依同一工具處理其餘7份目標音訊的完整指定範圍（含01，非額外7份）。如ASR環境恢復可直接在可用環境跑同一契約。原始字幕不改，候選不足及缺口明示；完成可得音訊恢復後按D14進S04 closeout。不得提前進S05或正式准入。
