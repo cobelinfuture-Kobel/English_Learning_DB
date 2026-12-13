@@ -1016,3 +1016,17 @@ NEXT_SHORT_STEP = EGP-GIU-S04_AudioR01_WindowsPilotEvidenceReview_Then_TargetedR
 
 NEXT_SHORT_STEP = EGP-GIU-S04_Closeout_AllBatchEvidenceIntegrityAndSemanticConsolidation
 唯一動作：確認MR-035 PR/CI，收齊並實際驗證可得B01–B22研究包與來源索引，按D14執行S04整合驗收；缺包或證據不足須精確列出，不重做115課、不再阻塞於Audio、不提前進S05或正式准入。
+
+## EGP-GIU-MR-036｜2026-12-13（Asia/Taipei）｜S04 Closeout R01 部分整合與缺包稽核
+
+- 承接MR-035及使用者「下一輪」。PR784 CI49085463594 completed/success，squash merge e8758f16db8aabd72387974b17f2d993201faa39，會議blob 4d70ad03d4072e8155436bec694202582a333075 回讀一致，postmerge CI49088082693 completed/success。Audio DEFERRED/不阻塞，不要求使用者本機轉寫。A2 LOCKED、C1/C2 DEFERRED、正式Authority/runtime KEEP，未進S05。
+- 實際重開First字幕ZIP與原書ZIP，SHA256、CRC、兩PDF成員hash均一致。116主軌、120替代軌hash、34184原始行數重驗。116來源×9快照共1044筆成員/原始hash/行數/替代軌/Unit一致。B14–22九份ZIP之SHA256符合B22歷史清冊及MR-033，CRC均PASS；B01–13、S03/R07未取得實際原包。現有掛載資料、Files conversation/library標題檢索及Drive EGP_GIU、Grammar_Review與A1A2_Third目錄查找未找到缺包；不宣稱其他位置不存在。GitHub會議只存摘要與hash，不當作原始研究資料。
+- 實際可得U69–115共47正式單元的375概念、102方法、478關係、477限制、375 D14 tags及117來源差異紀錄。1708/1708巢狀證據區間引用（distinct 571）重算line span SHA256與首尾行；B14–22分別120/173/156/198/223/209/211/185/233。各類ID唯一、批次summary數與實際列數相符；零正式准入、零硬依賴。未宣稱證據雜湊等同全量語意正確或獨立第三方稽核。
+- 歷史分母仍759概念/234方法/929關係/754限制；差額384/132/451/277來自歷史累計扣除本輪資料，非缺包重驗。478關係中453兩端實際存在、25 HOLD缺歷史端點（16不同ID），完全相同from/to/relation三元組重複0；端點存在不等於教學合理性通過。保留所有關係及來源；不刪除、不擅造前批ID。
+- 依D14人工選定22語意群（77個不同occurrence），含定指、same、複合不定代名詞、可數性、比較級形態、程度/活動量、副詞中位、時間子句及簡化、位置/移動/小品詞、賓語詞序等；標記EXTENDS/RECYCLES/POSSIBLE_OVERLAP/CONTRASTS_WITH及理由。原occurrence全部保留，語意合併0，不宣稱375筆已完成逐對全域語意審核。另將375概念/102方法/477限制按來源Unit分組，非正式知識圖譜。方法成效、限制真值及全歷史衝突未驗。
+- B16 U80–84累計原書unit_index仍HEADER_ONLY；B16本批獨立book_exercise_inventory與book_crosscheck_notes實際存在。新增5筆overlay，標記歷史本批目視證據存在，保留原紀錄、練習/頁索引與限制。原PDF成員hash重驗，未重新渲染全部頁面，不能當作本輪目視全驗。U27缺頁及其他header-only保持。
+- 交付 EGP_GIU_S04_Closeout_Partial_R01.zip（298468 bytes，SHA256 019eb21959bb4e943ad593aeda1e5db7a7a1d9d067fd61c808a1af49691ab3df），內含 audit.json、package_inventory.json（13缺包檔名及預期hash）、combined_research_records.json（原始列+批次namespace）、semantic_review.json（22群、分類及478關係端點處置）、book_metadata_overlay.json、README.md。JSON roundtrip、ZIP CRC/成員byte回讀通過。原輸入未修改；GitHub只追加會議，對話交付研究包。GPT-6.2同模型依序分析與稽核，非獨立第三方。
+- STOP_REASON=HISTORICAL_RESEARCH_PACKAGE_INCOMPLETE；S04初萃115/115維持，closeout PARTIAL_NOT_GLOBAL_PASS，9/22研究包實取，Audio不阻塞。主線距離仍7（S04–S10），scope expansion 0。禁止因部分資料通過而進S05或正式准入；優先找回原B01–13，若無法找回，需明示可選處置及影響，不自動重做115課。
+
+NEXT_SHORT_STEP = EGP-GIU-S04_Closeout_R02_RecoverB01ToB13HistoricalPackages_Then_CompleteConsolidation
+唯一動作：確認MR-036 PR/CI，優先恢復原始13批研究ZIP，按清冊hash驗證後接入已完成的R01，不重做B14–22、不再開Audio；若無法取得，不用會議摘要假造原始資料或宣稱全域PASS。原字幕完整可作後續定向重建依據，但重建需另標新版本並保留原歷史hash、不得默認為原包。
