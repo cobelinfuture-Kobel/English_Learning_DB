@@ -1053,3 +1053,16 @@ NEXT_SHORT_STEP = EGP-GIU-S04_Closeout_R02_RecoverB01ToB13HistoricalPackages_The
 
 NEXT_SHORT_STEP = EGP-GIU-S04_Closeout_R03_TargetedReconstruction_B01_B02_B10_Then_Consolidation
 唯一動作：確認MR-037 PR/CI；只針對尚不可讀的B01/B02/B10（24課+準備段）依原始字幕及實際可讀歷史輔助證據定向重建，以新版本/新ID標記，不冒充原歷史hash/ID，保留無法恢復之舊端點HOLD及新候選關聯；若原檔後續可讀則優先原檔。重用19批已驗證內容、逐頁恢復可讀的原JSON並全量查核證據與D14關係，不能重新研究115課、不再開Audio、不提前進S05或正式准入。
+
+## EGP-GIU-MR-038｜2026-12-13（Asia/Taipei）｜S04 Closeout R03 定向重建 B01/B02/B10
+
+- 承接MR-037及使用者「下一輪」。PR786 merge main a43beea0aa4fea059669152c13e6531346565cf6，postmerge CI49091176923 completed/success。Audio DEFERRED/不阻塞；A2 LOCKED、C1/C2 DEFERRED、正式Authority/runtime KEEP，未進S05，不重做其餘19批。
+- 原First字幕ZIP、原書ZIP、R01/R02及B22實際重開並核對歷史SHA256。116主軌、120替代軌hash、34184全來源行數重驗；B01/B02/B10的25份原檔合計7929行（2762/3902/1265），內容採編號抽讀及重點連續區間查核，非7929行逐行完整語意重審。B10本輪原書講解頁111/113/115/117（實體頁）目視核對，未重驗全套練習或答案。原書及教師增補分開標記；U27缺頁、原音及確切教師版本限制維持。
+- R03重建107來源概念（B01=40、B02=46、B10=21），25教學方法（10/11/4），101候選關係（EXTENDS52、CONTRASTS_WITH23、RECYCLES26），107逐筆研究限制（不等於107個確認錯誤）。新ID前綴S04-R03、R03-M/C/E，不冒充歷史B01/B02/B10原113筆知識點或原hash。所有新概念均研究候選，方法驗收為研究者建議而非教師原話。441/441證據區間引用重新計算hash一致（distinct136），101/101新關係端點可定位、三元組無重複、新ID唯一且與R01不碰撞；零正式合併/准入/硬依賴。
+- P02準備句法五框架；P04–12 BE/實義動詞一致、否定問句、現在進行、時間語境及持有；P13–23過去BE、過去式、過去進行、完成式及for/since/ago/finished time；P54–57動詞原形、to/ing、補語動作者、not to、make/let、目的及wait配價。保留SVC分析術語差異、stative非絕對禁止進行、完成式非必然已完成、to/ing非一律意圖/進行、do-support原形及否定範圍；P23第15/64/202行與上下文矛盾、P19第161行疑缺否定、P56例句疑缺to等均隔離，不假造教師原音。外部官方查核限6個搜尋摘錄URL（Cambridge present perfect、past simple or present perfect、verb patterns、to/ing；British Council stative verbs、present continuous），詳R03。非EGP正式分級、非真人教學效果驗收。
+- 歷史S04-P23-FINISHED仍不可讀；S04-B14-E18原關係保留HOLD，不用S04-R03-P23-FINISHTIME強行替換。新候選比較記錄與既有S04-P73-TIME相連但不聲稱ID等價；保留R02此前24條端點恢復紀錄。
+- 交付 EGP_GIU_S04_Closeout_Reconstruction_R03.zip（56285 bytes，SHA256 5b9e45b443b3178b7e915c7fa923759fe0f56ef8372ef3e530d43a72f0c78e5a），含 reconstructed_records.json SHA256 71e2f6471526418c2f54926f92b878fafe89e5490ab6974625253bfa3de0d123、source_index.json 1e7243da1c1d585ba802d6867791337bc736e156fb064afe6442c57a23605478、audit.json 9fcfe50b6b506d322398d9b31a433dbcfb1529febce71250a8e05b753e99ebe3、historical_relation_hold.json cc265c64a9837de3ce078f773b22c99d549b00da0f8356dee7f058f10d7f1510、README.md f22fb85839bc07ba155b7cb0d2ee16ada0042bb9df281837ef3f51a7591f6214。JSON roundtrip、ZIP CRC/byte回讀PASS。確認GitHub repo visibility public，本輪仍只追加會議摘要，不上傳原字幕、原書或完整研究JSON。
+- 以R02可讀原資料19批91課646/199/839/695加R03重建107/25/101/107，候選清冊統計753/224/940/802，與原歷史759/234/929/754分開保存；115課+準備段皆有研究候選、22批來源範圍已代表，但原10批索引JSON尚未取得實體合併或本輪全量原始證據重驗。不得宣稱已完成全量語意去重、全部關係驗收或S04結案。R03 PASS_SCOPED_RECONSTRUCTION，S04 CLOSEOUT PARTIAL，MAINLINE_DISTANCE=7，scope expansion 0。GPT同模型研究及稽核非第三方。
+ 
+NEXT_SHORT_STEP = EGP-GIU-S04_Closeout_R04_AllReadableCoreAndR03_Consolidation
+唯一動作：確認MR-038 PR/CI；依MR-037精確索引重開10份已驗SHA256的原JSON，加R01實體研究紀錄與R03新候選，完成證據重驗、原始/重建namespace、全域端點與D14語意分類；在現有授權資料存取範圍內建立可持續交付的研究整合檔，公開GitHub僅記索引摘要/hash，不發佈原字幕或原書。保留不能恢復的舊ID及Audio延後限制；不要求操作員重新轉寫、重新下載或重做已完成批次，不新增階段，不提前進S05或正式准入。
