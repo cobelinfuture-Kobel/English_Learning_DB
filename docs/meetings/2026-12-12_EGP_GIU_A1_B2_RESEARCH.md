@@ -1172,3 +1172,10 @@ NEXT_SHORT_STEP = EGP-GIU-S05_B1B2_SourceInventoryPreflight_Then_FirstThematicEx
 
 NEXT_SHORT_STEP = ELS-R06_Elementary_GIU_EGP_IntegrationGate_R07_Eligibility_And_BidirectionalReconciliation
 唯一動作：先驗收本次MR-047交握，再取得並重驗R07逐筆有效描述及隔離清冊，沿用R04與S07A實施初級GIU × EGP雙向逐項處置及語意重組。未取得R07則記明真實阻塞及可安全完成的GIU側工作，不解除隔離；先完成統一研究能力候選與雙向完整性驗收，再進完整能力樹、教學順序與導學。暫停中級全量研究及新微課/引擎開發。正式准入0，scope expansion=0，所有歷史紀錄保留。
+
+### MR-047 核准補記｜使用者正式確認 D17 與逐輪會議紀錄義務
+
+- 使用者原文：「核准, 每輪都必須寫入累積會議紀錄」。D17 主線糾偏正式核准；不再是待確認提案。每輪累積會議紀錄為必要交付及驗收，不得只在聊天報告、另立不相干紀錄或口頭承諾。
+- 每輪開工先回讀同一主檔的最新有效決議、未完成關卡、上輪交握及唯一下一步；開工前確認範圍符合初級GIU × EGP打通目標。每輪結束追加紀錄，含實際操作、來源與版本、成果數量、驗收證據、失敗/阻塞/未驗項、偏差與修正、主線距離及NEXT_SHORT_STEP；即使無進展或遭阻塞亦須記錄。保留全部歷史，不覆蓋歷次決議。
+- 會議紀錄須實際寫入GitHub並回讀驗證，明示分支、PR及Main/CI狀態。未寫入或未完成交握不可宣稱整輪正式結案；不得為取得PASS而解除隔離或繞過CI。重大方向變更須先記錄並取得使用者核准。此次為核准與治理交握，未執行R06資料整合，不宣稱整合完成。
+- 核准後唯一下一步維持：ELS-R06_Elementary_GIU_EGP_IntegrationGate_R07_Eligibility_And_BidirectionalReconciliation。中級全量研究、新微課及新引擎仍暫停；R01–R05保留，正式准入0。
