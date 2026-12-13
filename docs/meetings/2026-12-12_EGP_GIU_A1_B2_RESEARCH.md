@@ -1006,3 +1006,13 @@ NEXT_SHORT_STEP = EGP-GIU-S04_AudioGapInventoryAndTargetedRecovery_Then_S04Close
 
 NEXT_SHORT_STEP = EGP-GIU-S04_AudioR01_WindowsPilotEvidenceReview_Then_TargetedRecovery
 唯一動作：確認MR-034 PR/CI，取得本機pilot真實證據，檢查01重疊、中文術語與英文例句的時間及文字品質；再依同一工具處理其餘7份目標音訊的完整指定範圍（含01，非額外7份）。如ASR環境恢復可直接在可用環境跑同一契約。原始字幕不改，候選不足及缺口明示；完成可得音訊恢復後按D14進S04 closeout。不得提前進S05或正式准入。
+
+## EGP-GIU-MR-035｜2026-12-13（Asia/Taipei）｜使用者決議：Audio 暫緩，解除 S04 阻塞
+
+- 使用者明確要求「還需要自己轉寫, 這樣先跳過, 太麻煩, 我以為你可以處理」。MR-034 Windows pilot 操作要求撤回，不要求使用者安裝、轉寫、回傳 Evidence ZIP 或拆分大型 GIU Audio ZIP。保留已交付工具及 MR-033/034 來源與測試證據，非正式 runtime。
+- PR783 merge main bc1018388459d0d07b7c5a60b80de0d5c36c42d8，postmerge CI 49085254549 completed/success。Audio 原始檔、7/7完整解碼及11/11 manifest hash歷史證據保留；實際轉寫0/7，GIU大型ZIP內容仍UNKNOWN。Audio 缺口及所有依賴原音的主張維持 DEFERRED/NOT_VERIFIED；不以字幕或一般文法知識代替原音，不宣稱缺口已修復。
+- 使用者此次決議使 Audio 恢復不再是 S04 closeout 的阻塞條件；原 S04 初萃115/115、準備1/1、34184行、759概念、234方法、929候選關係、754限制為歷史累計，非全歷史重驗或去重後數。S04 closeout尚未執行。A2 LOCKED、C1/C2 DEFERRED、正式Authority/runtime KEEP；不新增階段、不進S05。
+- 下一步依 D14 執行 S04 全批次研究包清點、來源證據完整性核對、粒度/語意重疊/衝突及關係候選整合；U27缺頁、B16 header-only歷史metadata、原音缺口及不可取得歷史包皆明示。不能因Audio暫緩而自動將其他驗收判PASS。無需操作員執行本機轉寫。
+
+NEXT_SHORT_STEP = EGP-GIU-S04_Closeout_AllBatchEvidenceIntegrityAndSemanticConsolidation
+唯一動作：確認MR-035 PR/CI，收齊並實際驗證可得B01–B22研究包與來源索引，按D14執行S04整合驗收；缺包或證據不足須精確列出，不重做115課、不再阻塞於Audio、不提前進S05或正式准入。
