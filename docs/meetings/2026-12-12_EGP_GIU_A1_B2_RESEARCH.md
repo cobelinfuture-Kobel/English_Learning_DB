@@ -1519,3 +1519,21 @@ MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_SemanticDedupAndGranularityNormalization_ResearchCandidateInventory
 唯一動作：回讀MR-067及最新PR/CI，核對G03交接累積包SHA，按G03契約建立研究候選去重及粒度清冊，以既有16共享練習群組與254跨家族列為優先線索（不等同合併），保留來源、方向及證據限制；不重做G02映射率、不提前進G04/能力樹/導學，每輪追加同一會議主檔及Drive累積包。
+
+
+## EGP-GIU-MR-068｜2026-12-14（Asia/Taipei）｜G03 研究候選清冊及優先粒度比對
+
+- 使用者「下一輪」，承接MR-067 G03研究契約。實讀 ELS_R06_G02_Acceptance_G03_Handoff.zip，2139036 bytes SHA256 37090cbccebea17cc444374f6f01179835299c65dcdb05bf8c397fce1f0bb258 與Drive一致，118檔、117/117 manifest hashes及CRC PASS。回讀研究分支blob 1df0599dce635f011432fad6503a0d268a0b6119、PR794 OPEN head e28be5b32be585463513e36c03ff1be24b7e6c17、CI49133439308 in_progress。未宣稱CI PASS或Main合併。
+- 實讀16共享練習群組55筆不同EGP有效描述、級別、詞彙範圍、guideword及R07註記，逐群逐列撰寫研究facet與共享教學邊界。87群內pair清冊包含10筆特定pair判定及77筆由逐列facet和群組邊界衍生的保守保留決策（非87次獨立語意驗收）；2筆近似/描述等價候選、3筆有方向之較窄範圍候選、3筆FORM/USE重疊、2筆部分範圍、77筆共享練習保持獨立。35/112 very+gradable Adj近似候選，86強化語意另留；443/656 will計畫意圖同文同級；664→442情境/詞彙限制、117→143時間副詞子範圍、52→63固定my best friend候選子範圍，均待驗。保留所有55來源身份與117教學補充，不合併共享練習。
+- 全374合資格初級描述做同級/有效can-do文字/lexical_range精確篩查（空白及大小寫正規化），命中8組；實查category/subcategory/guideword，6組僅通用肯定、否定、疑問描述同文而構式不同，禁止依文字合併；441/617 shall I提供、443/656 will詢問計畫意圖為同文描述候選。聯同35/112，共3對不重複的待驗等價/近似等價候選。未宣稱全374笛卡兒積或來源例證語意等價；原級別及R07例證警示不變。
+- 全254跨家族EGP列與853關係身份/家族/級別/資格驗證，130合資格初級（A1 46/A2 84）、97合資格B1/B2暫緩、27隔離禁止合併。選出41筆具多個家族既有初步核心關係者，實讀96條選定prior-core來源摘要及有效描述：19共同狹義核心、19互補子範圍、3需定向查證（137句尾程度與方式副詞、308間接問句if與條件if、729否定any/much與many詞彙證據）；原邊不改，其他非核心邊未二次審查。89初級跨族列不具多家族既有初步核心線索，保留不合併、僅必要時查證；14含F13列身份保留。例：206/1138 BE直接問句、913 not yet完成式、956 BE+ing當下事件有共同核心線索；183 modal肯定的will/can、205進行式BE與完成式have倒裝、1216 BE名詞/形容詞/地點補語為互補，非整體等價。保留753 GIU及981 EGP roster，不新造正式能力節點。
+- 交付 ELS_R06_G03_ResearchCandidateInventory.zip，2122089 bytes SHA256 7ba5c5180b9685db35316546235b024cf9e004124411eaa5b9ea4ee67b7f31ee，128檔（118歷史逐byte保留+10新增：G03_Inventory_clusters.json、pair_ledger.json、exact_text_screen.json、cross_family_ledger.json、source_roster.json、audit.json、README.md、manifest.json及G03_inventory_authoring.json、G03_inventory_build.py）。Python實跑來源身份、群內pair、候選唯一性、跨族邊及路由、禁合併flags、CRC、逐byte與manifest PASS。Drive原Grammar_Review目錄已上傳，size/hash回讀一致：https://drive.google.com/file/d/1hq138m-lA3rP1ifkGt0tx21TF9R2xyuG/view?usp=drivesdk 。本輪依保存有效描述、來源摘要與R07紀錄研究，未獨立核驗原書、原字幕、語料例證及教學效度。結構及有限範圍判定非全域語意閉合。正式合併0、正式准入0、硬依賴0、新映射0、scope expansion=0。
+- G03研究候選清冊PASS_SCOPED，MAINLINE_DISTANCE=4。下一步限定三對等價/近似候選之來源範圍核驗，以及137/308/729三筆實質邊界風險，形成有界粒度規格與去重處置；不為映射率重跑968條，不把89保留不合併列變為全量重審任務，不提前進G04。若證據不足，保留各來源身份並將共用教學作非等價關係，按有界驗收條件推進G03交接。
+
+STOP_REASON = NONE_FOR_RESEARCH_HANDOFF
+LAST_COMPLETED_STATUS = G03_RESEARCH_CANDIDATE_INVENTORY_PASS_SCOPED
+G03_SEMANTIC_CLOSURE = NOT_ESTABLISHED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_TargetedEquivalenceBoundaryAndGranularityAcceptance
+唯一動作：回讀MR-068及最新PR/CI，核對上述G03累積包SHA，針對35/112、441/617、443/656及137/308/729處置來源證據與粒度邊界，形成有界研究粒度規格及驗收；保留未證等價、原身份與隔離，不重開G02或擴張支線，達交接條件才進G04，每輪追加同一會議主檔與Drive累積包。
