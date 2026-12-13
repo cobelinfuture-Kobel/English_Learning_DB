@@ -941,3 +941,20 @@ NEXT_SHORT_STEP = EGP-GIU-S04_B19_Units95To99_AdverbTimeDoubleObjectAndClauseLin
 
 NEXT_SHORT_STEP = EGP-GIU-S04_B20_Units100To104_HypotheticalConditionsRelativeClausesAndTimePrepositionsSourceExtraction
 唯一動作：確認MR-030 PR及CI，沿用B19清冊及D14，實讀P103–107（U100假設條件、U101–102關係子句、U103–104時間介詞），對照原書及既有構式/Chunk，不重做前批、不開Audio、不新增研究階段、不進S05、不改正式Authority，追加MR-031。
+
+## EGP-GIU-MR-031｜2026-12-13（Asia/Taipei）｜S04-B20 Unit100–104 假設條件、關係子句與時間介詞
+
+- 使用者「下一輪」，承接MR-030與D14。PR779 merge main 78ec6968bd65e0a77f65e93f9edf27009c4210ca，postmerge CI49077476307 completed/success。僅B20，A2 LOCKED、C1/C2 DEFERRED、正式Authority及runtime KEEP。
+- B19、First字幕及原書ZIP共3份重開，SHA256/CRC一致，116主軌及120替代軌hash驗證。P103–107實讀545/244/350/288/278行共1705行，B19 44 IDs及209證據區間重驗。B01–B18/S03/R07未全量重驗，歷史累計沿用。原書第三版實體頁209–218、305–306共12頁目視核對，19練習組（4/4/4/5/2）及答案區定位，非逐題稽核；原音、教師確切版本、U27缺頁限制保持。
+- 44概念（10/7/10/9/8）、12方法、52候選關係、66限制（含19來源差異或適用範圍警告）、14官方URL。D14 EXTENDS34、CONTRASTS_WITH9、RECYCLES1。教師第三條件句與were to額外講授單獨標記，無本課原書支持，不提前准入；重複受詞反例原書明示。211證據區間、44新IDs、52關係端點及無重複、18 Chunk端點、111非本批字幕清冊不變，JSON roundtrip及ZIP CRC/bytes一致，正式准入0、硬先備0。
+- 研究證據：P103 44–79現況/假設，250–286形式與時間，457–519 was/were及開放條件對照；106–145與287–333教師擴展隔離。P104 43–108同指涉與主詞關係子句，124–171物，182–221定義與關係詞。P105 23–121同一素材主詞/受詞雙路改造，148–193主句疑問/主詞NP，229–319介詞及where，320–334省略對照。P106 30–100時點/日期/時段，115–187日內時段及慣用搭配，188–232零介詞，233–273未來偏移。P107 13–108起訖/終點，109–197 since與時態，199–247 for與時長。
+- 重要限制：第二條件句可表現在反事實或較不可能的未來，past形式非必然過去，was/were原書均可；第三條件句、were to是教師擴展，不等於本課原書目標。先行詞在主句，關係詞在從句承擔成分；限定性關係子句受詞可省而主詞不可省，that非所有關係子句通用，標準構式不可重複受詞；介詞尾置及where替代須保留關係，不把所有不及物動詞判為需要介詞。at/on/in尺度只作記憶輔助，at Christmas節日期間，美式on the weekend合法；this/last/next/every時間狀語通常零介詞；in five minutes在本課未來情境為五分鐘後，非within。since起點、for時長、until終點；for跨時態，since不限現在完成式；時間改寫需同一參照點。12方法有陌生情境驗收候選，無真人成效。
+- 19來源差異或範圍警告：教師擴展、had/have done、a time及will、未來轉寫、was規範、必然不可能、從句詞性、that通用、carry/carried、wanted/want it、不及物需介詞、where禁介詞、on year、at Christmas、零介詞矛盾、in/within、年份時態、婚姻年份、weekend；保留原ASR，非原音確證，不把版本差異一律判錯。另三筆發音與練習劑量限制。
+- D11官方搜尋摘錄：Cambridge Grammar Today [conditionals-if](https://dictionary.cambridge.org/grammar/british-grammar/conditionals-if)、[conditionals](https://dictionary.cambridge.org/grammar/british-grammar/conditionals)、[relative](https://dictionary.cambridge.org/grammar/british-grammar/relative)、[defining/non-defining](https://dictionary.cambridge.org/grammar/british-grammar/relative-clauses-defining-and-non-defining)、[at/on/in time](https://dictionary.cambridge.org/grammar/british-grammar/at-on-in-time)、[since/from/for](https://dictionary.cambridge.org/grammar/british-grammar/word-choice-since-from-or-for)、[until](https://dictionary.cambridge.org/grammar/british-grammar/until)等14 URL，詳extraction external_references；非逐頁全文或正式EGP分級。
+- Chunk原始4546及generator-safe3522快照hash一致，18表層投影3精確匹配：if I were you（EVP_CHUNK_001571/SAFE_CHUNK_001459）、at the moment（EVP_CHUNK_002734/SAFE_CHUNK_002363）、in the morning（EVP_CHUNK_002264/002266，SAFE_CHUNK_002002/002004）。15無精確匹配非全庫缺口或語意等價；不另建Authority。
+- B20研究包 EGP_GIU_S04_B20_research_package.zip（88276 bytes，SHA256 7b9131a1288d12d81a6d2d4da05fa7f7c5235182b4c86f509a93bf0dfc582174），extraction.json SHA256 17fc197d942c3ae0d154ab43dac3817207e9f2c3d1680d5c8d5f65f101d97dd1、source_index.json ac80af6ffe9772b37639c641077d0c038c7cc607b6a60e846841d217f4d080b2、audit.json b63768d3ad02360b3d6d5ff01eec39c5099c0ea3a9e93652f9f98d24b8eb3589、readme.md b66e92d7b74a81168ddd467b02e21696aa488cfcc200857dca3f7f1a0c1b1e93。原3ZIP不變，GitHub僅追加會議，無原書全文/圖像。
+- B20原書清冊追加12頁及U100–104內容驗證狀態，B16歷史header-only metadata待S04 closeout核對，不重寫前批。AUD01/02 PASS scoped、AUD03 PASS scoped with limitations、AUD04/05 NOT_VERIFIED formal/learner、AUD06–09 PASS scoped、AUD10依GitHub回讀及CI；同一GPT-6.2依序研究/紀錄/稽核，非第三方獨立稽核。
+- 累積正式104/115（90.43%），準備1/1，分段105/116，原始行31309，概念663，方法208，關係844，限制622，剩11單元；非全域語意去重，整體產品進度UNKNOWN；S04–S10未結案，S01精確全來源驗收待核，D14維持，scope expansion 0。
+
+NEXT_SHORT_STEP = EGP-GIU-S04_B21_Units105To109_TimeAndPlacePrepositionsSourceExtraction
+唯一動作：確認MR-031 PR及CI，沿用B20清冊及D14，實讀P108–112（U105 before/after/during/while、U106–107地點in/at/on、U108 to/in/at、U109 under/behind/opposite等），對照原書及既有構式/Chunk，不重做前批、不開Audio、不新增研究階段、不進S05、不改正式Authority，追加MR-032。
