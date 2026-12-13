@@ -1586,3 +1586,30 @@ MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F03_F04
 唯一動作：回讀MR-070、最新PR/CI及本輪累積包，核對固定MR-069 scope digest與guard，沿F03/F04的46 GIU及相關尚未處置初級EGP逐項正規化，保留原身份、粒度邊界、117補充及跨族關係；不重計已處置身份、不重開G02，每輪實跑guard並回報1127全量進度，追加原會議主檔與Drive累積包。覆蓋與全域語意/教育驗收未證不得進G04。
+
+
+## EGP-GIU-MR-071｜2026-12-14（Asia/Taipei）｜全域螺旋教學契約及 G03 F03–F04 正規化
+
+- 使用者明確指出「沿用既有的文法核心，逐步增加相關能力」「螺旋教學也不是只限於117筆，全都教學都是螺旋教學」，並核准下一輪。修正原表述易將117補充子集誤當螺旋教學全部範圍的風險。全域契約 MR-071-UNIVERSAL-SPIRAL-TEACHING：所有教學採累積式螺旋學習，核心知識不因後續引用而重複建節點；擴充詞彙、構式、語意、語用、chunks、情境、篇章與適用聽說讀寫能力，保留不同驗收目標，先備符合後才安排新能力。117只是原374 EGP中需額外補充的子集，不是唯一適用螺旋的範圍。G03最終驗收須對可教學候選標示初建核心、重用/擴充或理由明確的待延後處置；教學概覽/方法與能力節點區別，不能以空泛標籤宣稱已建立學習路徑。G04保存穩定核心ID、擴充面向、來源與待驗關係；G05對所有准入能力建立先備適切的累積學習路徑（初學、提取、組合、逐步撤除支援、陌生情境遷移）；G06在適用技能中實際運用並記錄獨立產出、理解、延遲再測與學習證據。不是固定每個節點必須四技能或相同間隔，不新增主線/來源範圍/正式先備邊；模型可補充候選但不冒稱研究。沿用既有Kim & Webb分散練習參考 DOI 10.1111/lang.12479，只支持設計方向，不證明每個螺旋順序；本輪未重新外部查證。G03研究關係非實際課程螺旋覆蓋率，實作驗收留在適當下游關卡。
+- 實讀 MR-070 ELS_R06_G03_F01_F02.zip，2503633 bytes SHA256 3527af20fc12540d4ff977c7bb6d13e0ce9f5d4f1bfba864ecaa8c2d07f0366b，147檔及146/146 manifest hashes、CRC PASS。Drive metadata一致；研究分支blob fc81f550e458d23fbc1103a5c3bcbcefd39677fc、PR794 OPEN head 93876aee9756adb66453a7cdc61cad4be4a34a0c、CI49136024106 in_progress。guard blob 1b4968d08be9f7f453149eb588d987e8dc5a41ac 與包內一致。以MR-069固定核准scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a 驗證1127身份及authority hash，無改鎖或新來源。
+- 實讀F03過去式/過去進行21、F04完成式及時間參照25，46筆GIU；原reverse ledger既有及候選涉及37筆合資格初級EGP，其中13已處置不重計，24新增EGP，合計70來源。46均為TARGETED_TRANSCRIPT_RECONSTRUCTION_NOT_ORIGINAL_OCCURRENCE，保留原身份及警示。46→38 GIU候選，7組狹義共享研究核心：P13 TIME/CONTEXT、P15 YN/BASE、P16 TIME/SCENE、P17 EVENT/TIMELINE、P18 RESULT/CONTEXT、P21 CONT/STATE、P23 FINISHTIME/RESULT/DECIDE。保留形式、時態語意、詞彙、話語功能及診斷面向；共享研究核心不等於全等或正式合併。24 EGP逐項保留原範圍、級別、R07註記，新增7補充列92/847/885/890/914/917/918且保留117清冊引用。例：887→885有限到較廣過去肯定詞彙；725與890一般否定機制及詞彙限制；92 just聚焦與近期時間義分開；914否定完成式for未再發生不同於持續肯定；922有限you與1137一般問句分開；1125保留past perfect範圍而非由present perfect直接證明。完成進行式研究保留不意味初級正式准入；原ASR及語音警示不解除。
+- 新增62研究候選（38 GIU+24 EGP），54條非正式研究關係，含跨既有核心的REUSE_EXTENSION/COMBINATION/CONTRAST及詞彙與語意擴充。例如BE一致→was/were，現在進行形式→過去進行形式，do-support原形→did問否，動詞V3回想→完成式，完成式形式→經驗/結果/持續等不同語意。以後課程共享已學規則而非重授全套，新增可測目標，不能將research relation當硬依賴、正式等價或已驗證學習序。120歷史引用（103既有+17候選；62初級、46較高級、12隔離），原狀態不變。正式合併、准入、新G02映射及硬依賴均0。
+- 原guard實跑：TOTAL1127、NORMALIZED158、PENDING969、DEFERRED0、BLOCKED0、UNACCOUNTED0；GIU86/753、EGP72/374、117補充子集15/117、GIU來源處置完成家族5/29、累積145研究候選含概覽，非最終原子能力數。上輪88已處置及本輪以外身份原處置不變；7負例（提前交接、縮成6筆、漏補充、正式合併、改來源雜湊、範圍外來源、雙向追溯破壞）全拒絕。G04 LOCKED，非正式教學效度驗收，原6定向問題不作全域出口。
+- 交付 ELS_R06_G03_F03_F04.zip，2686828 bytes SHA256 a32ee70eaf7ce6fc627762de13a0aab28eb3539178ef9e5697af948e87490b7a，157檔（147歷史逐byte保留+10新增 G03_F03_F04_前綴：ledger.json、nodes.json、historical_scope_refs.json、research_relations.json、spiral_policy.json、audit.json、authoring.txt、build.py、README.md、manifest.json）。實跑CRC、156/156 manifest、原guard及歷史逐byte PASS，Drive原Grammar_Review上傳size/hash一致：https://drive.google.com/file/d/1hvvQUgPI8xHBGiZJAZDPDiodM1CrC_sc/view?usp=drivesdk 。本輪依保存來源摘要及EGP有效描述研究，未重新驗原書、字幕、音訊或獨立教學效度，guard仍非required CI。G03原1127範圍及MAINLINE_DISTANCE=4不變；下一輪F05被動、助動詞與詞形整理27及F06未來安排、意圖與意願23，共50 GIU，再從原清冊計相關未處置初級EGP，不預估數量。
+
+STOP_REASON = NONE_FOR_RESEARCH_CONTINUATION
+LAST_COMPLETED_STATUS = G03_F03_F04_NORMALIZATION_AND_UNIVERSAL_SPIRAL_POLICY_BATCH_PASS_SCOPED
+UNIVERSAL_SPIRAL_TEACHING = ALL_TEACHING_DESIGN
+SPIRAL_IMPLEMENTATION_COVERAGE = NOT_YET_PROVEN
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+TOTAL_SCOPE = 1127
+NORMALIZED = 158
+PENDING = 969
+DEFERRED = 0
+BLOCKED = 0
+UNACCOUNTED = 0
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F05_F06
+唯一動作：回讀MR-071、最新PR/CI與本輪累積包，核對固定MR-069 scope digest及guard，按全域螺旋契約沿F05/F06的50 GIU及相關尚未處置初級EGP逐項正規化，保存核心重用及新增能力面向；117僅補充子集，保留所有來源身份及限制、不重計、不重開G02。每輪實跑guard並回報1127全量進度，追加原會議主檔與Drive累積包。覆蓋與全域語意/教育驗收未證禁止G04。
