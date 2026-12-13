@@ -1312,3 +1312,20 @@ MAINLINE_DISTANCE = 5
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G02_F11_F12_EffectiveDescriptor_SemanticReconciliation
 唯一動作：回讀MR-055及最新PR/CI，取上述累積包核對SHA，續做F11/F12的47來源與既有link、初級反向查漏；保留歷史及隔離，逐族補齊447來源及750既有link，不重做R07、不提前進能力樹/導學/引擎，每輪追加同一會議主檔與Drive累積包。
+
+
+## EGP-GIU-MR-056｜2026-12-13（Asia/Taipei）｜G02 F11–F12 初步語意整合及累積交握
+
+- 使用者「下一輪」，承接MR-055及D17。回讀研究分支blob be78071648ff9ac177aef60ea13f0ccbb5402daa、PR794 OPEN head 649be4482c8104f335e2e44d1527249a36baf576、CI49123698045 in_progress。實讀當前附件 ELS_R06_G02_F09_F10.zip，1077987 bytes SHA256 6beb0855d5530879d38754b6a372dde6d31684a36c053bc56c3e7ddb42ef614e 與Drive metadata一致；CRC及36/36 manifest hashes PASS。未宣稱CI PASS或Main合併。
+- F11 21筆為TARGETED_TRANSCRIPT_RECONSTRUCTION_NOT_ORIGINAL_OCCURRENCE，F12 26筆為INHERITED_S04_SOURCE_EXTRACTION_RECORD；逐筆保留scope_limit/research_scope_note、source_scope、book_evidence、行號及span hash等原欄位（有則保留），不以書證補寫字幕、不將教師擴充當原書核心、不宣稱原音驗收。完成47來源、44既有link，37具研究資格、7隔離，涉及36個EGP列；31來源原無既有link，仍逐筆處置，不逕判GIU-only。44條處置：CORE_SUBSET 7、SHARED_CORE 6、PARTIAL_SCOPE 17、EVIDENCE_GAP 7、QUARANTINE_GAP 7。例：P55-STOP→1209限定停止活動與目的附加語差異；P55-FORGET僅部分解釋，完整義項待證；P55-BOTH→1197/1198保留原EGP scope note語意強調差異；P56-MAKELET→1204保留NP及主動/被動限制；P57-POSTMOD未證72/76最高級或813被動不定式；P57-PURPOSE→245共享核心而非247有限目的子句；P58-ING→782不等同名詞賓語；P59-STATECHUNK→837不得將get married/dressed/lost一律被動；P61持有、飲食、活動與助動have分義，持有重用F02不重計新能力。
+- 定向初級反查18條待驗候選（CORE_SUBSET 11、SHARED_SUPPORT 5、PARTIAL_SCOPE 2），涉及14個EGP列，如P54複習助動功能、P57-WAIT→1169/1192、P59-CHANGE→1190、P60-JOB→1126、P61-HAVEQ→186/205/207/1136；不引入隔離列、不將候選當正式覆蓋。累積353/753來源（剩400）、709/1415既有link（剩706）、118新候選；199/374初級合資格EGP列至少一條初步處置或候選（非正式能力覆蓋率）；345列所有既有link已初步處置（非語意閉合）。981列反向清冊保留原1415 link及118候選。F13歷史處置保持不變。
+- 交付 ELS_R06_G02_F11_F12.zip，1142206 bytes SHA256 42b6b42819d9b18921d993dde5d6b09670c7c3b49bcb9c2a437fb5e45901057f，43檔（37歷史逐byte保留+6本輪檔G02_F11_F12前綴：review.json、reverse_ledger.json、audit.json、review.py、README.md、manifest.json）。實際Python assert來源及既有link集合、唯一性、隔離/HOLD、候選資格、全量反向索引、CRC、逐byte及hash PASS。仍是保存摘要與證據指標的初步研究者語意判定，無獨立原字幕/教學/語意驗收。已用Files直接寫原Grammar_Review目錄，Drive metadata size/hash回讀一致：https://drive.google.com/file/d/1CEhFY9kH9kTHUUDn0jjyeC-94VxPhkvv/view?usp=drivesdk 。最新反向清冊G02_F11_F12_reverse_ledger.json。
+- G02未閉合，MAINLINE_DISTANCE=5，scope expansion=0、canonical admission=0、hard dependencies=0、新微課/引擎/中級萃取0。下一批F14冠詞、名詞數與可數性25，F15冠詞與定指26，共51來源；F13已初步處置，僅保留其查漏及跨族關聯待全域收尾，不重做69 link。此批順序係研究者依原家族順序選擇，未建立教學硬依賴。後續全域查漏及粒度驗收仍未閉合。
+
+STOP_REASON = NONE_FOR_HANDOFF
+LAST_COMPLETED_STATUS = G02_F11_F12_SCOPED_PRELIMINARY_REVIEW_AND_DRIVE_HANDOFF
+ELEMENTARY_GIU_EGP_INTEGRATION = NOT_COMPLETE
+MAINLINE_DISTANCE = 5
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G02_F14_F15_EffectiveDescriptor_SemanticReconciliation
+唯一動作：回讀MR-056及最新PR/CI，取上述累積包核對SHA，續做F14/F15的51來源與既有link、初級反向查漏；保留F13歷史及待查漏項，逐族補齊400來源及706既有link，不重做R07、不提前進能力樹/導學/引擎，每輪追加同一會議主檔與Drive累積包。
