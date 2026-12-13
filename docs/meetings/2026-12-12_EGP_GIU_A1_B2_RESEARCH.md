@@ -1397,3 +1397,20 @@ MAINLINE_DISTANCE = 5
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G02_F22_F23_EffectiveDescriptor_SemanticReconciliation
 唯一動作：回讀MR-060及最新PR/CI，取上述累積包核對SHA，續做F22/F23的43來源與既有link、初級反向查漏；逐族補齊173來源及240既有link，保留歷史及隔離，不重做R07、不提前進能力樹/導學/引擎，每輪追加同一會議主檔與Drive累積包。
+
+
+## EGP-GIU-MR-061｜2026-12-13（Asia/Taipei）｜G02 F22–F23 初步語意整合及累積交握
+
+- 使用者「下一輪」，承接MR-060及D17。回讀研究分支blob 1598c5f72a346c3412b0b1c45a4842d51a52755f、PR794 OPEN head 74ac4f2d2abf2d077089143599f6bdd965f03852、CI49127630353 in_progress。實讀當前附件 ELS_R06_G02_F20_F21.zip，1467249 bytes SHA256 6dd6648eab34c54e3dc9366e9d587f0526691270842c7610575868d7db086224 與Drive metadata一致；CRC及66/66 manifest hashes PASS。未宣稱CI PASS或Main合併。
+- 完成F22雙賓語7、F23連接及條件子句36，共43來源、134既有link逐項初步判定；117可研究、17隔離，涉及79個EGP列，15來源原無既有link，逐筆保留。134條處置：CORE_SUBSET 22、SHARED_CORE 12、SHARED_SUPPORT 4、PARTIAL_SCOPE 26、EVIDENCE_GAP 53、QUARANTINE_GAP 17。F22原6條link全為B1/B2被動雙賓語，主動配價僅能提供支援或證據缺口，不證被動能力。保留to接收者/for受益者、物品代名詞位置、動詞配價限制；F23子句並列不證片語或形容詞並列，因果so不等同總結so，because從屬與and/but/or並列分開；when/while不強制同時或進行式，if未來條件與when預期時間不可作絕對確定性規則；if過去形式可指現在或未來假設，was/were變體保留，第三條件句與were to為教師擴展/外部補證，ASR矛盾保留而不當原書核心。證據來源39 ASR_AND_BOOK_WITH_SCOPED_EXTERNAL_CHECK、2 BOOK_ONLY_WITH_RELATED_ASR、2 TEACHER_EXTENSION_WITH_EXTERNAL_CHECK_NOT_BOOK_SCOPE；僅依保存摘要及證據指標，未重新驗原書、字幕或語音。
+- 初級定向反查19候選（CORE_SUBSET 18、PARTIAL_SCOPE 1），涉及13列。如P99-TO/FOR→801/938僅介詞補語、P99-REQUEST→203/1133僅can疑問形式；不宣稱雙賓語已有直接完整初級EGP覆蓋。P100-FRONT→304、P101-GOING→246/471、P101-IMP→246/184/188、P102-QUESTION→244、P103-OPEN→968部分範圍；不引入隔離列、不變更原級。累積623/753來源（剩130）、1309/1415既有link（剩106）、219候選、344/374初級合資格EGP列至少一條初步處置或候選（非能力覆蓋率）；679列原有link全部初步處置（非語意閉合）。981列逆向清冊保留1415原link及219候選，F13歷史不重做。
+- 交付 ELS_R06_G02_F22_F23.zip，1550254 bytes SHA256 51e19c43068950776e95763c60cda095f801544250ec1dc675b69043749c1ad8，共73檔（67歷史逐byte保留+6本輪檔G02_F22_F23前綴：review.json、reverse_ledger.json、audit.json、review.py、README.md、manifest.json）。實跑Python assert來源集合、合資格既有link集合、唯一性、隔離、候選資格、981列逆向索引、CRC、逐byte/hash PASS。已上傳原Grammar_Review目錄，Drive metadata size/hash回讀一致：https://drive.google.com/file/d/1ooh_28YK-c3YHfeQXxOr8_7ndnOCbiga/view?usp=drivesdk 。最新逆向清冊G02_F22_F23_reverse_ledger.json。仍為結構驗收及研究者初步語意判定，未完成獨立語意、原字幕與教學效度驗收，反查非全量。
+- G02未閉合、G03–06等待上游、MAINLINE_DISTANCE=5；scope expansion=0、canonical admission=0、hard dependencies=0、新微課/引擎/中級萃取0。依原清冊下一批F24關係子句17、F25時間介詞27，共44來源；批次順序非教學硬依賴。
+
+STOP_REASON = NONE_FOR_HANDOFF
+LAST_COMPLETED_STATUS = G02_F22_F23_SCOPED_PRELIMINARY_REVIEW_AND_DRIVE_HANDOFF
+ELEMENTARY_GIU_EGP_INTEGRATION = NOT_COMPLETE
+MAINLINE_DISTANCE = 5
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G02_F24_F25_EffectiveDescriptor_SemanticReconciliation
+唯一動作：回讀MR-061及最新PR/CI，取上述累積包核對SHA，續做F24/F25的44來源與既有link、初級反向查漏；逐族補齊130來源及106既有link，保留歷史及隔離，不重做R07、不提前進能力樹/導學/引擎，每輪追加同一會議主檔與Drive累積包。
