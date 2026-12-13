@@ -1775,3 +1775,31 @@ MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F17_F18
 唯一動作：回讀MR-077、最新PR/CI及累積包，核對固定MR-069 scope、guard及753來源覆層，按MR-071全域螺旋契約處理F17/F18的53 GIU及相關未處置初級EGP。保留原身份、數量/修飾語意邊界、核心重用及未確認證據；729/137按實際來源核查，不擅自閉合。117僅額外補充子集，不重計、不重開G02。每輪實跑guard、回報1127全量進度、追加原會議主檔及Drive累積包；全域粒度/語意/教育驗收及覆層一致性未證不得進G04。
+
+
+## EGP-GIU-MR-078｜2026-12-14（Asia/Taipei）｜G03 F17–F18 數量限定詞與形容詞、副詞正規化
+
+- 使用者「下一輪」，承接MR-077、MR-071全域螺旋契約、MR-069固定scope。實讀 ELS_R06_G03_F15_F16.zip，5100319 bytes SHA256 dffb1ec55fc0b1f3a8c4b4e6141e769851befb2597034fa6bc2c4ecf72c58cc3，與Drive一致；215檔、214/214 manifest hashes、CRC PASS。研究分支blob 5383463a883d0e2b9559df178de7035088a42c40、PR794 OPEN head b6ffc4c1616ff23f0e1454ba2baa07cd7b914304、CI49179961206 in_progress。guard blob 1b4968d08be9f7f453149eb588d987e8dc5a41ac 與包內一致；原核准scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a 驗證1127來源身份及authority hash，原鎖不改。
+- 逐筆讀取F17數量限定詞36、F18形容詞與副詞17，共53 GIU；原反向清冊涉及52合資格初級EGP，19已處置不重計，33新增，合計86來源。53 GIU原來源分類為36缺獨立evidence_origin、16 ASR_AND_BOOK_WITH_SCOPED_EXTERNAL_CHECK、1 BOOK_ONLY_WITH_RELATED_ASR；保留原索引及限制，不聲稱本輪重驗。新增86研究紀錄（65一般粒度、14額外教學補充、3核心重用、4分析方法）；14補充列2/3/35/36/43/86/112/117/127/143/365/752/781/1220完整引用原117清冊。泛指、NP中心及BE形容詞重用舊核心；數量尺度、neither改寫、SVC分析與可省方式附加語為分析方法，不算新增獨立核心。
+- 明示撰寫89條非正式研究關係。every逐一與all全體、every day反覆與all day持續；all不限三個以上，all of them不機械省of；both/either/neither限二項語意與一致，保留neither of口語變體。much/many及(a) little/(a) few依名詞義項與可數性，little/few非零量或必然負面；a lot of語域非書寫禁令；量詞名詞、省略與動詞程度分開。形容詞前置/表語、連綴動詞義項、修飾對象、方式與程度、-ly形態及同形詞、hard/hardly、good/well與健康well分開；不把形容詞詞序當絕對算法或所有實義動詞後只能副詞。EGP 35/112近似範圍保留兩身份，86功能描述非等價；43/48及127/134級別詞彙擴充非合併；117限時間，143時間及程度；752名詞修飾非形容詞修飾；781複合詞範圍未證；1220原R07口語there's風險保留。159歷史引用（142既有、17候選；91初級、53較高級、15隔離），原狀態不變。
+- G03_F17_F18_boundary_review.json 定向覆層：729的any由P79-SOMEANY保存摘要支持，much由P86-MUCH/POLAR支持，many由P86-MANY及ELLIPSIS保存形式/獨立not many線索、Cambridge English Grammar Today檢索摘錄補證否定many+可數名詞的一般文法（https://dictionary.cambridge.org/uk/grammar/british-grammar/much-many-）；不聲稱已重讀原句或完整EGP例證。137的P86-ADVERB含程度/頻率/量，P96-MANNER含方式與程度；句尾度量只限程度義，132方式另保留；Cambridge文法檢索摘錄支持a lot/a bit常句尾、方式通常句尾但可中位（https://dictionary.cambridge.org/uk/grammar/british-grammar/adverbs-and-adverb-phrases-position）。兩頁全文open未成功，外部證據僅限可見檢索摘錄，非官方EGP級別證明或原始例證核驗。35/112描述均very+常用可分級形容詞，但limited差異未證同範圍；不合併。三項窄範圍處置有可追溯研究結果，原六項未宣稱完整閉合；舊來源及節點保留不改。正式合併、准入、新G02映射、硬依賴均0。
+- 原guard實跑TOTAL1127、NORMALIZED784、PENDING343、DEFERRED0、BLOCKED0、UNACCOUNTED0；GIU494/753、EGP290/374、額外補充83/117、GIU來源處置完成家族19/29、累積767研究紀錄（非最終原子能力數）。原698已處置及其餘未觸及身份、舊節點不變。7負例全拒絕（提前交接、縮6筆、漏補充、formal merge、改hash、範圍外來源、雙向追溯破壞）。753來源覆層逐項核對原分類、hash、證據索引數、外部ID與未重驗標記，383原分類、370未確認不變。G04 LOCKED；全域螺旋教學涵蓋全部教學設計，117僅額外補充子集；G05/G06實際覆蓋未證。guard尚非required CI。
+- 交付 ELS_R06_G03_F17_F18.zip，5701215 bytes SHA256 c763ed3a9d2efaf0426d8e405c0b25b1da160cb298339ac9d57fefc9ac883895，共226檔（215歷史逐byte保留+11新增G03_F17_F18前綴：ledger.json、nodes.json、historical_scope_refs.json、research_relations.json、boundary_review.json、audit.json、authoring.txt、relations_authoring.txt、build.py、README.md、manifest.json）。實跑CRC、225/225 manifest hashes、歷史逐byte、guard及覆層斷言PASS。Drive原Grammar_Review目錄已寫入且size/hash回讀一致：https://drive.google.com/file/d/10HziU3vc0ISeGyvFGe1yZve5BZjR8R84/view?usp=drivesdk 。依保存摘要、有效描述及定向外部文法摘錄研究，未重新查驗原書、字幕、音訊或獨立教學效度；來源處置非最終原子化或全域語意驗收。G03原1127、MAINLINE_DISTANCE=4不變。下一輪F19比較構式40、F20程度門檻19，共59 GIU，相關未處置初級EGP依實際清冊取集合。
+
+STOP_REASON = NONE_FOR_RESEARCH_CONTINUATION
+LAST_COMPLETED_STATUS = G03_F17_F18_NORMALIZATION_AND_TARGETED_BOUNDARY_REVIEW_BATCH_PASS_SCOPED
+UNIVERSAL_SPIRAL_TEACHING = ALL_TEACHING_DESIGN
+PROVENANCE_SCHEMA_DISPOSITION = 753/753
+ORIGIN_TYPE_UNCONFIRMED = 370
+TOTAL_SCOPE = 1127
+NORMALIZED = 784
+PENDING = 343
+DEFERRED = 0
+BLOCKED = 0
+UNACCOUNTED = 0
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F19_F20
+唯一動作：回讀MR-078、最新PR/CI及本輪累積包，核對固定MR-069 scope、guard、753來源覆層及729/137/35-112定向處置；按MR-071全域螺旋契約處理F19/F20的59 GIU及相關尚未處置初級EGP，保留比較/程度門檻語意、核心重用、原身份與證據限制。117僅額外補充子集，不重計、不重開G02。每輪實跑guard、回報1127全量進度、追加原會議主檔及Drive累積包；全域粒度/語意/教育驗收及覆層一致性未證不得進G04。
