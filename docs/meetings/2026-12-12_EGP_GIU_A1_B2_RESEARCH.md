@@ -1483,3 +1483,20 @@ MAINLINE_DISTANCE = 5
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G02_Elementary101_NoCore_EvidenceDisposition
 唯一動作：回讀MR-065及最新PR/CI，取上述GlobalReverse包核對SHA，按101初級非核心既有/候選關係列進行實質語意處置，保留16補充候選，按影響優先處理跨族及待驗關係；無新證據則保留缺口而非強制配對，不重做R07、不提前進G03、能力樹/導學/引擎，每輪追加同一會議主檔與Drive累積包。
+
+
+## EGP-GIU-MR-066｜2026-12-14（Asia/Taipei）｜G02 117筆螺旋教學補充清冊與模型補充契約
+
+- 使用者核准將117初級無核心描述轉為可追溯螺旋補充清冊，並要求大模型適時補充缺少資料；不強制GIU與EGP重疊、不停留映射研究。原MR-065之101列再映射方向調整為117列教學處置（含16已反查列，不重做來源反查）。模型新增內容須獨立標記，不得冒稱教材、教育研究或獨立驗收。當前模型自稱GPT-6.2，不冒稱6.3。實讀本地 ELS_R06_G02_GlobalReverse.zip，1962050 bytes SHA256 c5d29af0631076661abb5046c3aae116ed992ff998904decab80a5a6d042f78f 與Drive metadata一致，99/99 manifest hashes及CRC PASS。回讀研究分支blob bb359fa83d81978ea2be113575551c67ec60f140，PR794 OPEN head 90956e3c44ce5f8f56634adccc35ea1a8da00484、CI49131157944 in_progress；未宣稱CI PASS或Main合併。
+- 逐筆讀取117個有效EGP描述、既有證據分類、來源索引與R07註記，編製117筆獨立教學候選：A1 27、A2 90；56支援/部分、45缺口/HOLD、16補充候選原狀態不變。首次相關核心教學26（A1 14/A2 12）、螺旋形式語意擴充46（7/39）、生活情境與功能chunks37（6/31）、篇章整合遷移8（0/8）。每列保留EGP row/source_id/level/effective_descriptor、歷史映射及候選、GIU source IDs、16反查紀錄指標及R07註記；另有模型自編例句、語意先備標籤、四技能優先順序與可評量目標。117不是117堂課；16組共享練習候選群組保留原身份、不正式合併。例：35/86/112 very+adj共享初次練習，312後續NP擴充；93/113/138/170順序及篇章整合但區別目標；442/664 will請求與443/656意圖分開；347及1220原映射HOLD不解除，1220正式產出用there are + plural，口語there's列理解變體。26筆具R07 finding annotations保留。例句只是構式示意，不能證明詞彙範圍或全部能力達標。
+- 研究基礎：Cambridge EGP learner corpus can-do https://www.cambridge.org/elt/blog/2015/11/11/introducing-english-grammar-profile-1-building-profile/ ；Council of Europe CEFR口語能力描述 https://www.coe.int/en/web/common-european-framework-reference-languages/table-3-cefr-3.3-common-reference-levels-qualitative-aspects-of-spoken-language-use ；Kim & Webb (2022) L2分散練習統合分析 https://doi.org/10.1111/lang.12479 ；Cambridge A2 Key四技能考試 https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/format/ 。這些支持設計方向而非每列順序、例句或門檻；另針對19列連結7個Cambridge Grammar查證主題（偏好動詞補語、there is/are口語變體、關係子句、複合名詞、限定詞順序及獨立使用、指示詞）。模型教學補充契約：缺少的解釋、例句、語境、對照、分散提取、遷移及驗收可主動提案；來源獨立、級別不改、必要語法/語意/語用/適齡詞彙驗證及先備確認後才可准入。初步驗收設計為新題4題至少3對、另一次不同新題延遲再測，產出目標含無提示產出；門檻是待驗pilot設計，非CEFR/KET標準、不聲稱學生實測。理解優先不等於產出達標。
+- 交付 ELS_R06_G02_Spiral117.zip，1925618 bytes SHA256 267008a3ac8deedb18281f8d3cba45bad2aafd2108b3feea01715fe6795c0602，109檔（100歷史檔逐byte保留+9新增：G02_Spiral117_ledger.json、readable.md、contract.json、references.json、reuse_clusters.json、audit.json、authoring.tsv、build.py、manifest.json）。實跑Python驗證117身份集合、唯一性、級別、證據狀態、來源ID指標、候選及HOLD保留、CRC及全manifest hashes PASS；外部語法查證僅選定範圍，未獨立核驗117例句或教學效度，未重驗原書/字幕。已上傳原Grammar_Review目錄，Drive metadata size/hash回讀一致：https://drive.google.com/file/d/18rkVfF8enE77XijMs_oDuWYBhXk8Aj7-/view?usp=drivesdk 。舊1415映射、279候選、122隔離、968待驗清冊均不變；新映射0、正式准入0、硬依賴0、新正式單元0。
+- 117教學處置清冊PASS_SCOPED，非G02正式閉合。MAINLINE_DISTANCE=5。下一步限定G02收尾驗收：確認117均有可追溯處置、原缺口及HOLD保留、模型候選來源及限制、跨族共享群組不被誤合併；明列尚未獨立驗證及剩餘待驗項，評估有界G02結案與G03交接，不為映射率重跑968條、不提前開發能力樹或導學引擎。若存在影響正式交接的實質阻礙，僅修其範圍。
+
+STOP_REASON = NONE_FOR_HANDOFF
+LAST_COMPLETED_STATUS = G02_SPIRAL117_TEACHING_DISPOSITION_AND_PROVENANCE_QA_HANDOFF
+ELEMENTARY_GIU_EGP_INTEGRATION = NOT_COMPLETE
+MAINLINE_DISTANCE = 5
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G02_BoundedIntegrationAcceptance_Then_G03Handoff
+唯一動作：回讀MR-066及最新PR/CI，核對上述累積包SHA，對現有G02成果做有界結案驗收，明確處置未解證據及候選後才決定G02 scoped closure及G03交握；不新增映射率目標、不展開新教學系統，每輪追加同一會議主檔及Drive累積包。
