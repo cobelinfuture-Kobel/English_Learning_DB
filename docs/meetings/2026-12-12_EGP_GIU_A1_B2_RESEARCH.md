@@ -1414,3 +1414,20 @@ MAINLINE_DISTANCE = 5
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G02_F24_F25_EffectiveDescriptor_SemanticReconciliation
 唯一動作：回讀MR-061及最新PR/CI，取上述累積包核對SHA，續做F24/F25的44來源與既有link、初級反向查漏；逐族補齊130來源及106既有link，保留歷史及隔離，不重做R07、不提前進能力樹/導學/引擎，每輪追加同一會議主檔與Drive累積包。
+
+
+## EGP-GIU-MR-062｜2026-12-13（Asia/Taipei）｜G02 F24–F25 初步語意整合及累積交握
+
+- 使用者「下一輪」，承接MR-061及D17。回讀研究分支blob 0c2502acfc2abcea1ed4bcd3bb54fe97bd911306、PR794 OPEN head 3a18c3588d007aea1f4fe8142fb062af8f7f3b87、CI49128043881 in_progress。實讀當前附件 ELS_R06_G02_F22_F23.zip，1550254 bytes SHA256 51e19c43068950776e95763c60cda095f801544250ec1dc675b69043749c1ad8 與Drive metadata一致；CRC及72/72 manifest hashes PASS。未宣稱CI PASS或Main合併。
+- 完成F24關係子句17、F25時間介詞27，共44來源及47既有link逐項初步判定；40可研究、5隔離、2 HOLD，涉及34個EGP列，22來源原無既有link，逐筆保留。47條處置：CORE_SUBSET 15、SHARED_CORE 8、PARTIAL_SCOPE 7、EVIDENCE_GAP 10、QUARANTINE_GAP 5、PRIOR_HOLD_REVIEW 2。P104-CHOICE→220未限定主語角色；P104-POST→805未證被動by；P105-OBJFORMS→227未證which；P105-PREP→946未證轉述問句、951正式前置例證不足，234維持HOLD；P106-AT/IN/ON→94時間介詞非時間副詞詞彙；P106-ZERO→328/340未證this、394無介詞NP非PP、803共享核心；P107-SINCECLAUSE→308詞彙範圍不符。保留限定性關係詞主語不可省與受詞可省的限制、介詞尾置、主從句一致各自判定；at/in/on時間慣例及英美變體、in未來偏移與within區別、for時長與since起點、until終點與on時點、during名詞與while子句及before/after-ing施事限制。來源中on 2013、時間NP必加介詞及his washing的ASR/教師擴展警示保留，不作教材正例。證據來源42 ASR_AND_BOOK_WITH_SCOPED_EXTERNAL_CHECK、1 BOOK_EXPLICIT_WITH_RELATED_ASR、1 TEACHER_EXTENSION_WITH_EXTERNAL_CHECK_NOT_BOOK_SCOPE；僅依保存摘要及證據指標，未重新驗原書、字幕或語音。
+- 初級定向反查25候選（CORE_SUBSET 24、SHARED_SUPPORT 1），涉及8列；如P104-SUBJWHO/THING及P105-OBJECT/OMIT→759限定性名詞後置子範圍，P105-SUBJ_RECAP→220複習支援；P106-AT/IN/ON→940單詞介詞子範圍，P108-CLAUSE→246/308、P108-AFTER_ING→943保留分析差異。不引入隔離列、不變更原級。累積667/753來源（剩86）、1356/1415既有link（剩59）、244候選、355/374初級合資格EGP列至少一條初步處置或候選（非能力覆蓋率）；708列原有link全部初步處置（非語意閉合）。981列逆向清冊保留1415原link及244候選，F13歷史不重做。
+- 交付 ELS_R06_G02_F24_F25.zip，1616624 bytes SHA256 c494d6542d8a2e9246c26c27adb989d33d238c389fbf8ac4949bf63cf7ccc5ab，共79檔（73歷史逐byte保留+6本輪檔G02_F24_F25前綴：review.json、reverse_ledger.json、audit.json、review.py、README.md、manifest.json）。實跑Python assert來源集合、合資格既有link集合、唯一性、隔離、候選資格、981列逆向索引、CRC、逐byte/hash PASS。已上傳原Grammar_Review目錄，Drive metadata size/hash回讀一致：https://drive.google.com/file/d/1KFIfpSmE0a9Vwy7pBi9AtdBeY0wmE7Mk/view?usp=drivesdk 。最新逆向清冊G02_F24_F25_reverse_ledger.json。仍為結構驗收及研究者初步語意判定，未完成獨立語意、原字幕與教學效度驗收，反查非全量。
+- G02未閉合、G03–06等待上游、MAINLINE_DISTANCE=5；scope expansion=0、canonical admission=0、hard dependencies=0、新微課/引擎/中級萃取0。依原清冊下一批F26位置與移動43、F27介詞搭配與配價32，共75來源；其後F28片語動詞11。批次順序非教學硬依賴。
+
+STOP_REASON = NONE_FOR_HANDOFF
+LAST_COMPLETED_STATUS = G02_F24_F25_SCOPED_PRELIMINARY_REVIEW_AND_DRIVE_HANDOFF
+ELEMENTARY_GIU_EGP_INTEGRATION = NOT_COMPLETE
+MAINLINE_DISTANCE = 5
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G02_F26_F27_EffectiveDescriptor_SemanticReconciliation
+唯一動作：回讀MR-062及最新PR/CI，取上述累積包核對SHA，續做F26/F27的75來源與既有link、初級反向查漏；逐族補齊86來源及59既有link，保留歷史及隔離，不重做R07、不提前進能力樹/導學/引擎，每輪追加同一會議主檔與Drive累積包。
