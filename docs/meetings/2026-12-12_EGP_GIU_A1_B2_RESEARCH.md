@@ -1748,3 +1748,30 @@ MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F15_F16
 唯一動作：回讀MR-076、最新PR/CI及累積包，核對固定MR-069 scope、guard及753來源覆層，按MR-071全域螺旋契約處理F15/F16的63 GIU及相關未處置初級EGP。保留原身份、定指與不定指涉及數量詞語意邊界、核心重用及未確認證據，117僅額外補充子集，不重計、不重開G02。每輪實跑guard、回報1127全量進度、追加原會議主檔及Drive累積包；全域粒度/語意/教育驗收及覆層一致性未證不得進G04。
+
+
+## EGP-GIU-MR-077｜2026-12-14（Asia/Taipei）｜G03 F15–F16 冠詞定指、指示及不定指涉正規化
+
+- 使用者「下一輪繼續」，承接MR-076、MR-071全域螺旋契約、MR-069固定scope。實讀 ELS_R06_G03_F13_F14.zip，4557351 bytes SHA256 7d8deab0ddf38493b356e3bc63e2368b3b237e32ea78e0e977678a7fc0d7c677，與Drive一致；205檔、204/204 manifest hashes、CRC PASS。研究分支blob 8849a822b595900fdf539e1cff24f03de8f5916c、PR794 OPEN head b715649e58be0a36f31e2901bf5f0998ffc1bbcd、CI49179502915 in_progress。guard blob 1b4968d08be9f7f453149eb588d987e8dc5a41ac 與包內一致；原核准scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a 驗證1127來源身份及authority hash，原鎖不改。
+- 逐筆讀取F15冠詞與定指26、F16指示與不定指涉37，共63 GIU；原反向清冊涉及50合資格初級EGP，311/319/357/361/754/793/796/1130/1133/1138已處置不重計，40新增，合計103來源。63 GIU均缺獨立evidence_origin，保留證據索引及限制；63 GIU與40 EGP逐筆保留身份及研究紀錄，不做未證合併。103新增紀錄：84一般粒度、14額外補充、2核心重用、1分析方法、1預覽、1未驗語音研究。補充列327/332/336/338/341/749/1041/1042/1046/1060/1062/1083/1088/1089完整保留117清冊引用。冠詞choice及other one重用F13/F14核心；零量否定改寫為分析方法，compound先行介紹為預覽，the起始音為未驗語音研究，後5種紀錄不可當新增正式獨立核心。
+- 明示撰寫92條研究關係，保留a/an引入與the已知辨識、共享場景、泛指裸複數/mass、活動機構及地名慣例（非全部強制the或零冠詞）；the讀音無原音不驗收。指示限定與獨立代名詞、數一致、物理/事件/話語/電話指涉、one/ones可數同類替代與it同物回指、one前後修飾保留不同面向。some/any不機械等同肯定/否定；中性詢問、提供、請求與自由選擇區分；no限定、none零量、nobody/nothing人物與事物、數量與身分回答區分；標準語教學不把方言negative concord判為所有英語皆錯。保留不定代名詞後置Adj/to V的詞彙、句法、介詞及語意角色，不任意刪詞。EGP318限指定零冠詞語境；321不泛化所有最高級；332/336/338/341與1041/1042/1043/1046不強行等同；1044 R07名詞片語非形容詞例，1062肯定疑問非否定陳述證據；1072限可數單數，1083/1084有限受詞與擴充介詞補語分別保留，1087限someone/everyone，1089/1092限something/anything；Row729本輪any僅部分證據，much/many待F17來源核查，原三對等價及三邊界仍待驗，不作全域出口。164歷史引用（133既有、31候選；104初級、49較高級、11隔離）原狀態不改。正式合併、准入、新G02映射、硬依賴均0。
+- 原guard實跑TOTAL1127、NORMALIZED698、PENDING429、DEFERRED0、BLOCKED0、UNACCOUNTED0；GIU441/753、EGP257/374、額外補充69/117、GIU來源處置完成家族17/29、累積681研究紀錄（非最終獨立能力數）。原595已處置、其餘未觸及身份及舊節點不變；7負例均拒絕（提前交接、縮6筆、漏補充、formal merge、改hash、範圍外來源、雙向追溯破壞）。753來源覆層核對身份、原分類、hash、證據索引數、外部ID與未重驗標記，383原分類、370未確認不變。G04 LOCKED；全域螺旋教學涵蓋全部教學設計，117僅額外補充子集；G05/G06實際覆蓋未證。guard尚非required CI。
+- 交付 ELS_R06_G03_F15_F16.zip，5100319 bytes SHA256 dffb1ec55fc0b1f3a8c4b4e6141e769851befb2597034fa6bc2c4ecf72c58cc3，共215檔（205歷史逐byte保留+10新增G03_F15_F16前綴：ledger.json、nodes.json、historical_scope_refs.json、research_relations.json、audit.json、authoring.txt、relations_authoring.txt、build.py、README.md、manifest.json）。實跑CRC、214/214 manifest hashes、歷史逐byte、guard及覆層斷言PASS。Drive原Grammar_Review已寫入且size/hash回讀一致：https://drive.google.com/file/d/1oPAHAlqWJS_MZM01kP-jD1rPvkAzA4x3/view?usp=drivesdk 。依保存摘要及有效描述研究，未重新查驗原書、字幕、音訊、外部資料或獨立教學效度；來源處置非最終原子化或全域語意驗收。G03原1127、MAINLINE_DISTANCE=4不變。下一輪F17數量限定詞36、F18形容詞與副詞17，共53 GIU，相關未處置初級EGP依實際清冊取集合；就729及137依實際來源查核窄範圍邊界，不另開支線，不以局部結案代替全域驗收。
+
+STOP_REASON = NONE_FOR_RESEARCH_CONTINUATION
+LAST_COMPLETED_STATUS = G03_F15_F16_NORMALIZATION_BATCH_PASS_SCOPED
+UNIVERSAL_SPIRAL_TEACHING = ALL_TEACHING_DESIGN
+PROVENANCE_SCHEMA_DISPOSITION = 753/753
+ORIGIN_TYPE_UNCONFIRMED = 370
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+TOTAL_SCOPE = 1127
+NORMALIZED = 698
+PENDING = 429
+DEFERRED = 0
+BLOCKED = 0
+UNACCOUNTED = 0
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F17_F18
+唯一動作：回讀MR-077、最新PR/CI及累積包，核對固定MR-069 scope、guard及753來源覆層，按MR-071全域螺旋契約處理F17/F18的53 GIU及相關未處置初級EGP。保留原身份、數量/修飾語意邊界、核心重用及未確認證據；729/137按實際來源核查，不擅自閉合。117僅額外補充子集，不重計、不重開G02。每輪實跑guard、回報1127全量進度、追加原會議主檔及Drive累積包；全域粒度/語意/教育驗收及覆層一致性未證不得進G04。
