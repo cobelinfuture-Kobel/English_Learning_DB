@@ -745,3 +745,28 @@ NEXT_SHORT_STEP = EGP-GIU-S04_B07_Units40To43_AuxiliaryAndNegativeSourceExtracti
 
 NEXT_SHORT_STEP = EGP-GIU-S04_B08_Units44To49_QuestionStructuresSourceExtraction
 唯一動作：確認MR-018 PR及CI後，沿用B07清冊、D14及S03/R07/B01–07，讀P47–52（Unit44–49）繁體ASR，萃取疑問句總結、主語與賓語疑問、介系詞疑問、what/which/how、how long does it take、間接疑問；依原文標記粒度、跨批關聯、矛盾，不提前合併、不重做前批、不進S05或改正式authority。追加MR-019。
+
+## EGP-GIU-MR-019｜2026-12-13（Asia/Taipei）｜S04-B08 Unit44–49 疑問句結構
+
+- 使用者「下一輪」，承接MR-018及D11–14。實際回讀MR-016–018，PR767 fixed head 49153388de1d83992fed222d778037dca53a2a66、CI49051571668 completed/success；squash merge main f9af1f0a2c391f7b1ffcd7046048d2e631cd2a06，會議blob bb9ad11bcb3d17bc6f1b44464768117d41b04cde一致，postmerge CI49051787525 completed/success。只做B08，正式authority/CEFR/教材/runtime KEEP；A2鎖定、C1/C2 DEFERRED。
+- 實際重開原 Grammar_in_usr_A1A2.zip、S03/R07/B01–07共10 ZIP，SHA256與前輪登錄一致、CRC PASS；原ZIP e10dc793573be6ba53bbf57f291f7cc328a3b48b416dc7b5dd5a644f369571cd。核對P47–52原member hash及行數，完整顯示閱讀1603行繁體ASR；P52有結束語但最後沒有常見告別語，不能證明影音完整。重讀選定歷史occurrences的形式/限制及S03概念、方法ID；237個歷史ID唯一；非歷史全量語意審核。R07維持859候選/122隔離，不執行S07映射、不解除HOLD。
+
+| 來源 | 單元 | 原始行 | 萃取筆數 | 主題 |
+| --- | --- | ---: | ---: | --- |
+| P47 | U44 | 267 | 7 | BE/助動詞/do是非疑問、資訊缺口、雙do、否定疑問 |
+| P48 | U45 | 289 | 6 | 主語/賓語、主語一致、地點對比、who/what |
+| P49 | U46 | 311 | 6 | 介系詞賓語、where與PP、來源、what ... like |
+| P50 | U47 | 280 | 7 | what/which疑問片語、選項、how與程度 |
+| P51 | U48 | 256 | 6 | take需時、活動/人/時態、否定、省略 |
+| P52 | U49 | 200 | 4 | 嵌入wh/BE/do疑問及if/whether |
+| 合計 | 6 | 1603 | 36 | B08 |
+
+- 實際產出36來源概念occurrences、13教學方法候選、66銜接關係候選、32來源限制、17官方搜尋URL。人工語意萃取，Python只封裝與檢查。D14 36/36初步標記：EXTENDS 21、RECYCLES 6、CONTRASTS_WITH 7、POSSIBLE_OVERLAP 2；另10筆source_conflict（ASR/語境不一致，非10確證原音錯誤）。兩筆重疊P47-GAP與P07/P10非主語資訊疑問；P48-OBJQ與P15/P47既有非主語疑問，僅標記，不合併、不轉硬依賴。66關係含研究者選定類比，非66教師明示必要先備；粒度含FORM_BUNDLE，結案仍須語意拆併。正式合併0、硬依賴0、准入0。
+- 教學證據：P47 63–104資訊遮蔽再提問、105–179同一情境對比是非及資訊疑問、186–236以play類比區分兩個do；P48 17–52同一事件換主語/賓語缺口、123–170地點提問、182–198暫停先還原；P49 95–170還原介系詞所承擔的關係，220–291換人物物件描述；P50 118–203對比開放/限定範圍，239–275常見how片語累積；P51 80–226由行程到活動再加入經歷者，228–253區分聽懂與會做；P52 129–172直接疑問轉嵌入疑問及wh/if/whether，177–196獨立完成再查錯因。以上研究方法及候選驗收未經真人實測。
+- D11實際檢索Cambridge官方摘錄：[wh](https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions)、[questions](https://dictionary.cambridge.org/grammar/british-grammar/questions)、[typical errors](https://dictionary.cambridge.org/grammar/british-grammar/questions-typical-errors)、[interrogative pronouns](https://dictionary.cambridge.org/grammar/british-grammar/interrogative-pronouns)、[which](https://dictionary.cambridge.org/grammar/british-grammar/which)、[which/what](https://dictionary.cambridge.org/grammar/british-grammar/word-choice-which-or-what)、[prepositions](https://dictionary.cambridge.org/grammar/british-grammar/prepositions-position)、[whom](https://dictionary.cambridge.org/grammar/british-grammar/whom)、[where](https://dictionary.cambridge.org/grammar/british-grammar/where)、[like](https://dictionary.cambridge.org/grammar/british-grammar/like)、[take](https://dictionary.cambridge.org/us/grammar/british-grammar/take)、[it](https://dictionary.cambridge.org/us/grammar/british-grammar/it-as-empty-subject)、[subjects](https://dictionary.cambridge.org/us/grammar/british-grammar/subjects)、[indirect questions](https://dictionary.cambridge.org/grammar/british-grammar/indirect-speech-reporting-questions)、[if/whether](https://dictionary.cambridge.org/grammar/british-grammar/if-or-whether%29)、[question words](https://dictionary.cambridge.org/grammar/british-grammar/question-words)、[from](https://dictionary.cambridge.org/grammar/british-grammar/origin)。非逐頁全文或EGP官方勘誤。P48 92–118肯定非強調主語問通常不用do，否定/強調可用；P49 85–91介系詞句尾是常見形式非唯一，正式前置亦可；57–82 where=in which非通用且教師亦有說明；P50 93–128單用which及選項數量不可絕對化，184–185教師自己區分語法與語境。P51 31–62不採from/to PP必為主語搬移至句末之分析；98–121三種時態為本課範圍；137–145一般需時與該次實際耗時不可混淆；203–218日期口數不作精確時間。P52 24–79/129–172區分內外語序，who those people are為補語疑問，wh問主語另判，取消內層do限直接疑問do-support，whether非所有if的萬用替代。P52明示參考完整名詞從句影片，現有Kevin包未收錄該課；缺口保留，不重造該課。ASR不一致例如P47漏are/gone-gun、P48 happy-happening及whose/who、P49漏助動詞、P51 it/you、P52 polaris等不自行還原原書。原書、影音、圖片、習題、答案及部分教師跳過例句未驗；無新大型語料統計。
+- 實際交付 EGP_GIU_S04_B08_research_package.zip（49884 bytes，SHA256 c67df3a12713992cbb37f7254892b98ee659b1a13bac4f6d6b255f0c12b89951），含 EGP_GIU_S04_B08_extraction.json（218812 bytes，SHA256 c0bfe939375abf500259369382ea231284d3abda0ba3c0d7074b00cb31ebf490）、EGP_GIU_S04_B08_audit.json（2151 bytes，SHA256 192942bab372edbe895a0ec738de677a8cf637f123e032724a139a2dec14afd7）、EGP_GIU_S04_B08_readme.md（20167 bytes，SHA256 5022be29044d81055e5752c533f73b4af2977bcb2974b980336cee6e654c7c07）。實測assert PASS：10輸入ZIP hash/CRC及輸出後hash不變、獨立歷史JSON與ZIP member一致（存在者）、116來源與115唯一unit、110非本輪清冊逐值不變、6原member hash/行數、273概念ID唯一、157證據區間/首尾/hash重算、36 D14分類與關聯、66關係端點、S03概念及方法ID、歷史限制ID、reference IDs、R07分區、JSON roundtrip、輸出ZIP CRC及member逐byte一致。研究包對話交付，repo僅追加會議紀錄。
+- AUD01/02 PASS scoped（總綱、D11–14及歷史）；AUD03 PASS scoped with limitation（實際ASR及官方摘錄、缺名詞從句完整課/原書音訊與外部全文全驗）；AUD04 NOT_VERIFIED formal（研究候選非正式語意/分級/先備驗收）；AUD05 NOT_VERIFIED（無真人效果）；AUD06–08 PASS scoped（重用既有資料、限B08）；AUD09 PASS scoped（實際結構驗收與教學效果分離）；AUD10依GitHub寫入回讀。GPT-6.2同模型依序研究/紀錄/稽核，非獨立第三方。全域歷史衝突、教學缺陷、重複開發數UNKNOWN，正式內容改動0、scope expansion 0；產品七面向KEEP且全域未重驗；CI/Readback Sync依PR實際狀態。
+- 累積S04正式單元49/115（42.61%），準備1/1、分段50/116、原始行15699、概念occurrences 273、方法90、關係242、限制169（未跨批語意去重）；剩66正式單元，S04–S10七研究階段未結案，S01精確全來源驗收待核，產品進度UNKNOWN。D14不新增研究階段。依清冊P53 U50間接引語，P54起轉入詞法及非限定動詞，本輪決定下一批先處理U50，保持來源主題邊界而非正式課程次序。
+
+NEXT_SHORT_STEP = EGP-GIU-S04_B09_Unit50_ReportedSpeechSourceExtraction
+唯一動作：確認MR-019 PR及CI後，沿用B08清冊、D14、S03/R07/B01–08，實際讀P53（Unit50 She said that... 間接引語），依原文萃取報導子句/引語轉換、時態人稱及限制，對照S03與U49的嵌入疑問而不混同；標記粒度、重疊、擴充、矛盾，不提前合併、不重做前批、不改正式authority。追加MR-020。
