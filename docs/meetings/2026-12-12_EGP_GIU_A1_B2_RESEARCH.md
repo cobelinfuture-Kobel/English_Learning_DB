@@ -1030,3 +1030,26 @@ NEXT_SHORT_STEP = EGP-GIU-S04_Closeout_AllBatchEvidenceIntegrityAndSemanticConso
 
 NEXT_SHORT_STEP = EGP-GIU-S04_Closeout_R02_RecoverB01ToB13HistoricalPackages_Then_CompleteConsolidation
 唯一動作：確認MR-036 PR/CI，優先恢復原始13批研究ZIP，按清冊hash驗證後接入已完成的R01，不重做B14–22、不再開Audio；若無法取得，不用會議摘要假造原始資料或宣稱全域PASS。原字幕完整可作後續定向重建依據，但重建需另標新版本並保留原歷史hash、不得默認為原包。
+
+## EGP-GIU-MR-037｜2026-12-13（Asia/Taipei）｜S04 Closeout R02 歷史研究資料恢復
+
+- 使用者「下一輪」，承接MR-036。PR785 merge main 9fd169247bb27ae21461e9e229c872be5ee68311，postmerge CI49088480547 completed/success。Audio DEFERRED/不阻塞，A2 LOCKED、C1/C2 DEFERRED、正式Authority/runtime KEEP，未進S05。
+- Library 完整檔案清單找到B01–13的13份原ZIP紀錄；逐一嘗試raw materialization，均無授權原始位元組路徑。B01/B02/B10 ZIP直接read亦明確不可讀，不重複同一失敗讀取。原始ZIP實取仍9/22（B14–22）；不宣稱19份ZIP已恢復。
+- 找到並實際逐頁完整讀取B03–09及B11–13共10份原 extraction.json。原索引文字以LF連接並恢復末尾LF，JSON解析成功、SHA256逐一與歷史會議所記原extraction hash完全相同（10/10），不使用摘要或重建替代原文。這是原內容可讀性與完整性驗證，未取得該10份實體raw file或完整ZIP；下輪可按如下精確來源索引直接回讀，無須再盲查。欄位依次為概念/方法/關係/限制：
+  - B03: file_00000000928c8206b6ee4b2b6d72fb1d；4332 lines；SHA256 d159e79d97aa5a3d5dd6f00a3bad7631a32ff706533d7a1131d1a5d18dccfab3；27/10/21/18。
+  - B04: file_00000000cc848206a40169c0e04b9258；3877 lines；SHA256 f998aa1eda5fb06c2eb8d8655eed64465a54fb48cd5326bb232f094afe5abbe3；23/9/22/14。
+  - B05: file_00000000e57882069da1ebe8aac8259b；4623 lines；SHA256 7a10a434528ca6800ab31f50caeb66cd85b2b9cfc78285e1b5310098c6fb48be；41/12/32/22。
+  - B06: file_0000000052408206a45616e8be64b0b3；4806 lines；SHA256 063af527edb1108b085c2ae18e6a9a49945cdc5ba765eef46ace5782c4c0f09f；31/11/31/22。
+  - B07: file_0000000010108206b573049ed641e912；4913 lines；SHA256 f2c736f630611d72019345ecb51e53a5e3c6247ec41877f90bf7462f7be1e8aa；27/10/35/26。
+  - B08: file_0000000049ec82118da80880fdea56d7；6142 lines；SHA256 c0bfe939375abf500259369382ea231284d3abda0ba3c0d7074b00cb31ebf490；36/13/66/32。
+  - B09: file_000000000984820699c8d59c0223cf91；3123 lines；SHA256 c3046c6673df3c22d384b9be258a08f261067346ad615df9f159d5ed9d3d8dce；7/4/13/10。
+  - B11: file_000000006ec48211bd0ecf72168e4a9a；8632 lines；SHA256 8c6ed2e3fa56e2e6ce07ed1768faf24330a0d053c48cd8895c98b54e49614577；26/10/44/26。
+  - B12: file_00000000cde48211b1f9dd853424a053；8457 lines；SHA256 2dfd4cf0a68cd78981fa8565344948fd8cf1779df73e60666dec7913265f6a8a；28/9/52/22。
+  - B13: file_00000000529082118a01e632b6098523；8082 lines；SHA256 9a0f1e74efbf4b7226bf7669de915acd93d61896c6a0bae6bb412079c22207c0；25/9/45/26。
+- 新增可讀歷史原資料271/97/361/218；加R01的375/102/478/477，現可讀核心19/22批、91/115正式單元，共646概念、199方法、839關係、695限制。歷史分母仍759/234/929/754，餘113/35/90/59（歷史計數非實際未取得內容驗收）。剩B01（準備1+U01–09，P02/P04–12）、B02（U10–20，P13–23）、B10（U51–54，P54–57），三批原ZIP file refs分別 file_00000000102882068b38315fade294c7、file_0000000040b0821183380d77fb605a2b、file_00000000ab5882118fa7e9d35c32094b。原始字幕仍在；不重做其餘19批。
+- R01之25條端點缺失HOLD中，實際回讀15個精確歷史ID及17筆原始證據區間，First ZIP hash/CRC、目標成員hash及17/17 span SHA256重驗PASS；解除24條端點缺失，R01的478關係現477端點可定位、1待核（S04-B14-E18缺S04-P23-FINISHED，B02）。保留所有原ID與關係、只追加overlay，語意關係正確性/先備合理性非本次驗收，正式合併/准入/硬依賴0。其餘恢復JSON的證據區間尚未全量與原始字幕重驗。
+- 交付 EGP_GIU_S04_Closeout_Recovery_R02.zip（6617 bytes，SHA256 fd47cf0bd96b1c2a5c12fcf899fc6fcae774995f4ba601069c8c8d0951a13b15），內含 recovery_inventory.json、endpoint_evidence.json、relation_endpoint_overlay.json、audit.json、README.md，ZIP CRC/JSON roundtrip PASS；R01原ZIP SHA256 019eb21959bb4e943ad593aeda1e5db7a7a1d9d067fd61c808a1af49691ab3df 未改。R02是可重開原索引的恢復清冊及端點覆蓋層，不是19批原JSON完整實體交付；Github僅追加會議。
+- STOP_REASON=THREE_HISTORICAL_EXTRACTIONS_NOT_READABLE；S04 closeout PARTIAL_NOT_GLOBAL_PASS，D14全歷史語意整合仍未結案。主線距離7（S04–S10），scope expansion 0，無需操作員轉寫或重新下載。不得將缺少的舊記錄假造為恢復成功。
+
+NEXT_SHORT_STEP = EGP-GIU-S04_Closeout_R03_TargetedReconstruction_B01_B02_B10_Then_Consolidation
+唯一動作：確認MR-037 PR/CI；只針對尚不可讀的B01/B02/B10（24課+準備段）依原始字幕及實際可讀歷史輔助證據定向重建，以新版本/新ID標記，不冒充原歷史hash/ID，保留無法恢復之舊端點HOLD及新候選關聯；若原檔後續可讀則優先原檔。重用19批已驗證內容、逐頁恢復可讀的原JSON並全量查核證據與D14關係，不能重新研究115課、不再開Audio、不提前進S05或正式准入。
