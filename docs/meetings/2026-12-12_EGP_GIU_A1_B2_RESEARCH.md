@@ -1210,3 +1210,20 @@ LAST_COMPLETED_STATUS = R07_RECOVERED_ELIGIBILITY_PASS_F13_PRELIMINARY_EFFECTIVE
 ELEMENTARY_GIU_EGP_INTEGRATION = NOT_COMPLETE
 NEXT_SHORT_STEP = ELS-R06_G02_Elementary_EffectiveDescriptor_BidirectionalSemanticReconciliation
 唯一動作：先驗收MR-049最新PR794/CI，沿用已恢復R07與本輪eligibility_reconciliation，對其餘725 GIU來源按現有29家族及374 A1/A2有效候選優先做逐項語意對照、查漏及拆分/共享核心處置；同時保留其餘CEFR原級及隔離理由。延續F13既有69link複核而非重做，查未映射與跨家族證據；逐項可回溯結果、累積計數，不把source count當完成率；完整對照及語意驗收未閉合前不進能力樹/教學生成。每輪必須追加同一累積會議主檔。
+
+
+## EGP-GIU-MR-050｜2026-12-13（Asia/Taipei）｜G02 續跑交握資料存取阻塞
+
+- 承接使用者提供的MR-049報告及D17已核准主線。實際回讀研究分支會議blob cab8cfa43a15cbc99dd0ee561a3bd9f7ef9eb207、main會議blob 0db47b532ae0dce424cf28694552463f81ee16e9（最後MR-044），PR794 OPEN，head 4ea8a86e6e7eb66afefba8cbabecc7b74ff97137，CI49118040422查詢in_progress，未合併、不冒稱CI PASS。
+- R07原包Drive metadata再查：id 18p3FYJKH_ieJZ-5hEiUIX1q4OvZ35rYg，956119 bytes，provider SHA256 9a5ca18fdaa3cdb1d7a1bda508c44e241c61c17898f9fc2878943abe23c524ad與MR-049一致。此次僅驗metadata，未重新下載解包或獨立重算hash；不否定MR-049已驗R07資格、不重做R07。
+- 已定位Library歷史生成檔 ELS_R06_R07_Recovery.zip（720164 bytes）、ELS_R06_IntegrationGate.zip（358237 bytes）、EGP_GIU_S04_Closeout_Consolidated_R04.zip（1545205 bytes）。當前工作目錄沒有這些ZIP；名稱查詢未回傳相符Drive研究輸出。Library清冊確認存在但三包raw_file materialization全部回覆「This Project file does not have an authorized raw-byte materialization path.」以Recovery的清冊引用再試亦同。未取得原始內容，不以歷史摘要假裝逐筆語意比對，未重建已驗清冊。此為跨對話產物存取阻塞，非R07來源缺失。
+- 本輪新增GIU語意處置0、EGP語意link複核0，歷史F13初步處置28來源/69 link保留，其餘725待處置；1258 eligible prior F/P、149 quarantine、8 prior HOLD均保持。G01仍為歷史PASS_SCOPED，G02未閉合、G03–G06待驗，MAINLINE_DISTANCE=5；scope expansion=0、正式准入0、硬依賴0、微課/引擎/中級萃取0。無新測試或語意成果，不將會議寫入算作整合進度。
+- 交握改善建議（尚未實作）：研究包恢復後，將每輪累積清冊ZIP另存於已授權Drive研究目錄，記錄確切檔案連結及SHA256；GitHub仍僅保存非語料的累積會議紀錄及允許公開內容，不改原始來源或舊runtime。避免跨對話只依賴sandbox下載連結。優先只需使用者重新附上Recovery ZIP或提供其確切Drive連結，若驗證包內不含必要欄位才追加精確缺失來源，不要求重新上傳R07。
+
+STOP_REASON = HANDOFF_ARTIFACT_RAW_ACCESS_BLOCKED
+LAST_COMPLETED_STATUS = MR049_READBACK_AND_HANDOFF_ARTIFACT_DISCOVERY
+ELEMENTARY_GIU_EGP_INTEGRATION = NOT_COMPLETE
+MAINLINE_DISTANCE = 5
+REQUIRED_OPERATOR_ACTION = PROVIDE_ELS_R06_R07_Recovery.zip_OR_EXACT_DRIVE_LINK
+NEXT_SHORT_STEP = ELS-R06_G02_Elementary_EffectiveDescriptor_BidirectionalSemanticReconciliation
+唯一動作：取得既有Recovery ZIP，核對MR-049 hash f3839fce49714957dd5c57ecec757e09b27b86d89fa12e6e3d4ce4f9ff004e05，使用eligibility_reconciliation與F13_effective_review續跑G02，優先374個初級有效descriptor及剩餘725個GIU來源，保留逐項理由/隔離。不得重做R07、轉中級全量萃取或擴充微課/引擎。每輪追加同一主檔。
