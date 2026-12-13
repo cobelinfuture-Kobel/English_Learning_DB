@@ -1448,3 +1448,20 @@ MAINLINE_DISTANCE = 5
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G02_F28_EffectiveDescriptor_SemanticReconciliation
 唯一動作：回讀MR-063及最新PR/CI，取上述累積包核對SHA，續做F28的11來源與23既有link、初級反向查漏；家族初步處置全數完成後仍須全域驗收，不提前進能力樹/導學/引擎，每輪追加同一會議主檔與Drive累積包。
+
+
+## EGP-GIU-MR-064｜2026-12-13（Asia/Taipei）｜G02 F28及全家族初步處置身份驗收
+
+- 使用者「下一輪」，承接MR-063及D17。實讀當前附件 ELS_R06_G02_F26_F27.zip，1687242 bytes SHA256 57feded551b04abae3559fb9ba00399a62ed69f9dda914336da29eb4b952aa35 與Drive metadata一致；CRC及84/84 manifest hashes PASS。回讀研究分支blob 40d7ce464e22c7e41c7a636932736230c9f28bb8、PR794 OPEN head f4351e27d0f01b78c481dfe23d506556ae874ac5、CI49129483658 in_progress。未宣稱CI PASS或Main合併。
+- F28片語動詞11來源及23既有link逐項初步判定；19合資格、4隔離、0 HOLD，涉及9個EGP列，6來源原無既有link仍逐筆保留。23條處置：CORE_SUBSET 9、SHARED_CORE 1、EVIDENCE_GAP 9、QUARANTINE_GAP 4。P117-INOUT/UPDOWN無賓語不證代詞賓語詞序或particle後賓語；97指定地點副詞詞彙不由up/down小品詞推導；P118-NOUNORDER名詞詞序不直接證代詞詞序，1185共享核心不證B2准入；P118-PRONORDER→1179有限代詞詞序子範圍，保留EGP原例書寫風險；1180四條隔離維持。區分無賓語、可分離及物義項、名詞/代詞詞序與不可分離介詞動詞；保留come/go視角、be back/away狀態、look up及pick up多義與ASR of/off風險。11筆證據均ASR_AND_BOOK_WITH_SCOPED_EXTERNAL_CHECK，繼承保存摘要及指標，未重新核驗原書、原字幕或語音。
+- 定向初級反查4候選（CORE_SUBSET 3、SHARED_SUPPORT 1），涉及2列：P117-ONOFF/AWAY/OVERROUND→1177僅無賓語義項；P117-BACK→407僅保存ASR末行i will come back的肯定will句型支援，不作完整能力准入。累積753/753來源、1415/1415既有link、279候選；358/374初級合資格EGP列至少一條初步處置或候選（非能力覆蓋率）；736列原有link均初步處置。981列反向清冊保留1415原link及279候選。全域實際逐檔收集來源ID及既有pair ID，分別與權威集合完全相等且無重複（含F13歷史）；不只加總。累積既有link處置：CORE_SUBSET 277、SHARED_CORE 244、SHARED_SUPPORT 36、COMPOSITE_SUPPORT 12、PARTIAL_SCOPE 311、EVIDENCE_GAP 378、QUARANTINE_GAP 149、PRIOR_HOLD_REVIEW 8。16筆初級未涉及列：[42,81,96,130,138,209,210,381,409,753,972,1031,1050,1091,1098,1162]，下一輪逐項全域反查，不強制配對。
+- 最終交付 ELS_R06_G02_F28_R1.zip（本地名ELS_R06_G02_F28.zip），1732638 bytes SHA256 92bbbfebab910af8a4f62e6f7f1349f0d7464c726931d5a960306ecf1587864f，共91檔（85歷史逐byte保留+6本輪G02_F28檔：review.json、reverse_ledger.json、audit.json、review.py、README.md、manifest.json）。實跑Python來源及舊link集合、唯一性、隔離、候選資格、981列反向索引、全域身份集合、CRC、逐byte/hash PASS。交付複檢發現初版README沿用上一輪標題及數量，已修正，並將全域身份驗收、16待查列、累積處置分布寫入audit；語意判定清冊不變。Drive原名初版ID 1f_h6zBBI9nMk_1X743e3vUKeDa_FGsUu 已被R1取代（保留不刪除）；Files overwrite不支援Drive，故另以R1名稱上傳，metadata size/hash一致：https://drive.google.com/file/d/1Z0La-qdMfjPeV2lJVvgk1ob5UW6hrOpX/view?usp=drivesdk 。唯一續跑權威為此R1，最新逆向清冊G02_F28_reverse_ledger.json。
+- 29/29家族初步處置與全量身份核對完成，G02未閉合，G03–06等待上游，MAINLINE_DISTANCE=5；scope expansion=0、canonical admission=0、hard dependencies=0、新微課/引擎/中級萃取0。下一步僅G02全域反向查漏及整合驗收：16未涉及初級列、378既有證據缺口與311部分對應、F13及跨家族待查漏、候選重複/語意邊界及證據充分性；須區別已處置、支援、待驗、隔離與正式能力覆蓋，不因全量初步處置宣稱語意閉合。研究者初步判定、結構驗收非獨立語意及教學效度驗收。
+
+STOP_REASON = NONE_FOR_HANDOFF
+LAST_COMPLETED_STATUS = G02_ALL_29_FAMILIES_PRELIMINARY_REVIEW_IDENTITY_RECONCILIATION_AND_DRIVE_HANDOFF
+ELEMENTARY_GIU_EGP_INTEGRATION = NOT_COMPLETE
+MAINLINE_DISTANCE = 5
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G02_GlobalReverseGapAndIntegrationAcceptance
+唯一動作：回讀MR-064及最新PR/CI，取R1累積包核對SHA，先逐項處置16未涉及初級EGP列並建立全域證據缺口、部分對應、F13跨族與候選查漏清冊；維持原資格、級別、隔離及歷史，不強制補滿、不提前進G03或能力樹，每輪追加同一會議主檔與Drive累積包。
