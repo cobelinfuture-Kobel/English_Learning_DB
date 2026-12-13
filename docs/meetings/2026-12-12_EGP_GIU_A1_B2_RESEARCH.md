@@ -924,3 +924,20 @@ NEXT_SHORT_STEP = EGP-GIU-S04_B18_Units90To94_SuperlativesEnoughTooAndWordOrderS
 
 NEXT_SHORT_STEP = EGP-GIU-S04_B19_Units95To99_AdverbTimeDoubleObjectAndClauseLinkingSourceExtraction
 唯一動作：確認MR-029 PR及CI，沿用B18清冊及D14，實讀P98–102（U95 still/yet/already、U96 give雙賓語、U97 and/but/or/so/because、U98 when、U99 if），對照原書及既有構式/Chunk，不重做前批、不開Audio、不新增研究階段、不進S05、不改正式Authority，追加MR-030。
+
+## EGP-GIU-MR-030｜2026-12-13（Asia/Taipei）｜S04-B19 Unit95–99 時間副詞、雙賓語與子句連接
+
+- 使用者「下一輪」，承接MR-029及D14。PR778 merge main 5f779cd8f42b6ebbd05a6e75da564df18fda628b，postmerge CI49076496694 completed/success。僅B19，A2 LOCKED、C1/C2 DEFERRED、正式Authority及runtime KEEP。
+- 重開B18、First字幕及原書ZIP共3份，SHA256/CRC一致，原書成員hash一致，116主軌及120替代軌hash驗證。P98–102實讀448/184/298/402/243行共1575行，B18 45 IDs、223證據紀錄重驗。B01–B17/S03/R07未全量重驗，歷史累計沿用。原書第三版實體頁199–208、304–305共12頁目視核對，19練習組（4/4/3/4/4）及答案區定位，非逐題稽核；原音、教師確切版本、U27缺頁限制保持。
+- 44概念（11/7/10/9/7）、12方法、62候選關係、61限制（含14來源差異）、16官方URL。D14 EXTENDS36、CONTRASTS_WITH8。U96 buy/get for及請求句標記原書補充；209證據區間、44新IDs、62關係端點及無重複、16 Chunk端點、111非本批字幕清冊不變，JSON roundtrip及ZIP CRC/bytes一致，正式准入0、硬先備0。
+- 研究證據：P98 35–93 still狀態延續與詞序、120–307 yet未完成及簡答與still對照、308–430 already狀態與先前完成。P99 13–85雙賓語/介詞、97–139動詞構式、147–173代詞化。P100 31–81並列及共主詞、97–158轉折/選項/列舉、173–238原因與結果、240–280多命題。P101 27–138時間子句位置及before/while/after、139–195未來時間、299–390計畫/祈使/until。P102 16–105條件及位置/對話省略、107–162未來開放條件/指令/疑問、176–226 if/when對照。
+- 重要限制：yet/already不限定完成式；hasn't come不是到達已完成；still/ yet等義改寫需同一活動及參照時間；中位非唯一。雙賓語需依動詞配價，to接收者與for受益者分開，介詞補足非一律自由副詞；it/them以標準to構式優先，不全面否定方言。and不必然因果或先後、共主詞省略非刪主要動詞、but/and逗號非絕對、because從屬而so結果居後；不得以固定最多兩個and作語法門檻。未來時間/條件子句現在形式不代表必然發生；主句可為祈使、疑問、其他情態或計畫；when為預期非保證，if表可能；if中will有意願等例外。12方法含多句情境、因果方向、時序、條件語境與代詞化驗收，無真人成效。
+- 14來源差異：a lot to eat缺詞、still位置絕對化、have got缺詞、Bill姓名及完成語意、be遺失、to介詞分析、共主詞省略成分、sandwich/newspaper例句版本差異、hard/hot、would/wouldn't、確定性推論、got/get、if確定性矛盾、feel遺失。保留原ASR，非原音確證。
+- D11官方搜尋摘錄：Cambridge Grammar Today still、yet、already、already-still-yet、present-perfect-simple-i-、objects、give、word-order-structures、conjunctions-subordinating、in-and-with、or、conjunctions-causes-reasons-results-and-purpose、when、conditionals-if、conditionals、if-or-when共16 URL；詳extraction external_references。非逐頁全文、語料統計或正式EGP分級證明。
+- Chunk原始4546及generator-safe3522快照hash一致，16表層投影2精確匹配：go away（EVP_CHUNK_001638/001723，SAFE_CHUNK_001515/001594）、come back（EVP_CHUNK_000998/SAFE_CHUNK_000947）。其餘14無精確匹配，非全庫缺口或語意等價；不另建Authority。
+- B19研究包 EGP_GIU_S04_B19_research_package.zip（83847 bytes，SHA256 5b70de63a65d97cd44afdeda23c41283fb012b274f7544812d37c09fb67d8efd），extraction.json SHA256 803d137c69bd542af614a80efa555ea04d23e5a57f878c28163ff0d82898f7c4、source_index.json 5927dcb48761a4b69e5a7c2a16901b07d236cd6f1121b72ef35baed755c69b1c、audit.json 54cb6e1f13e74e418e8e296dbbfa8f22d562679028c6ec5f2b608f4a7417ec0a、readme.md 7e82bb09dce489e84a60b8ce99aa1ac989e5b540ba54787c91f38c1c707f6f6f。原3ZIP不變，GitHub僅追加會議，無原書全文/圖像。
+- B19原書清冊追加12頁及U95–99內容驗證狀態；B16歷史header-only metadata待S04 closeout核對，不重寫前批。AUD01/02 PASS scoped、AUD03 PASS scoped with limitations、AUD04/05 NOT_VERIFIED formal/learner、AUD06–09 PASS scoped、AUD10依GitHub回讀及CI；同一GPT-6.2依序研究/紀錄/稽核，非第三方獨立稽核。
+- 累積正式99/115（86.09%），準備1/1，分段100/116，原始行29604，概念619，方法196，關係792，限制556，剩16單元；非全域語意去重，整體產品進度UNKNOWN；S04–S10未結案，S01精確全來源驗收待核，D14維持，scope expansion 0。
+
+NEXT_SHORT_STEP = EGP-GIU-S04_B20_Units100To104_HypotheticalConditionsRelativeClausesAndTimePrepositionsSourceExtraction
+唯一動作：確認MR-030 PR及CI，沿用B19清冊及D14，實讀P103–107（U100假設條件、U101–102關係子句、U103–104時間介詞），對照原書及既有構式/Chunk，不重做前批、不開Audio、不新增研究階段、不進S05、不改正式Authority，追加MR-031。
