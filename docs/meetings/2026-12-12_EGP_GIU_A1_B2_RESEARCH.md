@@ -1091,3 +1091,15 @@ NEXT_SHORT_STEP = EGP-GIU-S05_B1B2_SourceInventoryPreflight_Then_FirstThematicEx
 
 NEXT_SHORT_STEP = EGP-GIU-S05_B1B2_SourceInventoryPreflight_Then_FirstThematicExtraction
 唯一動作：確認MR-040 PR/CI，沿用S04 R04及S07A初步981對照表，依MR-039核對中級原書、First/Second字幕主題對齊與缺口，開始首個完整主題萃取；優先記錄A1/A2未定位或部分對應的補證，保留B1/B2完整研究，不重做S04、不提前正式准入、不解除R07隔離，不開Audio、不增加階段。
+
+## EGP-GIU-MR-041｜2026-12-13（Asia/Taipei）｜D15 新英文學習系統重建方向
+
+- 使用者明確指示「取消unit01~unit05 or unit24的關注. 目前用此資料, 重新編寫英文學習系統」。D15：新系統不以既有A1FS Unit01–24作為課序、能力identity、教材格式、覆蓋率或開發進度基準；不再做舊單元差異對照或要求向後相容。舊檔案及runtime保持不變，不刪除、不停用既有產品；教材來源GIU Unit編號仍是來源定位，並非新系統課序。此為目標及設計基準變更，不等於正式部署核准。
+- PR789 merge main 4e9737e9ecfb43c16188100934b867e26d8f8f37，postmerge CI49100552588 completed/success，回讀MR-040。重新實取並開啟R04整合ZIP（SHA256 d6c44aa5937f0fad4bf1c5fe71f5f47232a05c2a5c4511a1ee09e036be114517）及S07A R01 ZIP（SHA256 13d988799f1dd911bb1b118de8e12b1db81cbefb18f28db36a5280f55b902603），CRC PASS，讀取audit/README及合併JSON與對照JSON的欄位。R04 753來源概念/224方法/940關係/802限制，S07A 981原始描述，F329/P402/N235/H15；A1 F76/P30/N3/H0，A2 F174/P97/N18/H2。所有資料為研究候選；R07逐筆859/122資格及有效描述未重驗，981 gate HOLD；R04 105關係HOLD不得參與有效圖遍歷；835端點存在不證先備。原有D11–14、A1–B2範圍、C1/C2 DEFERRED、Audio DEFERRED、A2及正式准入鎖保持。
+- 新系統暫用工作名 ELS-Evidence-V1（研究者命名，非另建repo或平台）。以可追溯能力為identity，非GIU章次或原A1FS ID。設計契約：Source Evidence（source版本/hash/原列ID/區間/限制）→ Knowledge Candidate（能力形式/語意/功能/範圍、對標證據、研究狀態）→ 經S07/S08驗收的能力及依賴 → 可組合導學與教材規格 → 四技能練習契約 → 診斷及學習狀態 → 自適應調度。正式能力ID只在既定准入時發行；新課序由能力與驗收證據決定。EGP提供分級與能力證據但非直接課綱；GIU提供形式/語意/教學資料但不直接等於等級。既有詞彙/Chunk/四技能證據後續按既定研究驗證後使用，非無條件重用舊教材。
+- 最小能力記錄設計：candidate_id、原EGP row/source id/descriptor版本、CEFR研究標記、GIU occurrence ids及evidence refs、form/meaning/use/constraints、mapping disposition、admission gate、method candidates及驗證狀態、soft/hard dependencies分離、skill-specific task specs、rubric、診斷候選及必要再測、revision。Learner state與研究資料分離，記錄能力/題目ID、作答、提示量、技能通道、時間、判定及再測，不能只用題數或單次正確率代替精熟。題目必須有目標能力、允許範圍、答案判定、證據及錯誤分類；選擇/辨認、引導產出、獨立產出、陌生遷移、延遲再測為候選訓練流程，不宣稱已證最佳或固定門檻。
+- 實際示例定位：S07A原Excel row1025、id 1741163713867x530274295544571840、A1、介詞後賓格代名詞，直接候選F指向S04-P62-PREP；row1028及S04-P62-OBJ為實義及物動詞後賓格，應分能力候選而非一律合併；S04-B12-M01/02/03為同源方法索引，仍待逐項適配。示例僅說明架構、無正式能力或題目准入。四技能依共同能力定義不同訓練與驗收，Listening原音與音訊驗收仍未完成；不以文法覆蓋冒稱完整語言能力。
+- 研究者設計決策：保留原S05中級GIU、S06 KET/PET/FCE證據、S07統一EGP覆蓋與語意去重、S08依賴及課序驗證；原S09「舊Unit01–24差異」取消，使用同一既有階段位置改為新系統教學契約/四技能驗收/診斷閉環稽核；S10改以新能力架構產出課程及執行系統。不是新增研究階段。先提前起草並試做新系統最小研究模式資料契約及能力閉環原型，不需等中級研究結束才檢查架構能否運作；但不跳過正式S07/S08/S09 gates，也不自動解鎖任何能力。正式S05–S10仍未結案，距離6。本輪只有設計決議、資料重開確認及會議文件寫入，不聲稱已實作新runtime、正式課程或真人學習成效。
+ 
+NEXT_SHORT_STEP = EGP-GIU-S10_ResearchMode_AbilityContractAndLearningLoopPrototype
+唯一動作：確認MR-041 PR/CI；依R04/S07A挑少量A1直接對應候選，建立可執行、fail-closed的能力契約、導學/練習/診斷/複習閉環原型及測試；不發佈正式教材、不改既有runtime、不使用HOLD關係作先備、不要求舊Unit相容。驗證原型後沿用既定S05–S10補證、正式能力及學習路徑驗收，避免新增研究階段或無限擴張。
