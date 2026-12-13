@@ -1465,3 +1465,21 @@ MAINLINE_DISTANCE = 5
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G02_GlobalReverseGapAndIntegrationAcceptance
 唯一動作：回讀MR-064及最新PR/CI，取R1累積包核對SHA，先逐項處置16未涉及初級EGP列並建立全域證據缺口、部分對應、F13跨族與候選查漏清冊；維持原資格、級別、隔離及歷史，不強制補滿、不提前進G03或能力樹，每輪追加同一會議主檔與Drive累積包。
+
+
+## EGP-GIU-MR-065｜2026-12-13（Asia/Taipei）｜G02 全域反查第一階段與證據狀態清冊
+
+- 使用者「下一輪」，承接MR-064。實讀R1本地 ELS_R06_G02_F28.zip，1732638 bytes SHA256 92bbbfebab910af8a4f62e6f7f1349f0d7464c726931d5a960306ecf1587864f 與Drive metadata一致；CRC及90/90 manifest hashes PASS。回讀研究分支blob 0eb878a5ca7c39bc255bc7393acc365fc7fbf518、PR794 OPEN head 08154f19fda5a51622dda5d231a327eff82b4bcf、CI49130253889 in_progress。未宣稱CI PASS或Main合併。
+- 實際讀取16列有效描述、R07註記及753來源保存紀錄，逐列以全文欄位詞彙檢索及相關家族/構式定向語意比對，保存命中、實讀來源ID與否決理由。16/16初步處置為 EGP_SUPPLEMENT_CANDIDATE_NO_SUFFICIENT_SAVED_GIU_EVIDENCE：42限制形容詞main/only、81 soon告別祝福、96態度標記、130 really中位、138句外銜接副詞、209 What a pity從句、210 What a感嘆、381 as you know、409未來進行、753非限定關係子句、972一般現在really、1031 hope主語省略、1050 that's all書信結尾、1091 else、1098泛指you、1162 look forward to。例：P25-FUTPREVIEW明示不能把現在進行未來用法等同will be -ing；P104-CHOICE/P105-COMPARE僅限定性及非限定限制提示；P115-SORRY不同於指定態度標記；P62-SUB僅人稱詞形不證泛指；P82-POSTADJ不是else。未強制配對，新增映射0，16補充候選不是已證EGP-only或正式教材。
+- 全域重算753來源、1415既有pair、279歷史候選身份與981列反向索引，集合一致、無重複；122隔離保留。374初級合資格列互斥分類：254 PRELIMINARY_PRIOR_CORE，3 PENDING_CANDIDATE_CORE，56 SUPPORT_OR_PARTIAL_ONLY，45 GAP_OR_HOLD_ONLY，16 REVERSE_REVIEWED_EGP_SUPPLEMENT_CANDIDATE；無未涉及初級列。257/374有初步核心或待驗核心（68.72%），非正式覆蓋；117無初步核心，包含16補充候選。981全列分類：366既有初步核心、3待驗核心、190支援/部分、102缺口/HOLD、16反查補充、182尚無反查（非初級）、122隔離。753 GIU中208無任何既有或候選映射紀錄，不能判GIU-only。
+- 依原逐筆理由、有效描述與來源ID建全域待驗清冊968條：378 EVIDENCE_GAP、311 PARTIAL_SCOPE、279 NEW_CANDIDATE。僅結構整理，未宣稱968條第二次語意驗收。跨家族共同EGP列254，其中涉及F13的14列（F13原有映射涉及48列）；跨族清冊與968待驗項可能重疊，不能相加。保留原判定、原級及證據不足，不要求強制補滿。待下一步聚焦117初級無核心列及其相關待驗關係，先處置可能影響初級整合的實質缺口；16已反查列保留候選，不無限重跑，不提前進G03。
+- 交付 ELS_R06_G02_GlobalReverse.zip，1962050 bytes SHA256 c5d29af0631076661abb5046c3aae116ed992ff998904decab80a5a6d042f78f，共100檔（91歷史檔逐byte保留+9新增：G02_GlobalReverse_16_review.json、queue.json、cross_family.json、row_evidence.json、source_evidence.json、audit.json、review.py、README.md、manifest.json，均用該前綴）。Python實跑CRC、逐byte/hash、全域身份集合、候選資格與反向清冊一致性PASS；中途F13與其他批次occurrence鍵名id/giu_id不一致已由讀取適配修復，未改歷史內容。已寫入原Grammar_Review目錄，Drive metadata size/hash回讀一致：https://drive.google.com/file/d/1oGHj8zQQNedcIvbTXRcyHOh3DZF82X_e/view?usp=drivesdk 。本輪只做保存摘要全量詞彙檢索、定向語意比對及結構分類，不是全笛卡兒積語意重審，不重驗原書、原字幕或語音，未獨立驗教學效度。
+- G02仍未閉合，MAINLINE_DISTANCE=5，scope expansion=0、canonical admission=0、hard dependencies=0、新微課/引擎/中級萃取0。G02-B為原關卡內收尾，不另立主線。下一步按117初級無核心列（56支援/部分、45缺口/HOLD、16已反查補充）組織有限語意驗收；優先101列既有關係，交叉參考F13和候選清冊，保留無證據結論，不以待驗清冊規模強制增加重審輪次。
+
+STOP_REASON = NONE_FOR_HANDOFF
+LAST_COMPLETED_STATUS = G02_GLOBAL_REVERSE_16_TRIAGE_AND_EVIDENCE_LEDGER_HANDOFF
+ELEMENTARY_GIU_EGP_INTEGRATION = NOT_COMPLETE
+MAINLINE_DISTANCE = 5
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G02_Elementary101_NoCore_EvidenceDisposition
+唯一動作：回讀MR-065及最新PR/CI，取上述GlobalReverse包核對SHA，按101初級非核心既有/候選關係列進行實質語意處置，保留16補充候選，按影響優先處理跨族及待驗關係；無新證據則保留缺口而非強制配對，不重做R07、不提前進G03、能力樹/導學/引擎，每輪追加同一會議主檔與Drive累積包。
