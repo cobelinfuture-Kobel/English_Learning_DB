@@ -651,3 +651,25 @@ NEXT_SHORT_STEP = EGP-GIU-S04_B03_Units21To24_PassiveAndVerbFormsSourceExtractio
 
 NEXT_SHORT_STEP = EGP-GIU-S04_B04_Units25To28_FutureExpressionsSourceExtraction
 唯一動作：確認MR-014 PR及CI後，沿用B03清冊及S03/R07/B01/B02/B03，讀P28–P31（Unit25–28）原始繁體ASR，萃取現在進行式表未來、going to、will/shall之形式/語意/用途與對比（具體主題以原文為準）；不重做先前批次、不進S05、不改正式authority。追加MR-015。
+
+## EGP-GIU-MR-015｜2026-12-13（Asia/Taipei）｜S04-B04 初級 Grammar in Use：Unit25–28
+
+- 使用者「下一輪」，承接MR-014及D11/D12/D13。實際回讀MR-013/014及相關MR-012，PR763 fixed head 07d8fa5df518398733b8a32af16536213f247de5、CI49005607435 completed/success；squash merge main 111397522cc0b9a95bb6fee851c2d7ef47c72873，會議blob c06b631ebe0914cf22612f773cd005301e5f44bb一致，postmerge CI49042905212 completed/success。本輪僅B04，C1/C2 DEFERRED，不改正式Authority、CEFR、教材及runtime，不重做先前批次、不提前S05/S07。
+- 實際開啟 Grammar_in_usr_A1A2.zip（SHA256 e10dc793573be6ba53bbf57f291f7cc328a3b48b416dc7b5dd5a644f369571cd，CRC PASS），與B03清冊核對P28–31原member hash、行數及unit，完整分段顯示/閱讀四份繁體ASR 1132原始行，均有收尾；非影音、原書、替代軌等義驗證。實際重開S03/R07/B01/B02/B03五個ZIP，SHA256及CRC與先前紀錄一致，B03獨立JSON與其封存member逐byte相同；R07 859 mapping candidates與122 quarantine維持，未做S07覆蓋或解除隔離。
+
+| 來源 | 單元 | 原始行 | 萃取筆數 | 主題 |
+| --- | --- | ---: | ---: | --- |
+| P28 | U25 | 218 | 5 | 當下與未來安排、肯否問、固定日程、對比 |
+| P29 | U26 | 309 | 6 | go+原形補充、going to意圖、結構、口語縮減、安排對比、現況預測 |
+| P30 | U27 | 310 | 6 | 時間參照、will結構與預測、think、計畫對比、shall陳述 |
+| P31 | U28 | 295 | 6 | 提供協助、當下決定、think、自我意願、Shall I/We |
+| 合計 | 4 | 1132 | 23 | B04 |
+
+- 實際產出23來源概念occurrences、9教學方法候選、22銜接關係候選、14來源限制、13本輪官方文法搜尋URL。人工依實際字幕萃取，Python僅封裝、索引、hash及驗證。非23獨立canonical能力。P28 15–28教師明示重用前面present continuous；P28 172–205區分安排與時刻表；P29 118–142重用BE人稱、否定及問句，214–237回顧U25；P29 238–293擴充以現況預測；P30 23–48重用現在/過去BE；P30 230–279回顧U25/26；P31 49–66明示當下決定與先前意圖不同；P31 190–212重用U27對照，且教師自己承認I will work tomorrow非文法錯；P31 213–287將shall延伸至提議/徵詢。22條關係僅RECYCLES/EXTENDS/BUILDS_ON/CONTRASTS_WITH候選，正式硬依賴0。
+- D11實際查找Cambridge與British Council官方搜尋摘錄： [present continuous for future](https://dictionary.cambridge.org/grammar/british-grammar/future-present-continuous-to-talk-)、[present simple future](https://dictionary.cambridge.org/uk/grammar/british-grammar/future-present-simple-to-talk-about-the-future-my-train-leaves-at-1230)、[going to](https://dictionary.cambridge.org/grammar/british-grammar/going-to)、[will](https://dictionary.cambridge.org/grammar/british-grammar/will)、[shall](https://dictionary.cambridge.org/grammar/british-grammar/shall)、[future will and shall](https://dictionary.cambridge.org/grammar/british-grammar/future-will-and-shall)、[modality forms](https://dictionary.cambridge.org/grammar/british-grammar/modality-forms)、[negative forms](https://dictionary.cambridge.org/us/grammar/british-grammar/questions-negative-questions)、[BC future forms](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/future-forms-will-be-going-present-continuous)、[going to/gonna](https://dictionary.cambridge.org/uk/grammar/british-grammar/will-or-be-going-to)及相關present forms等，非逐頁全文驗證或EGP官方勘誤。P28 55–61/131–137稱現在完成式，依英語術語及BE+ing判斷來源實講進行式，保留原文；P28 194–209人/物分類過度概括，固定日程亦適用人。P29 6–43 go+原形教師稱省略and，引用辭典不明，不建立通用刪and規則；54–90 gonna可供口語辨識，進一步音標及弱讀無音訊不能驗；151–177/238–293意圖並非必持續至完成、證據預測不保證結果；214–237已安排與已有意圖有重疊但非全情境可互換。P30 49–92教師稱I'll not不規範，Cambridge modality forms明列won't或'll not，保留won't為初階常用形式、不判合法變體錯；230–279 will不絕對排斥安排；280–304 shall第一人稱規則限普通未來語境，規定等正式用途另存限制。P31 44–71/190–212保留教師語用差異，不以文法硬規則阻擋will；89–123 think不限定決定，154–189 tomorrow不排除一般現在日程。多處ASR（P29 to漏述、watch/wash、P30 well/will及缺be、P31 carry/cry、phone、shall疑問等）以可辨結構/場景萃取，不填造原書句子。無原書、音訊、原圖、練習及答案，無新外部大型語料統計或EGP正式分級。
+- 交付 EGP_GIU_S04_B04_research_package.zip（36037 bytes，SHA256 1c3bfb0073dbac29e9ecc5873e1e2952267093784083039a039a04dc76b9a0b4），內含 EGP_GIU_S04_B04_extraction.json（141727 bytes，SHA256 f998aa1eda5fb06c2eb8d8655eed64465a54fb48cd5326bb232f094afe5abbe3）、EGP_GIU_S04_B04_audit.json（SHA256 e5b287fde580c436b3b83b03141cbfa430dc6739ab3072c419604d0e35494bed）、EGP_GIU_S04_B04_readme.md（SHA256 be83b2725fd5791db8ff50e5c37bd51a5bba96a2559e74d46fcb72ac9add0458）。實測assert PASS：原ZIP/前置ZIP hash及CRC、B03獨立檔與ZIP一致、116來源/115唯一unit、四個原member hash與行數、B03清冊未處理部分逐值不變及四處身份不變、29已讀分段、概念ID不撞前115筆、S03概念/方法ID、跨批次關係端點、全部證據區間/首尾/hash重算、reference IDs、R07分區、正式准入及硬依賴全false、JSON roundtrip、輸出ZIP CRC及member逐byte一致。大型資料對話交付，repo只追加會議紀錄。
+- AUD01/02 PASS scoped（總綱、歷史、D11–13）；AUD03 PASS scoped with limitation（原始字幕、來源區間、13官方摘錄；無音訊原書及全文全驗）；AUD04 NOT_VERIFIED formal（研究候選並非正式能力准入）；AUD05 NOT_VERIFIED（無真人學習效果驗收）；AUD06–08 PASS scoped（既有S03/R07/B01–03重用，範圍限B04）；AUD09 PASS scoped（實際本地驗收與教學效果區分）；AUD10依GitHub實際寫入回讀。GPT-6.2同模型依序研究/紀錄/稽核，非獨立第三方。全域歷史衝突、教學缺陷、重複開發數UNKNOWN；正式內容改動0、scope expansion 0；產品七面向KEEP且全域狀態未重驗；CI/Readback Sync依本輪PR。
+- S04累積正式單元28/115（24.35%），準備1/1，分段29/116，原始行9431，概念occurrences 138、方法44、關係78、限制67（未跨批語意去重）；剩87正式單元。S04–S10七研究階段未結案，S01精確全來源驗收仍待核，產品進度UNKNOWN。C1/C2維持DEFERRED，A2仍鎖。
+
+NEXT_SHORT_STEP = EGP-GIU-S04_B05_Units29To34_ModalsAndRequestsSourceExtraction
+唯一動作：確認MR-015 PR及CI後，沿用B04清冊及S03/R07/B01–04，實際讀P32–P37（Unit29–34）繁體ASR，萃取might、can/could、must/mustn't/need、should、have to、would you like的來源知識點、形式/語意/用途、對比及銜接（以原文為準），不重做既有批次、不進S05、不改正式authority。追加MR-016。
