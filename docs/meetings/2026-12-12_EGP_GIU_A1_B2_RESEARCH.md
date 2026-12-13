@@ -1500,3 +1500,22 @@ MAINLINE_DISTANCE = 5
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G02_BoundedIntegrationAcceptance_Then_G03Handoff
 唯一動作：回讀MR-066及最新PR/CI，核對上述累積包SHA，對現有G02成果做有界結案驗收，明確處置未解證據及候選後才決定G02 scoped closure及G03交握；不新增映射率目標、不展開新教學系統，每輪追加同一會議主檔及Drive累積包。
+
+
+## EGP-GIU-MR-067｜2026-12-14（Asia/Taipei）｜G02 有界研究處置結案與 G03 研究交接
+
+- 使用者「下一輪」，承接MR-066核准之不強制映射、模型補充候選與有界驗收。實讀 ELS_R06_G02_Spiral117.zip，1925618 bytes，SHA256 267008a3ac8deedb18281f8d3cba45bad2aafd2108b3feea01715fe6795c0602 與Drive一致；108/108 manifest及CRC PASS。回讀研究分支blob 22b9a9ff6b77afea6d2ba5e40d28dad6c89278b8、PR794 OPEN head 1dda82f5430cd8f8681a36e59fc03d41c2014bc1、CI49132853322 in_progress。未宣稱CI PASS或合併。
+- 重新從歷史各review檔及權威清冊集合計算：753 GIU、29家族、1415既有pair、279候選、981 EGP反向列，來源及pair身份完整無重複，歷史原資格/level/狀態不變；122隔離列、149隔離關係、8 HOLD關係保留，候選不進隔離。374初級列證據分類重新計算為254既有初步核心、3待驗核心候選、56支援/部分、45缺口/HOLD、16反查補充。117補充身份與後三類精確相等，無遺漏；原有效描述、映射、R07註記、來源指標、HOLD及16反查指標保留，候選來源、例句及評量狀態未准入。16組共享練習群組與逐列反向指標一致；不能視為語意等價。驗收程式初次錯誤假定每列必須列滿四技能，依MR-066契約修正為非空且不重複的技能子集，42/81/1050保留合理優先技能，不改歷史。
+- 本輪逐項回讀117有效描述/模型例句/驗收目標，發現7列示例可補強，新增非破壞性候選覆層（138評價、觀點與排序；259三種if柔化；285添加/對照/選擇片語；328時間參照日；979兩種why don't與if want/like；1041群體整體指涉；1198同一語境比較-ing與to-infinitive）。保留原例，覆層不改EGP描述/level/證據及原評量目標。這些為模型示意修改，未獨立驗證詞彙範圍、教學效度或語意全等。
+- 968待驗關係逐項身份及原狀態驗證，分流188初級補充列相關（保留獨立）、358初級核心列相關（保留範圍）、422較高級研究暫緩，三者全數不得自動合併；未宣稱二次語意驗收。254跨家族列（14含F13）邊集合一致，與待驗關係重疊。208無映射GIU保留不證GIU-only。G03輸入清冊：753 GIU、374合資格初級EGP（257核心研究候選+117補充研究候選）、485合資格B1/B2暫緩、122隔離、241 C1/C2 deferred；保留1415既有關係與279候選。G03僅研究語意去重及粒度統一，按form/meaning/use/syntax/lexical range/register/level/evidence boundary比較，保留原身份及方向性子集/支援/部分關係；共享練習不等於等價，gap/HOLD/隔離/待驗候選不得當作已准入等價。對影響擬合併群組之證據問題才針對性覆核，不以映射率重新跑968條。後續正式教材仍須必要語法/語意/語用、證據、詞彙及學習者驗收與明確准入。
+- 最終交付 ELS_R06_G02_Acceptance_G03_Handoff.zip，2139036 bytes SHA256 37090cbccebea17cc444374f6f01179835299c65dcdb05bf8c397fce1f0bb258，118檔（109歷史逐byte保留+9新增G02_BoundedAcceptance_前綴：audit.json、g03_contract.json、egp_handoff.json、giu_handoff.json、pending_queue_handoff.json、example_overlay.json、verify.py、README.md、manifest.json）。Python實跑集合、資格、證據狀態、候選與原歷史完整性、CRC及manifest PASS。Drive原Grammar_Review目錄已上傳，size/hash回讀一致：https://drive.google.com/file/d/1J8exMzQzAtPAt6rnvuYEuqEaT9qQJoM0/view?usp=drivesdk 。未重新核驗原書/字幕/音訊、未重新查閱前輪參考URL、未獨立驗證教學效度；結構與模型示例覆核非語意全面閉合。正式准入0、新映射0、正式合併0、硬依賴0、scope expansion=0。
+- G02僅研究處置有界結案 PASS_SCOPED，semantic closure NOT_ESTABLISHED；G03 RESEARCH_HANDOFF_READY，MAINLINE_DISTANCE=4（G03–G06）。不解鎖正式課程或能力樹。PR794仍OPEN，CI另行驗證，不以局部驗收代替主分支合併。
+
+STOP_REASON = NONE_FOR_RESEARCH_HANDOFF
+LAST_COMPLETED_STATUS = G02_RESEARCH_DISPOSITION_CLOSED_SCOPED_G03_RESEARCH_HANDOFF_READY
+G02_SEMANTIC_CLOSURE = NOT_ESTABLISHED
+ELEMENTARY_GIU_EGP_INTEGRATION = RESEARCH_DISPOSITION_COMPLETE_CANONICAL_NOT_ADMITTED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_SemanticDedupAndGranularityNormalization_ResearchCandidateInventory
+唯一動作：回讀MR-067及最新PR/CI，核對G03交接累積包SHA，按G03契約建立研究候選去重及粒度清冊，以既有16共享練習群組與254跨家族列為優先線索（不等同合併），保留來源、方向及證據限制；不重做G02映射率、不提前進G04/能力樹/導學，每輪追加同一會議主檔及Drive累積包。
