@@ -859,3 +859,18 @@ NEXT_SHORT_STEP = EGP-GIU-S04_B14_Units69To73_ArticleContrastAndZeroArticleSourc
 
 NEXT_SHORT_STEP = EGP-GIU-S04_B15_Units74To79_DemonstrativesAndIndefinitePronounsSourceExtraction
 唯一動作：確認MR-025 PR及CI後，沿用B14清冊、D14與原書頁索引，實讀P77–82（U74 this/that/these/those、U75 one/ones、U76 some/any、U77 not+any/no/none、U78 not+anybody/nobody、U79 somebody/anything/nowhere），核對原書指定頁及既有代名詞、限定詞、可數性和Chunk關聯，標記粒度及限制。不重做前批、不開Audio、不提前合併、不進S05、不改正式authority。追加MR-026。
+
+## EGP-GIU-MR-026｜2026-12-13（Asia/Taipei）｜S04-B15 Unit74–79 指示詞、數量與不定指涉
+
+- 使用者「延續任務」，承接MR-025與D14，只執行B15；PR774 head 27f17b3ad02d5a1aa78a504b8e0f3e5a193a46e4、CI49063170390 success，squash merge main 5acc592e6954218bde930dc8946633e6276c12d5，postmerge CI49063857022 success。A2鎖定、C1/C2 DEFERRED、正式Authority與runtime KEEP。
+- 實際重開B14 ZIP及Drive First、原書ZIP共3份，SHA/CRC一致；First e10dc793573be6ba53bbf57f291f7cc328a3b48b416dc7b5dd5a644f369571cd，原書ZIP 3d1b53219947a19f16b776ccbcb5924395b89c46961ad4f43ba9ab71f533d974。116主軌及120替代軌hash核對；P77–82實讀186/306/186/294/192/398行共1562行。B14 26 IDs、120 evidence spans重驗；B01–13及其他歷史ZIP本輪未重開，累積值承接，非全量重驗。原書第三版實體頁157–168、299–300共14頁視讀、22練習組定位（3/3/4/4/4/4），非逐題答案稽核；158頁手寫註記不作原書權威，教師版本與原音未核；U27缺頁維持。
+- 37來源概念occurrences、11方法候選、52研究關係、31限制、11字幕/書面差異、12官方搜尋參考URL；D14 EXTENDS29、CONTRASTS_WITH8；保留FORM_BUNDLE與CONSTRUCTION。173本批證據區間、首尾、hash重算，37 IDs唯一且與B14不衝突、52端點、12 Chunk端點、110非本批registry records不變，JSON roundtrip及ZIP CRC/逐byte一致。僅B14/current連接，非全歷史語意去重、正式先備驗收或分級。
+- 教學研究：U74距離/數量、獨立使用與談話指涉分開；U75 one/ones同類可數名詞替代，不等於it/they同一指涉或數詞one，these/those可獨立，another不限至少三個；U76 some/any依數量、疑問預設、請求/提供及自由選擇區分；U77 not any/no/none按限定詞、獨立替代及數量回答區分；U78單一否定與標準英語約束、不否定方言negative concord；U79人/物/地點系列、後置形容詞、不定式與介系詞角色分開。來源限制含this/these、hat/hand、can/can't、clothes/cloth、milk/ice；不修寫原ASR、不把書面補充冒充教師講授。方法為可測候選，非真人效果驗證。
+- 實查chunks.json 4546及chunks_generator_safe.json 3522快照，12投影中that's all right對應EVP_CHUNK_000348/SAFE_CHUNK_000346，no one對應EVP_CHUNK_000151/SAFE_CHUNK_000151；其餘10為NO_EXACT_MATCH_IN_TWO_SNAPSHOTS，不能推出全庫缺失，正式准入0，不另建Chunk庫。
+- D11外部查核限Cambridge Grammar Today及British Council官方搜尋摘錄；涵蓋demonstratives、substitution、one、some、any、no/none、否定及不定代名詞、noun phrases、another、cloth/clothes；URL與適用限制均在研究包。非官方頁全文逐一驗證、原音或EGP分級證明。
+- 交付 EGP_GIU_S04_B15_research_package.zip（79469 bytes，SHA256 683ad8bfb33b4255b3de063747d66f9f684a863de64d92e97d65021ad414f6ef）；extraction.json 351524 bytes SHA256 b48583730a836eae0575c1df590afd685c44d2802453ea5ae8e0d9faf101e99e；source_index.json 85128 bytes SHA256 25d82087c395723dc5a12edf787762eecabea2ab113effe9fc95e6aa0e026e75；audit.json 3152 bytes SHA256 74d2787c2a908d99362235461170f4a866c771f1c4375775eb2dd21f05f5c722；readme.md 14764 bytes SHA256 eebf6cf446a809cf79f36e9e68a8b47922c922159fceef928cfed0a15cfa5c37。研究包由對話交付；GitHub僅追加本會議，不寫入原書全文或圖像。
+- AUD01/02 PASS scoped，AUD03 PASS scoped with limitation，AUD04/05 NOT_VERIFIED formal/learner，AUD06–09 PASS scoped，AUD10依GitHub實際回讀與CI；同一GPT-6.2依序研究、紀錄、稽核非獨立第三方。正式關係合併0、硬依賴0、正式准入0、scope expansion 0；產品進度UNKNOWN。
+- 累積正式單元79/115（68.70%）、準備1/1、分段80/116、原始行23480、來源概念447、方法152、關係548、限制333（歷史數值沿用，未跨批全量去重），剩36單元。S04–S10七研究階段尚未結案，S01精確全來源驗收待核，D14維持。
+
+NEXT_SHORT_STEP = EGP-GIU-S04_B16_Units80To84_QuantifiersAndQuantityContrastSourceExtraction
+唯一動作：確認MR-026 PR及CI，沿用B15清冊、D14、原書索引，研究P83–87（U80 every/all、U81 all/most/some/any/no/none、U82 both/either/neither、U83 a lot/much/many、U84 (a) little/(a) few），以數量限定詞主題自然分批；不重做前批、不新增階段、不開Audio、不進S05、不改正式Authority。追加MR-027。
