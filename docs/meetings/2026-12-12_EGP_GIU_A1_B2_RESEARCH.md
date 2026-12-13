@@ -1227,3 +1227,20 @@ MAINLINE_DISTANCE = 5
 REQUIRED_OPERATOR_ACTION = PROVIDE_ELS_R06_R07_Recovery.zip_OR_EXACT_DRIVE_LINK
 NEXT_SHORT_STEP = ELS-R06_G02_Elementary_EffectiveDescriptor_BidirectionalSemanticReconciliation
 唯一動作：取得既有Recovery ZIP，核對MR-049 hash f3839fce49714957dd5c57ecec757e09b27b86d89fa12e6e3d4ce4f9ff004e05，使用eligibility_reconciliation與F13_effective_review續跑G02，優先374個初級有效descriptor及剩餘725個GIU來源，保留逐項理由/隔離。不得重做R07、轉中級全量萃取或擴充微課/引擎。每輪追加同一主檔。
+
+
+## EGP-GIU-MR-051｜2026-12-13（Asia/Taipei）｜G02 F00–F02 初步語意整合及雲端交握恢復
+
+- 使用者重新上傳 ELS_R06_R07_Recovery(1).zip；本地實讀720164 bytes、SHA256 f3839fce49714957dd5c57ecec757e09b27b86d89fa12e6e3d4ce4f9ff004e05與MR-049完全一致，ZIP CRC PASS，6/6 manifest內檔SHA PASS。原753 GIU、981 EGP、29族、224方法、940關係、1415既有link、F13 28 occurrence/69 link皆可讀，MR-050交握阻塞解除。開工回讀MR-050 blob fb420aa5236a3cd46be673beeb56c74ccb0ccac2，PR794 OPEN、head 6ed9faa4142d6a0cb80216f6e2a5c7ca3adf916e、CI49119771007 in_progress。未提前合併。保留D17、G01 PASS_SCOPED及859/122逐筆分區、374初級研究候選。
+- 本輪選擇F00準備句法5、F01 BE/進行式16、F02一般現在/持有19，共40來源逐項閱讀form/use/scope/evidence及既有連結的R07 effective descriptor、annotations與version notes；40筆均屬歷史TARGETED_TRANSCRIPT_RECONSTRUCTION_NOT_ORIGINAL_OCCURRENCE，原歷史identity equivalence NOT_VERIFIED，未重新開原字幕，故僅研究摘要初步語意處置，非原書逐項覆核或能力准入。按來源個別記錄保留核心、候選拆分、共享核心、概覽或診斷用途及限制。74既有link逐項處置：CORE_SUBSET 21、SHARED_CORE 16、SHARED_SUPPORT 6、EVIDENCE_GAP 10、PARTIAL_SCOPE 15、QUARANTINE_GAP 6，涉及53不同EGP列。68具研究資格的既有link不自動接受等價；6隔離不解除。例：P06-FORM的肯定進行式與否定/疑問不同，959/960/966無反覆或意外語用證據；P09-NEG→967肯定形式為證據缺口，不因原P強行保留；P12-OBL→540/541無義務疑問及否定證據；P08/P11規律與事實對970仍隔離。區分主動詞BE、進行式助動詞BE、DO一般現在式及HAVE got持有，持有與義務分離。
+- 本輪對相關初級descriptor定向反向查漏，新增19條未准入候選、涉及16不同EGP列（SHARED_CORE 5/PARTIAL_SCOPE 3/SHARED_SUPPORT 3/CORE_SUBSET 8）；例如P02-MODNP→44前置形容詞、P08-FREQ→128實義動詞前頻率副詞、→133僅BE/實義動詞子範圍、P10-YN→1136 DO一般疑問，P07-PREP→1169僅wait for配價。均保留實際來源及範圍限制；非全部374初級descriptor查漏完成，不能當已通過的能力或正式映射。產生981列雙向reverse ledger，1415既有關係全部保留及狀態回溯，19新候選另層，全部122隔離列新候選0；原7個MR-049 member逐byte保留、F13不重做。累積68/753 occurrence初步處置、剩685，143/1415既有link已初步覆核、剩1272；累積66/374初級可研究EGP列至少有一條本期或歷史初步覆核或新候選，非完整能力覆蓋；58列既有link全數有初步處置，非語意閉合。未做全域粒度統一、方法效度或依賴審核。
+- 交付 ELS_R06_G02_F00_F02.zip，817507 bytes SHA256 13ae5018785902b6ef0400e907537cd73c0342d269dcb9624b255f33a5dacc97；原7檔加G02_F00_F02_review.json、G02_reverse_ledger.json、G02_audit.json、G02_review.py、G02_README.md、G02_manifest.json共13檔。新manifest SHA256 e3f6d3ea7bd7123f577ede099544798c00603adc3c002b9c8efbef9cf2762045。實際Linux執行assert來源範圍/逐link集合/無重複/資格與隔離/逆向索引完整性/ZIP CRC/member byte與hash PASS；非獨立語意、人類教學、Windows驗收。已將新累積ZIP另存至既有研究Drive目錄，連結 https://drive.google.com/file/d/1xQ32QciBf-43sZb6pAexvVGgWlc3IiAH/view?usp=drivesdk ，Drive metadata readback 817507 bytes、SHA256與本地完全一致。原來源不改動，完整研究資料不進公開GitHub。採納MR-050跨對話交握改善（只新增累積研究包，不開平行系統）。
+- G02仍NOT_COMPLETE，G03–G06等待上游；MAINLINE_DISTANCE=5。scope expansion=0、canonical admission=0、hard dependencies=0、新微課/引擎/中級萃取0。研究者本輪選F00–F02為有限批次，下一批接F03/F04並依剩餘家族優先初級語意範圍，持續同一清冊，不把部分進展冒稱G02關閉。
+
+STOP_REASON = NONE_FOR_HANDOFF
+LAST_COMPLETED_STATUS = G02_F00_F02_SCOPED_PRELIMINARY_REVIEW_AND_DRIVE_HANDOFF
+ELEMENTARY_GIU_EGP_INTEGRATION = NOT_COMPLETE
+MAINLINE_DISTANCE = 5
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G02_F03_F04_EffectiveDescriptor_SemanticReconciliation
+唯一動作：回讀MR-051及最新PR/CI，取上述雲端累積包核對SHA，承接F03過去式與F04完成式及時間參照50來源，逐筆對有效descriptor及初級查漏；保留F00–F02/F13及隔離、跨級原標記，後續逐族補齊685來源與剩餘1272既有link並查未映射能力，不提前進能力樹/導學/引擎。每輪在同一會議主檔追加並保留可重取Drive累積清冊。
