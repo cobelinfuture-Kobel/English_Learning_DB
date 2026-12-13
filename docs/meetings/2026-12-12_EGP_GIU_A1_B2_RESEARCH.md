@@ -673,3 +673,27 @@ NEXT_SHORT_STEP = EGP-GIU-S04_B04_Units25To28_FutureExpressionsSourceExtraction
 
 NEXT_SHORT_STEP = EGP-GIU-S04_B05_Units29To34_ModalsAndRequestsSourceExtraction
 唯一動作：確認MR-015 PR及CI後，沿用B04清冊及S03/R07/B01–04，實際讀P32–P37（Unit29–34）繁體ASR，萃取might、can/could、must/mustn't/need、should、have to、would you like的來源知識點、形式/語意/用途、對比及銜接（以原文為準），不重做既有批次、不進S05、不改正式authority。追加MR-016。
+
+## EGP-GIU-MR-016｜2026-12-13（Asia/Taipei）｜S04-B05 初級 Grammar in Use：Unit29–34
+
+- 使用者「下一輪」，承接MR-015及D11/D12/D13。實際回讀MR-013–015相關歷史，PR764 fixed head f4870ebe5729e6b1da4da4912548545f54f64663、CI49043438904 completed/success；squash merge main ac4d6c40ffb2657d2446b5821f3004176c502ba7，會議blob ecbf4f93f36d8bc56ef294a268ef13a7c8736913一致，postmerge CI49044578331 completed/success。限B05，不重做B01–04、不進S05/S07、不改正式authority、CEFR、教材或runtime；C1/C2 DEFERRED，A2仍鎖。
+- 實際開啟 Grammar_in_usr_A1A2.zip，SHA256 e10dc793573be6ba53bbf57f291f7cc328a3b48b416dc7b5dd5a644f369571cd，CRC PASS；核對B04清冊六個member原hash、行數及unit，完整分段顯示及閱讀P32–37繁體ASR 1789行，均有收尾。未驗音訊、原書、替代軌等義。實際重開S03/R07/B01–04共六個ZIP，hash及CRC與歷史一致，B04獨立JSON與ZIP member逐byte相同；R07 859 mapping candidates/122 quarantine維持，不解除HOLD或做S07全量映射。
+
+| 來源 | 單元 | 原始行 | 萃取筆數 | 主題 |
+| --- | --- | ---: | ---: | --- |
+| P32 | U29 | 308 | 7 | might/may可能性、形式、否定、短答、安排對比、May I |
+| P33 | U30 | 294 | 7 | can/could形式、能力、可行性、過去、請求物品/行動、許可 |
+| P34 | U31 | 317 | 6 | need兩結構、must、had to、禁止、無必要、否定對照 |
+| P35 | U32 | 325 | 8 | should肯否、think、短答、徵詢、must對照、ought to |
+| P36 | U33 | 277 | 6 | have/has/had to、do-support、無義務、must語用差異 |
+| P37 | U34 | 268 | 7 | offer/invite、簡短回答、I'd like、資訊疑問、喜好對比 |
+| 合計 | 6 | 1789 | 41 | B05 |
+
+- 實際產出41來源概念occurrences、12教學方法候選、32銜接關係候選、22來源限制、18本輪實際取得官方文法URL。依正文人工語意萃取、Python封裝/驗證，並非41獨立canonical技能。P32 38–77教師明示情境化理解重於一次背全部規則；207–229比較前課安排與不確定可能。P33 51–74明示承接情態形式，168–226現在/過去能力，239–289請求與許可。P34 48–78回顧前課直接否定，278–305同離開情境區分禁止與無義務。P35 14–23重用情態結構、145–266加入think及徵詢、269–296回顧must強烈推薦。P36 71–95回顧had to、96–180重用do/does/did、181–262回顧電影及醫療情境。P37 81–106強調積累後口語輸出、198–227以茶情境區分一般喜好與當下邀請。32條邊含研究者類比（think、請求物品及提議/邀請），與明示回顧分開註記；非正式硬先備，正式hard dependency 0。
+- D11官方核對採實際搜尋摘錄（非全文全驗或EGP勘誤）：[Cambridge could/may/might](https://dictionary.cambridge.org/grammar/british-grammar/may-might-and-could)、[can/could/may](https://dictionary.cambridge.org/grammar/british-grammar/can-could-or-may)、[could](https://dictionary.cambridge.org/grammar/british-grammar/could) 支持P32 249–266及P33 82–94固定可能性排序不得硬編碼，can表能力/一般可能與may/might不構成單一概率軸；could過去能力不一律等於肯定單次成功。P32 207–229的已安排亦非結果保證。P34 16–42教師need頻率表缺原圖/語料來源、查詢及分母，HOLD，未使用其2–3%等主張作統計或課程門檻；[need](https://dictionary.cambridge.org/grammar/british-grammar/need)、[modality forms](https://dictionary.cambridge.org/grammar/british-grammar/modality-forms) 支持needn't與don't need to結構區別，72–78美式不用的絕對說法不採，語域頻率待證。P34 127–136稱其他人稱不能have to，與P36 51–70及181–209矛盾；P34 193將necessary not誤譯「沒有必要」，與278–305本課後文對比矛盾。[must/have to](https://dictionary.cambridge.org/grammar/british-grammar/have-to-and-must)、[British Council](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/modals-permission-obligation)支持區分禁止、無義務及人稱；P34 219–234安慰語境仍為勸阻而非等同無必要。P36 151簡述加not需明確do-support，210–262 must主觀/have to客觀僅使用傾向，外部規定可用must。P35 212–247否定think與從句否定不可機械等義，297–312 [ought to](https://dictionary.cambridge.org/grammar/british-grammar/ought-to)與[should](https://dictionary.cambridge.org/grammar/british-grammar/should)相近但非所有形式可互換。P37 [would like](https://dictionary.cambridge.org/grammar/british-grammar/word-patterns-would-like)、[like](https://dictionary.cambridge.org/grammar/british-grammar/like)、[invitations](https://dictionary.cambridge.org/us/grammar/british-grammar/invitations)支持保留would及to結構；ASR漏'd、to及can/can't矛盾不重建原書例句，I want並非所有語境不禮貌。口語弱讀、音標及語調均缺音訊，不作正式發音規則。未執行新大型語料統計或官方EGP分級/勘誤。
+- 實際交付 EGP_GIU_S04_B05_research_package.zip（38602 bytes，SHA256 9c426ed87e976a9993c2e89e2b29773136d133c6df46e49fbf491f04a9a14310），含 EGP_GIU_S04_B05_extraction.json（162528 bytes，SHA256 7a10a434528ca6800ab31f50caeb66cd85b2b9cfc78285e1b5310098c6fb48be）、EGP_GIU_S04_B05_audit.json（SHA256 598dafd3ee980cc793060e31381f2a4e89432f5ccbb04fc87cc1ae9bfb6fccf2）、EGP_GIU_S04_B05_readme.md（SHA256 a97b0d9eb7396ad8e65e813269a9cf6d9fdb28c487001743702a0d170fa26fcb）。實際assert PASS：原/前置ZIP hash與CRC、B04獨立檔一致、138既有概念ID唯一、本輪六個member hash/行數、116來源與115唯一正式unit、非本輪清冊逐值不變、本輪身份與原hash不變、35已萃取分段、新ID唯一及與138既有ID無撞、S03概念/方法ID、關係端點、證據區間/首尾/hash重算、reference IDs、R07分區、准入及硬依賴false、JSON roundtrip、ZIP CRC及member逐byte一致。研究包對話交付，repo只追加會議紀錄，未寫原始字幕/原書。
+- AUD01/02 PASS scoped（教學總綱、D11–13、歷史）；AUD03 PASS scoped with limitation（實際來源及18官方摘錄，need頻率HOLD、無原書/音訊及全文全驗）；AUD04 NOT_VERIFIED formal（研究候選非正式能力）；AUD05 NOT_VERIFIED（無真人學習驗證）；AUD06–08 PASS scoped（重用歷史資產、限B05）；AUD09 PASS scoped（實際本地assert與教學效果分開）；AUD10依GitHub提交與回讀。GPT-6.2同模型依序研究、紀錄、稽核，非獨立第三方。歷史衝突、全域教學缺陷及重複開發數UNKNOWN；正式內容改動0、scope expansion 0；產品七面向KEEP且全域狀態未重驗，CI/Readback Sync依本輪PR。
+- 累積S04正式單元34/115（29.57%），準備1/1、分段35/116、原始行11220、概念occurrences 179、方法56、關係110、限制89（未跨批語意去重），剩81正式單元。S04–S10七研究階段未結案，S01精確全來源驗收待核，產品進度UNKNOWN。C1/C2 DEFERRED。
+
+NEXT_SHORT_STEP = EGP-GIU-S04_B06_Units35To39_ImperativesUsedToThereItSourceExtraction
+唯一動作：確認MR-016 PR及CI後，沿用B05清冊及S03/R07/B01–05，讀P38–42（Unit35–39）原始繁體ASR，萃取祈使句、used to、there is/are、there的時態擴充與it之形式/語意/用途及來源限制，以原文為準；不重做既有批次、不進S05、不改正式authority。追加MR-017。
