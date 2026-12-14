@@ -9,8 +9,19 @@ A1FS is a reusable resource source ONLY. Its 24-unit curriculum, CP01/CP02 prere
 
 MR-116's 52 A1FS sequence comparisons (17 direct, 34 partial, 1 missing) are historical observations only; they are invalidated as current-course eligibility or prerequisite evidence. Active A1FS sequence credit = 0. Retain independent source row identities, lexical findings and item consistency repairs; 96 items remain research-only. See AR04R5_report.json active_operator_scope_override and cumulative MR-117. No runtime/learner-state change, no canonical admission, G05 remains locked. Next: original G04 facet/relation gap validation independent of A1FS, not another old curriculum mapping.
 
-## ACTIVE review granularity — MR-119
+## HISTORICAL review granularity — MR-119 (superseded for global coverage by MR-124)
 
 Operator directive: 還是逐一審查好了, 畢竟知識精確度有差別。
 
 Review every original knowledge node and every original relation individually. Multiple individual reviews may be executed in one batch, but a group verdict, similarity match, shared rule, or automated integrity check must never substitute for the per-record linguistic and evidence decision. Shared source retrieval is permitted; applicability and boundaries must be checked separately for each record. Preserve source identity, Form/Meaning/Use/Boundary, individually reasoned skill applicability, relation endpoints/type, supporting and limiting evidence, and explicit disposition. Missing original evidence remains HOLD; do not certify from a prior model summary alone. No automatic equivalence, merge, hard prerequisite or learner mastery credit. MR-118's 60/29 bounded author reviews remain historical, not automatically certified under MR-119. Reuse adequate per-record evidence only after checking its adequacy. MR-117 remains in force: no A1FS curriculum or legacy methodology inheritance; resources only. No new pedagogy, parallel schema or material expansion. See application02/AR04_pilot_gap_review.json active_individual_review_policy and MR-119.
+
+
+## ACTIVE validation policy — MR-124 (supersedes MR-119 universal completion gate)
+
+Operator approved the RiskBasedKnowledgeValidation FullFix after identifying low educational return from re-reviewing all 1,110 nodes and 1,034 relations. MR-119 remains historical, including targeted individual evidence rigor; exhaustive per-record acceptance is no longer a prerequisite for proceeding. Existing MR-120–123 author records and every HOLD remain unchanged. Do not use historical 40/9 accepted counts as a global work quota. MR-117 remains active, independent of A1FS curriculum and methods.
+
+- P0: block the affected use if identity/trace/rights/retained HOLD or unauthorized promotion fails; never teach raw source learner examples automatically.
+- P1: individually review real high-impact consumption risks (scope/equivalence/prerequisite proposals, changed descriptors, source needed for actual claim, invalid target/answer, lexical/CEFR/skill claims). Reuse sufficient prior evidence; hold only affected claim, not unrelated research.
+- P2: carry unconsumed flags as limitations, no blanket review queue or group-level semantic certification. Re-run integrity when relevant input or code changes, not for every round. Preserve source identity and distinction between provenance, author judgment and independent learner evidence.
+
+Run `python docs/research/g04/G04_risk_scan.py ELS_R06_G04_Application02.zip MR124_scan.json` against the pinned App02 archive in AR04 ledger. Scanner is read-only; results are structural/heuristic triage, not new language/education acceptance. Use existing pilot next: separate target from context, verify source/lexical/chunk sense, task necessity, answer/rubric, meaningful contrast and unfamiliar transfer, actual audio where needed, and learner evidence separately. No new course, automatic merge, hard prerequisite, learner mastery, canonical admission, G05 handoff or legacy method inheritance. See AR04_pilot_gap_review.json active_risk_based_validation_policy.

@@ -2620,10 +2620,10 @@
   "canonical_admission": false,
   "global_pass": "NOT_PROVEN",
   "g05_handoff": "LOCKED",
-  "next_short_step": "ELS-R06_G04_FacetRelationGapResolution_OriginalEGP_GIU_IndependentOfA1FS",
+  "next_short_step": "ELS-R06_G04_RiskBasedApplicationValidation_ExistingPilot_IndependentOfA1FS",
   "active_individual_review_policy": {
     "decision_id": "EGP-GIU-MR-119",
-    "status": "ACTIVE_OPERATOR_DIRECTIVE",
+    "status": "SUPERSEDED_FOR_GLOBAL_COVERAGE_BY_MR124",
     "operator_instruction": "還是逐一審查好了, 畢竟知識精確度有差別",
     "review_granularity": "INDIVIDUAL_NODE_AND_INDIVIDUAL_RELATION",
     "batch_execution_allowed": true,
@@ -2658,7 +2658,8 @@
       "pending_relation_reviews": 1005,
       "new_individual_reviews_this_commit": 0
     },
-    "next_short_step": "ELS-R06_G04_IndividualFacetAndRelationReview_OriginalEGP_GIU_IndependentOfA1FS"
+    "next_short_step": "ELS-R06_G04_IndividualFacetAndRelationReview_OriginalEGP_GIU_IndependentOfA1FS",
+    "superseded_by": "EGP-GIU-MR-124"
   },
   "individual_review_batches": [
     {
@@ -4731,5 +4732,185 @@
       "scope": "MR117/MR119 retained. Author research acceptance only. No independent validation, learner evidence, canonical admission, CEFR reassignment, curriculum, merge, prerequisite, new nodes or relations. No source examples auto-admitted.",
       "next_short_step": "ELS-R06_G04_IndividualFacetAndRelationReview_OriginalEGP_GIU_IndependentOfA1FS"
     }
-  ]
+  ],
+  "active_risk_based_validation_policy": {
+    "decision_id": "EGP-GIU-MR-124",
+    "date": "2026-12-14",
+    "status": "ACTIVE_OPERATOR_APPROVED",
+    "operator_instruction": "核准, 下一輪",
+    "supersedes": "MR-119 universal individual-review completion gate only; targeted individual review rigor retained",
+    "stop_global_repeated_semantic_review": true,
+    "unreviewed_count_is_not_global_blocker": true,
+    "retain_history": true,
+    "source_authority": "EGP original descriptors/CEFR labels remain source evidence; GIU records retain provenance limits; research overlays are not source authority; preserve MR117 independent resources-only boundary",
+    "rules": {
+      "P0": "Hard block affected use on broken identities/links, original HOLD, prohibited promotion, rights or source-example teaching admission; preserve evidence, do not silently clear.",
+      "P1": "Individually review only actual consumption risk: disputed semantic scope, equivalence/merge/prerequisite proposals, changed source description affecting task, missing source needed for a claim, conflicting target or learner-visible answer, level/lexical or skill claims beyond evidence. Reuse adequate evidence; independently justify any new claim. Block affected claim/use, not unrelated research.",
+      "P2": "Retain nonconsumed scope candidates, editorial or provenance flags and untested applicability as limitations, not automatic individual work orders. No fuzzy equivalence or group semantic approval. Re-scan on frozen input or relevant code/data change; no mandatory repeated audit each round."
+    },
+    "application_gate": {
+      "scope": "Existing App01/App02 and AR04 pilots only; no new curriculum or question bank in MR124.",
+      "required_before_bounded_application_acceptance": [
+        "Exact target vs context/reference distinction, source trace and necessary grammar/lexical/chunk sense evidence",
+        "Task actually requires target ability; answer/rubric valid, alternatives accepted, contrast or unseen transfer probe; avoid answer-by-guess or unrelated grammatical demand",
+        "Recognition vs production/interaction independently identified; audio verification for listening and speaking claims; no transcript-only listening credit",
+        "Preserve evidence limits and rights; learner performance reported only from actual learner responses; independent validation separately identified"
+      ],
+      "formal_course_or_G05_unlock": false
+    },
+    "historical_counts": {
+      "facet_author_review_acceptance": 40,
+      "relation_author_review_acceptance": 9,
+      "meaning": "Historical ledger claims preserved; not new source or semantic verification in MR124, not mandatory remaining work denominator."
+    },
+    "existing_relation_holds": [
+      {
+        "relation_id": "G03_F07_F08_research_relations.json:16",
+        "disposition": "HOLD_ORIGINAL_GIU_PASSAGE_NOT_REOPENED"
+      },
+      {
+        "relation_id": "G03_F07_F08_research_relations.json:17",
+        "disposition": "HOLD_ORIGINAL_GIU_PASSAGE_NOT_REOPENED"
+      },
+      {
+        "relation_id": "G03_F07_F08_research_relations.json:62",
+        "disposition": "HOLD_ORIGINAL_GIU_PASSAGE_NOT_REOPENED"
+      },
+      {
+        "relation_id": "G03_F25_F26_research_relations.json:20",
+        "disposition": "HOLD_ORIGINAL_GIU_PASSAGE_NOT_REOPENED"
+      },
+      {
+        "relation_id": "G03_F25_F26_research_relations.json:37",
+        "disposition": "HOLD_ORIGINAL_GIU_PASSAGE_NOT_REOPENED"
+      },
+      {
+        "relation_id": "G03_F03_F04_research_relations.json:48",
+        "disposition": "HOLD_RELATION_TYPE_REFINEMENT_REQUIRED"
+      },
+      {
+        "relation_id": "G03_F03_F04_research_relations.json:51",
+        "disposition": "HOLD_RELATION_TYPE_REFINEMENT_REQUIRED"
+      },
+      {
+        "relation_id": "G03_F03_F04_research_relations.json:53",
+        "disposition": "HOLD_ORIGINAL_GIU_PASSAGE_NOT_REOPENED"
+      }
+    ],
+    "scan": {
+      "code_path": "docs/research/g04/G04_risk_scan.py",
+      "expected_git_blob_sha": "97ab4ebe1f7194a5317f65dec7fecbe7adc64565",
+      "local_code_sha256": "7ef2887f8f0a74c48e38cf63f3837582a9101e0df39ea9619564ac43759fc21b",
+      "report_sha256": "c30c5d1b685c16b01f7cee8b6811797709c00c5ac50de3149d8c66da6d000cfa",
+      "command": "python docs/research/g04/G04_risk_scan.py ELS_R06_G04_Application02.zip MR124_scan.json",
+      "archive_url": "https://drive.google.com/file/d/1ACuYPth3Azq8rliMq_Rzx71EnOhTBFHY/view?usp=drivesdk",
+      "archive_sha256": "012e7da51c2a4729afd81b346df969c4e27824aa42e4da573e2c889ba2ebe64a",
+      "db_sha256": "c5e98d49928768d8b5c009428147f0bceaa92f142e22e570e350a8728b236817",
+      "entry_lock_digest": "af73f725833b101c729c603daf90b28bc6bb57c82f1a9c13ab26e8eeecab91e9",
+      "counts": {
+        "nodes": 1110,
+        "sources": 1127,
+        "relations": 1034,
+        "source_links": 1127,
+        "archive_files": 454,
+        "manifest_verified": 453,
+        "EGP_sources": 374,
+        "GIU_sources": 753,
+        "existing_holds": 13,
+        "unconfirmed_origin": 370,
+        "reconstructed_origin": 107,
+        "source_descriptor_edits": 11,
+        "source_example_blocks": 1127,
+        "reference_only": 1054,
+        "error_example_candidate": 57,
+        "target_mismatch": 9,
+        "context_required": 5,
+        "register_restricted": 2,
+        "example_flagged_sources": 63,
+        "explicit_scope_equivalence_candidates": 15,
+        "duplicate_groups": 1,
+        "duplicate_group_records": 2,
+        "self_relations": 0,
+        "unlinked_nodes": 0,
+        "formal_merge": 0,
+        "hard_dependency": 0,
+        "new_semantic_acceptances": 0,
+        "learner_tests": 0
+      },
+      "explicit_scope_candidate_ids": [
+        "G03_F01_F02_research_relations.json:10",
+        "G03_F01_F02_research_relations.json:16",
+        "G03_F01_F02_research_relations.json:20",
+        "G03_F01_F02_research_relations.json:22",
+        "G03_F03_F04_research_relations.json:48",
+        "G03_F03_F04_research_relations.json:50",
+        "G03_F03_F04_research_relations.json:51",
+        "G03_F05_F06_research_relations.json:62",
+        "G03_F05_F06_research_relations.json:63",
+        "G03_F05_F06_research_relations.json:64",
+        "G03_F07_F08_research_relations.json:82",
+        "G03_F13_F14_research_relations.json:69",
+        "G03_F17_F18_research_relations.json:76",
+        "G03_F17_F18_research_relations.json:81",
+        "G03_F17_F18_research_relations.json:82"
+      ],
+      "edited_source_ids": [
+        "EGP:1074",
+        "EGP:1129",
+        "EGP:347",
+        "EGP:451",
+        "EGP:922",
+        "EGP:938",
+        "EGP:940",
+        "EGP:941",
+        "EGP:942",
+        "EGP:943",
+        "EGP:944"
+      ],
+      "duplicate_group": {
+        "from": "G03-F15F16-SOME_ANY",
+        "to": "G03-EGP-729",
+        "type": "PARTIAL_SCOPE",
+        "ids": [
+          "G03_F15_F16_research_relations.json:68",
+          "G03_F17_F18_research_relations.json:78"
+        ],
+        "existing_consumer_group_id": "2dff0fa250921b7d5dbb6bc16efa2e494191b70ce4c0248337539ba502fc99cc",
+        "disposition": "KEEP_EXISTING_IDENTITY_GROUP_WITH_TWO_EVIDENCE_NO_SEMANTIC_MERGE"
+      },
+      "tests": {
+        "real_frozen_archive_scan": "PASS",
+        "repeat_output_byte_identical": "PASS",
+        "reject_unapproved_archive": "PASS",
+        "reject_input_overwrite": "PASS"
+      },
+      "frozen_pilot": {
+        "app01_items": 88,
+        "app02_items": 32,
+        "total_items": 120,
+        "distinct_context_or_target_refs": 78,
+        "app02_distinct_target_nodes": 15,
+        "referenced_held_nodes": 0,
+        "limited_origin_ref_nodes": 42,
+        "items_with_any_limited_origin_reference": 120,
+        "interpretation": "Context/target reference union; not 120 defective items or mastery evidence. Prioritize actual targets and claimed source role, not all incidental context.",
+        "audio_status": {
+          "NOT_APPLICABLE_OR_UNSPECIFIED": 60,
+          "NOT_RECORDED": 30,
+          "NOT_RENDERED_OR_VERIFIED": 30
+        }
+      },
+      "AR04_pilot": {
+        "items": 96,
+        "distinct_target_nodes": 26,
+        "content_only_items": 3,
+        "scope": "Existing separate projection; not audited for actual task quality by frozen scanner, not added to 120."
+      },
+      "limitations": "Deterministic structural scan and existing provenance flags, not a new EGP workbook/book/audio semantic audit; 15 types selected by explicit string heuristic, not exhaustive semantic error detection. Full ID-level results reproducible from pinned archive. No CI claimed."
+    },
+    "g04_global_pass": "NOT_PROVEN",
+    "g05_handoff": "LOCKED",
+    "mainline_distance": 3,
+    "next_short_step": "ELS-R06_G04_RiskBasedApplicationValidation_ExistingPilot_IndependentOfA1FS"
+  }
 }
