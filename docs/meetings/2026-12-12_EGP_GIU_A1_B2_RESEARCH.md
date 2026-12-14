@@ -1889,3 +1889,39 @@ MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F23_F24
 下一輪回讀MR-081、PR/CI及累積包，按MR-069/071/074/080原範圍與補充通知政策續跑F23/F24，不重開G02、不提前交接G04、不以局部處置等同正式准入。
+
+
+## EGP-GIU-MR-082｜2026-12-14（Asia/Taipei）｜GPT 模型補充全域累積統計及組合優化契約
+
+- 使用者核准全域累積統計、跨知識組合、螺旋優化，並詢問 GPT 訓練語料統計是否為英文整合最優解。允許主動使用 GPT-6.2 的已學習語言知識與推理發現候選，不聲稱能取得或統計其原始訓練語料。三層統計必須分離：①專案候選與關係（stable ID 去重、多標籤分布、驗證與准入）；②有具名可查語料、版本、抽樣、分母、查詢方式與語域的實測使用頻率；③真實學習事件、獨立作答、驗收與成效。未測量欄位 null，不以自編例句、模型估計或候選數替代語料頻率或教育效度。任何最優性需實際比較證據，不宣稱已證。
+- MR-080 所有通知/證據/准入限制保留。統計可用於 G03 缺口及語意邊界、G04 跨家族去重及組合關係、G05 先備及螺旋順序研究、G06 四技能生活部署及學習回饋。候選記錄 ID、分類、原始來源與既有節點引用、先備候選、組合用途、四技能用途、錯誤/驗收、來源限制及准入；多標籤重疊不得相加充當唯一候選數。候選不是硬依賴。固定1127分母、370未確認來源、既有主線及關卡不變；不新增G07、不另開支線、不自動准入。回溯標註舊候選只加研究覆層，原通知逐byte保留。
+- GPT_SUPPLEMENT_CUMULATIVE_REGISTRY=true; GPT_SUPPLEMENT_GLOBAL_STATISTICS=true; GPT_CROSS_KNOWLEDGE_COMPOSITION=true; GPT_SPIRAL_OPTIMIZATION=true; GPT_PROACTIVE_GAP_DISCOVERY=true; MODEL_SUPPLEMENT_NOTICE_REQUIRED=true; EXTERNAL_EVIDENCE_TRACE_REQUIRED=true; PEDAGOGICAL_VALIDATION_REQUIRED=true; CANONICAL_AUTO_ADMISSION=false; SOURCE_SCOPE_EXPANSION=false; NEW_MAINLINE_MILESTONE=false. 實際契約 G03_F23_F24_MR082_policy.json；累積清冊 G03_F23_F24_model_supplement_registry.json。適用G03–G06。
+
+## EGP-GIU-MR-083｜2026-12-14（Asia/Taipei）｜G03 F23–F24 連接詞、子句邏輯及關係子句正規化
+
+- 承接MR-081/082。前置包 ELS_R06_G03_F21_F22.zip 7003824 bytes，SHA256 96616a10e0181bb2e22bd040aea1d242262594cbd8f8272434f2567447864b0b，與Drive一致；249檔、248 manifest hashes、CRC PASS。原scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a、guard blob 1b4968d08be9f7f453149eb588d987e8dc5a41ac 不改；前置PR794 OPEN 未合併，head 09158087f1f735a855f0ff1ee32e7ba1205bd207，CI49184182488 in_progress。
+- F23 36、F24 17 GIU；相關初級EGP39，已有10，不重計；新增29（93/113/170/172/173/219/220/222/227/233/241/244/259/260/262/263/285/288/289/291/304/384/471/663/673/674/679/759/968），合計82。新增研究紀錄82（66一般、9額外補充、3分析、2重用、2預覽）。9補充為93/113/170/259/285/289/384/663/673。保留169歷史映射（151既有/18候選；91初級/59較高級/19隔離），新研究關係88；全為研究狀態。來源分類回讀50 ASR_AND_BOOK_WITH_SCOPED_EXTERNAL_CHECK、2 TEACHER_EXTENSION_WITH_EXTERNAL_CHECK_NOT_BOOK_SCOPE、1 BOOK_EXPLICIT_WITH_RELATED_ASR。未重驗原書、字幕、音訊或原始EGP例證。
+- F23：並列、共享主詞、標點與篇章排序；and不推出因果/時間；but反預期；or不必互斥；because/so維持原因結果方向。when/while/before/after/until保留時間邊界；future time clause不證事件必然；if/when區分可能與預期，反覆情境例外；if從句非絕對禁will；遠距假設不必反事實，was/were保留原書變體，第三條件與were-to為預覽不准入；保留字幕風險。F24：先行詞、主/受詞關係角色、限定性、省略與冗餘代詞、主句疑問及一致、介詞尾置/where，主詞關係構式重用；不混同非限定性。EGP原詞彙/構式範圍與R07書寫風險保留，不宣稱官方勘誤；241/304、173/288等不強合併。外部支持限可見 Cambridge/Purdue OWL 摘錄（8來源存 external_review.json），非正式CEFR、全文或效度查證。
+- MR-080獨立通知：新增2、修改0、擴充0。G03-MR080-F23-S002（because/so單一因果關係重複連接；保留較長篇章兩詞各自合法出現的可能；Cambridge https://dictionary.cambridge.org/grammar/british-grammar/conjunctions-subordinating 摘錄支持）；G03-MR080-F24-S003（跨句代詞多候選先行詞歧義，聯合F13/F23/F24；允許判斷歧義並澄清，不將文法正確但含混的句子判成不合文法；Purdue OWL https://owl.purdue.edu/owl/general_writing/grammar/pronouns/index.html 摘錄支持）。兩項均模型研究候選，選定保存摘要的補充理由非全原書缺漏證明，CEFR、先備、陌生情境獨立驗收與教育效度待驗。清冊及通知獨立保存，累積3唯一候選、8唯一原始引用、9唯一知識節點引用；語意邊界3、錯誤診斷3、詞彙組合1、生活轉移2、跨知識組合2、篇章組織2（多標籤重疊），外部摘錄支持3、正式准入0；真實語料頻率及學習成效未測量(null)，訓練語料統計不可得，不宣稱最優。
+- 守門程式實跑1127=990 NORMALIZED+137 PENDING，DEFERRED/BLOCKED/UNACCOUNTED=0；GIU640/753、EGP350/374、額外補充99/117、GIU家族25/29、累積研究紀錄973（非最終能力數，另3模型候選）。原908已處置、其他未觸及身份與舊節點保持；7負例拒絕（提前交接、縮scope、漏補充、formal merge、改hash、範圍外來源、雙向追溯破壞）；753來源覆層、383已分類/370未確認不變。此前六窄範圍問題仍待驗；正式合併、准入、新G02映射與硬依賴0。G03_GLOBAL_PASS=NOT_PROVEN；G04_LOCKED；guard尚非required CI。
+- 交付 ELS_R06_G03_F23_F24.zip，7731458 bytes SHA256 d72d0e7bc7958e6ba170d8ce7520191bac089fde16041ff84d1b311936e0c5fe，共263檔，249歷史檔逐byte保留、14新增、262 manifest hashes及CRC PASS；Drive上傳及size/SHA256回讀一致：https://drive.google.com/file/d/1ONHVUh8mG2rNLHK1JSwrxenJoEtbHNO4/view?usp=drivesdk 。包含MR-082契約及累積統計。下一輪F25/F26共70 GIU（27+43），時間/地點介詞與相關構式，相關初級EGP依反向清冊實際未處置集合。
+
+LAST_COMPLETED_STATUS = G03_F23_F24_NORMALIZATION_BATCH_PASS_SCOPED
+TOTAL_SCOPE = 1127
+NORMALIZED = 990
+PENDING = 137
+DEFERRED = 0
+BLOCKED = 0
+UNACCOUNTED = 0
+MODEL_SUPPLEMENT_NOTICE_REQUIRED = TRUE
+NEW_MODEL_SUPPLEMENT = 2
+CUMULATIVE_MODEL_SUPPLEMENT = 3
+CANONICAL_ADMISSION = FALSE
+PROVENANCE_SCHEMA_DISPOSITION = 753/753
+ORIGIN_TYPE_UNCONFIRMED = 370
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F25_F26
+下一輪回讀MR-083及累積包，依MR-069/071/074/080/082續跑，保持原始來源分母與獨立通知，勿提前交接。
