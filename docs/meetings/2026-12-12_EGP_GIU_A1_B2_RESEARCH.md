@@ -2039,3 +2039,30 @@ G04_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_RemainingAtomizationReview
+
+
+## EGP-GIU-MR-088｜2026-12-14（Asia/Taipei）｜G03 GlobalQA03 過去、完成、被動、未來及情態構式逐筆複審
+
+- 使用者「下一輪」，延續MR-087原定全域語意及教育驗收，研究者沿原台帳選下一批100筆，非全量850筆。前置ELS_R06_G03_GlobalQA02.zip，9844861 bytes SHA256 e4dc5b165c77720ada17d41a7db1ef6e0225473a356b1faf2b31a76262cd6aae，與Drive相符；317歷史檔、316 manifest hashes、CRC通過。PR794前置head 4adffdfcf3d5e42a39bd86ccdc4b489fb5c22469，CI49192843082 in_progress，未合併。
+- 回讀全部1127原始來源紀錄digest及1110有效研究節點，使用累積包內原guard，不改scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a。G03_GlobalQA02_effective_nodes.json保持逐byte不變；QA02原15筆重用支持及981正向使用修正均核對保留，仍只屬研究覆層而非正式consumer部署或等價。原16有效紀錄修正以外1094不變，本輪有效節點變更0。
+- 原850筆未複審隊列前100筆逐筆判讀，54 GIU、46 EGP來源引用，保存每筆原source摘要或effective descriptor、source hash、node digest、構式、語意及邊界、作者判讀和驗收建議。50 KEEP、39 FACETS、7 SOURCE_BOUNDARY、4 ANALYSIS。過去/完成保留人稱及詞彙限制，時長否定不等同肯定持續，1125現在/過去完成原範圍不縮減；被動區分受事視角、BE鏈、分詞、語用、時態及問否，較高級預覽不提前部署，不採無證90%比例；未來構式區分安排/時刻表/意圖/預測/當下決定，語境重疊不設絕對排斥；情態區分形態、能力、許可、請求、可能與必要，不設定固定概率或方言比例。GONNA口語辨認需音訊；本輪未重開原書/字幕/音訊或EGP工作表原例證，保存既有R07與來源邊界。示例為自編驗收提案，非來源原文或實際學習測試。
+- 累積360/1110模型來源約束複審，剩750；原260筆台帳不變，100筆更新，所有新驗收建議PROPOSED_NOT_RUN；117項螺旋驗收仍未執行。10項負例均拒絕：縮scope、來源hash改動、溯源破壞、漏審、重複、已審節點、過期節點、正式准入、未執行測試冒充PASS、提前交接。非CI required gate，非獨立教育驗證；不宣稱原六定向問題正式閉合、全域粒度合併或G04解鎖。
+- MR-080/082獨立通知新增0、修改0、擴充0、累積4，理由為本輪既有知識及驗收研究，未提出新實質知識缺口。真實語料頻率/學習成效未測量；固定來源分母不變，正式能力拆合、准入、G02新映射及硬依賴0。
+- 交付ELS_R06_G03_GlobalQA03.zip，9928701 bytes SHA256 911bb9fa941bb7255bf568b3ce149df9c0fa540ca67fe81025bc067b4ae518d7，共325檔（317歷史逐byte保留、8新增、324 manifest hashes及CRC通過）。Drive上傳與size/SHA256回讀相符：https://drive.google.com/file/d/1qN5XDve1M1HZsmROooiWN4jZParjiYVF/view?usp=drivesdk 。下一輪依QA03累積node_audit及QA02有效節點，續審剩餘750，不重開已完成部分，不增加主線。
+
+LAST_COMPLETED_STATUS = G03_GLOBAL_QA03_PARTIAL_SEMANTIC_REVIEW
+TOTAL_SCOPE = 1127
+NORMALIZED = 1127
+PENDING = 0
+STRUCTURAL_NODE_CHECK = 1110/1110
+TARGETED_SEMANTIC_REVIEW = 360/1110
+REMAINING_NEW_SEMANTIC_REVIEW = 750
+REUSE_BOUNDARY_REPAIR_RETAINED = 15/15
+EGP981_POSITIVE_USE_REPAIR = RETAINED_RESEARCH
+NEW_MODEL_SUPPLEMENT = 0
+CUMULATIVE_MODEL_SUPPLEMENT = 4
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_RemainingAtomizationReview
