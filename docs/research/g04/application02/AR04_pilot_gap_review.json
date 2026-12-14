@@ -2620,7 +2620,7 @@
   "canonical_admission": false,
   "global_pass": "NOT_PROVEN",
   "g05_handoff": "LOCKED",
-  "next_short_step": "ELS-R06_G04_MR127_FIX02_WindowsNeuralTTS_Audition_HumanSelection",
+  "next_short_step": "ELS-R06_G04_MR128_BoundedApp02_NonTTS_ReadingWritingSpeakingTrialReadiness",
   "active_individual_review_policy": {
     "decision_id": "EGP-GIU-MR-119",
     "status": "SUPERSEDED_FOR_GLOBAL_COVERAGE_BY_MR124",
@@ -5374,5 +5374,36 @@
     "g05_handoff": "LOCKED",
     "mainline_distance": 3,
     "next_short_step": "ELS-R06_G04_MR127_FIX02_WindowsNeuralTTS_Audition_HumanSelection"
+  },
+  "tts_deferral_policy": {
+    "decision_id": "EGP-GIU-MR-127-TTS-DEFER",
+    "date": "2026-12-14",
+    "operator_instruction": "先跳過後續再來用TTS",
+    "status": "ACTIVE_OPERATOR_DEFERRED",
+    "scope": "Defer TTS engine comparison, model installation, synthesis, optimization and student Listening audio trial; do not treat deferral as quality acceptance.",
+    "historical_results_preserved": true,
+    "tts_human_quality_accepted": false,
+    "espeak_learner_usage": "REJECTED",
+    "kokoro_piper": "User reported audition quality poor; precise engine/config attribution not established",
+    "edge_tts": "User previously reported variable pace",
+    "vibevoice_azure_openai": "NOT_TESTED",
+    "listening_items": 8,
+    "listening_learner_gate": "HOLD_AUDIO_QUALITY",
+    "non_tts_candidate_items": {
+      "Reading": 8,
+      "Speaking": 8,
+      "Writing": 8,
+      "total": 24
+    },
+    "non_tts_next_scope": "Use existing single-skill modes; prepare bounded reading and writing administration and rubric checks; speaking may proceed via text/fact cards and actual microphone after adult confirmation of real recording quality, without synthesized speech. No automatic application acceptance, no listening substitution or cross-mode independent credit, no new items or course. Record actual learner response only when supplied. Do not require TTS completion for unrelated R/S/W readiness work.",
+    "browser_qa": "PRIOR_FIX01_PASS_SCOPED_SYNTHETIC_RETAINED",
+    "learner_tests": 0,
+    "formal_application_acceptance": 0,
+    "canonical_admission": false,
+    "g04_global_pass": "NOT_PROVEN",
+    "g05_handoff": "LOCKED",
+    "mainline_distance": 3,
+    "resume_tts_condition": "User explicitly resumes TTS; keep prior 30-second target for current materials, not CEFR upper bound.",
+    "next_short_step": "ELS-R06_G04_MR128_BoundedApp02_NonTTS_ReadingWritingSpeakingTrialReadiness"
   }
 }
