@@ -2718,3 +2718,23 @@ G04_GLOBAL_PASS = NOT_PROVEN
 G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 NEXT_SHORT_STEP = ELS-R06_G04_AR04R3_ResidualContextAndAssessmentBoundaryReview
+
+
+## EGP-GIU-MR-114｜2026-12-14｜AR04R3 ResidualContextAndAssessmentBoundaryReview
+
+- 凍結13文章/51事件/12組96題、原materials及registry blob不變。重開MR112 ZIP，CRC PASS、SHA b5b0a61b3215908483b27887acdb8bc1197061b09668bd543c4ce2fba42a19b1，直接讀357詞形候選及原safe chunks。R2 2791詞次原始路由完整重建一致；待核以七種精確status集合計2341（不能用REVIEW字串誤把PREVIEW算入）。22/22 registry及事件重播通過。
+- 既有context_gate.mjs追加reviewResidual，不建立平行架構。選定73組字詞及34組語境規則，限定閱讀、聽力、參考答案、接收型問題。新增718筆作者層語境處置候選，待核由2341降為1623，保留原R2及逐位置差分，不冒充獨立或全義項驗收。查出water plants動詞B2 EVP9941（名詞水A1 9902）、visit名詞B1 EVP10160、take a photo A1 SAFE_CHUNK_002831；保留原文及改寫候選，不直接變更教學目標。
+- 96題逐題評量邊界候選，74題輸入或模型有支援/預覽詞候選（不等於每題必需），其餘仍須語境/先備/獨立驗證。A1獨立評量准入0；混合角色卡、指令、模型答案不是相同評量構念。AR01借鉛筆修訂仍未套用。禁止runtime切換及新增題目。報告保存分組、每詞位置變更及96題處置。完整詞義、Chunks、先備、獨立語意與真人驗收仍NOT_PROVEN。
+- 下一輪沿用相同程式及原語境差分，優先處理剩餘高頻語法詞和混合指令／角色卡的語用分段，閉合必要支援及獨立評量題目清單；不新增文章，不以待核詞次無限拆輪。主線距離3，G05 LOCKED。
+
+CONTEXT_PENDING_BEFORE = 2341
+CONTEXT_AUTHOR_REVIEW_DELTA = 718
+CONTEXT_PENDING_AFTER = 1623
+ASSESSMENT_BOUNDARY_ITEMS = 96/96
+INDEPENDENT_A1_ADMISSION = 0
+FULL_LEXICAL_GATE = NOT_PROVEN
+FULL_CHUNKS_GATE = NOT_PROVEN
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+NEXT_SHORT_STEP = ELS-R06_G04_AR04R4_ResidualGrammarLexisAndSupportDecisionClosure

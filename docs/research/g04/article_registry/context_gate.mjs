@@ -39,4 +39,60 @@ function build(materials,policy){
  return {fields,occurrences:occ,occurrence_columns:["field_id","start_char_offset","surface","prior_form_candidate_status","route","evp_row_or_safe_chunk_id","support_gloss_zh"],totals:tot,per_set:perSet,field_counts,forms:[...formSet].sort(),canonical_admission:false,full_lexical_gate:false,full_chunks_gate:false};
 }
 
-export {build};
+
+function reviewResidual(e,materials,rules){
+ const fidx=new Map(e.fields.map(f=>[f.id,f])),pending=new Set(rules.baseline_pending),changes=[],counts={},byRole={},statusByIndex=[],itemResults=[];
+ const add=(o,k)=>o[k]=(o[k]||0)+1;
+ const allowed=f=>["reading","listening","answer"].includes(f.kind)||f.role==="RECEPTIVE_QUESTION_MIXED";
+ const modes={
+ drawing_verb:(w,pre,post)=>w!=="drawing"||/\b(?:am|is|are|'m|'s|'re)\s*$/i.test(pre)||/\b(?:i'm|he's|she's)\s*$/i.test(pre),
+ look_at:(w,pre,post)=>/^look(?:ing)? at\b/i.test(post),
+ look_for:(w,pre,post)=>/^looking for\b/i.test(post),
+ help_verb:(w,pre,post)=>!/\b(?:for|request|without)\s*$/i.test(pre)&&!/^help\b[.!?]/i.test(post),
+ in_place:(w,pre,post)=>/^in (?:a |the |your |my |his |her )?(?:classroom|class|school hall|glass|cup|box|bag|kitchen)\b/i.test(post),
+ on_surface:(w,pre,post)=>/^on (?:a |the |my |his |her )?(?:table|floor|desk|wall|plan)\b/i.test(post),
+ at_place:(w,pre,post)=>/^at (?:an |the )?(?:animal park|home|art table)\b/i.test(post),
+ have_possession:(w,pre,post)=>!/\bcan i\s*$/i.test(pre)&&/^(?:has|have) (?:a |an |two |some |one )/i.test(post),
+ do_aux:(w,pre,post)=>/^(?:do|does) (?:you|they|he|she|it|kim|jo|mia|ben|tom|ella|eva|the giraffe|giraffes|not)\b/i.test(post),
+ do_action:(w,pre,post)=>w==="doing"&&/\b(?:are|is)\b[^.!?]*$/i.test(pre),
+ not_aux:(w,pre,post)=>/\b(?:am|is|are|do|does|can)\s*$/i.test(pre),
+ every_time:(w,pre,post)=>/^every (?:day|morning|friday)\b/i.test(post),
+ no_answer:(w,pre,post)=>/^no[,.!]/i.test(post)
+ };
+ const chunkSpan=new Map(); for(const f of e.fields){if(!allowed(f))continue;const matches=[...f.text.matchAll(new RegExp(rules.chunk.pattern,"gi"))];chunkSpan.set(f.id,matches.map(m=>[m.index,m.index+m[0].length]))}
+ const scope=(r,f)=>!r.set||r.set.split(" ").includes(f.set);
+ for(const [i,o] of e.occurrences.entries()){
+  let f=fidx.get(o[0]),w=o[2].toLowerCase(),old=o[4],pre=f.text.slice(0,o[1]),post=f.text.slice(o[1]),decision=null;
+  if(allowed(f)&&pending.has(old)){
+   const s=rules.special.find(r=>r.forms.includes(w)&&scope(r,f)&&(!r.mode||modes[r.mode](w,pre,post)));
+   const chunk=chunkSpan.get(f.id)?.find(([a,b])=>o[1]>=a&&o[1]<b);
+   const g=rules.groups.find(r=>r.forms.includes(w));
+   // Only lexical targets in chunk span, not all surrounding words. Do not overwrite prior admitted metadata.
+   if(chunk&&["take","takes","taking","a","photo","picture"].includes(w))decision={route:"A1_CHUNK_CONTEXT_AUTHOR_REVIEW",ref:rules.chunk.id,level:"A1",reason:rules.chunk.sense};
+   else if(s)decision={route:s.level==="A1"?"A1_SENSE_CONTEXT_AUTHOR_REVIEW":"NON_A1_SUPPORT_CONTEXT_AUTHOR_REVIEW",ref:s.row,level:s.level,reason:s.reason,gloss:s.zh||null};
+   else if(g){
+    // Avoid applying colour adjective to standalone blue/red/green noun; picture/book nouns etc. are reviewed in the bounded text.
+    const col=["blue","red","green","yellow"].includes(w);
+    if(!col||new RegExp("^"+w+"\\s+(?:cup|pencil|book|one)\\b","i").test(post)||/\b(?:is|are)\s*$/i.test(pre))
+    decision={route:"A1_SENSE_CONTEXT_AUTHOR_REVIEW",ref:g.row,level:g.level,reason:g.lemma+" / "+g.sense};
+   }
+  }
+  const route=decision?.route||old;
+  if(decision)changes.push({occurrence_index:i,field_id:o[0],offset:o[1],surface:o[2],prior_route:old,...decision});
+  statusByIndex.push(route);add(counts,route);byRole[f.role]??={total:0,pending_before:0,pending_after:0,reviewed_this_round:0};let b=byRole[f.role];b.total++;if(pending.has(old))b.pending_before++;if(pending.has(route))b.pending_after++;if(decision)b.reviewed_this_round++;
+ }
+ // Each item keeps evidence boundary: receptive input passage and prompt; productive model and role card are candidate evidence,
+ // not actual required student lexicon or a proof of independent competence.
+ const byField=new Map();for(let i=0;i<e.occurrences.length;i++){let id=e.occurrences[i][0];if(!byField.has(id))byField.set(id,[]);byField.get(id).push(i)}
+ for(const z of materials)for(const t of z.tasks){
+  const input=t.skill==="R"?z.id+":R":t.skill==="L"?z.id+":L":t.skill==="S"?z.id+":SC":z.id+":WC";
+  const indices=[...new Set([input,t.id+":P",t.id+":A"].flatMap(id=>byField.get(id)||[]))];
+  const nonA1=indices.filter(i=>/SUPPORT_WORD|SUPPORT_CHUNK|NON_A1_SUPPORT|PREVIEW_PERMISSION/.test(statusByIndex[i]));
+  const unresolved=indices.filter(i=>pending.has(statusByIndex[i]));
+  const modelNonA1=nonA1.filter(i=>e.occurrences[i][0]===t.id+":A");
+  itemResults.push({item_id:t.id,skill:t.skill,input_field:input,question_field:t.id+":P",reference_field:t.id+":A",receptive_or_productive:["R","L"].includes(t.skill)?"RECEPTIVE":"PRODUCTIVE_OR_INTERACTIVE",input_or_model_support_candidates:[...new Set(nonA1.map(i=>e.occurrences[i][2].toLowerCase()))].sort(),model_support_candidates:[...new Set(modelNonA1.map(i=>e.occurrences[i][2].toLowerCase()))].sort(),unresolved_occurrence_count:unresolved.length,review_status:nonA1.length?"SUPPORT_BOUNDARY_REVIEW":"CONTEXT_OR_SEQUENCE_REVIEW",independent_A1_assessment_eligible:false,reason:"Author candidate review only; contextual, sequence, support-dependency and independent validation gates remain open. Model vocabulary is not assumed mandatory for all valid responses."});
+ }
+ return {changes,counts,by_role:byRole,item_results:itemResults,pending_before:e.occurrences.filter(o=>pending.has(o[4])).length,pending_after:statusByIndex.filter(s=>pending.has(s)).length};
+}
+
+export {build,reviewResidual};
