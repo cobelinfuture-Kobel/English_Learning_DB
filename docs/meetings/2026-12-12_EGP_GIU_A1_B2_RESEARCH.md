@@ -2594,3 +2594,25 @@ G04_GLOBAL_PASS = NOT_PROVEN
 G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 NEXT_SHORT_STEP = ELS-R06_G04_ArticleRegistryActualBatchAndKnowledgeGateRevalidation
+
+
+## EGP-GIU-MR-108｜2026-12-14（Asia/Taipei）｜第二批文章採集、下載前判定及原知識DB核對
+
+- 承接MR-107；實際回讀既有21事件、5文章筆記、4教材組/32題及12來源。下載Drive Application02 ZIP，13503719 bytes，SHA256 012e7da51c2a4729afd81b346df969c4e27824aa42e4da573e2c889ba2ebe64a；454檔CRC及453 manifest hashes全部通過。SQLite原SHA c5e98d49928768d8b5c009428147f0bceaa92f142e22e570e350a8728b236817、entry lock af73f725833b101c729c603daf90b28bc6bb57c82f1a9c13ab26e8eeecab91e9，唯讀完整性及外鍵通過；1127來源/1110節點payload hashes、1034關係ID、13 HOLD核對；選10節點逐筆核來源trace及邊界/route，無HOLD或ANALYSIS_ONLY，仍有DEFER_SEQUENCE_WITH_REASON，禁止宣稱正式課程順序已准入。原ZIP與SQLite不改。
+- 先讀台帳再判定6個明確候選。兩個Lion and Mouse已知版本網址及一個Counting Penguins追蹤參數變體，3筆在明確文章open前拒絕；未發出該3筆文章open請求。這是人工協作路由及實測preflight函式，不宣稱搜尋索引未傳回片段、全自動爬蟲或網路封包證據。AO3與Wattpad policy gate均HOLD。3筆新候選實際開啟：Lit2Go The Crow and the Pitcher（1867，公版情節），TIME for Kids Protect the Planet（2025-10-31，通用環境事實）；Kids Decide頁面無法開啟，保留失敗。新文章筆記2，累積7；原文全文/圖/音訊保存0，原文hash null。無新增授權主張。
+- GPT-6.2原創A ball in a glass與Our clean classroom兩組教材，16題（LSRW各4），每題實際目標ID、答案及證據/rubric；8閉合題證據字串及正負參考不同檢查通過，8開放題不作字串判分。選定20 EVP詞義行於原xlsx讀取核對A1，並發現stone ROCK為B1、bin B1、light EQUIPMENT A2，避免作A1目標；非全文詞彙或先備驗證，仍標A1/A1+候選，未有音訊或學生實測。作者語意回讀非獨立稽核。原22合成測試實跑，舊事件完整重播及append-only核對通過，歷史文章/教材不變。兩套新材料使用兩篇新來源，不是對既有來源額外重用；按MR-105分開記帳。無新知識補充、正式准入或主線擴張。
+- GitHub更新registry.json/materials.json，保留MR-106 verification.json，新增AR02_report.json與preflight.mjs。source_candidates.json不變。G04全域NOT_PROVEN，G05 LOCKED；下一輪繼續真實多來源新文章與知識面向覆蓋，並處理全文詞義與教學順序未驗，不能用小量樣本冒充全域通過。
+
+ARTICLE_NOTES_UNIQUE = 7
+ARTICLE_REGISTRY_EVENTS = 31
+NEW_ARTICLE_NOTES = 2
+PREOPEN_SKIP_EVENTS = 3
+FAILED_NEW_CANDIDATES = 1
+NEW_FOUR_SKILL_ITEMS = 16
+CUMULATIVE_REGISTRY_ITEMS = 48
+SELECTED_DB_NODE_TRACES = 10/10
+FULL_LEXICAL_GATE = NOT_PROVEN
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+NEXT_SHORT_STEP = ELS-R06_G04_ArticleRegistryNextSourceBatchAndFacetCoverageValidation

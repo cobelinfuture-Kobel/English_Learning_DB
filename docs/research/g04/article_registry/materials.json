@@ -647,5 +647,358 @@
     "db_node_reverification": false,
     "audit_status": "AUTHOR_MODEL_REVIEW_ONLY",
     "research_only": true
+  },
+  {
+    "id": "AR02-M01",
+    "article_id": "ART-000006",
+    "version_key": "lit2go-379",
+    "title": "A ball in a glass",
+    "context": "Original classroom problem inspired by a traditional unreachable-object fable; no claim that this is the original story or an actual science experiment.",
+    "level": "A1/A1+ candidate, full lexical and sequence gate pending",
+    "reading": "A small ball is in a glass of water. Mia needs the ball for a game. Ben has a spoon. He is using the spoon to get the ball. Now the ball is on the table.",
+    "listening": "Teacher: Where is the glass? Mia: It is on the table. Teacher: Where is the ball? Mia: It is in the glass. Teacher: What is Ben doing? Mia: He is using a spoon.",
+    "speaking_context": "Fact card: cup on desk; ball in cup; a friend is drawing a picture of the cup.",
+    "writing_context": "Fact card: ball in box; box on table; two children are drawing pictures.",
+    "glossary": {
+      "spoon": "湯匙",
+      "glass": "玻璃杯"
+    },
+    "lexical_rows": [
+      640,
+      3666,
+      8448,
+      9902,
+      10978,
+      11050,
+      10786,
+      6371,
+      9335
+    ],
+    "tasks": [
+      {
+        "id": "AR02-M01-01",
+        "skill": "R",
+        "prompt": "Where is the ball at the start?",
+        "answer": "In a glass of water.",
+        "evidence": [
+          "A small ball is in a glass of water."
+        ],
+        "knowledge_ids": [
+          "G03-F25F26-IN_PLACE"
+        ],
+        "negative_answers": [
+          "On the table."
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR02-M01-02",
+        "skill": "R",
+        "prompt": "Where is the ball at the end?",
+        "answer": "On the table.",
+        "evidence": [
+          "Now the ball is on the table."
+        ],
+        "knowledge_ids": [
+          "G03-F25F26-ON_SURFACE"
+        ],
+        "negative_answers": [
+          "In the glass."
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR02-M01-03",
+        "skill": "L",
+        "prompt": "Where is the glass?",
+        "answer": "On the table.",
+        "evidence": [
+          "It is on the table."
+        ],
+        "knowledge_ids": [
+          "G03-F25F26-ON_SURFACE"
+        ],
+        "negative_answers": [
+          "In the glass."
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR02-M01-04",
+        "skill": "L",
+        "prompt": "Where is the ball?",
+        "answer": "In the glass.",
+        "evidence": [
+          "It is in the glass."
+        ],
+        "knowledge_ids": [
+          "G03-F25F26-IN_PLACE"
+        ],
+        "negative_answers": [
+          "On the table."
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR02-M01-05",
+        "skill": "S",
+        "prompt": "Ask your partner where the ball is. Answer using the fact card. First use Where is ...? then ask without the starter.",
+        "answer": "Where is the ball? It is in the cup.",
+        "evidence": [
+          "Ask a lexical BE location question and answer with the ball inside the cup; not an unrelated location."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-BE_WH_LOCATION",
+          "G03-F25F26-IN_PLACE"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR02-M01-06",
+        "skill": "S",
+        "prompt": "Say what your friend is doing now. First use My friend is ...; then repeat without the starter.",
+        "answer": "My friend is drawing a picture of the cup.",
+        "evidence": [
+          "Preserve activity; finite BE plus -ing; accept equivalent phrasing."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PC_AFF_FORM",
+          "G03-F01F02-PC_IN_PROGRESS"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR02-M01-07",
+        "skill": "W",
+        "prompt": "Write where the ball and the box are. Use the fact card.",
+        "answer": "The ball is in the box. The box is on the table.",
+        "evidence": [
+          "Two distinct location relations, correct BE and referents."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-BE_AGREE",
+          "G03-F25F26-IN_PLACE",
+          "G03-F25F26-ON_SURFACE"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR02-M01-08",
+        "skill": "W",
+        "prompt": "Correct: The children is drawing pictures.",
+        "answer": "The children are drawing pictures.",
+        "evidence": [
+          "Plural subject takes are; retain drawing."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-BE_AGREE",
+          "G03-F01F02-PC_AFF_FORM"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "canonical_admission": false
+      }
+    ],
+    "model": "GPT-6.2",
+    "research_only": true,
+    "canonical_admission": false,
+    "audio_verified": false,
+    "full_lexical_gate": false,
+    "sequence_validated": false,
+    "knowledge_ids": [
+      "G03-F25F26-IN_PLACE",
+      "G03-F25F26-ON_SURFACE",
+      "G03-F01F02-BE_WH_LOCATION",
+      "G03-F01F02-PC_AFF_FORM",
+      "G03-F01F02-PC_IN_PROGRESS",
+      "G03-F01F02-BE_AGREE"
+    ]
+  },
+  {
+    "id": "AR02-M02",
+    "article_id": "ART-000007",
+    "version_key": "tfk-k1",
+    "title": "Our clean classroom",
+    "context": "Invented classroom routines inspired by generic environmental practices; named people and schedule are fictional.",
+    "level": "A1/A1+ candidate, full lexical and sequence gate pending",
+    "reading": "Kim and Jo clean their classroom every Friday. Kim cleans the desks. Jo washes the cups. They use the same cups every day. They do not use paper cups.",
+    "listening": "Teacher: Do you clean the desks every Friday, Jo? Jo: No, I don't. Kim cleans them. Teacher: Do you wash the cups? Jo: Yes, I do. I wash them every Friday.",
+    "speaking_context": "You and a classmate have regular classroom jobs. Fact card: you wash cups; your classmate cleans desks.",
+    "writing_context": "Fact card: Anna cleans her desk every day; she uses a glass; she does not use paper cups.",
+    "glossary": {
+      "desk": "書桌",
+      "paper": "紙",
+      "same": "同樣的"
+    },
+    "lexical_rows": [
+      559,
+      2046,
+      9938,
+      2022,
+      989,
+      9936,
+      6723,
+      10945,
+      10948,
+      2504
+    ],
+    "tasks": [
+      {
+        "id": "AR02-M02-01",
+        "skill": "R",
+        "prompt": "Who cleans the desks every Friday?",
+        "answer": "Kim.",
+        "evidence": [
+          "Kim cleans the desks."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_HABIT"
+        ],
+        "negative_answers": [
+          "Jo."
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR02-M02-02",
+        "skill": "R",
+        "prompt": "Do Kim and Jo use paper cups?",
+        "answer": "No, they do not.",
+        "evidence": [
+          "They do not use paper cups."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_NEG",
+          "G03-F01F02-PS_YN"
+        ],
+        "negative_answers": [
+          "Yes, they do."
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR02-M02-03",
+        "skill": "L",
+        "prompt": "Does Jo clean the desks every Friday?",
+        "answer": "No, Jo does not.",
+        "evidence": [
+          "Jo: No, I don't. Kim cleans them."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_NEG",
+          "G03-F01F02-PS_YN"
+        ],
+        "negative_answers": [
+          "Yes, Jo does."
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR02-M02-04",
+        "skill": "L",
+        "prompt": "Does Jo wash the cups?",
+        "answer": "Yes, Jo does.",
+        "evidence": [
+          "Jo: Yes, I do. I wash them every Friday."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_HABIT",
+          "G03-F01F02-PS_YN"
+        ],
+        "negative_answers": [
+          "No, Jo does not."
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR02-M02-05",
+        "skill": "S",
+        "prompt": "Describe your classroom jobs using I ... / My classmate ... first, then without starters.",
+        "answer": "I wash the cups. My classmate cleans the desks.",
+        "evidence": [
+          "Two routines, third-person -s for classmate, preserve roles."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_AGREE",
+          "G03-F01F02-PS_HABIT"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR02-M02-06",
+        "skill": "S",
+        "prompt": "Ask your classmate whether they wash the cups every Friday and respond according to the fact card.",
+        "answer": "Do you wash the cups every Friday? No, I don't.",
+        "evidence": [
+          "Do + subject + base verb; respond as classmate, not the questioner."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_NEG",
+          "G03-F01F02-PS_YN"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR02-M02-07",
+        "skill": "W",
+        "prompt": "Write two sentences about Anna's regular actions. Use the card.",
+        "answer": "Anna cleans her desk every day. She uses a glass.",
+        "evidence": [
+          "Third-person singular agreement and recurring context."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_AGREE",
+          "G03-F01F02-PS_HABIT"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR02-M02-08",
+        "skill": "W",
+        "prompt": "Correct: Anna does not uses paper cups.",
+        "answer": "Anna does not use paper cups.",
+        "evidence": [
+          "Retain does not, use base verb; preserve negated object."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_NEG"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "canonical_admission": false
+      }
+    ],
+    "model": "GPT-6.2",
+    "research_only": true,
+    "canonical_admission": false,
+    "audio_verified": false,
+    "full_lexical_gate": false,
+    "sequence_validated": false,
+    "knowledge_ids": [
+      "G03-F01F02-PS_HABIT",
+      "G03-F01F02-PS_NEG",
+      "G03-F01F02-PS_YN",
+      "G03-F01F02-PS_AGREE"
+    ]
   }
 ]
