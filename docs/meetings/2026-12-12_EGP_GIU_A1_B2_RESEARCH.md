@@ -2363,3 +2363,36 @@ G04_HANDOFF = LOCKED_PENDING_EXPLICIT_RESEARCH_ACCEPTANCE
 MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = APPROVE_SCOPED_RESEARCH_HANDOFF
 NEXT_SHORT_STEP = ELS-R06_G04_ResearchDatabaseEntry_AfterExplicitScopedHandoffAcceptance
+
+
+## EGP-GIU-MR-099｜2026-12-14（Asia/Taipei）｜G03 限定研究閉合核准與 G04 Entry01 統一研究資料庫建置
+
+- 使用者於13:03明確回覆「核准, 下一輪」，承接MR-098的限定研究閉合與G04研究建模交接。G03限定研究出口接受為PASS_SCOPED_RESEARCH_DISPOSITIONS_WITH_RETAINED_LIMITS，非無條件全域語意/教育PASS。原guard不改，仍回scope_coverage_ready=true、handoff_ready=false；此次另以明確核准、實際研究資料驗收與G04 entry lock記錄合法限定研究交接，不偽造原guard結果。G04正式啟動，MAINLINE_DISTANCE=3，G05仍LOCKED。
+- 實讀ELS_R06_G03_GlobalClosure02.zip（11470343 bytes、SHA256 6f6b460879c0fa2c6cabe483873a6f73601f91419a3227484b10f8c5606b1461），412檔/411 manifest hashes及CRC通過，Drive相符。前置PR794 head df8f06d3cb30d8643d081a62f84886c1a3685ef2，CI49212201464 SUCCESS。固定MR-069 scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a及原1127來源逐筆digest回讀通過。G04 entry lock固定實際輸入檔雜湊、來源、節點、關係、螺旋及模型候選身份，canonical JSON digest af73f725833b101c729c603daf90b28bc6bb57c82f1a9c13ab26e8eeecab91e9；後續須用此會議核准基準驗證，不從待驗資料自行重算可信expected。
+- 實際建置SQLite G04_research.sqlite（13041664 bytes，SHA256 c5e98d49928768d8b5c009428147f0bceaa92f142e22e570e350a8728b236817）。採穩定G03研究ID及獨立資料表、外鍵與研究旗標：1127來源（753 GIU/374 EGP）、29家族、1110節點、1127來源連結、1034歷史研究關係、51狹義reuse_supports、1110語意複審及1110研究路由、753 GIU來源分類覆層、117螺旋內容及117先備處置、4獨立GPT模型補充（13候選-節點/11候選-來源連結）、29個已保存EVP詞義參照/29螺旋詞義連結、159研究對照及覆層等證據紀錄。Closure01有效節點與Closure02路由、螺旋內容為當前研究權威；QA11歷史複審保留原有身份，不誤稱其digest是後續修正版本。原27筆研究修正回讀保留、370未確認來源類型保持、395來源及367節點學習順序待決、13暫緩教學（8預覽、2語音、3螺旋限制347/753/1220）完整保留。非最終獨立能力數、全詞彙權威或正式教學資料庫。
+- 原guard及SQLite integrity_check/foreign_key_check通過；逐表payload、來源雙向連結、索引欄位、關係端點、來源分類、HOLD及模型連結實際核對。唯讀CLI實測stats、node G03-EGP-981、source EGP:115、search negative finite BE、holds；13項負例拒絕（重複節點、未知端點、正式准入、正式合併、硬先備、假學生PASS、遺失來源連結、來源hash改動、來源覆層遺失、HOLD遺失、研究關係遺失、路由遺失、唯讀寫入）。同一環境再次由Closure02重建，SQLite bytes及entry lock bytes逐byte相同、唯讀稽核結果相同；不宣稱跨SQLite版本必然同一二進位。G04_snapshot_verify.py實跑補充索引與payload讀回，非獨立教育審查或CI required gate。
+- 四個程式碼檔案實寫入同一GitHub研究分支docs/research/g04/，遠端內容及blob SHA與本機一致：G04_entry_build.py 922d1fa6aec5f0a0598bc76b99706d885f2a38b5；G04_research_schema.sql 148d9b0e7141e032098f515172bac067e50ead86；G04_research_query.py 128a2a452806286ece9fc7f7c02136a951231306；G04_snapshot_verify.py 9de7611ce4c1fd6eae783c09b764b88e56002af0。程式寫入最新commit 22c173bf0305764b627884d2a1bfabfe9dee26ee。因本機至GitHub需轉送，Drive同目錄建立僅含上述程式的G04_ENTRY01_code_transfer.json（ID 1wyMZ8WD71vMw1NG8zoUMmy3g6XWIiItC）；正式程式權威為GitHub，累積包亦保留相同程式，不新增主線。
+- MR-080/082獨立通知新增/修改/擴充0，累積4，真實語料頻率與學習成效未測量。無新詞彙權威、無正式合併/准入/硬依賴，未重新開啟原EGP/GIU工作簿、書本、ASR、音訊或實際學生驗收；117項learner assessment保持PROPOSED_NOT_RUN。G04全域語意身份、共享核心、面向及關係驗收尚未完成；不把資料庫可重建/一致性通過當成G04全域PASS。
+- 交付ELS_R06_G04_Entry01.zip，13064278 bytes SHA256 8d861e7c0f2860af07e4a3c51d18d794a408df16ecce52c951db61283c388845，共424檔（412歷史逐byte保留、12新增、423 manifest hashes、CRC通過）；Drive上傳及size/SHA256回讀相符：https://drive.google.com/file/d/1fWRg27l3HGQu-EByO2nXkF8WH_9_pGqQ/view?usp=drivesdk 。下一輪基於已鎖定G04實際研究資料庫，執行全域研究身份、面向及關係驗收，確認共享/重用不虛構等價、有效查詢及知識角色適用；不得重做G03、提前G05或擴張主線。
+
+LAST_COMPLETED_STATUS = G04_ENTRY01_RESEARCH_DATABASE_BASELINE_BUILT
+G03_SCOPED_EXIT_ACCEPTED = TRUE
+G03_UNQUALIFIED_GLOBAL_PASS = NOT_CLAIMED
+G04_RESEARCH_ENTRY_AUTHORIZED = TRUE
+G04_ENTRY_LOCK_DIGEST = af73f725833b101c729c603daf90b28bc6bb57c82f1a9c13ab26e8eeecab91e9
+SOURCE_ROWS = 1127/1127
+RESEARCH_NODE_ROWS = 1110/1110
+RESEARCH_RELATION_ROWS = 1034/1034
+SCOPED_REUSE_SUPPORTS = 51
+SPIRAL_RESEARCH_ROWS = 117/117
+EVP_RESEARCH_REFERENCES = 29
+ORIGIN_TYPE_UNCONFIRMED = 370
+TEACHING_DEPLOYMENT_HOLD = 13
+NEW_MODEL_SUPPLEMENT = 0
+CUMULATIVE_MODEL_SUPPLEMENT = 4
+CANONICAL_ADMISSION = FALSE
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G04_GlobalResearchIdentityFacetAndRelationshipAcceptance
