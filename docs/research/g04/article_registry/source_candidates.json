@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-14",
+  "scope": "G04 source candidate inventory, not article registry or language authority",
+  "source_count": 12,
+  "previous_source_count": 10,
+  "article_registry_unchanged": true,
+  "global_policy": {
+    "new_source_skip_existing": true,
+    "internal_reuse_requires_rights": true,
+    "internal_reuse_counts_as_new_source": false,
+    "no_unauthorized_text_or_media_storage": true,
+    "fiction_is_not_factual_evidence": true,
+    "no_learner_direct_platform_access": true,
+    "do_not_bypass_login_or_rate_limits": true
+  },
+  "sources": [
+    {
+      "id": "SRC01",
+      "name": "TIME for Kids",
+      "url": "https://www.timeforkids.com/",
+      "kind": "CHILDREN_NEWS",
+      "status": "FACT_NOTES_ONLY_PILOT",
+      "canonical_language_authority": false
+    },
+    {
+      "id": "SRC02",
+      "name": "National Geographic Kids",
+      "url": "https://www.natgeokids.com/au/",
+      "kind": "CHILDREN_SCIENCE",
+      "status": "FACT_NOTES_ONLY_PILOT",
+      "canonical_language_authority": false
+    },
+    {
+      "id": "SRC03",
+      "name": "KidsNews",
+      "url": "https://www.kidsnews.com.au/",
+      "kind": "CHILDREN_NEWS",
+      "status": "ARTICLE_ACCESS_FAILED",
+      "canonical_language_authority": false
+    },
+    {
+      "id": "SRC04",
+      "name": "Pitara Kids' Network",
+      "url": "https://www.pitara.com/categories/",
+      "kind": "CHILDREN_STORIES_SCIENCE",
+      "status": "FACT_NOTES_ONLY_PILOT",
+      "canonical_language_authority": false
+    },
+    {
+      "id": "SRC05",
+      "name": "ELi Ready for English",
+      "url": "https://www.elipublishing.com/p/readyforenglish",
+      "kind": "LEARNER_MAGAZINE",
+      "status": "ISSUE_ARTICLE_NOT_VERIFIED",
+      "canonical_language_authority": false
+    },
+    {
+      "id": "SRC06",
+      "name": "TweenTribune / Smithsonian Teachers",
+      "url": "https://www.smithsonianmag.com/category/teachers/",
+      "kind": "EDUCATIONAL_REFERENCE",
+      "status": "FACT_NOTES_ONLY_PILOT",
+      "canonical_language_authority": false
+    },
+    {
+      "id": "SRC07",
+      "name": "Newsela",
+      "url": "https://help.newsela.com/en/articles/13656128-newsela-s-content",
+      "kind": "LEVELLED_READING",
+      "status": "ARTICLE_RIGHTS_NOT_VERIFIED",
+      "canonical_language_authority": false
+    },
+    {
+      "id": "SRC08",
+      "name": "Unite for Literacy",
+      "url": "https://www.uniteforliteracy.com/corp/faq",
+      "kind": "BEGINNER_PICTURE_BOOK",
+      "status": "BOOK_NOT_VERIFIED",
+      "canonical_language_authority": false
+    },
+    {
+      "id": "SRC09",
+      "name": "ReadWorks",
+      "url": "https://about.readworks.org/reading-passages.html",
+      "kind": "LEVELLED_READING",
+      "status": "ARTICLE_RIGHTS_NOT_VERIFIED",
+      "canonical_language_authority": false
+    },
+    {
+      "id": "SRC10",
+      "name": "Lit2Go",
+      "url": "https://etc.usf.edu/lit2go/",
+      "kind": "LITERATURE_AUDIO",
+      "status": "PUBLIC_DOMAIN_PLOT_ONLY_PILOT",
+      "canonical_language_authority": false
+    },
+    {
+      "id": "SRC11",
+      "name": "Archive of Our Own (AO3)",
+      "url": "https://archiveofourown.org/",
+      "kind": "USER_GENERATED_FICTION",
+      "status": "CANDIDATE_RIGHTS_AND_AGE_REVIEW_REQUIRED",
+      "canonical_language_authority": false,
+      "policy_urls": [
+        "https://archive.transformativeworks.org/tos_faq?language_id=en",
+        "https://www.transformativeworks.org/ai-and-data-scraping-on-the-archive/"
+      ],
+      "policy_review": "Official FAQ reviewed: commercial generative AI scraping prohibited; other access subject to policy and technical controls. Individual authors retain rights.",
+      "allowed_now": "SOURCE_REGISTRATION_ONLY",
+      "automated_collection_allowed": false,
+      "story_adaptation_allowed_without_rights": false,
+      "child_safety_gate": "General Audiences and No Archive Warnings Apply plus adult review of complete selected material; ratings/tags alone insufficient. Exclude mature, explicit, unrated and unknown-warning works.",
+      "source_identity": "AO3 work ID; chapter ID and parent work; update/version identity; review cross-posts across platforms",
+      "purpose": "Narrative structure, character interaction, dialogue, conflict-resolution and everyday-scene reference; only when legitimately available and appropriately licensed."
+    },
+    {
+      "id": "SRC12",
+      "name": "Wattpad",
+      "url": "https://www.wattpad.com/",
+      "kind": "USER_GENERATED_FICTION",
+      "status": "CANDIDATE_TERMS_AND_RIGHTS_AND_AGE_REVIEW_REQUIRED",
+      "canonical_language_authority": false,
+      "policy_urls": [
+        "https://policies.wattpad.com/terms",
+        "https://policies.wattpad.com/content"
+      ],
+      "policy_review": "Current official pages not retrievable in this session; secondary historical policy references indicate scraping restrictions. No extraction permission established.",
+      "allowed_now": "SOURCE_REGISTRATION_ONLY",
+      "automated_collection_allowed": false,
+      "story_adaptation_allowed_without_rights": false,
+      "child_safety_gate": "Exclude mature and unknown-suitability works; require adult review of complete selected material, even if non-mature.",
+      "source_identity": "Wattpad story ID, part/chapter ID, parent work; update/version identity; review cross-posts across platforms",
+      "purpose": "Original fiction, narrative and everyday dialogue reference; only when legitimately available and appropriately licensed."
+    }
+  ]
+}

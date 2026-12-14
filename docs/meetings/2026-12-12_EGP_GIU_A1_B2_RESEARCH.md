@@ -2575,3 +2575,22 @@ G04_GLOBAL_PASS = NOT_PROVEN
 G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 NEXT_SHORT_STEP = ELS-R06_G04_ArticleRegistryActualBatchAndKnowledgeGateRevalidation
+
+
+## EGP-GIU-MR-107｜2026-12-14（Asia/Taipei）｜新增兩個社群小說情境來源候選
+
+- 使用者指定 AO3（Archive of Our Own，原訊息 A03，以網址識別）與 Wattpad，加入原MR-104十個來源，成為SRC11、SRC12，總計12個。新增機器可讀來源清單 docs/research/g04/article_registry/source_candidates.json；原Article Registry及Usage History、32題教材與21筆事件逐檔保持不變。來源候選數不等於已提取文章數；本輪新增文章0、教材0、內部重用0。
+- AO3 官方FAQ https://archive.transformativeworks.org/tos_faq?language_id=en 明列禁止商業生成式AI用途抓取，其他非違規用途仍受網站政策及技術限制；作品權利屬創作者，平台公開閱讀不代表授權改編。Wattpad現行官方條款 https://policies.wattpad.com/terms 及內容指南 https://policies.wattpad.com/content 本輪無法直接回讀；既有次級條款資料有抓取限制，不宣稱現行條文已驗。兩站均設定僅來源登記、自動擷取不核准，待個別作品授權與平台使用條件確認；不規避登入/限流，不保存未授權原文，不以改名或換詞冒稱新作品。
+- 教學用途限敘事結構、人物互動、自然對話、事件因果與生活情境的研究候選；小說不作現實事實或正式文法/CEFR權威。兒童適用性守門採保守原則：AO3僅General Audiences且No Archive Warnings Apply的候選，仍須成人核對完整選定內容，排除Mature/Explicit/Not Rated及未明警示；Wattpad排除成熟或適齡未明內容，仍須逐篇檢查。不得讓兒童直接瀏覽平台。保留原作品ID、章節ID、父作品、版本及跨站轉載關係，章節與整部作品統計分開，沿用MR-105去重與內部重用契約。授權不清不得入庫改編；可另用通用情境概念自行創作，不複製具辨識度的作品表達、角色或情節。
+- 本輪僅擴展來源名冊，未抽取任何兩站故事，未增加獨立主線；原1127來源、1110節點、1034關係、G04 NOT_PROVEN、G05 LOCKED、主線距離3均不變。下一輪仍是MR-106既有實際批次與知識守門重驗。
+
+SOURCE_CANDIDATES = 12
+NEW_SOURCE_CANDIDATES = 2
+ARTICLE_NOTES_UNIQUE = 5
+NEW_ARTICLE_EXTRACTIONS = 0
+NEW_GENERATED_ITEMS = 0
+AO3_WATTPAD_AUTOMATED_EXTRACTION_ALLOWED = FALSE
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+NEXT_SHORT_STEP = ELS-R06_G04_ArticleRegistryActualBatchAndKnowledgeGateRevalidation
