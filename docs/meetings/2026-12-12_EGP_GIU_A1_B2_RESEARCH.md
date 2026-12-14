@@ -1803,3 +1803,31 @@ MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F19_F20
 唯一動作：回讀MR-078、最新PR/CI及本輪累積包，核對固定MR-069 scope、guard、753來源覆層及729/137/35-112定向處置；按MR-071全域螺旋契約處理F19/F20的59 GIU及相關尚未處置初級EGP，保留比較/程度門檻語意、核心重用、原身份與證據限制。117僅額外補充子集，不重計、不重開G02。每輪實跑guard、回報1127全量進度、追加原會議主檔及Drive累積包；全域粒度/語意/教育驗收及覆層一致性未證不得進G04。
+
+
+## EGP-GIU-MR-079｜2026-12-14（Asia/Taipei）｜G03 F19–F20 比較構式及程度門檻正規化
+
+- 使用者「下一輪」，承接MR-078、MR-071全域螺旋契約、MR-069固定scope。實讀 ELS_R06_G03_F17_F18.zip，5701215 bytes SHA256 c763ed3a9d2efaf0426d8e405c0b25b1da160cb298339ac9d57fefc9ac883895，與Drive一致；226檔、225/225 manifest及CRC PASS。研究分支blob 7be016ae6dce176026d50fd622cefba9769c0ee7、PR794 OPEN head 4f657788308c36085f01a7217a06fd945aad49b7、CI49181551867 in_progress。guard blob 1b4968d08be9f7f453149eb588d987e8dc5a41ac 與包內一致；核准scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a 驗證1127來源身份及authority hash，原鎖不改。
+- 逐筆讀取F19比較構式40、F20程度門檻19，共59 GIU；原反向清冊涉及31合資格初級EGP，10已處置（36/44/52/63/91/120/134/321/361/796）不重計，21新增，合計80來源。59 GIU保存的原來源分類為57 ASR_AND_BOOK_WITH_SCOPED_EXTERNAL_CHECK、1 EXTERNAL_SUPPLEMENT_WITH_RELATED_ASR_BOOK、1 BOOK_ONLY_WITH_RELATED_ASR，非本輪重新核驗。80新增紀錄：75一般粒度、2額外補充（19/61完整引用117清冊）、3分析方法（比較真值改寫、enough位置分析、過量及不足對照），不將方法算作新增獨立文法核心。
+- 明示撰寫91條研究關係，沿用前置形容詞、表語、程度副詞、數量及可數性、代名詞格、所有格及省略、定指、助動詞和完成式。比較級短詞/分析式/不規則及拼字各保留邊界；than NP/完整子句及省略不強制同分析；more/less than嚴格門檻不含等於；not as X as非單純不等，原教師比較方向誤判警示保留，改寫須同尺度及正確交換比較對象；as...as及the same as分開；最高級須明示或可恢復比較域，並列時不得推嚴格超過全部，the非無例外。enough前置名詞、後置形容詞/副詞、獨立量及動詞量區別；too程度過量非very單純強化或附加義，too much/many依可數性；for NP及to V語意角色與用途/限制分開，too...to不當正向目的。EGP14/18單獨詞形範圍、21/64適當雙寫限制、62/67較廣及較窄詞形、59/60/61複雜NP與of/in比較域、68有限省略、366 so many與too many不同功能；保留R07原註記與完整詞彙未驗限制。96歷史引用（92既有、4候選；41初級、49較高級、6隔離）原狀態不改。MR-078 boundary_review原檔逐byte保留，六項定向問題不作全域出口。正式合併、准入、新G02映射及硬依賴0。
+- 新增external_review.json，僅以實際可見Cambridge English Grammar Today檢索摘錄補證一般文法：enough前置名詞、後置形容詞/副詞（https://dictionary.cambridge.org/grammar/british-grammar/enough）；too+Adj/Adv+不定式、too much/many名詞量（https://dictionary.cambridge.org/grammar/british-grammar/too-enough）；比較級than、much等修飾及of群體（https://dictionary.cambridge.org/grammar/british-grammar/comparison-adjectives-bigger）。未核全文或原EGP例證，不作CEFR分級證明。
+- 原guard實跑TOTAL1127、NORMALIZED864、PENDING263、DEFERRED0、BLOCKED0、UNACCOUNTED0；GIU553/753、EGP311/374、額外補充85/117、GIU來源處置完成家族21/29、累積847研究紀錄（非最終原子能力數）。原784已處置及本輪外身份、舊節點不變；7負例全拒絕（提前交接、縮6筆、漏補充、formal merge、改hash、範圍外來源、雙向追溯破壞）。753來源覆層逐項核對身份、原分類、hash、證據索引數、外部ID及未重驗標記，383原分類、370未確認不變。G04 LOCKED；全域螺旋教學涵蓋全部教學設計，117僅額外補充子集；G05/G06實際覆蓋未證，guard尚非required CI。
+- 交付 ELS_R06_G03_F19_F20.zip，6339365 bytes SHA256 21ea5058188edc95510220f8f8db67c4c2e00af58a29ed351ecc4a1109f59df3，共237檔（226歷史逐byte保留+11新增G03_F19_F20前綴：ledger.json、nodes.json、historical_scope_refs.json、research_relations.json、external_review.json、audit.json、authoring.txt、relations_authoring.txt、build.py、README.md、manifest.json）。實跑CRC、236/236 manifest hashes、歷史逐byte、guard及覆層斷言PASS。Drive原Grammar_Review目錄已寫入且size/hash回讀一致：https://drive.google.com/file/d/1oB8GCGGLjCmGdsqF6VqdVYlBCG6F4hNO/view?usp=drivesdk 。依保存摘要及有效描述、有限外部文法摘錄研究，未重驗原書、字幕、音訊及獨立教學效度；來源處置非最終原子化及全域語意驗收。G03原1127、MAINLINE_DISTANCE=4不變。下一輪F21詞序與時間副詞27、F22雙賓語7，共34 GIU，相關尚未處置初級EGP依實際清冊取集合。
+
+STOP_REASON = NONE_FOR_RESEARCH_CONTINUATION
+LAST_COMPLETED_STATUS = G03_F19_F20_NORMALIZATION_BATCH_PASS_SCOPED
+UNIVERSAL_SPIRAL_TEACHING = ALL_TEACHING_DESIGN
+PROVENANCE_SCHEMA_DISPOSITION = 753/753
+ORIGIN_TYPE_UNCONFIRMED = 370
+TOTAL_SCOPE = 1127
+NORMALIZED = 864
+PENDING = 263
+DEFERRED = 0
+BLOCKED = 0
+UNACCOUNTED = 0
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F21_F22
+唯一動作：回讀MR-079、最新PR/CI及累積包，核對MR-069固定scope、guard、753來源覆層與歷史定向處置；按MR-071全域螺旋契約處理F21/F22的34 GIU及相關尚未處置初級EGP，保留詞序、時間副詞、雙賓語配價邊界及既有核心重用；117僅額外補充子集，不重計、不重開G02。每輪實跑guard、回報1127全量進度、追加原會議主檔及Drive累積包；全域粒度/語意/教育驗收及覆層一致性未證不得進G04。
