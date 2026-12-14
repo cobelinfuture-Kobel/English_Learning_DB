@@ -1000,5 +1000,560 @@
       "G03-F01F02-PS_YN",
       "G03-F01F02-PS_AGREE"
     ]
+  },
+  {
+    "title": "Before lunch",
+    "life_knowledge_goal": "Wash hands with soap and water before meals and after bathroom use; not a complete procedure.",
+    "context": "Original fictional school day; source-derived health practice, not CDC endorsement.",
+    "reading": "Mia washes her hands before lunch. She uses soap and water. Ben washes his hands after a visit to the bathroom. He uses soap and water, too.",
+    "listening": "Dad: Do you wash your hands before breakfast, Tom? Tom: Yes, I do. Dad: What about after a visit to the bathroom? Tom: I wash my hands then, too. I use soap and water.",
+    "speaking_context": "Fictional role card: You wash hands before lunch and breakfast; ask your partner about breakfast.",
+    "writing_context": "Lily — hands, before lunch; Tom — hands, after a visit to the bathroom. Both use soap and water.",
+    "teacher_note": "CDC full technique also includes scrubbing at least 20 seconds, rinsing and drying; this exercise is about timing.",
+    "glossary": {
+      "soap": "肥皂（EVP A2 支援詞）",
+      "a visit to the bathroom": "上廁所（片語分級待核）"
+    },
+    "lexical_rows": [
+      9920,
+      3572,
+      9902,
+      8956,
+      10902,
+      10886,
+      421
+    ],
+    "tasks": [
+      {
+        "id": "AR03-M01-01",
+        "skill": "R",
+        "prompt": "Does Mia wash her hands before lunch?",
+        "answer": "Yes, she does.",
+        "evidence": [
+          "Mia washes her hands before lunch."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_YN",
+          "G03-F25F26-BEFORE_N"
+        ],
+        "negative_answers": [
+          "No, she does not."
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M01-02",
+        "skill": "R",
+        "prompt": "When does Ben wash his hands?",
+        "answer": "After a visit to the bathroom.",
+        "evidence": [
+          "Ben washes his hands after a visit to the bathroom."
+        ],
+        "knowledge_ids": [
+          "G03-F25F26-AFTER_N"
+        ],
+        "negative_answers": [
+          "Before lunch."
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M01-03",
+        "skill": "L",
+        "prompt": "Does Tom wash his hands before breakfast?",
+        "answer": "Yes, he does.",
+        "evidence": [
+          "Dad: Do you wash your hands before breakfast, Tom? Tom: Yes, I do."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_YN",
+          "G03-F25F26-BEFORE_N"
+        ],
+        "negative_answers": [
+          "No, he does not."
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M01-04",
+        "skill": "L",
+        "prompt": "Does Tom wash his hands after a visit to the bathroom?",
+        "answer": "Yes, he does.",
+        "evidence": [
+          "Dad: What about after a visit to the bathroom? Tom: I wash my hands then, too."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_YN",
+          "G03-F25F26-AFTER_N"
+        ],
+        "negative_answers": [
+          "No, he does not."
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M01-05",
+        "skill": "S",
+        "prompt": "Ask and answer about washing hands before breakfast in your fictional role. Start with Do you ...? Repeat without the starter.",
+        "answer": "Do you wash your hands before breakfast? Yes, I do.",
+        "evidence": [
+          "Do + base verb; role-consistent reply and time."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_YN",
+          "G03-F25F26-BEFORE_N"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M01-06",
+        "skill": "S",
+        "prompt": "Say your role's routine before lunch. First use I ...; then no starter.",
+        "answer": "I wash my hands before lunch.",
+        "evidence": [
+          "Routine and time order preserved."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_HABIT",
+          "G03-F25F26-BEFORE_N"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M01-07",
+        "skill": "W",
+        "prompt": "Write two sentences using Lily and Tom's card.",
+        "answer": "Lily washes her hands before lunch. Tom washes his hands after a visit to the bathroom.",
+        "evidence": [
+          "Preserve roles and time; third singular washes."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_AGREE",
+          "G03-F25F26-BEFORE_N",
+          "G03-F25F26-AFTER_N"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M01-08",
+        "skill": "W",
+        "prompt": "Correct: Mia wash her hands before lunch.",
+        "answer": "Mia washes her hands before lunch.",
+        "evidence": [
+          "Third singular agreement; routine unchanged."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_AGREE"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      }
+    ],
+    "id": "AR03-M01",
+    "article_id": "ART-000008",
+    "version_key": "cdc-web-2024-04-18",
+    "model": "GPT-6.2",
+    "research_only": true,
+    "canonical_admission": false,
+    "audio_verified": false,
+    "full_lexical_gate": false,
+    "sequence_validated": false,
+    "material_family": "LIFE_KNOWLEDGE",
+    "age_suitability": "AUTHOR_REVIEWED_CANDIDATE_CAREGIVER_REVIEW_BEFORE_DELIVERY",
+    "level": "A1/A1+ candidate; full lexical and sequence gates pending",
+    "knowledge_ids": [
+      "G03-F01F02-PS_YN",
+      "G03-F25F26-BEFORE_N",
+      "G03-F25F26-AFTER_N",
+      "G03-F01F02-PS_HABIT",
+      "G03-F01F02-PS_AGREE"
+    ]
+  },
+  {
+    "title": "A picture for class",
+    "life_knowledge_goal": "Name a feeling and ask for help without judging the feeling.",
+    "context": "Independent school scene; no PBS characters or wording.",
+    "reading": "Leo is sad. He is drawing a house, but his picture is not ready. His teacher is near him. Leo says, 'Can you help me, please?' The teacher helps Leo with the picture.",
+    "listening": "Nina: I am sad. I am drawing a cat. Can you help me, please? Sam: Yes. I can draw with you. Nina: Thank you, Sam.",
+    "speaking_context": "Fictional role: You are sad, drawing a dog. Your teacher is nearby. Ask for help. No real feelings disclosure required.",
+    "writing_context": "Anna — happy, drawing a tree now. Ben — sad, drawing a car now; wants teacher to help with the car.",
+    "teacher_note": "Naming feelings and requesting support are general concepts; children differ in support needs. No requirement to feel happy immediately.",
+    "glossary": {
+      "not ready": "還沒準備好（詞義待核）"
+    },
+    "lexical_rows": [
+      9390,
+      4607,
+      8737,
+      3817,
+      10827,
+      9981
+    ],
+    "tasks": [
+      {
+        "id": "AR03-M02-01",
+        "skill": "R",
+        "prompt": "Is Leo happy or sad?",
+        "answer": "Sad.",
+        "evidence": [
+          "Leo is sad."
+        ],
+        "knowledge_ids": [
+          "G03-F17F18-BE_ADJ"
+        ],
+        "negative_answers": [
+          "Happy."
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M02-02",
+        "skill": "R",
+        "prompt": "Which question does Leo use to request help?",
+        "answer": "Can you help me, please?",
+        "evidence": [
+          "Can you help me, please?"
+        ],
+        "knowledge_ids": [
+          "G03-F07F08-CAN_COULD_REQ"
+        ],
+        "negative_answers": [
+          "Can I draw a house?"
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M02-03",
+        "skill": "L",
+        "prompt": "Is Nina happy or sad?",
+        "answer": "Sad.",
+        "evidence": [
+          "Nina: I am sad."
+        ],
+        "knowledge_ids": [
+          "G03-F17F18-BE_ADJ"
+        ],
+        "negative_answers": [
+          "Happy."
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M02-04",
+        "skill": "L",
+        "prompt": "What is Nina doing now?",
+        "answer": "She is drawing a cat.",
+        "evidence": [
+          "I am drawing a cat."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PC_AFF_FORM",
+          "G03-F01F02-PC_IN_PROGRESS"
+        ],
+        "negative_answers": [
+          "She is drawing a dog."
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M02-05",
+        "skill": "S",
+        "prompt": "Say your fictional feeling and ask the teacher to help. First use I am ... / Can you ...? Repeat without starters.",
+        "answer": "I am sad. Can you help me, please?",
+        "evidence": [
+          "Role emotion and request another person's action; no personal disclosure."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-BE_AGREE",
+          "G03-F17F18-BE_ADJ",
+          "G03-F07F08-CAN_COULD_REQ"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M02-06",
+        "skill": "S",
+        "prompt": "Tell the teacher what you are doing now. Remove I am ... after first try.",
+        "answer": "I am drawing a dog.",
+        "evidence": [
+          "Finite BE and -ing; current activity; equivalent complete clause accepted."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PC_AFF_FORM",
+          "G03-F01F02-PC_IN_PROGRESS"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M02-07",
+        "skill": "W",
+        "prompt": "Write Anna and Ben's feelings.",
+        "answer": "Anna is happy. Ben is sad.",
+        "evidence": [
+          "Preserve roles and adjective complements."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-BE_AGREE",
+          "G03-F17F18-BE_ADJ"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M02-08",
+        "skill": "W",
+        "prompt": "Write Ben's polite request to his teacher.",
+        "answer": "Can you help me, please?",
+        "evidence": [
+          "Can + base verb request to another person; equivalent request accepted."
+        ],
+        "knowledge_ids": [
+          "G03-F07F08-CAN_COULD_REQ"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      }
+    ],
+    "id": "AR03-M02",
+    "article_id": "ART-000009",
+    "version_key": "pbs-web-2024-11-07",
+    "model": "GPT-6.2",
+    "research_only": true,
+    "canonical_admission": false,
+    "audio_verified": false,
+    "full_lexical_gate": false,
+    "sequence_validated": false,
+    "material_family": "LIFE_KNOWLEDGE",
+    "age_suitability": "AUTHOR_REVIEWED_CANDIDATE_CAREGIVER_REVIEW_BEFORE_DELIVERY",
+    "level": "A1/A1+ candidate; full lexical and sequence gates pending",
+    "knowledge_ids": [
+      "G03-F17F18-BE_ADJ",
+      "G03-F07F08-CAN_COULD_REQ",
+      "G03-F01F02-PC_AFF_FORM",
+      "G03-F01F02-PC_IN_PROGRESS",
+      "G03-F01F02-BE_AGREE"
+    ]
+  },
+  {
+    "title": "An email at home",
+    "life_knowledge_goal": "Pause before giving personal details to an unknown contact; seek trusted adult help.",
+    "context": "Fictional email; no actual private data or real contact requested.",
+    "reading": "Eva reads an email on the computer. The email says, 'What is your home address?' Eva does not know the person. She does not give her address. She shows the email to Dad.",
+    "listening": "Eva: Dad, can you read this email, please? Dad: Yes. Do you know the person? Eva: No, I don't. Dad: Let's read it together. Eva: OK.",
+    "speaking_context": "Fictional card: an unknown person sends an email asking for a home address. You do not give an address. Ask your trusted adult to read it with you.",
+    "writing_context": "Tom does not give his address to an unknown person. He shows the email to his mum. Second situation: Tom wants permission to use the family computer.",
+    "teacher_note": "AMAZE public webpage, not video. No real contact details collected; privacy decisions depend on context. Can I permission contrast is A2 preview.",
+    "glossary": {
+      "home address": "住家地址（address 詞義 A1；整體片語待核）",
+      "unknown person": "不認識的人（支援用語待核）"
+    },
+    "lexical_rows": [
+      2552,
+      437,
+      1774,
+      8535,
+      10827,
+      10880,
+      6698
+    ],
+    "tasks": [
+      {
+        "id": "AR03-M03-01",
+        "skill": "R",
+        "prompt": "Does Eva give her address to the person?",
+        "answer": "No, she does not.",
+        "evidence": [
+          "She does not give her address."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_YN",
+          "G03-F01F02-PS_NEG"
+        ],
+        "negative_answers": [
+          "Yes, she does."
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M03-02",
+        "skill": "R",
+        "prompt": "Does Eva know the person?",
+        "answer": "No, she does not.",
+        "evidence": [
+          "Eva does not know the person."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_YN",
+          "G03-F01F02-PS_NEG"
+        ],
+        "negative_answers": [
+          "Yes, she does."
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M03-03",
+        "skill": "L",
+        "prompt": "Does Eva know the person?",
+        "answer": "No, she does not.",
+        "evidence": [
+          "Dad: Yes. Do you know the person? Eva: No, I don't."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_YN",
+          "G03-F01F02-PS_NEG"
+        ],
+        "negative_answers": [
+          "Yes, she does."
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M03-04",
+        "skill": "L",
+        "prompt": "Which question does Eva use to ask Dad to act?",
+        "answer": "Can you read this email, please?",
+        "evidence": [
+          "Eva: Dad, can you read this email, please?"
+        ],
+        "knowledge_ids": [
+          "G03-F07F08-CAN_COULD_REQ"
+        ],
+        "negative_answers": [
+          "Can I use the computer?"
+        ],
+        "scoring": "REFERENCE_WITH_ACCEPTABLE_EQUIVALENTS",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M03-05",
+        "skill": "S",
+        "prompt": "Ask your trusted adult to read the fictional email with you. Use Can you ...? then remove it.",
+        "answer": "Can you read this email with me, please?",
+        "evidence": [
+          "Request help, no actual personal data."
+        ],
+        "knowledge_ids": [
+          "G03-F07F08-CAN_COULD_REQ"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M03-06",
+        "skill": "S",
+        "prompt": "Contrast requesting another person's action with asking permission to use the computer (supported preview).",
+        "answer": "Can you read this email, please? Can I use the computer?",
+        "evidence": [
+          "First requests another's action; second asks permission for own action."
+        ],
+        "knowledge_ids": [
+          "G03-F07F08-CAN_COULD_REQ",
+          "G03-F07F08-CAN_COULD_PERM"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "learning_role": "SUPPORTED_PREVIEW_NOT_MASTERY",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M03-07",
+        "skill": "W",
+        "prompt": "Write what Tom does and does not do using the card.",
+        "answer": "Tom does not give his address to the person. He shows the email to his mum.",
+        "evidence": [
+          "Preserve safe fictional choice; does not + base and third singular shows."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_NEG",
+          "G03-F01F02-PS_AGREE"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      {
+        "id": "AR03-M03-08",
+        "skill": "W",
+        "prompt": "Correct: Tom does not gives his address to the person.",
+        "answer": "Tom does not give his address to the person.",
+        "evidence": [
+          "Base verb after does not; negative scope retained."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_NEG"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      }
+    ],
+    "id": "AR03-M03",
+    "article_id": "ART-000010",
+    "version_key": "amaze-web-undated",
+    "model": "GPT-6.2",
+    "research_only": true,
+    "canonical_admission": false,
+    "audio_verified": false,
+    "full_lexical_gate": false,
+    "sequence_validated": false,
+    "material_family": "LIFE_KNOWLEDGE",
+    "age_suitability": "AUTHOR_REVIEWED_CANDIDATE_CAREGIVER_REVIEW_BEFORE_DELIVERY",
+    "level": "A1/A1+ candidate with A2 permission preview",
+    "knowledge_ids": [
+      "G03-F01F02-PS_YN",
+      "G03-F01F02-PS_NEG",
+      "G03-F07F08-CAN_COULD_REQ",
+      "G03-F07F08-CAN_COULD_PERM",
+      "G03-F01F02-PS_AGREE"
+    ]
   }
 ]

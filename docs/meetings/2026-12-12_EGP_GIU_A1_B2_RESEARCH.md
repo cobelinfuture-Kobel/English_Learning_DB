@@ -2640,3 +2640,22 @@ G04_GLOBAL_PASS = NOT_PROVEN
 G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 NEXT_SHORT_STEP = ELS-R06_G04_ArticleRegistryNextSourceBatchAndFacetCoverageValidation
+
+
+## EGP-GIU-MR-110｜2026-12-14（Asia/Taipei）｜G04 AR03 生活常識三來源採集
+
+- 承接MR-109；既有7文章、32事件、6組48題、19來源及22合成測試重播PASS。先查身份再明確開啟CDC Clean Hands campaign（SRC14同機構衛生分支，非Positive Parenting原文章）、PBS Supporting Independent Kids With Practical Self-Management Strategies、AMAZE Being Safe on the Internet三個公開頁面；均新增事實/概念筆記，來源/日期或未知日期、受眾、適齡及權利限制保留。官方條款重讀；僅FACT_NOTES_ONLY，無全文/影片/品牌角色/圖片、原文hash null；AMAZE僅網頁未驗影片。三個追蹤參數probe均SKIP，非實際重複發現事件。初次ID10格式驗收失敗，修正六位數ID斷言並重跑；未有失敗提交。
+- 原Application02 ZIP SHA 012e7da51c2a4729afd81b346df969c4e27824aa42e4da573e2c889ba2ebe64a，454檔453 hashes CRC通過。原SQLite SHA c5e98d49928768d8b5c009428147f0bceaa92f142e22e570e350a8728b236817、entry lock af73f725833b101c729c603daf90b28bc6bb57c82f1a9c13ab26e8eeecab91e9，唯讀完整性/外鍵、1127來源/1110節點payload hashes、1034關係ID、13 HOLD核對。12選定節點逐筆trace，無HOLD；序列仍待證。原EVP回讀24指定義項（{"A1":19,"A2":4,"B1":1}），soap A2支援、Can I許可 A2預覽、password B1未列目標；全文詞彙/Chunks/先備待驗。CDC練習非完整洗手指引、PBS支持個別差異、AMAZE不索取真實個資。三組GPT-6.2獨立原創教材，24題LSRW各6；12閉合證據字串及正負答案差異檢查，12開放rubric，12知識ID被使用，作者回讀非獨立驗收，音訊及真人未驗。
+- 三組新來源首次使用，額外重用0，累積10文章、41事件、9組72題；原文章、教材及事件歷史不變。19來源名冊不變。AR03_report.json及既有registry/materials更新；不新增權威、不重開G03、不開平行系統。G04 NOT_PROVEN、G05 LOCKED、主線距離3。下一輪優先核對累積教材全文詞義/Chunks及facet分布，並從未使用生活來源補充不同情境，不堆同型題。
+
+ARTICLE_NOTES_UNIQUE = 10
+LIFE_KNOWLEDGE_ARTICLES = 3
+ARTICLE_REGISTRY_EVENTS = 41
+NEW_FOUR_SKILL_ITEMS = 24
+CUMULATIVE_REGISTRY_ITEMS = 72
+SELECTED_DB_NODE_TRACES = 12/12
+FULL_LEXICAL_GATE = NOT_PROVEN
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+NEXT_SHORT_STEP = ELS-R06_G04_ArticleRegistryNextSourceBatchAndFacetCoverageValidation
