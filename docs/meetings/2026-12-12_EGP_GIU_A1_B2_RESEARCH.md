@@ -2264,3 +2264,33 @@ G04_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_RemainingAtomizationReview
+
+
+## EGP-GIU-MR-096｜2026-12-14（Asia/Taipei）｜G03 GlobalQA11 最後50筆與全域複審覆蓋核對
+
+- 使用者「下一輪」，按MR-095原待審清冊處理最後50筆，不重審前1060筆。實讀ELS_R06_G03_GlobalQA10.zip，10534814 bytes SHA256 3f58d5485cb8e36b06c9e4143edee598bcc6dee47a114fe75901f1eb18010d38，與Drive相符；381歷史檔、380 manifest hashes及CRC通過。PR794前置head 688fe9d6ea03d807562fc5847fef28ab0d6f2ed6，CI49206821527查詢時in_progress，未合併。
+- 固定1127來源digest逐筆核對，1110有效研究節點及原guard/scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a不變。QA02有效版本逐byte保留，15筆重用及981修正保留，有效研究節點變更0。WH_NEG及EGP115仍PROPOSED_NOT_APPLIED；原guard即使requested_handoff=true仍回scope_coverage_ready=true、handoff_ready=false。
+- 最後50筆逐筆閱讀保存source_record/effective_descriptor與form/meaning_use/boundary，判讀及個別驗收建議存G03_GlobalQA11_review.tsv/.json，附各source ID/hash、node digest；31 GIU、19 EGP引用，24 FACETS、16 SOURCE_BOUNDARY、10 KEEP。形容詞+介詞按情緒對象/原因、狀態/內容、能力/興趣/關係及kind of/to角色分驗；sorry同情/道歉分立；動詞+介詞按ask、belong、happen、listen、talk、thank、think、wait及look各義項配價分驗；different from/to/than保存講述與書面變體證據，thank及look after ASR疑點保留；depend on的wh省略不泛化至NP。片語動詞出入、移動、返回、設備及物件操控按義項與視角分驗；put on/take off名詞雙位置與代詞中置及look after不可分離區別。EGP33/42/81/96/130/138保留有限詞彙、語塊、位置、態度功能及R07；209/210感嘆區分固定語塊及單數可數NP；381/1050保留書寫篇章用途；407/409區分未來進行肯定形式及指定時點進行語意；753保留非限定關係子句及原級別待核驗；972與130關聯不等價；1031限hope可恢復主詞；1091/1098保留else後置及泛指語境；1162固定期待語塊及介詞to後NP/V-ing；1179限可分離片語動詞代詞中置及R07警示。所有自編驗收例均為提案，非來源原例或實際學習測試；未重驗GIU原書/音訊/字幕或EGP原例。
+- 累積1110/1110模型來源約束複審，剩0；另外直接讀取QA01的160筆已審台帳及QA02–QA11各批review JSON，比對批內與跨批節點集合，160+9×100+50=1110，無重複、無缺漏，等於全部有效節點與最終node_audit集合。原1060筆台帳保持不變，新50筆更新。10項負例拒絕（縮scope、來源hash改動、破壞溯源、漏審、重複、已審節點、過期節點、正式准入、未執行測試冒充PASS、提前交接）。所有新驗收建議PROPOSED_NOT_RUN，117項螺旋驗收未實際執行。非獨立教育驗證、非CI required gate；原六定向問題及WH_NEG/EGP115尚待閉合，不將100%複審冒稱G03全域PASS。
+- MR-080/082獨立通知新增0、修改0、擴充0、累積4。本輪既有來源與構式組合研究，無新增實質模型缺口；自編例不計入補充。真實語料頻率/學習成效未測量；正式能力拆合、准入、新G02映射、硬依賴0。
+- 交付ELS_R06_G03_GlobalQA11.zip，10599592 bytes SHA256 6cef9bf15ce7c05d08ddac36e5551c40910873cbba9c5a9ac647f6e4d42a0bc8，共389檔（381歷史逐byte保留、8新增、388 manifest hashes、CRC通過）。Drive上傳及size/SHA256回讀相符：https://drive.google.com/file/d/14M7c7m6liYKQ5Um-cNsSuQYR6MHkkYH8/view?usp=drivesdk 。下一輪進入原定G03全域閉合驗收，套用兩項待修正、核對原六定向問題、全域共享/粒度/先備及117教學驗收證據，區分可執行研究驗收與真實學習證據，不增加主線、不提前G04。
+
+LAST_COMPLETED_STATUS = G03_ALL_MODEL_SEMANTIC_REVIEWS_COMPLETE_GLOBAL_ACCEPTANCE_PENDING
+TOTAL_SCOPE = 1127
+NORMALIZED = 1127
+PENDING = 0
+STRUCTURAL_NODE_CHECK = 1110/1110
+TARGETED_SEMANTIC_REVIEW = 1110/1110
+REMAINING_NEW_SEMANTIC_REVIEW = 0
+REVIEW_COVERAGE_DUPLICATES = 0
+REUSE_BOUNDARY_REPAIR_RETAINED = 15/15
+EGP981_POSITIVE_USE_REPAIR = RETAINED_RESEARCH
+WH_NEG_SCOPE_REPAIR = PROPOSED_NOT_APPLIED
+EGP115_POSITION_REPAIR = PROPOSED_NOT_APPLIED
+NEW_MODEL_SUPPLEMENT = 0
+CUMULATIVE_MODEL_SUPPLEMENT = 4
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_GlobalClosureAcceptance
