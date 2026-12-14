@@ -2861,3 +2861,9 @@ NEXT_SHORT_STEP = ELS-R06_G04_IndividualFacetAndRelationReview_OriginalEGP_GIU_I
 - 實際重新驗證原App02 454檔、453 manifest、CRC、SQLite hash/integrity/foreign keys及entry lock。MR121 22筆node/source payload identity及8 relation ID/type/endpoints相符；不冒稱全域語意複審。
 - 新接受10個EGP面向848/850/885/886/887/889/725/890/246/892；原描述、來源追蹤及例句區塊雜湊已核對。850及885原句界警示保留；890完整did not與縮約didn't均保留，與725關係範圍交叉，relation :48 HOLD，:50 246→892窄範圍候選接受。922發現原始with with與研究編輯差異，保留HOLD待完整複審，不計正式接受。無原資料修改。
 - MR119累計32/1110面向、9/1034關係；原13 holds及MR121五項GIU來源HOLD不解除。歷史審查總數本輪未去重重算。G04 NOT_PROVEN，G05 LOCKED，MAINLINE_DISTANCE=3。A1FS課程及舊教法不繼承；下一輪續逐一審查。
+
+
+### EGP-GIU-MR-123 — Individual present perfect review
+- MR122 post-commit readback PASS（歷史JSON與會議前綴保留，僅兩檔變動）。實讀App02 ZIP 454檔/453 hashes/CRC、SQLite hash/integrity/foreign keys及entry lock；原32 facet來源/節點identity與9 relation ID/type/endpoints核對一致，非語意重審。
+- 原EGP Data 913/914/917/918/922/925/929/1137共8筆，七欄原描述、node/source digest/lock、source trace、22例句區塊hash核對通過。922解除MR122研究部分HOLD，with with編輯保留非官方勘誤，例含polar與WH；925原例never/just不擴張already；1137第二例保留句界ERROR_EXAMPLE_CANDIDATE。
+- Relation :51（922→1137）範圍限制交叉，HOLD_RELATION_TYPE_REFINEMENT_REQUIRED；:53（914→TIME_FOR）GIU來源重建非原始出現，HOLD_ORIGINAL_GIU_PASSAGE_NOT_REOPENED。無新關係接受。MR119累計40/1110、9/1034；原13 holds不變；G04 NOT_PROVEN、G05 LOCKED、MAINLINE_DISTANCE=3。保留MR117/MR119；不繼承A1FS、不改原資料庫、不新增節點或關係、不聲稱學生驗收。
