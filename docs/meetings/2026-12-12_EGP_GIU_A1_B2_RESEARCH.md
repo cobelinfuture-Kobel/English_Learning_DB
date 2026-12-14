@@ -2535,3 +2535,24 @@ G04_GLOBAL_PASS = NOT_PROVEN
 G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 NEXT_SHORT_STEP = ELS-R06_G04_FacetRelationshipAndApplicationCoverageGapResolution
+
+
+## EGP-GIU-MR-105｜2026-12-14（Asia/Taipei）｜文章提取歷史、來源去重及內部重用契約
+
+- 使用者要求：「有提取過的文章等相關也要做紀錄, 若被提取過的文章已出現在記錄裡面, 除了被內部再改寫, 應該要再從網站提取別篇文章」。承接MR-103/104及MR-100/071，明確區分外部新增來源與內部既有素材重用。所有已成功提取的單篇文章、故事或章節須有持久化身份和提取事件紀錄；不因改寫、使用次數、稽核失敗或新批次而清除歷史。
+- 新增來源前必須查閱全域累積來源台帳，依出版者/作品原始ID、規範化網址及合法取得內容的雜湊（可取得才計算）判定已收錄；同篇不同URL、追蹤參數、分級版本、轉載或同作品不同格式應保留版本/別名/關聯，不冒稱獨立新文章。標題相同但不同作品不得僅依標題自動排除；不確定近似或轉載時待核。網站同篇更新另記修訂版本，非自動新增獨立來源。章節可有獨立ID及父作品ID。
+- 外部提取模式 NEW_SOURCE_DISCOVERY：已提取身份命中則跳過重複提取，記錄SKIPPED_ALREADY_EXTRACTED，繼續尋找其他未收錄文章；不得只更換網址或重新下載同篇冒充新增。已提取但未使用、未通過或待審文章同樣不可當新來源重計。僅為核對原始事實、版本更新、修復不完整取得或合法必要驗證的回讀，標記REVERIFY/RETRY/VERSION_UPDATE，不計新增。只有候選、提取失敗或權利未明的紀錄不得冒稱已成功提取；保留失敗原因及合法重試歷史，不規避權限。
+- 內部重用模式 INTERNAL_ADAPTATION：不必重新從網站取得已合法保存且可用的素材；GPT從原素材重新理解並按不同知識、學習階段、技能及情境生成完整新篇章、題目與答案。新教材有獨立ID、父Article ID及來源版本、生成/稽核紀錄、知識範圍、重用次數；不得改變原文章身份或增加外部新文章計數。既有使用權、事實限制與未驗證狀態必須傳遞；無可用內容則不能假裝可內部改寫。
+- 建議實作單一持久化Article Registry及Append-only Extraction/Adaptation Event Ledger（沿用原研究包/資料庫治理，GitHub保存可合法公開的程式及來源metadata，Drive保存允許留存的較大研究資料）。欄位至少Source ID、Article ID、原始及規範URL、標題、期號/日期、作品/版本/父子身份、權利及取得狀態、提取時間與批次、可用內容指標/雜湊（若合法取得）、重複判定及理由、生成教材ID、應用次數及稽核紀錄。不保存無權留存的原文；跨批持久化，身份唯一性與事件去重，更新不得丟歷史。每輪報告實算新文章、重複跳過、內部重用、改編教材、失敗/待權利數及累積唯一已提取文章；不得混算來源候選、內部改寫與新來源。
+- 本輪為使用者確認的治理契約，未實際擷取文章、建立Article Registry程式或修改SQLite/454檔累積包；新文章數尚未實測，非宣稱去重已運作。下一輪在原G04有限跨來源應用試驗前先建立可持久化的最小台帳與去重守門，實測重複URL/別名/不同作品/未成功提取/內部重用等情境；隨實際文章採集驗收，不新增主線、不建立大型爬蟲、不重開G03。固定1127原始知識來源、1110節點、1034關係及G04 entry lock不變；模型補充新增0、累積4，G04 NOT_PROVEN、G05 LOCKED、主線距離3。
+
+ARTICLE_EXTRACTION_HISTORY_REQUIRED = TRUE
+EXTERNAL_DISCOVERY_SKIP_ALREADY_EXTRACTED = TRUE
+INTERNAL_ADAPTATION_ALLOWED_WITH_LINEAGE_AND_RIGHTS = TRUE
+INTERNAL_ADAPTATION_COUNTS_AS_NEW_SOURCE = FALSE
+ARTICLE_REGISTRY_IMPLEMENTED = FALSE
+ARTICLE_LEVEL_PILOT = PROPOSED_NOT_RUN
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+NEXT_SHORT_STEP = ELS-R06_G04_FacetRelationshipAndApplicationCoverageGapResolution
