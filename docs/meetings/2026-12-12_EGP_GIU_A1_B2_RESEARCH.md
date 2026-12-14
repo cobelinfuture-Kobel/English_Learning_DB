@@ -2813,3 +2813,21 @@ G04_GLOBAL_PASS = NOT_PROVEN
 G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 NEXT_SHORT_STEP = ELS-R06_G04_FacetRelationGapResolution_OriginalEGP_GIU_IndependentOfA1FS
+
+
+## EGP-GIU-MR-119｜2026-12-14｜Operator decision: individual semantic review
+
+- 使用者正式選擇：「還是逐一審查好了, 畢竟知識精確度有差別」。以精確度優先，禁止分組結論代替個別語意審查。可在一輪處理多筆、共用來源讀取及工具，但每一node/relation必須獨立核對來源適用範圍、證據及判定；不得依相似度自動通過、合併、推定等價或升格硬先備。原始來源未能直接查核者明確保留HOLD，不以舊模型摘要代替。
+- Facet逐筆記錄原ID、來源、Form/Meaning/Use/Boundary、各技能適用性及限制、個別結論；Relation逐條記錄原ID、方向及端點、關係類型、來源支持/反例或限制、個別結論。MR118的60/29為歷史有界作者審查，不自動轉為新規格已驗；先核對原逐筆紀錄，符合者可保留，不盲目重做。完整原資料1110/1034保留，953待審、55情境探查、29分析輔助、13HOLD與1005待審relation原狀；本輪只更新契約，新增實質審查0。
+- MR117持續生效：禁止A1FS課綱與舊教法，僅可重新審查資源。沿用既有台帳，不建立新平行架構或新增題庫，不為追求每輪筆數降低品質。README及原AR04 pilot gap report新增現行政策；原報告字段保留。G04 NOT_PROVEN/G05 LOCKED。
+
+REVIEW_GRANULARITY = INDIVIDUAL_NODE_AND_INDIVIDUAL_RELATION
+BATCH_EXECUTION_ALLOWED = true
+GROUP_LEVEL_ACCEPTANCE_ALLOWED = false
+NEW_INDIVIDUAL_REVIEWS_THIS_COMMIT = 0
+A1FS_CURRICULUM_ALLOWED = false
+LEGACY_TEACHING_METHOD_ALLOWED = false
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+NEXT_SHORT_STEP = ELS-R06_G04_IndividualFacetAndRelationReview_OriginalEGP_GIU_IndependentOfA1FS

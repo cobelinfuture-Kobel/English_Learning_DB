@@ -2620,5 +2620,44 @@
   "canonical_admission": false,
   "global_pass": "NOT_PROVEN",
   "g05_handoff": "LOCKED",
-  "next_short_step": "ELS-R06_G04_FacetRelationGapResolution_OriginalEGP_GIU_IndependentOfA1FS"
+  "next_short_step": "ELS-R06_G04_FacetRelationGapResolution_OriginalEGP_GIU_IndependentOfA1FS",
+  "active_individual_review_policy": {
+    "decision_id": "EGP-GIU-MR-119",
+    "status": "ACTIVE_OPERATOR_DIRECTIVE",
+    "operator_instruction": "還是逐一審查好了, 畢竟知識精確度有差別",
+    "review_granularity": "INDIVIDUAL_NODE_AND_INDIVIDUAL_RELATION",
+    "batch_execution_allowed": true,
+    "group_level_semantic_acceptance_allowed": false,
+    "automatic_acceptance_from_similarity_allowed": false,
+    "automatic_equivalence_or_merge_allowed": false,
+    "automatic_prerequisite_promotion_allowed": false,
+    "shared_source_retrieval_allowed": true,
+    "shared_evidence_conditions": "Each use independently checks the source passage or record, exact applicability, language boundary and limitations; citation reuse is not reuse of a verdict.",
+    "node_review_requirements": [
+      "Original node ID and source provenance; exact available source inspected, not only prior model summary; missing original evidence explicitly held.",
+      "Form, meaning, use and boundary, including lexical/morphological and context restrictions where relevant.",
+      "Skill applicability individually reasoned; distinguish recognition, production, interaction and any non-applicable skill, without adopting a fixed teaching framework.",
+      "Source support, discrepancy or unresolved evidence; per-node decision and reason; no automatic CEFR assignment or learner mastery."
+    ],
+    "relation_review_requirements": [
+      "Original relation ID, exact directed endpoints and original relation claim.",
+      "Inspect endpoint evidence and proposed relation type individually; distinguish linguistic association from equivalence or educational prerequisite.",
+      "Counterexample or boundary when relevant; evidence and individual disposition, including HOLD where necessary."
+    ],
+    "progress_policy": "Retain MR-118's bounded review counts as historical author reviews, not new individual-review certification. Inspect the existing per-record evidence against this directive before crediting it; do not blindly repeat adequate work. Record count and IDs of actual individually reviewed records separately from automated integrity and source retrieval. No volume target overrides accuracy.",
+    "scope_policy": "MR-117 remains active; no A1FS curriculum or legacy teaching method inheritance; resources only under provenance/rights review. No new node, relation, question bank, parallel architecture, or curriculum sequence is authorized by this decision.",
+    "baseline": {
+      "nodes": 1110,
+      "relations": 1034,
+      "prior_bounded_node_reviews": 60,
+      "prior_bounded_relation_reviews": 29,
+      "pending_skill_applicability": 953,
+      "context_probed": 55,
+      "analysis_support": 29,
+      "hold_retained": 13,
+      "pending_relation_reviews": 1005,
+      "new_individual_reviews_this_commit": 0
+    },
+    "next_short_step": "ELS-R06_G04_IndividualFacetAndRelationReview_OriginalEGP_GIU_IndependentOfA1FS"
+  }
 }
