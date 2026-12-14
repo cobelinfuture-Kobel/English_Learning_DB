@@ -2678,3 +2678,23 @@ G04_GLOBAL_PASS = NOT_PROVEN
 G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 NEXT_SHORT_STEP = ELS-R06_G04_AR04_LexicalSenseChunkAndLegacyMappingClosure
+
+
+## EGP-GIU-MR-112｜G04 AR04R1 詞形義項與映射稽核（2026-12-14）
+
+- 凍結13篇/51事件/12組96題，registry.json及materials.json原blob不變。回讀272字段2791 token、357字形。原EVP SHA 5195153bc1d3da3ef1a9d8c94f049a95bd3460174a828e015f8d6629943c1e15、原sheet total(15696)，本機XML逐詞候選/來源列，240有A1候選、88候選無A1、23人名候選、6未完整匹配。兩次候選records 357/357一致（forms輸入；非material mode實跑）；完整證據ZIP本機交付，SHA b5b0a61b3215908483b27887acdb8bc1197061b09668bd543c4ce2fba42a19b1，GitHub存程式及報告，未上傳ZIP。全語境仍未驗；不把最低義項當真實級別。
+- 22組選定義項/用法審查，包含leaves→leaf B1而非leave A1、pass GIVE B1、soap A2、put放置需A1 slot chunk EVP 14048/SAFE_CHUNK_002450、can request A1與permission A2區分；逐字段concordance保留。原safe檔101候選ID/83字面串，命中6種、8種功能性框架有候選命中；you know在問句不能當固定話語標記，according to指令單獨標記；非完整語塊驗收。
+- 原SQLite SHA c5e98d49928768d8b5c009428147f0bceaa92f142e22e570e350a8728b236817；quick_check ok/FK 0；26節點31來源連結實讀（8 DEFER保留）。AR01 32題全部處置：30現有題映射候選、1修訂後映射候選、1純內容理解。HOW_QUANT補入AR01數量問句；借鉛筆題原答案問位置，提出Can I have修訂，保留原版，未切換consumer；AR04兩個Two答案區分there are輸入與how many接收目標。其餘原62明確映射未宣稱獨立複核。原96題、13文章、51事件不變；候選overlay不等於正式寫入教材或學生掌握。22/22 registry回歸與歷史重播PASS。
+- 下一步集中完成逐occurrence語境審查及學生可見指令/教師指令區分，對支援詞提供可驗收的中文/圖像或改寫方案；先處理高風險未匹配與B1詞，再進入正式順序檢查。不新增文章、知識權威或平行主線。
+
+ARTICLE_NOTES_UNIQUE = 13
+CUMULATIVE_REGISTRY_ITEMS = 96
+ARTICLE_REGISTRY_EVENTS = 51
+LEXICAL_CANDIDATE_FORMS = 357/357
+LEGACY_DISPOSITION = 32/32_RESEARCH_OVERLAY
+FULL_LEXICAL_GATE = NOT_PROVEN
+FULL_CHUNKS_GATE = NOT_PROVEN
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+NEXT_SHORT_STEP = ELS-R06_G04_AR04R2_ContextOccurrenceAndSupportGate
