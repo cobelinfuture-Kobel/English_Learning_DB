@@ -2093,3 +2093,31 @@ G04_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_RemainingAtomizationReview
+
+
+## EGP-GIU-MR-090｜2026-12-14（Asia/Taipei）｜G03 GlobalQA05 疑問、轉述、動詞配價及代名詞逐筆複審
+
+- 使用者「下一輪」，依MR-089原待審650筆隊列取前100筆，前460筆不重審。實讀ELS_R06_G03_GlobalQA04.zip，10011512 bytes SHA256 71f5696cc1d5d755ac22e5573ce3553e2586fe663fd2fd1285609247a0b633b3，與Drive相符；333歷史檔、332 manifest hashes及CRC通過。PR794前置head 5e8f89ba429857d7ce5e082268d0ddeb6631c10c，CI49196236172 SUCCESS，未合併。
+- 回讀全部1127原始來源digest及1110有效節點；原scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a及原guard不變，QA02有效研究節點逐byte保留，15筆重用及981修正核對通過，新增節點修改0。guard回scope_coverage_ready=true、handoff_ready=false。
+- 本輪100筆逐筆核對保存source_record或effective_descriptor及現有form/meaning_use/boundary，作者判讀存G03_GlobalQA05_review.tsv/.json，含各source ID/hash、node digest及個別驗收建議。83 GIU、17 EGP引用；21 KEEP、47 FACETS、29 SOURCE_BOUNDARY、1 REUSE_BOUNDARY、2 ANALYSIS。WH主/賓/補語及介詞尾置、開放/限定問詞選擇、take耗時及嵌入語序分開；轉述保留時間/人稱視角、say/tell配價、that省略邊界及ASR不清，不由既有計畫推論已實現；go/get/do/make/have按義項及搭配驗收，不以中文或固定公式機械生成；to/ing依詞項、目的、補語及角色區分，forget兩式完整語意原來源僅部分支持，保持待補證；代名詞指涉、所有限定詞持有人與物品數分開。EGP208限賓語疑問、1027限指定代名詞、1119/1167/1192等詞彙範圍保留，1190與1223補語範圍不等同。發現G03-F09F10-WH_NEG（GIU:S04-P47-NEGWH）現form的negative operator較保存來源negative finite BE廣，提出限縮研究候選，本輪未實際修改有效節點；後續驗收須處理，不將之誤列已修正。所有自編驗收例非原例或學習測試。
+- 累積560/1110模型來源約束逐筆複審，剩550；原460筆台帳不變，100筆更新；新驗收建議均PROPOSED_NOT_RUN，117項螺旋驗收未執行。10項負例均拒絕：縮scope、來源hash改動、溯源破壞、漏審、重複、已審節點、過期節點、正式准入、未執行測試冒充PASS、提前交接。非獨立教育驗證、非CI required gate。本輪未重驗原書/音訊/字幕或EGP工作表原例證，原六定向問題仍未正式閉合。
+- MR-080/082獨立通知新增0、修改0、擴充0、累積4；本輪為既有來源及驗收研究，未新增實質模型知識缺口；已知forget未充分補證不得自動補齊。真實語料頻率與學習成效未測量，正式拆合、准入、G02新映射、硬依賴均0。
+- 交付ELS_R06_G03_GlobalQA05.zip，10101735 bytes SHA256 c5531d1c920ce560e3213fefb4fd8f633900fb93be8d28e2c48da55c1c404735，共341檔（333歷史逐byte保留、8新增、340 manifest hashes、CRC通過）。Drive上傳及size/SHA256回讀相符：https://drive.google.com/file/d/1xxRgYn0H6b_yR9R6FYGkJXLwfoAm7aYf/view?usp=drivesdk 。下一輪按QA05累積node_audit及QA02有效研究節點續審550筆，保留WH_NEG修正候選至既有G03驗收閉合，不另開支線、不擴張主線。
+
+LAST_COMPLETED_STATUS = G03_GLOBAL_QA05_PARTIAL_SEMANTIC_REVIEW
+TOTAL_SCOPE = 1127
+NORMALIZED = 1127
+PENDING = 0
+STRUCTURAL_NODE_CHECK = 1110/1110
+TARGETED_SEMANTIC_REVIEW = 560/1110
+REMAINING_NEW_SEMANTIC_REVIEW = 550
+REUSE_BOUNDARY_REPAIR_RETAINED = 15/15
+EGP981_POSITIVE_USE_REPAIR = RETAINED_RESEARCH
+WH_NEG_SCOPE_REPAIR = PROPOSED_NOT_APPLIED
+NEW_MODEL_SUPPLEMENT = 0
+CUMULATIVE_MODEL_SUPPLEMENT = 4
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_RemainingAtomizationReview
