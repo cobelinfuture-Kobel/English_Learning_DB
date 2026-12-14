@@ -2620,7 +2620,7 @@
   "canonical_admission": false,
   "global_pass": "NOT_PROVEN",
   "g05_handoff": "LOCKED",
-  "next_short_step": "ELS-R06_G04_RiskBasedApplicationValidation_ExistingPilot_IndependentOfA1FS",
+  "next_short_step": "ELS-R06_G04_RiskBasedApplicationValidation_ExistingApp02_TargetNecessity_TransferAndRubric",
   "active_individual_review_policy": {
     "decision_id": "EGP-GIU-MR-119",
     "status": "SUPERSEDED_FOR_GLOBAL_COVERAGE_BY_MR124",
@@ -4912,5 +4912,92 @@
     "g05_handoff": "LOCKED",
     "mainline_distance": 3,
     "next_short_step": "ELS-R06_G04_RiskBasedApplicationValidation_ExistingPilot_IndependentOfA1FS"
-  }
+  },
+  "provenance_application_batches": [
+    {
+      "decision_id": "EGP-GIU-MR-125",
+      "date": "2026-12-14",
+      "status": "ACTIVE_DERIVED_INDEX_CLASSIFICATION",
+      "supersedes_display_labels_only": true,
+      "source_authority": "frozen App02 source_record and provenance payload; no content re-verification",
+      "archive_url": "https://drive.google.com/file/d/1ACuYPth3Azq8rliMq_Rzx71EnOhTBFHY/view?usp=drivesdk",
+      "archive_sha256": "012e7da51c2a4729afd81b346df969c4e27824aa42e4da573e2c889ba2ebe64a",
+      "original_db_sha256": "c5e98d49928768d8b5c009428147f0bceaa92f142e22e570e350a8728b236817",
+      "classification_counts": {
+        "TRANSCRIPT_INDEX_ORIGIN_FIELD_UNCONFIRMED_WITH_BOOK_INDEX": 176,
+        "TRANSCRIPT_INDEX_ORIGIN_FIELD_UNCONFIRMED_NO_BOOK_INDEX_RECORDED": 194,
+        "RECONSTRUCTED_TRANSCRIPT_INDEX_WITH_BOOK_INDEX": 16,
+        "RECONSTRUCTED_TRANSCRIPT_INDEX_NO_BOOK_INDEX_RECORDED": 91
+      },
+      "empty_book_fields": [
+        "GIU:S04-P87-BITADJ",
+        "GIU:S04-P87-BITOF"
+      ],
+      "total_overlay": 477,
+      "nonempty_transcript_indices": 477,
+      "nonempty_book_indices": 192,
+      "unchanged_other_GIU": 276,
+      "total_GIU": 753,
+      "origin_claims_promoted": 0,
+      "source_or_node_changes": 0,
+      "old_classification_preserved": true,
+      "existing_holds_preserved": true,
+      "original_source_reverified": false,
+      "historical_occurrence_verified": false,
+      "delivery": {
+        "code_path": "docs/research/g04/G04_provenance_application.py",
+        "code_sha256": "833e0c008b9e051a08ab4666f4c2d252493972a47948c71731dc7b25c3d8118e",
+        "git_blob_sha": "6860f0589448f779b14c6e00f40242235ef828c1",
+        "report_sha256": "60b60d585c9e2a47f9af838c34a2bbb3620cc145d996f2faf26b428932761a63",
+        "report_bytes": 272262,
+        "report_storage": "reproducible generated output; not a replacement for frozen SQLite; no generated report blob committed",
+        "command": "python docs/research/g04/G04_provenance_application.py ELS_R06_G04_Application02.zip \"English Vocabulary Profile Online.xlsx\" MR125_report.json",
+        "evp_sha256": "5195153bc1d3da3ef1a9d8c94f049a95bd3460174a828e015f8d6629943c1e15",
+        "local_repeat_byte_identical": true,
+        "prior_mr124_scan_report_hash_match": true
+      },
+      "application_audit": {
+        "scope": "Existing App02 8 contexts/32 items only; no new item generation; App01/AR04 unchanged",
+        "reference_fact_consistency": 32,
+        "items_by_skill": {
+          "L": 8,
+          "R": 8,
+          "S": 8,
+          "W": 8
+        },
+        "verified_EVP_rows": [
+          233,
+          989,
+          2904,
+          4607,
+          6578,
+          6698,
+          6791,
+          10425
+        ],
+        "evp_digest_basis": "dg(list(row)) as original G04_application_build.py, not dg(entry dict); initial audit mismatch corrected and both row content and digest then passed",
+        "reading_yes": 4,
+        "reading_no": 4,
+        "all_writing_reference_questions_yes": 8,
+        "distinct_habit_current_verbs": [
+          "draw",
+          "read"
+        ],
+        "limitations": [
+          "Listening audio not rendered/verified; activity identification not productive grammar proof",
+          "Reading positive cases need not require negative target; do not credit every target tag as measured",
+          "Speaking guided repeat with fact card is not unfamiliar transfer; no recording",
+          "Writing reference questions all answered yes; no independent response or unfamiliar lexical transfer",
+          "Only eight EVP referenced entries verified, not full lexical or chunk coverage"
+        ],
+        "audio_verified": 0,
+        "learner_tests": 0,
+        "formal_application_acceptance": 0
+      },
+      "next_short_step": "ELS-R06_G04_RiskBasedApplicationValidation_ExistingApp02_TargetNecessity_TransferAndRubric",
+      "g04_global_pass": "NOT_PROVEN",
+      "g05_handoff": "LOCKED",
+      "mainline_distance": 3
+    }
+  ]
 }
