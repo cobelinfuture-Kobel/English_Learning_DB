@@ -2831,3 +2831,21 @@ G04_GLOBAL_PASS = NOT_PROVEN
 G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 NEXT_SHORT_STEP = ELS-R06_G04_IndividualFacetAndRelationReview_OriginalEGP_GIU_IndependentOfA1FS
+
+
+## EGP-GIU-MR-120｜2026-12-14（Asia/Taipei）｜Individual source recheck, frozen DB binding HOLD
+
+- 沿用 research/els-evidence-v1-r05-authentic-pilot，父commit efdc6f32edaeb82441263fb04384e83525cbf112；main非研究現行分支。不切換、不合併。原AR04 pilot gap report追加單一individual_review_batches紀錄，保留MR118/MR119及原欄位。
+- 實際唯讀開啟原EGP Excel Data，SHA256 2d3f59db3192e322fc2308cae780ac389e1cf72f95c4cbdeaa087598a08bef36；既有46項facet TSV中14個EGP項目逐列查原ID、descriptor及例句，逐筆補Form/Meaning/Use/Boundary/LSRW與舊結論差異。9筆保留有界來源解讀、5筆細化（205、955、956、971、1135）。例如1135是問句形式而非只指進行中事件，205不可限縮為progressive/perfect，971原例亦含lexical BE。未重製原出版例句。來源級研究完成不等凍結節點驗收。
+- 逐條重檢MR118原5條relation的端點、類型與語意對照，明確保留原始GIU端點證據未重開的HOLD；補自寫反例/邊界，無新增關係、等價、合併或硬先備。EGP 489/496僅提供部分背景支持，不代替GIU原證據。
+- 本環境缺原App02 ZIP；本地、Drive精確名稱、Project/Library查找均未取得，不能重新驗證原SQLite/節點hash/完整來源綁定；原GIU書頁/逐字稿/聲音亦未重開。14+5為個別來源/語意邊界重檢，不計MR119正式驗收通過；原60/29歷史計數不變，正式通過本輪0/0。未新增教材、題庫、知識節點、課綱、runtime，A1FS課綱和舊教法仍禁止。G04 NOT_PROVEN，G05 LOCKED。
+
+EGP_SOURCE_SIDE_INDIVIDUAL_RECHECK = 14
+RELATION_BOUNDARY_INDIVIDUAL_RECHECK = 5
+FACET_MR119_FULL_ACCEPTANCE = 0
+RELATION_MR119_FULL_ACCEPTANCE = 0
+HISTORICAL_FACET_REVIEWS = 60/1110
+HISTORICAL_RELATION_REVIEWS = 29/1034
+STOP_REASON = SOURCE_PACKAGE_NOT_AVAILABLE_IN_CURRENT_SESSION
+MAINLINE_DISTANCE = 3
+NEXT_SHORT_STEP = ELS-R06_G04_IndividualFacetAndRelationReview_OriginalEGP_GIU_IndependentOfA1FS_RestoreFrozenApp02SourceBinding
