@@ -1984,3 +1984,30 @@ MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance
 下一輪依固定1127來源與1110初步研究紀錄進行原定G03全域語意/教育驗收，保留MR-080/082補充通知與統計，不增加主線、不提前交接。
+
+
+## EGP-GIU-MR-086｜2026-12-14（Asia/Taipei）｜G03 GlobalQA01 全域結構掃描及定向語意複審
+
+- 使用者核准續跑MR-085既有G03全域語意及教育驗收；不擴張主線。實讀ELS_R06_G03_F27_F28.zip，9285322 bytes SHA256 9296ed62b766daad31db2d7592c27ebaa7d23afa5e7409c9a71608ee68a7e2c7，與Drive一致；289歷史檔、288 manifest hashes、CRC通過。PR794前置head 6ebb7cdb3a6b5a650a7d7aea44e5a839f4503442，CI49187327344 in_progress，未合併。原scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a與原guard不改。
+- 全量1127來源原始紀錄digest、1127 ledger evidence回讀及1110節點來源schema通過；753來源分類覆層、370未確認、117額外補充位置保留。歷史1034條研究關係端點及研究限定旗標通過。此為結構/來源追溯驗證，非1034條關係均已語意核准。原guard回scope_coverage_ready=true、handoff_ready=false。
+- 實讀專案English Grammar Profile Online.xlsx（SHA256 2d3f59db3192e322fc2308cae780ac389e1cf72f95c4cbdeaa087598a08bef36），按stable source ID找回374/374初級EGP，原始can-do 374/374逐字相符，374/374各筆全部例證block SHA與保存索引相符。原級字串373/374精確相符；EGP664原工作表A2有尾端空白，strip後374/374，保留原始值與差異紀錄，不改原authority。未將原例證文本複製入累積包，僅存索引/hash/判讀。未重新核驗GIU原書/音訊/字幕。全量例證hash匹配不等於全量例證語意教學適切性已驗。
+- 檢索1110節點，27組同形式57節點逐組判讀；全組合615495對字元2–4gram TF-IDF cosine篩檢（研究者選定0.65門檻，非語意模型或最佳門檻證明），43組非同形式候選均作定向判讀。31重用引用逐筆審閱，15筆僅部分覆蓋所指核心（例如will非全modal、現在do否定非全部did/問句、going to非所有to補語）；僅提出範圍修復，未實際改舊引用。15共享核心逐筆審閱，保留facet及不同產出/診斷驗收，未正式拆分或合併。重疊去重後160/1110紀錄接受本輪定向研究複審，950尚未接受本輪定向複審；全量機械掃描不得算作全量語意審查。現有117螺旋驗收建議全部PROPOSED_NOT_RUN。
+- 原六定向問題來源例證回讀：35/112共享狹義very+可分級形容詞但保留35 limited；441/617同A2 offer及Shall I狹義重用候選；443/656同A2詢問計畫意圖但保留請求/預測區分。137原例支持a lot及so much句尾程度，非全部副詞；308原例支持if/when/while從句與so結果，原taxonomy保留（Cambridge也將結果so列入從屬類，不能武斷宣稱官方勘誤），教學驗收分語意方向與結構；729原三例確實分別支持any/much/many否定名詞構式，零量與少量區別、可數限制及have/have got變體仍保留。另981原例顯示有明示you的現在式指路，應與祈使句分開；提出正向使用範圍修正，不刪原節點。外部補證限Cambridge可見摘錄，連結附targeted_review；原六問題取得研究判讀，不宣稱獨立教育驗收或正式等價。
+- MR-080/082：新增0、修改0、擴充0；本輪為既有來源驗證與組合/粒度邊界修復建議，非新GPT缺口。累積4候選、正式准入0、原分母不變；無實測語料頻率/學習效度。6項負例拒絕（縮scope、formal merge、改hash、破壞溯源、漏補充、提前交接）；非CI required gate。無新G02映射、硬依賴、正式能力拆合或准入。自我審查不稱獨立。
+- 交付ELS_R06_G03_GlobalQA01.zip，9412065 bytes SHA256 8483f6ef73edcf254bfcf88a0d8cb9d527e1cc403297acbdf7d5ef4a4acb1869，共305檔（289歷史逐byte保留、16新增，304 manifest hashes、CRC通過）。Drive上傳及size/SHA256回讀相符：https://drive.google.com/file/d/1aE-hOsbTA-BBDUfDyePTnI0DGk_R0k2E/view?usp=drivesdk 。含逐節點台帳、同形式及近似候選、重用/共享核心判讀、EGP回讀、定向驗收、獨立通知及可重跑程式。下一輪完成既有G03剩餘粒度/重用邊界與教學驗收，先修15部分重用及981正向使用邊界，再按950未本輪複審清冊進行，不新建主線或提前G04。
+
+LAST_COMPLETED_STATUS = G03_GLOBAL_QA01_SCOPED_REVIEW_PASS_GLOBAL_ACCEPTANCE_PENDING
+TOTAL_SCOPE = 1127
+NORMALIZED = 1127
+PENDING = 0
+STRUCTURAL_NODE_CHECK = 1110/1110
+TARGETED_SEMANTIC_REVIEW = 160/1110
+REMAINING_NEW_SEMANTIC_REVIEW = 950
+REUSE_PARTIAL = 15
+NEW_MODEL_SUPPLEMENT = 0
+CUMULATIVE_MODEL_SUPPLEMENT = 4
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_RemainingAtomizationAndReuseBoundaryRepair
