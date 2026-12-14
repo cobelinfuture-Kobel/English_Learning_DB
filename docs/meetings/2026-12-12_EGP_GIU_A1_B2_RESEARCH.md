@@ -2659,3 +2659,22 @@ G04_GLOBAL_PASS = NOT_PROVEN
 G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 NEXT_SHORT_STEP = ELS-R06_G04_ArticleRegistryNextSourceBatchAndFacetCoverageValidation
+
+
+## EGP-GIU-MR-111｜2026-12-14｜AR04 覆蓋稽核與生活常識擴充
+
+- 回讀原10文章、41事件、9組72題；AR01 32題只有整組scope，40題已有逐題ID、15種。AR04 report 建立32筆候選映射，29提出ID、3 HOLD：數量理解、內容辨認、借物與位置問句意圖不一致。舊教材及事件不改；候選非正式准入。
+- 原72題200文本字段（含指令、情境、答案、對照）2032 token、303字形；原EVP唯讀XML比對213直接詞條匹配，156至少一個A1義項、57無A1義項、90未直接匹配；不是語境義項或學習合格率。Workbook import timeout改原XML；首次轉錄清單斷言失敗未寫入，報告保存原查詢摘要而非逐詞證據。Chunks原safe檔篩73 ID，字面查詢57種字串、命中5種，不證義項/變體/插槽。SQLite原SHA確認、integrity及外鍵PASS、23選定節點source_trace hash及HOLD核對，非全庫重驗。
+- AAP Age-Appropriate Chores for Children、ZERO TO THREE Helping Young Children With Sharing、Sesame Make a Family Emergency Plan公開頁面實讀，僅一般事實/概念筆記，無原文/圖/角色/printable，無改編授權宣稱。Vroom完整tip庫須ALT核准且terms限制擷取改編；未得單篇，HOLD。身份preflight於開頁後執行，不聲稱下載前網路攔截。
+- 三組原創24題LSRW各6，家庭合作、輪流借物、家庭安全計畫；新增there is/are、it回指、please連續指令、Can I have及pass request。兩題生活理解不強配語法ID；安全情境為虛構演練不要求個資或獨自行動。12閉合證據字串、12開放規準、22回歸及重播/歷史前綴通過。13文章、51事件、12組96題。全文詞彙/Chunks/先備/獨立QA/音訊/學生仍未閉合。原19來源、凍結DB不改，G04 NOT_PROVEN，G05 LOCKED，主線距離3。
+
+ARTICLE_NOTES_UNIQUE = 13
+LIFE_KNOWLEDGE_ARTICLES = 6
+ARTICLE_REGISTRY_EVENTS = 51
+CUMULATIVE_REGISTRY_ITEMS = 96
+LEGACY_ITEM_MAPPING_PROPOSED = 29/32
+FULL_LEXICAL_GATE = NOT_PROVEN
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+NEXT_SHORT_STEP = ELS-R06_G04_AR04_LexicalSenseChunkAndLegacyMappingClosure
