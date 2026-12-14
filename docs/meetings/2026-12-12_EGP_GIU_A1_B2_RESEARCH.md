@@ -2855,3 +2855,9 @@ NEXT_SHORT_STEP = ELS-R06_G04_IndividualFacetAndRelationReview_OriginalEGP_GIU_I
 - 原始 App02 ZIP 已定位於 https://drive.google.com/file/d/1ACuYPth3Azq8rliMq_Rzx71EnOhTBFHY/view?usp=drivesdk。本輪實際唯讀驗證 ZIP SHA256、454 files、453/453 manifest、CRC、SQLite SHA256、entry lock digest、integrity check及0 foreign key errors；1110 nodes/1127 sources/1034 relations 不變。EGP Data 26 rows逐筆比對原描述七欄、node/source payload digest及source_trace；14 MR120原待綁定、8新面向、4僅關係端點。
 - MR119研究層作者審查接受22 facets（14舊補證、8新增）及8 relations（6舊複審、2新增）；5 GIU關係原資料庫摘要已回讀，但未重開原書/字幕，維持HOLD。不得把作者接受當獨立驗證、學習成效、等價、先備、正式教材准入。原13 holds不變。歷史不同facet 68/1110、relation 31/1034；MR119研究層22/1110、8/1034。G04 NOT_PROVEN；G05 LOCKED；MAINLINE_DISTANCE=3；不修改原資料庫、不新增節點/關係、A1FS/舊教法不繼承。
 - 逐筆紀錄追加至 AR04_pilot_gap_review.json / individual_review_batches MR121；下一輪續審原始EGP/GIU，不重做已接受部分。原始大檔以既有Drive固定ID及SHA256定位。
+
+
+### EGP-GIU-MR-122 — Individual past tense and time-clause review
+- 實際重新驗證原App02 454檔、453 manifest、CRC、SQLite hash/integrity/foreign keys及entry lock。MR121 22筆node/source payload identity及8 relation ID/type/endpoints相符；不冒稱全域語意複審。
+- 新接受10個EGP面向848/850/885/886/887/889/725/890/246/892；原描述、來源追蹤及例句區塊雜湊已核對。850及885原句界警示保留；890完整did not與縮約didn't均保留，與725關係範圍交叉，relation :48 HOLD，:50 246→892窄範圍候選接受。922發現原始with with與研究編輯差異，保留HOLD待完整複審，不計正式接受。無原資料修改。
+- MR119累計32/1110面向、9/1034關係；原13 holds及MR121五項GIU來源HOLD不解除。歷史審查總數本輪未去重重算。G04 NOT_PROVEN，G05 LOCKED，MAINLINE_DISTANCE=3。A1FS課程及舊教法不繼承；下一輪續逐一審查。
