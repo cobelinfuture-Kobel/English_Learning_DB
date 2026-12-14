@@ -2620,7 +2620,7 @@
   "canonical_admission": false,
   "global_pass": "NOT_PROVEN",
   "g05_handoff": "LOCKED",
-  "next_short_step": "ELS-R06_G04_MR127_FIX01_WindowsBrowserQA_HumanAudioReview",
+  "next_short_step": "ELS-R06_G04_MR127_FIX02_NeuralTTS_SampleAndHumanAudioGate",
   "active_individual_review_policy": {
     "decision_id": "EGP-GIU-MR-119",
     "status": "SUPERSEDED_FOR_GLOBAL_COVERAGE_BY_MR124",
@@ -5228,5 +5228,65 @@
       "mainline_distance": 3,
       "next_short_step": "ELS-R06_G04_MR127_FIX01_WindowsBrowserQA_HumanAudioReview"
     }
-  ]
+  ],
+  "learner_trial_audio_gate": {
+    "decision_id": "EGP-GIU-MR-127-WINDOWS-UAT",
+    "date": "2026-12-14",
+    "status": "HOLD_TTS_HUMAN_QUALITY_REJECTED",
+    "browser_qa": {
+      "uploaded_report_sha256": "2530f53fafa27f6660b5e8bf6083adf1027431b07f63e6bfed3566ec1191d6bc",
+      "status": "PASS_SCOPED_SYNTHETIC_BROWSER",
+      "full_practice_items": 32,
+      "synthetic_recordings": 8,
+      "synthetic_listening_ended_events": 8,
+      "exposed_context_attempts": 24,
+      "independent_claims": 0,
+      "lr_scores": 16,
+      "manual_rating_export": true,
+      "learner_confirmation_gate": true,
+      "single_skill_mode": true,
+      "skip": true,
+      "page_errors": []
+    },
+    "partial_response_evidence": {
+      "sha256": "2ba2479c7883bb1e289b642e60e5e0ae8b2544d0a9e31ca6520d1691f15c8864",
+      "kind": "engineering",
+      "complete": false,
+      "attempts": 1,
+      "item": "B01-L",
+      "completed_plays": 1,
+      "audio_seeks": 0,
+      "score_records": 0
+    },
+    "human_audio_feedback": {
+      "operator_verbatim": "這講話的TTS太爛了, 斷斷續續聽不清楚",
+      "engine": "eSpeak en-us 135 wpm",
+      "disposition": "REJECT_FOR_LEARNER_AUDIO",
+      "scope": "User-reported quality defect; not independent evaluation of all eight waveforms or diagnosis of playback interruption cause."
+    },
+    "next_candidate_policy": {
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "preferred": "Kokoro-82M ONNX local CPU",
+      "alternate": "Piper neural voice",
+      "optional_online": "Azure Speech neural voice only if separately approved",
+      "source_references": [
+        "https://huggingface.co/NeuML/kokoro-base-onnx",
+        "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/VOICES.md",
+        "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/text-to-speech"
+      ],
+      "sample_first": true,
+      "acceptance": "Adult listen review on unchanged App02 text; intelligibility, natural phrasing, no abnormal pauses, accurate negatives and inflections; compare local WAV and browser playback; do not advance to learner trial until approved.",
+      "new_model_audio_generated": 0
+    },
+    "preserve_32_items": true,
+    "retain_browser_qa_result_for_FIX01": true,
+    "rerun_changed_audio_playback_after_replacement": true,
+    "learner_tests": 0,
+    "formal_application_acceptance": 0,
+    "canonical_admission": false,
+    "g04_global_pass": "NOT_PROVEN",
+    "g05_handoff": "LOCKED",
+    "mainline_distance": 3,
+    "next_short_step": "ELS-R06_G04_MR127_FIX02_NeuralTTS_SampleAndHumanAudioGate"
+  }
 }
