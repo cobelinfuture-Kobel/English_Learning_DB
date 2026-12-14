@@ -2510,3 +2510,28 @@ G04_GLOBAL_PASS = NOT_PROVEN
 G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 NEXT_SHORT_STEP = ELS-R06_G04_FacetRelationshipAndApplicationCoverageGapResolution
+
+
+## EGP-GIU-MR-104｜2026-12-14（Asia/Taipei）｜使用者指定十個逐篇情境來源候選
+
+- 使用者指定 Time for Kids、National Geographic Kids、Kidsnews、Pitara、Ready、TweenTribune、Newsela、Unite for Literacy、Readwordks、Lit2Go，可逐一取文章當情境素材。承接 MR-103、MR-100、MR-071；非新增文法權威或主線。Ready 暫按 ELi Ready for English 辨識、Readwordks 暫按 ReadWorks 拼寫辨識，保留待確認。下列為初步公開網站核對及應用候選，不代表逐篇全文或使用許可已驗。
+- SRC01 TIME for Kids https://www.timeforkids.com/ ：兒童新聞及分級閱讀情境，公開可見文章及訂閱內容分開核對。
+- SRC02 National Geographic Kids https://www.natgeokids.com/au/ ：自然、動物、科普及環境；區分地區網站及紙本刊物、核對事實與媒體權利。
+- SRC03 KidsNews https://www.kidsnews.com.au/ ，官方說明 https://www.kidsnews.com.au/how-to-use ：澳洲兒童新聞及課堂活動，可作新聞閱讀、摘要、討論候選；免費閱讀不等於可批量重製。
+- SRC04 Pitara Kids' Network https://www.pitara.com/categories/ ：文化、科普、故事及歷史新聞；核對文章日期，原圖文有版權，不能將歷史新聞作當前事實。
+- SRC05 ELi Ready for English https://www.elipublishing.com/p/readyforenglish ：初級語言雜誌與部分MP3資源，暫定名稱匹配，核對實際期刊、樣刊/訂閱權限。
+- SRC06 TweenTribune 歷史及轉移資源 https://www.smithsonianmag.com/category/teachers/ ：Smithsonian 官方頁說明原內容轉移至教育資源頁；不當作原網站仍每日更新，逐篇核對可存取原文與日期。
+- SRC07 Newsela https://help.newsela.com/en/articles/13656128-newsela-s-content ：多閱讀難度版本，Lite免費輪替選集與訂閱分開；https://www.newsela.com/legal/terms 為使用限制查核入口，未核准批量抓取/AI再利用。Lexile非CEFR等價。
+- SRC08 Unite for Literacy https://www.uniteforliteracy.com/corp/faq ：短篇圖文與朗讀，初級情境候選；https://www.uniteforliteracy.com/corp/terms 著作權限制須遵守。
+- SRC09 ReadWorks https://about.readworks.org/reading-passages.html ：分級閱讀、理解題及部分朗讀；https://about.readworks.org/licensing.html 為授權核對入口，免費教育使用非無限再分發或AI權利。
+- SRC10 Lit2Go https://etc.usf.edu/lit2go/ ：故事、詩歌及有聲讀物；https://etc.usf.edu/lit2go/welcome/license/ 說明資源許可限制，分辨原文、公版狀態、錄音及網站權利；古典措辭不直接當初級現代口語。
+- 逐篇採集單位為可合法取得的單一文章/書籍/章節，記穩定來源ID、作品ID/網址、標題、日期/期號、取得及權利狀態、原始事實、主題、體裁、語言與音訊特性、全文核驗狀態、可用範圍。每篇與資料庫已鎖定知識ID、構式、詞義/Chunks、先備及限制配對；GPT主責完整原創教材、答案與語意稽核，不以Code局部替換當新教材；適用技能分別驗收。按不同來源與相同主題交叉驗證多情境及螺旋重用，不將同篇改編版本當多份獨立事實證據。未確認權利或無法取得內容保留BLOCKED/待證，不規避帳號或付費牆、不批量重製原文、不將來源素材未授權上傳至GitHub或Drive。先每個可用候選取少量實際素材做有界試驗，無法存取的保留原因，避免任務膨脹；不預設篇數分母為已取得。
+- 本輪僅初步查核公開來源入口及來源候選分類，未逐篇取得全文、未驗全部網站條款、未購買訂閱、未生成新教材、未修改SQLite或既有454檔研究包；正式研究狀態承接MR-102/103。GPT模型補充新增0、累積4；G04 NOT_PROVEN、G05 LOCKED、主線距離3。
+
+SOURCE_CANDIDATES = 10
+ARTICLE_LEVEL_PILOT = PROPOSED_NOT_RUN
+RIGHTS_CLEARANCE = NOT_FULLY_VERIFIED
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+NEXT_SHORT_STEP = ELS-R06_G04_FacetRelationshipAndApplicationCoverageGapResolution
