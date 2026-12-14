@@ -2620,7 +2620,7 @@
   "canonical_admission": false,
   "global_pass": "NOT_PROVEN",
   "g05_handoff": "LOCKED",
-  "next_short_step": "ELS-R06_G04_MR127_FIX02_NeuralTTS_SampleAndHumanAudioGate",
+  "next_short_step": "ELS-R06_G04_MR127_FIX02_WindowsNeuralTTS_Audition_HumanSelection",
   "active_individual_review_policy": {
     "decision_id": "EGP-GIU-MR-119",
     "status": "SUPERSEDED_FOR_GLOBAL_COVERAGE_BY_MR124",
@@ -5288,5 +5288,91 @@
     "g05_handoff": "LOCKED",
     "mainline_distance": 3,
     "next_short_step": "ELS-R06_G04_MR127_FIX02_NeuralTTS_SampleAndHumanAudioGate"
+  },
+  "learner_trial_tts_audition": {
+    "decision_id": "EGP-GIU-MR-127-FIX02",
+    "date": "2026-12-14",
+    "scope": "Existing B01-L text only, adult sample comparison; no replacement, new item, student trial or independent teaching claim",
+    "status": "HOLD_NEURAL_INFERENCE_WINDOWS_REQUIRED",
+    "source_overlay_sha256": "d07084ce323f7dd64f4c7b31786ddebc5b7abb13c2da7f1c149ea7d979b5ca26",
+    "original_fix01_zip_sha256": "d72a55337d1de64c8159e6e8f11e0cd3d3a308e7de81007e11bc39988b2d4226",
+    "baseline_audio": {
+      "sha256": "d27d0cfa829bc493276a0ef700f83e5fe3ca595ac3f44d32874d523b05c3c081",
+      "duration_seconds": 13.253,
+      "sample_rate": 22050,
+      "clipped_samples": 0,
+      "learner_usage": "REJECTED"
+    },
+    "candidates": {
+      "kokoro": {
+        "package": "kokoro-onnx==0.6.1",
+        "voices": [
+          "af_heart",
+          "am_michael"
+        ],
+        "speed": [
+          1,
+          0.9
+        ],
+        "model_release": "model-files-v1.1",
+        "provider": "CPUExecutionProvider"
+      },
+      "piper": {
+        "package": "piper-tts==1.4.1",
+        "voices": [
+          "en_US-amy-medium",
+          "en_US-ryan-medium"
+        ],
+        "speed": [
+          1,
+          0.9
+        ],
+        "length_scale": "1/speed",
+        "use_cuda": false
+      }
+    },
+    "source_references": [
+      "https://github.com/thewh1teagle/kokoro-onnx/blob/main/examples/save.py",
+      "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
+      "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/API_PYTHON.md",
+      "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/amy/medium",
+      "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ryan/medium"
+    ],
+    "verification": {
+      "original_archive_and_overlay_hash": "PASS",
+      "python_compile": "PASS",
+      "baseline_wav_check": "PASS",
+      "mock_backend_orchestration": "PASS_8_VARIANTS_PLUS_BASELINE_9_HTML_AUDIO_ELEMENTS",
+      "zip_crc": "PASS",
+      "real_neural_inference": "NOT_RUN",
+      "dependency_install": "BLOCKED_NO_DNS_FOR_GITHUB_NO_PIP_DISTRIBUTION",
+      "windows_batch_execution": "NOT_RUN",
+      "model_downloads": 0,
+      "actual_neural_samples": 0
+    },
+    "delivery": {
+      "code_path": "docs/research/g04/application02/trial127/audition.py",
+      "code_git_blob": "026a2fb7daff3eca44f7190b23e5b15d0c35926a",
+      "code_sha256": "975fa79a9ab7afb36c81afade7ac95b4b6ee7d8c129ce9ae9cbfacfc66159993",
+      "package_sha256": "d419eaf3c51b44989da21aa82e6518c4e8b29060a6aee9d0a658af80f2181ecc",
+      "package_bytes": 367784,
+      "package_files": 6
+    },
+    "limitations": [
+      "Mock test used rejected baseline bytes only in temporary directory; no mock samples distributed.",
+      "First Windows run needs model/dependency downloads; API imports and synthesis not yet verified in actual Windows environment.",
+      "Record observed model hashes; no independently authenticated model-weight hash claim.",
+      "Piper individual voice license review required before redistribution; sample package contains no model weights.",
+      "Playback and human quality not proved by WAV signal checks."
+    ],
+    "browser_QA": "PRIOR_FIX01_PASS_SCOPED_RETAINED",
+    "human_review": "PENDING",
+    "new_neural_trial_audio": 0,
+    "learner_tests": 0,
+    "formal_application_acceptance": 0,
+    "g04_global_pass": "NOT_PROVEN",
+    "g05_handoff": "LOCKED",
+    "mainline_distance": 3,
+    "next_short_step": "ELS-R06_G04_MR127_FIX02_WindowsNeuralTTS_Audition_HumanSelection"
   }
 }
