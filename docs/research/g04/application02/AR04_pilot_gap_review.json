@@ -2620,7 +2620,7 @@
   "canonical_admission": false,
   "global_pass": "NOT_PROVEN",
   "g05_handoff": "LOCKED",
-  "next_short_step": "ELS-R06_G04_BoundedApp02_ReadyForLearnerTrial_AudioAndResponseCapture",
+  "next_short_step": "ELS-R06_G04_MR127_WindowsBrowserQA_HumanAudioReview_ThenBoundedTrial",
   "active_individual_review_policy": {
     "decision_id": "EGP-GIU-MR-119",
     "status": "SUPERSEDED_FOR_GLOBAL_COVERAGE_BY_MR124",
@@ -5112,6 +5112,78 @@
       "g05_handoff": "LOCKED",
       "mainline_distance": 3,
       "next_short_step": "ELS-R06_G04_BoundedApp02_ReadyForLearnerTrial_AudioAndResponseCapture"
+    }
+  ],
+  "learner_trial_batches": [
+    {
+      "decision_id": "EGP-GIU-MR-127",
+      "date": "2026-12-14",
+      "status": "HOLD_BROWSER_ENVIRONMENT_POLICY",
+      "source_overlay_sha256": "d07084ce323f7dd64f4c7b31786ddebc5b7abb13c2da7f1c149ea7d979b5ca26",
+      "code_blobs": {
+        "build_trial.py": "007300ddb3e4f8afa18b06e0c17185b69afcafb8",
+        "test_trial.py": "e0a2181810a028d254bafc759136e851da5e31fb",
+        "trial.html": "7b63fd6e4c31b69fc89a4a0b3761adfc3105e291"
+      },
+      "source_path": "docs/research/g04/application02/trial127/",
+      "trial_manifest_sha256": "c752f5f7d4c9c0b5794fcb74c149f2421166be7bc1640f311ac46fb7167cac56",
+      "package_sha256": "3bf572b657fe1df9fcfa61104ba5cd1b422db20b13b89855036850a09c748c61",
+      "package_bytes": 3021312,
+      "package_files": 18,
+      "verification": {
+        "item_ids": 32,
+        "reference_answers": 32,
+        "new_items": 0,
+        "wav_files": 8,
+        "wav_signal_and_format_pass": 8,
+        "duration_seconds": [
+          13.253,
+          14.002
+        ],
+        "sample_rate": 22050,
+        "tts": "eSpeak en-us 135 wpm",
+        "L_option_position": [
+          4,
+          4
+        ],
+        "R_option_position": [
+          4,
+          4
+        ],
+        "manifest_files": 10,
+        "repeat_manifest_equal": true,
+        "js_syntax": "PASS",
+        "browser": "HOLD_ENVIRONMENT_POLICY_ERR_BLOCKED_BY_ADMINISTRATOR",
+        "browser_attempts": [
+          "localhost blocked",
+          "file URI blocked"
+        ],
+        "microphone_policy": "AudioCaptureAllowed=false",
+        "browser_actions_executed": 0,
+        "simulated_recordings_completed": 0
+      },
+      "capture_design": [
+        "pseudonym, local browser only, supervisor confirmation",
+        "first saved response and skip, elapsed time, playback and seeking, context and person exposure",
+        "full 32 practice or single skill 8; no independent claims from practice",
+        "manual speaking/writing rubric and LR choice checking after session",
+        "partial export; no automatic restore; recording in page memory; no network upload"
+      ],
+      "limitations": [
+        "TTS format/signal check is not human audio intelligibility review",
+        "No real browser or microphone verification due to managed browser policies; Windows test supplied but unrun",
+        "Source/answers inspectable by a technically capable user; not secure examination",
+        "No automatic recovery on refresh; export checkpoints",
+        "No learner data or formal application acceptance"
+      ],
+      "human_audio_review": 0,
+      "learner_tests": 0,
+      "formal_application_acceptance": 0,
+      "canonical_admission": false,
+      "g04_global_pass": "NOT_PROVEN",
+      "g05_handoff": "LOCKED",
+      "mainline_distance": 3,
+      "next_short_step": "ELS-R06_G04_MR127_WindowsBrowserQA_HumanAudioReview_ThenBoundedTrial"
     }
   ]
 }
