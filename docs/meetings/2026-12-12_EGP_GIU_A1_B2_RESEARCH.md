@@ -2793,3 +2793,23 @@ G04_GLOBAL_PASS = NOT_PROVEN
 G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 NEXT_SHORT_STEP = ELS-R06_G04_BoundedArticlePilotCloseoutAndGlobalFacetRelationGapValidation_IndependentOfA1FS
+
+
+## EGP-GIU-MR-118｜2026-12-14｜BoundedArticlePilotCloseoutAndGlobalFacetRelationGapValidation
+
+- MR117生效：A1FS只可作資源，不導入課綱、先備順序、教學法或評量架構；本輪未讀取舊課程。重新開啟原App02 ZIP，454檔CRC、453 manifest hash、原SQLite完整性/FK、1110 node payload/hash、1127 source payload/hash、1034 relation ID與entry lock一致。原1034關係hard_dependency/formal_merge皆0，13部署HOLD保留。已讀選定GIU來源紀錄的form/meaning/boundary、origin及hash；不聲稱本輪重新開啟原書或音訊。原46 facet/24 relation及歷史台帳不改。
+- 固定13篇/51事件/12組96題；registry重播22/22、三道研究修訂view重播一致。93題有候選映射、3題純內容理解，26節點（12已審、8待審、6情境探查），兩道Two改數量理解而非there are產出；保留原始標籤。此為使用候選，不是全部對應義項或學習成果。
+- 針對剩餘14節點（F07F08、F17F18、F21F22、F25F26）完成有界作者Facet四技能適用性審查：56個skill slots，18個無指定題目；其餘也只是模型/文字稿候選。保留permission/ request、物品請求、imperative/and、there+it回指、單複數存在、BE+adj、how many/how much、pass request、before/after NP、in/on語義限制；不由例句推定完整構式或CEFR等級。全域原46→60有界作者審查，待審961→953，情境探查61→55，29分析輔助、13HOLD不變。既有來源身份及原node/route不改。
+- 兩端皆出現在26節點的既有關係中，5條此前未逐條審查，新增author review：請求/物品請求、請求/許可、BE一致/單數存在、before/after、in/on；區分例句並列、作者對照、合成模型，非已驗證先備/等價。24→29條有界作者審查，1010→1005待審；1034原關係不增減，正式hard_dependency=0。保存全域分家族缺口與14/5來源身份於application02/AR04_pilot_gap_review.json，非平行權威。
+- 本次96題有界素材試驗至此結束；13核心詞次HOLD及1008非核心待核保留，未強行清零，不再擴張。未完成全文義項、Chunks、獨立語意、實音、學生證據或正式教學順序。G04 NOT_PROVEN、G05 LOCKED、MAINLINE_DISTANCE=3。下一步按原EGP/GIU知識家族逐批審查真正缺口，而非重造同樣題目或引入A1FS。
+
+FACET_MODEL_REVIEW = 60/1110
+SKILL_APPLICABILITY_PENDING = 953
+CONTEXT_PROBED_NOT_FULLY_VALIDATED = 55
+RELATION_MODEL_REVIEW = 29/1034
+RELATION_PENDING = 1005
+A1FS_SEQUENCE_CREDIT = 0
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+NEXT_SHORT_STEP = ELS-R06_G04_FacetRelationGapResolution_OriginalEGP_GIU_IndependentOfA1FS
