@@ -2330,3 +2330,36 @@ G04_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_ClosureEvidenceAndPrerequisiteResolution
+
+
+## EGP-GIU-MR-098｜2026-12-14（Asia/Taipei）｜G03 GlobalClosure02 證據及先備處置、研究閉合交接建議
+
+- 使用者「下一輪」，依MR-097原定工作完成有限內容缺口補證與保留限制、核對既有交接契約，不重做1110複審或擴張主線。實讀ELS_R06_G03_GlobalClosure01.zip，11265192 bytes SHA256 a799731e491a3439d4262d580383c4530979c66a6f9db94a08db078d16c22757；402歷史檔、401 manifest hashes及CRC通過，Drive相符。前置PR794 head f5ce52cb51eded04a693e485f63cdd32e79842dd，CI49209398499 SUCCESS，未合併。
+- 回讀MR-069/071及G02_BoundedAcceptance_g03_contract、G03_ScopeFullFix_contract、G03_F03_F04_spiral_policy：G03研究候選語意/粒度/證據/教學角色處置，G04儲存研究身份、面向及限制，G05驗先備順序，G06實作與學習證據；正式教材准入前需必要驗證，不將0/117學生實測擅自變成G04研究建模的額外前置門檻。原guard不變，固定scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a，1127 NORMALIZED、1110有效節點、29家族、117子集、scope_coverage_ready=true、handoff_ready=false；此輪提出研究範圍閉合建議，不改原鎖、不宣稱已正式解鎖。
+- 重開原EGP Excel SHA256 2d3f59db3192e322fc2308cae780ac389e1cf72f95c4cbdeaa087598a08bef36，針對7列stable ID/級別及原例block hash與Closure01紀錄核對；原EVP Excel SHA256 5195153bc1d3da3ef1a9d8c94f049a95bd3460174a828e015f8d6629943c1e15，保存各詞義列號/詞類/級別/row digest，僅詞彙研究參照，不建新權威或擴張固定1127。675補足like/love/prefer/hate+to V，原例prefer/love，Cambridge一般構式補證與EVP有限詞義，不證wide range；778選12個A1名詞詞義；781用bedroom、swimming pool、mobile phone、T-shirt、ice cream涵蓋有限構詞及拼寫，動詞衍生形式不證所有bare verb+noun A1詞項，完整範圍未證；847原例just/always，保留still既有提案，區別副詞語意和中位，非固定唯一位置。四組補足有限示例，全部117內容處置為102原示例可保留、12累積修正示例、3 HOLD，原未限定完整詞彙範圍與學習效度仍未證。
+- 347原描述詞序與原例不一致，既有R07有效描述及Cambridge支持量化詞+of+所有限定詞+N，原兩映射HOLD保持；753核對原工作表A2及非限定which例，初期理解候選、產出與先備待驗；1220核對兩there’s+plural與兩there are+plural例，正式書寫there are，非正式口語變體理解待音訊；兩原映射HOLD保留。外部補證均按MR-080記URL、可見摘錄支持範圍及限制，非全文或官方新分級。7項均有明確處置，0未處置內容缺口並非全部詞彙範圍證完。117真實學生測驗仍PROPOSED_NOT_RUN；先備117處置，既有關聯來源與7項定向先備候選只供研究，不建立硬邊或驗證最優順序。
+- 全1127來源教學角色加明確處置：141基礎候選、584重用/延伸、395延後決定初建或延伸的學習順序（104重建角色未確認、34角色模糊、257 EGP只提供能力描述）、7預覽延後教學。1110研究節點路由：138基礎候選、517重用/延伸、46狹義重用或共享、367順序待決、29分析框架、13教學暫緩（8預覽、2音訊待證、3補充限制）。395不是新知識缺口，不是來源DEFERRED；全1127來源仍NORMALIZED。所有路由保留理由、來源及身份；有效節點沿用Closure01逐byte不變，27累積研究修正保留，370來源分類未確認保持。未宣稱最終獨立核心數或最佳課程順序。
+- 11項實際負例成功拒絕（漏路由、漏補充、漏先備、提前交接、假學生PASS、正式准入、硬先備、移除HOLD、縮scope、改source hash、正式合併）。沿用QA11/Closure01的全域複審與關係檢查證據，非本輪重新獨立稽核1110筆；同模型自審非獨立教育驗證。MR-080/082獨立通知新增/修改/擴充0、累積4；本輪既有來源/EVP/外部摘錄補證與示例修正，不另計實質模型知識缺口。真實語料頻率與學習成效null，正式能力拆合、准入、新G02映射、硬依賴均0。
+- 交付ELS_R06_G03_GlobalClosure02.zip，11470343 bytes SHA256 6f6b460879c0fa2c6cabe483873a6f73601f91419a3227484b10f8c5606b1461，共412檔（402歷史逐byte保留、10新增、411 manifest hashes及CRC通過）；Drive上傳及size/SHA256回讀相符：https://drive.google.com/file/d/1Bv_doxKf1W0WsCZMgJGulAa9rJRb1y-W/view?usp=drivesdk 。
+- 原契約六項研究出口條件逐項對照於G03_GlobalClosure02_exit_recommendation.json。建議G03以保留未驗邊界的研究範圍閉合（PASS_SCOPED_RESEARCH_DISPOSITIONS_WITH_RETAINED_LIMITS），不宣稱無限制全域語意/教育PASS。保守地維持原guard LOCKED，請使用者明確核准本次研究範圍閉合與G04研究建模交接後，鎖定實際上游輸入digest及集合，開始G04；不要求重做1110或等待全部學生實測，不另增主線、不自動准入。此為交接決策而非新增研究關卡，未實際開啟G04。
+
+LAST_COMPLETED_STATUS = G03_RESEARCH_CLOSURE_EVIDENCE_COMPLETE_SCOPED_ACCEPTANCE_PROPOSAL
+TOTAL_SCOPE = 1127
+NORMALIZED = 1127
+TARGETED_SEMANTIC_REVIEW = 1110/1110
+RESEARCH_ROUTE_DISPOSITIONS = 1110/1110
+SPIRAL_CONTENT_REVIEW = 117/117
+SPIRAL_BOUNDED_EXEMPLAR_RETAINED = 114/117
+SPIRAL_CONTENT_GAP_UNDISPOSED = 0
+SPIRAL_SOURCE_OR_PREREQUISITE_HOLD = 3
+PREREQUISITE_RESEARCH_DISPOSITIONS = 117/117
+PREREQUISITE_ORDER_VALIDATED = FALSE
+SPIRAL_LEARNER_ASSESSMENT_EXECUTED = 0/117
+NEW_MODEL_SUPPLEMENT = 0
+CUMULATIVE_MODEL_SUPPLEMENT = 4
+G03_RESEARCH_EXIT_RECOMMENDATION = PASS_SCOPED_RESEARCH_DISPOSITIONS_WITH_RETAINED_LIMITS
+G03_GLOBAL_PASS = NOT_CLAIMED_UNQUALIFIED
+G04_HANDOFF = LOCKED_PENDING_EXPLICIT_RESEARCH_ACCEPTANCE
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = APPROVE_SCOPED_RESEARCH_HANDOFF
+NEXT_SHORT_STEP = ELS-R06_G04_ResearchDatabaseEntry_AfterExplicitScopedHandoffAcceptance
