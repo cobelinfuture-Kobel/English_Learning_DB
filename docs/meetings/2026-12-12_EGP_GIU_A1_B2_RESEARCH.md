@@ -2149,3 +2149,31 @@ G04_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_RemainingAtomizationReview
+
+
+## EGP-GIU-MR-092｜2026-12-14（Asia/Taipei）｜G03 GlobalQA07 替代詞、不定代名詞、數量及形容詞逐筆複審
+
+- 使用者「下一輪」，依MR-091原450筆待審隊列取前100筆，不重審前660筆。前置ELS_R06_G03_GlobalQA06.zip，10189597 bytes SHA256 cb71ee79c0adaee0b11f62fef43fef1c1a85d82657955840e0fa6cb5dcfb3a2e，與Drive一致；349歷史檔、348 manifest hashes及CRC通過。PR794前置head bfd2e09ff1d79bd3fd71025ee3e66bf4854c18f1，CI49200110086 in_progress，未合併。
+- 固定1127來源digest、1110有效研究節點核對通過，原guard及scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a保持不變。QA02有效研究版本逐byte保留，15筆重用及981修正仍保留；本輪有效節點變更0，WH_NEG仍PROPOSED_NOT_APPLIED，scope_coverage_ready=true、handoff_ready=false。
+- 本輪逐筆閱讀100筆保存source_record/effective_descriptor及form/meaning_use/boundary，判讀與個別驗收建議存G03_GlobalQA07_review.tsv/.json；附原source ID/hash及node digest。68 GIU、32 EGP引用；20 KEEP、32 FACETS、43 SOURCE_BOUNDARY、4 ANALYSIS、1 REUSE_BOUNDARY。one/ones保留可數、單複數及已知類別替代，these/those可獨立；some/any按不定量、疑問、否定、請求及自由選擇區分，不制定絕對極性規則；no+NP、none、nobody/nothing按數量與身份/事件分驗，標準目標否定不污名化方言negative concord。EGP315/318有限零冠詞，332/336/338/341與1041–1046按回指、即時相關、當前事件、後文指涉及形容詞回應分驗；1060保留主/受詞及複數/不可數，1062限否定受詞，1083/1084保留級別與詞彙角色差異，1087限someone/everyone，1089/1092限something/anything，不擴至全不定詞。all/every、both/either/neither區分集合、名詞數、一致及of省略條件；most/some/any/no不設定固定百分比，much/many/a lot of區分名詞類別、極性及自然度而非硬性文法禁令；little/few及a little/a few區分量少與關注存在，不把少量等同零、足夠或負面情緒。形容詞順序僅保存來源opinion+colour常見模式，連綴動詞按義項辨主語補語。ASR差異、R07警示、教師擴展/原書獨立證據及語音限制均保留。本輪未重開GIU原書/音訊/字幕及EGP原例，驗收示例為自編提案。
+- 累積760/1110模型來源約束複審，剩350；前660台帳不變，本輪100筆更新，所有新驗收建議PROPOSED_NOT_RUN，117項螺旋驗收仍未執行。10項負例均拒絕：縮scope、來源hash改動、溯源破壞、漏審、重複、已審節點、過期節點、正式准入、未執行測試冒充PASS、提前交接。非獨立教育驗證，非CI required gate。原六定向問題及WH_NEG未宣稱正式閉合。
+- MR-080/082獨立通知新增0、修改0、擴充0、累積4，理由為本輪對既有來源與驗收面向的判讀，未提出新實質知識缺口，自編例不計入模型補充。真實語料頻率/學習成效未測量，正式拆合、准入、新G02映射、硬依賴0。
+- 交付ELS_R06_G03_GlobalQA07.zip，10276403 bytes SHA256 164f83516147ad6afbca3e1fb3d30727e95a4ef474130646c7d97e0d1410075b，共357檔（349歷史逐byte保留、8新增、356 manifest hashes及CRC通過）。Drive上傳及size/SHA256回讀一致：https://drive.google.com/file/d/1DBljyo1kTUTARj17t4H4ScJoC7R0FTxF/view?usp=drivesdk 。下一輪按QA07累積node_audit及QA02有效研究版本續審剩350筆，不增加主線。
+
+LAST_COMPLETED_STATUS = G03_GLOBAL_QA07_PARTIAL_SEMANTIC_REVIEW
+TOTAL_SCOPE = 1127
+NORMALIZED = 1127
+PENDING = 0
+STRUCTURAL_NODE_CHECK = 1110/1110
+TARGETED_SEMANTIC_REVIEW = 760/1110
+REMAINING_NEW_SEMANTIC_REVIEW = 350
+REUSE_BOUNDARY_REPAIR_RETAINED = 15/15
+EGP981_POSITIVE_USE_REPAIR = RETAINED_RESEARCH
+WH_NEG_SCOPE_REPAIR = PROPOSED_NOT_APPLIED
+NEW_MODEL_SUPPLEMENT = 0
+CUMULATIVE_MODEL_SUPPLEMENT = 4
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_RemainingAtomizationReview
