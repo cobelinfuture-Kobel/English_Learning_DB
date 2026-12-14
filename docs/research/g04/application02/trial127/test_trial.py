@@ -31,7 +31,7 @@ def test(root):
             assert page.locator('#review').is_visible();assert page.locator('#results h3').count()==32
             page.locator('#results select').first.select_option(label='1 — partial')
             with page.expect_download() as dl: page.click('#export')
-            obj=json.loads(Path(dl.value.path()).read_text()); at=obj['attempts']; assert len(at)==32 and len({x['item_id'] for x in at})==32 and obj['session']['kind']=='engineering';assert not obj['mastery_claim'];assert sum(x['same_context_prior_exposure'] for x in at)==24;assert sum(x['independent_context_observation_candidate'] for x in at)==0
+            obj=json.loads(Path(dl.value.path()).read_text(encoding="utf-8")); at=obj['attempts']; assert len(at)==32 and len({x['item_id'] for x in at})==32 and obj['session']['kind']=='engineering';assert not obj['mastery_claim'];assert sum(x['same_context_prior_exposure'] for x in at)==24;assert sum(x['independent_context_observation_candidate'] for x in at)==0
             assert all(x['response']['bytes']>0 for x in at if x['skill']=='S');assert all(x['completed_plays']>0 for x in at if x['skill']=='L');assert sum(x['starter_exposure']>0 for x in at if x['skill']=='S')==4
             assert sum('choice_correct' in x for x in obj['scores'].values())==16
             assert any(v['rating']=='1 — partial' for x in obj['scores'].values() for v in x.get('rubric',{}).values())

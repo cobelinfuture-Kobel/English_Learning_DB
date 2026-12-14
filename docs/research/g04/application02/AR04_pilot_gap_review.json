@@ -2620,7 +2620,7 @@
   "canonical_admission": false,
   "global_pass": "NOT_PROVEN",
   "g05_handoff": "LOCKED",
-  "next_short_step": "ELS-R06_G04_MR127_WindowsBrowserQA_HumanAudioReview_ThenBoundedTrial",
+  "next_short_step": "ELS-R06_G04_MR127_FIX01_WindowsBrowserQA_HumanAudioReview",
   "active_individual_review_policy": {
     "decision_id": "EGP-GIU-MR-119",
     "status": "SUPERSEDED_FOR_GLOBAL_COVERAGE_BY_MR124",
@@ -5184,6 +5184,49 @@
       "g05_handoff": "LOCKED",
       "mainline_distance": 3,
       "next_short_step": "ELS-R06_G04_MR127_WindowsBrowserQA_HumanAudioReview_ThenBoundedTrial"
+    }
+  ],
+  "learner_trial_fix_batches": [
+    {
+      "decision_id": "EGP-GIU-MR-127-FIX01",
+      "scope": "TargetedFix: Windows browser QA export UTF-8 decoding only; no application or acceptance threshold change",
+      "parent_commit": "5053b641bc704e4706d370284c169e296e0ba39d",
+      "status": "HOLD_WINDOWS_RERUN",
+      "operator_evidence": {
+        "windows_version": "10.0.19042.1766",
+        "python": "3.12",
+        "failure": "UnicodeDecodeError cp950 at byte 0xe2, position 27930",
+        "stage": "test_trial.py line 34, after 32 iteration loop and export click, before JSON assertions"
+      },
+      "root_cause": "Path.read_text without encoding used system cp950; browser JSON UTF-8",
+      "repair": "explicit encoding=utf-8",
+      "verification": {
+        "original_package_sha256": "3bf572b657fe1df9fcfa61104ba5cd1b422db20b13b89855036850a09c748c61",
+        "original_package_hash_match": true,
+        "synthetic_cp950_error_reproduced": true,
+        "actual_patched_read_expression_utf8_fixture_pass": true,
+        "python_ast_parse": "PASS",
+        "trial_manifest_unchanged": 10,
+        "zip_crc": "PASS",
+        "package_files": 18,
+        "changed_package_files": [
+          "src/test_trial.py",
+          "README.txt"
+        ],
+        "unchanged_package_files": 16,
+        "patched_code_sha256": "2aa8c9b116a9850abe091d7228f0c5dff8f8c8c1154d21035ece5f7ea491ae47",
+        "patched_git_blob": "50ed51cce2a2ae3ab192869addb6ecf0838d3688",
+        "package_sha256": "d72a55337d1de64c8159e6e8f11e0cd3d3a308e7de81007e11bc39988b2d4226",
+        "package_bytes": 3021406
+      },
+      "browser_QA": "HOLD_PENDING_WINDOWS_RERUN",
+      "human_audio_review": "PENDING",
+      "learner_tests": 0,
+      "formal_application_acceptance": 0,
+      "g04_global_pass": "NOT_PROVEN",
+      "g05_handoff": "LOCKED",
+      "mainline_distance": 3,
+      "next_short_step": "ELS-R06_G04_MR127_FIX01_WindowsBrowserQA_HumanAudioReview"
     }
   ]
 }
