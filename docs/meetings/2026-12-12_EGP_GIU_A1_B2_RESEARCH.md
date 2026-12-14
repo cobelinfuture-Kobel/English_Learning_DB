@@ -2620,3 +2620,23 @@ NEXT_SHORT_STEP = ELS-R06_G04_ArticleRegistryNextSourceBatchAndFacetCoverageVali
 ### MR-108 補充｜教材回讀修復
 - AR02-M02-06 原口說情境卡不足以推出同學每週五不洗杯子的答案；補入明確每週五工作與否定資訊，保留原題ID及答案。新增AUDIT事件AR02-E011，重播與歷史前綴完整核對，累積32事件。僅作者範圍驗證，非獨立稽核。其餘5教材組不變。
 ARTICLE_REGISTRY_EVENTS = 32
+
+
+## EGP-GIU-MR-109｜2026-12-14（Asia/Taipei）｜七個生活常識、健康及兒童發展來源
+
+- 使用者要求 HealthyChildren.org（原輸入 healthychilderen.org，校正官方拼寫）、CDC Positive Parenting、ZERO TO THREE、Vroom、PBS Parents、Sesame Street in Communities、AMAZE 加入。新增SRC13–19，來源候選12→19，原12筆逐筆內容保留；Life Knowledge為既有G04 Article Registry必要素材家族，非新增英文權威/平行資料庫。主題含衛生、飲食睡眠運動、家庭/學校/交通安全、情緒、人際、家庭社區責任、生活問題解決、身體界線及數位安全。實際生成仍須原知識DB、EVP及既有教學驗收。
+- 2026-12-14查官方條款：AAP明確保有文章著作權；CDC多數聯邦原創內容在美國為公版，但第三方、境外適用權利需核，CDC使用規範要求署名、非背書、保留實質內容及免費可得聲明，不任意用logo，優先連結及獨立事實教材；ZERO TO THREE有使用權限限制；Vroom Basic可依條件原樣使用，Full/ALT依適用授權及審查，付費用途另須書面許可；PBS Parents/Teachers官方Help允許免費且署名附URL的重製，非任意改編/第三方或大量抓取許可；Sesame免費資源仍受條款及角色/媒體權利約束；AMAZE官方條款列Creative Commons及個人教育下載、分享、列印，個別CC版本/署名/NC/ND/SA及第三方內容仍須核。各政策網址存source_candidates.json。非營利及免費閱讀不等於全面無版權。本輪未取得新個別授權、未核單篇內容、未加入全文保存模式；既有reducer只允許FACT_NOTES_ONLY/PUBLIC_DOMAIN_PLOT_ONLY，不宣稱已支援開放授權全文。
+- 建議先查CDC/PBS/AMAZE逐篇使用權利，其他來源先做事實與通用情境研究。身心健康、安全及發展知識須保留來源日期、條件、適用年齡及地區，不把英文等級當實際適齡，避免個別診斷或治療建議。AMAZE按年齡與教育目標選身體安全、界線、可信成人、網路安全及適齡青春期等主題，不能不分年齡導入全部教材。非醫療或正式文法權威。各新來源不授權批量收集、全文入庫或無條件改編。下一輪照原MR-108既有採集及facet驗收，納入Life Knowledge候選；不增加額外主線、不設定未核准數量配額。
+- 本輪只改來源名冊與累積會議紀錄，既有7篇筆記、32事件、6教材組48題及知識DB不變。G04仍NOT_PROVEN、G05 LOCKED、主線距離3。
+
+SOURCE_CANDIDATES = 19
+LIFE_KNOWLEDGE_SOURCE_CANDIDATES = 7
+LIFE_KNOWLEDGE_REQUIRED_MATERIAL_FAMILY = TRUE
+ARTICLE_NOTES_UNIQUE = 7
+NEW_ARTICLE_EXTRACTIONS = 0
+ARTICLE_REGISTRY_EVENTS = 32
+CUMULATIVE_REGISTRY_ITEMS = 48
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+NEXT_SHORT_STEP = ELS-R06_G04_ArticleRegistryNextSourceBatchAndFacetCoverageValidation

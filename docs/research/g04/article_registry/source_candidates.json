@@ -2,8 +2,8 @@
   "schema_version": 1,
   "as_of": "2026-12-14",
   "scope": "G04 source candidate inventory, not article registry or language authority",
-  "source_count": 12,
-  "previous_source_count": 10,
+  "source_count": 19,
+  "previous_source_count": 12,
   "article_registry_unchanged": true,
   "global_policy": {
     "new_source_skip_existing": true,
@@ -12,7 +12,13 @@
     "no_unauthorized_text_or_media_storage": true,
     "fiction_is_not_factual_evidence": true,
     "no_learner_direct_platform_access": true,
-    "do_not_bypass_login_or_rate_limits": true
+    "do_not_bypass_login_or_rate_limits": true,
+    "life_knowledge_required_material_family": true,
+    "life_knowledge_is_not_new_grammar_authority": true,
+    "health_safety_advice_requires_current_source_and_age_context": true,
+    "source_audience_not_learner_cefr": true,
+    "public_domain_jurisdiction_and_third_party_check": true,
+    "asset_license_required_before_full_text_or_derivative_admission": true
   },
   "sources": [
     {
@@ -132,6 +138,290 @@
       "child_safety_gate": "Exclude mature and unknown-suitability works; require adult review of complete selected material, even if non-mature.",
       "source_identity": "Wattpad story ID, part/chapter ID, parent work; update/version identity; review cross-posts across platforms",
       "purpose": "Original fiction, narrative and everyday dialogue reference; only when legitimately available and appropriately licensed."
+    },
+    {
+      "id": "SRC13",
+      "name": "HealthyChildren.org (AAP)",
+      "url": "https://www.healthychildren.org/",
+      "kind": "HEALTH_AND_CHILD_SAFETY",
+      "status": "FACT_REFERENCE_ONLY_ITEM_REVIEW_REQUIRED",
+      "canonical_language_authority": false,
+      "material_family": "LIFE_KNOWLEDGE",
+      "policy_urls": [
+        "https://www.healthychildren.org/English/Pages/Contact-Us.aspx"
+      ],
+      "policy_review": "AAP expressly claims article copyright. No general republication or adaptation permission established.",
+      "policy_checked_on": "2026-12-14",
+      "topics": [
+        "hygiene",
+        "sleep",
+        "nutrition",
+        "physical_activity",
+        "injury_prevention",
+        "emotional_wellbeing"
+      ],
+      "review_priority": 2,
+      "allowed_now": "MANUAL_ARTICLE_LEVEL_RIGHTS_AND_CONTENT_REVIEW; FACT_REFERENCE_AND_INDEPENDENT_AUTHORING_ONLY_UNTIL_ITEM_CLEARANCE",
+      "bulk_collection_authorized": false,
+      "full_text_admission_authorized": false,
+      "article_gate": [
+        "source_identity",
+        "rights_basis",
+        "content_freshness",
+        "source_audience",
+        "learner_age_suitability",
+        "health_fact_accuracy",
+        "local_context",
+        "language_authority_alignment"
+      ],
+      "child_safety_gate": "Adapt to learner age, not source audience; no individualized diagnosis or treatment; preserve factual qualifications and local safety context."
+    },
+    {
+      "id": "SRC14",
+      "name": "CDC Positive Parenting",
+      "url": "https://www.cdc.gov/child-development/positive-parenting-tips/",
+      "kind": "PUBLIC_HEALTH_AND_PARENTING",
+      "status": "PUBLIC_DOMAIN_CANDIDATE_ITEM_AND_JURISDICTION_REVIEW_REQUIRED",
+      "canonical_language_authority": false,
+      "material_family": "LIFE_KNOWLEDGE",
+      "policy_urls": [
+        "https://www.cdc.gov/other/agencymaterials.html",
+        "https://www.cdc.gov/child-development/positive-parenting-tips/"
+      ],
+      "policy_review": "Most CDC original materials are public domain in the US; third-party content and overseas rights require checks. CDC reuse requirements include credit, no implied endorsement, no substantive alteration, note free availability and check currency. No logo use without permission. Prefer link and separately authored facts-based learning examples; do not present as CDC-approved adaptations.",
+      "policy_checked_on": "2026-12-14",
+      "topics": [
+        "hygiene",
+        "safety",
+        "routines",
+        "healthy_habits",
+        "family_interaction",
+        "age_specific_development"
+      ],
+      "review_priority": 1,
+      "allowed_now": "MANUAL_ARTICLE_LEVEL_RIGHTS_AND_CONTENT_REVIEW; FACT_REFERENCE_AND_INDEPENDENT_AUTHORING_ONLY_UNTIL_ITEM_CLEARANCE",
+      "bulk_collection_authorized": false,
+      "full_text_admission_authorized": false,
+      "article_gate": [
+        "source_identity",
+        "rights_basis",
+        "content_freshness",
+        "source_audience",
+        "learner_age_suitability",
+        "health_fact_accuracy",
+        "local_context",
+        "language_authority_alignment"
+      ],
+      "child_safety_gate": "Adapt to learner age, not source audience; no individualized diagnosis or treatment; preserve factual qualifications and local safety context."
+    },
+    {
+      "id": "SRC15",
+      "name": "ZERO TO THREE",
+      "url": "https://www.zerotothree.org/",
+      "kind": "EARLY_CHILD_DEVELOPMENT",
+      "status": "FACT_REFERENCE_ONLY_ITEM_REVIEW_REQUIRED",
+      "canonical_language_authority": false,
+      "material_family": "LIFE_KNOWLEDGE",
+      "policy_urls": [
+        "https://www.zerotothree.org//terms-of-use/",
+        "https://www.zerotothree.org/permissions/"
+      ],
+      "policy_review": "Copyright retained by organization/licensors; uses beyond applicable terms require permission. Age 0–3 focus does not establish learner CEFR or target age.",
+      "policy_checked_on": "2026-12-14",
+      "topics": [
+        "emotion_regulation",
+        "play",
+        "early_development",
+        "family_routines",
+        "relationships"
+      ],
+      "review_priority": 2,
+      "allowed_now": "MANUAL_ARTICLE_LEVEL_RIGHTS_AND_CONTENT_REVIEW; FACT_REFERENCE_AND_INDEPENDENT_AUTHORING_ONLY_UNTIL_ITEM_CLEARANCE",
+      "bulk_collection_authorized": false,
+      "full_text_admission_authorized": false,
+      "article_gate": [
+        "source_identity",
+        "rights_basis",
+        "content_freshness",
+        "source_audience",
+        "learner_age_suitability",
+        "health_fact_accuracy",
+        "local_context",
+        "language_authority_alignment"
+      ],
+      "child_safety_gate": "Adapt to learner age, not source audience; no individualized diagnosis or treatment; preserve factual qualifications and local safety context."
+    },
+    {
+      "id": "SRC16",
+      "name": "Vroom",
+      "url": "https://www.vroom.org/",
+      "kind": "EVERYDAY_LEARNING_ACTIVITIES",
+      "status": "LICENSED_REUSE_CANDIDATE_ADAPTATION_PERMISSION_REQUIRED",
+      "canonical_language_authority": false,
+      "material_family": "LIFE_KNOWLEDGE",
+      "policy_urls": [
+        "https://www.vroom.org/terms",
+        "https://www.vroom.org/for-professionals/adapting-vroom-content",
+        "https://toolkit.vroom.org/module-3/attribution"
+      ],
+      "policy_review": "Basic license for eligible unchanged content under attribution guidelines; Full and ALT licenses for other uses and adaptation; review as required, noncommercial restrictions and written permission for paid products. No license application or approval claimed.",
+      "policy_checked_on": "2026-12-14",
+      "topics": [
+        "counting",
+        "sorting",
+        "observing",
+        "daily_routines",
+        "conversation",
+        "play"
+      ],
+      "review_priority": 2,
+      "allowed_now": "MANUAL_ARTICLE_LEVEL_RIGHTS_AND_CONTENT_REVIEW; FACT_REFERENCE_AND_INDEPENDENT_AUTHORING_ONLY_UNTIL_ITEM_CLEARANCE",
+      "bulk_collection_authorized": false,
+      "full_text_admission_authorized": false,
+      "article_gate": [
+        "source_identity",
+        "rights_basis",
+        "content_freshness",
+        "source_audience",
+        "learner_age_suitability",
+        "health_fact_accuracy",
+        "local_context",
+        "language_authority_alignment"
+      ],
+      "child_safety_gate": "Adapt to learner age, not source audience; no individualized diagnosis or treatment; preserve factual qualifications and local safety context."
+    },
+    {
+      "id": "SRC17",
+      "name": "PBS KIDS for Parents",
+      "url": "https://www.pbs.org/parents/",
+      "kind": "FAMILY_LIFE_AND_EDUCATIONAL_ACTIVITIES",
+      "status": "NONCOMMERCIAL_REPRODUCTION_CANDIDATE_ADAPTATION_REVIEW_REQUIRED",
+      "canonical_language_authority": false,
+      "material_family": "LIFE_KNOWLEDGE",
+      "policy_urls": [
+        "https://help.pbs.org/support/solutions/articles/5000673761-can-i-redistribute-or-use-articles-and-content-found-on-the-pbs-parents-or-teachers-website-",
+        "https://help.pbs.org/support/solutions/articles/12000106205-do-i-need-permission-to-use-activities-and-printables-in-the-classroom-",
+        "https://www.pbs.org/about/about-pbs/terms-of-use/"
+      ],
+      "policy_review": "PBS Help expressly allows reproduction of Parents/Teachers articles and content if free and credited with PBS source and URL; classroom use allowed. No blanket derivative, media, third-party, or bulk scraping permission established.",
+      "policy_checked_on": "2026-12-14",
+      "topics": [
+        "friendship",
+        "problem_solving",
+        "school_readiness",
+        "family_activities",
+        "science",
+        "emotions"
+      ],
+      "review_priority": 1,
+      "allowed_now": "MANUAL_ARTICLE_LEVEL_RIGHTS_AND_CONTENT_REVIEW; FACT_REFERENCE_AND_INDEPENDENT_AUTHORING_ONLY_UNTIL_ITEM_CLEARANCE",
+      "bulk_collection_authorized": false,
+      "full_text_admission_authorized": false,
+      "article_gate": [
+        "source_identity",
+        "rights_basis",
+        "content_freshness",
+        "source_audience",
+        "learner_age_suitability",
+        "health_fact_accuracy",
+        "local_context",
+        "language_authority_alignment"
+      ],
+      "child_safety_gate": "Adapt to learner age, not source audience; no individualized diagnosis or treatment; preserve factual qualifications and local safety context."
+    },
+    {
+      "id": "SRC18",
+      "name": "Sesame Street in Communities / Sesame Workshop",
+      "url": "https://sesameworkshop.org/resources/",
+      "kind": "SOCIAL_EMOTIONAL_AND_COMMUNITY_EDUCATION",
+      "status": "FACT_REFERENCE_ONLY_ITEM_REVIEW_REQUIRED",
+      "canonical_language_authority": false,
+      "material_family": "LIFE_KNOWLEDGE",
+      "policy_urls": [
+        "https://sesameworkshop.org/about-us/legal/terms-of-use/",
+        "https://sesameworkshop.org/resources/"
+      ],
+      "policy_review": "Free public family resources remain subject to copyright and terms; no blanket republication or adaptation permission. Do not reuse protected characters, logos, media or branded worksheets without appropriate permission.",
+      "policy_checked_on": "2026-12-14",
+      "topics": [
+        "feelings",
+        "kindness",
+        "community",
+        "resilience",
+        "healthy_habits",
+        "emergencies"
+      ],
+      "review_priority": 2,
+      "allowed_now": "MANUAL_ARTICLE_LEVEL_RIGHTS_AND_CONTENT_REVIEW; FACT_REFERENCE_AND_INDEPENDENT_AUTHORING_ONLY_UNTIL_ITEM_CLEARANCE",
+      "bulk_collection_authorized": false,
+      "full_text_admission_authorized": false,
+      "article_gate": [
+        "source_identity",
+        "rights_basis",
+        "content_freshness",
+        "source_audience",
+        "learner_age_suitability",
+        "health_fact_accuracy",
+        "local_context",
+        "language_authority_alignment"
+      ],
+      "child_safety_gate": "Adapt to learner age, not source audience; no individualized diagnosis or treatment; preserve factual qualifications and local safety context."
+    },
+    {
+      "id": "SRC19",
+      "name": "AMAZE",
+      "url": "https://amaze.org/",
+      "kind": "BODY_HEALTH_RELATIONSHIPS_AND_SAFETY",
+      "status": "CREATIVE_COMMONS_CANDIDATE_EXACT_LICENSE_AND_AGE_REVIEW_REQUIRED",
+      "canonical_language_authority": false,
+      "material_family": "LIFE_KNOWLEDGE",
+      "policy_urls": [
+        "https://amaze.org/terms-and-privacy/",
+        "https://amaze.org/animate-for-us/"
+      ],
+      "policy_review": "Website terms refer to Creative Commons and allow personal/educational download, sharing and printing; verify exact CC variant per resource, attribution, adaptation, NC/ND/SA conditions and third-party rights before any reuse. No blanket permission for commercial use, transcript redistribution, or adaptation asserted.",
+      "policy_checked_on": "2026-12-14",
+      "topics": [
+        "body_safety",
+        "personal_boundaries",
+        "trusted_adults",
+        "online_safety",
+        "puberty",
+        "healthy_relationships"
+      ],
+      "review_priority": 1,
+      "allowed_now": "MANUAL_ARTICLE_LEVEL_RIGHTS_AND_CONTENT_REVIEW; FACT_REFERENCE_AND_INDEPENDENT_AUTHORING_ONLY_UNTIL_ITEM_CLEARANCE",
+      "bulk_collection_authorized": false,
+      "full_text_admission_authorized": false,
+      "article_gate": [
+        "source_identity",
+        "rights_basis",
+        "content_freshness",
+        "source_audience",
+        "learner_age_suitability",
+        "health_fact_accuracy",
+        "local_context",
+        "language_authority_alignment"
+      ],
+      "child_safety_gate": "Separate age and developmental appropriateness from CEFR; body safety, boundaries, trusted adults and online safety may be appropriate after review. Puberty and sexual health content reviewed by age and caregiver/educator; no indiscriminate exposure."
     }
-  ]
+  ],
+  "material_family_policy": {
+    "life_knowledge": {
+      "required_for_future_candidate_batches": true,
+      "scope": "Existing Article Registry and G04 generation only; no parallel corpus, no fixed quota until coverage audit",
+      "domains": [
+        "healthy_habits_and_hygiene",
+        "food_sleep_and_activity",
+        "home_school_and_road_safety",
+        "emotional_regulation",
+        "friendship_and_respect",
+        "family_and_community_responsibility",
+        "problem_solving_and_daily_independence",
+        "body_boundaries_and_digital_safety"
+      ],
+      "default_admission": "FACT_NOTES_ONLY under existing reducer; exact-license full-text support not implemented",
+      "priority": "CDC, PBS Parents and eligible AMAZE first for item-level rights review; no blanket extraction rights"
+    }
+  }
 }
