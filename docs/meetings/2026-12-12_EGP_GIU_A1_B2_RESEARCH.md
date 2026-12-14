@@ -2849,3 +2849,9 @@ HISTORICAL_RELATION_REVIEWS = 29/1034
 STOP_REASON = SOURCE_PACKAGE_NOT_AVAILABLE_IN_CURRENT_SESSION
 MAINLINE_DISTANCE = 3
 NEXT_SHORT_STEP = ELS-R06_G04_IndividualFacetAndRelationReview_OriginalEGP_GIU_IndependentOfA1FS_RestoreFrozenApp02SourceBinding
+
+
+### EGP-GIU-MR-121 — Original source recovery and individual review
+- 原始 App02 ZIP 已定位於 https://drive.google.com/file/d/1ACuYPth3Azq8rliMq_Rzx71EnOhTBFHY/view?usp=drivesdk。本輪實際唯讀驗證 ZIP SHA256、454 files、453/453 manifest、CRC、SQLite SHA256、entry lock digest、integrity check及0 foreign key errors；1110 nodes/1127 sources/1034 relations 不變。EGP Data 26 rows逐筆比對原描述七欄、node/source payload digest及source_trace；14 MR120原待綁定、8新面向、4僅關係端點。
+- MR119研究層作者審查接受22 facets（14舊補證、8新增）及8 relations（6舊複審、2新增）；5 GIU關係原資料庫摘要已回讀，但未重開原書/字幕，維持HOLD。不得把作者接受當獨立驗證、學習成效、等價、先備、正式教材准入。原13 holds不變。歷史不同facet 68/1110、relation 31/1034；MR119研究層22/1110、8/1034。G04 NOT_PROVEN；G05 LOCKED；MAINLINE_DISTANCE=3；不修改原資料庫、不新增節點/關係、A1FS/舊教法不繼承。
+- 逐筆紀錄追加至 AR04_pilot_gap_review.json / individual_review_batches MR121；下一輪續審原始EGP/GIU，不重做已接受部分。原始大檔以既有Drive固定ID及SHA256定位。
