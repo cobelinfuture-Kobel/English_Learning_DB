@@ -2620,7 +2620,7 @@
   "canonical_admission": false,
   "global_pass": "NOT_PROVEN",
   "g05_handoff": "LOCKED",
-  "next_short_step": "ELS-R06_G04_MR128_BoundedApp02_NonTTS_ReadingWritingSpeakingTrialReadiness",
+  "next_short_step": "ELS-R06_G04_MR128_WindowsRSWBrowserQA_Then_BoundedLearnerTrial",
   "active_individual_review_policy": {
     "decision_id": "EGP-GIU-MR-119",
     "status": "SUPERSEDED_FOR_GLOBAL_COVERAGE_BY_MR124",
@@ -5405,5 +5405,70 @@
     "mainline_distance": 3,
     "resume_tts_condition": "User explicitly resumes TTS; keep prior 30-second target for current materials, not CEFR upper bound.",
     "next_short_step": "ELS-R06_G04_MR128_BoundedApp02_NonTTS_ReadingWritingSpeakingTrialReadiness"
-  }
+  },
+  "bounded_application_validation_batches": [
+    {
+      "decision_id": "EGP-GIU-MR-128",
+      "date": "2026-12-14",
+      "status": "HOLD_NEW_BROWSER_QA",
+      "scope": "Existing App02 R/S/W only; listening deferred in runnable view, all 32 original items retained; no new question or curriculum",
+      "user_audio_report": {
+        "generated": 5,
+        "remaining": 3,
+        "received": 0,
+        "verified": 0,
+        "status": "AUDIO_PENDING_ALL_8_UNTIL_RECEIPT",
+        "tts_research": "PAUSED"
+      },
+      "active_items": {
+        "R": 8,
+        "S": 8,
+        "W": 8,
+        "L": 0
+      },
+      "deferred_items": 8,
+      "source_archive_sha256": "d72a55337d1de64c8159e6e8f11e0cd3d3a308e7de81007e11bc39988b2d4226",
+      "source_overlay_sha256": "d07084ce323f7dd64f4c7b31786ddebc5b7abb13c2da7f1c149ea7d979b5ca26",
+      "verification": {
+        "source_identity": true,
+        "original_items_preserved": 32,
+        "active_exact_payload_match": 24,
+        "repeat_byte_identical": true,
+        "javascript_syntax": "PASS",
+        "python_ast": "PASS",
+        "zip_crc": "PASS",
+        "rejected_audio_distributed": 0,
+        "previous_FIX01_browser": "PASS_SCOPED",
+        "current_browser": "HOLD_ENVIRONMENT_POLICY_ERR_BLOCKED_BY_ADMINISTRATOR",
+        "browser_actions_executed": 0,
+        "code_blobs": {
+          "build_rsw.py": "ea09a5be9a797657b9d58eb47177bc006d2d6db2",
+          "test_rsw.py": "4d56cedbcc498a7d447bc75811ecdc3bc89166bf"
+        },
+        "manifest_sha256": "ae0ae2b0470da18310c05bcd1e969669b7ca95e0b77a5b3241ca90efa69a05ba",
+        "package_sha256": "c1d6231c182a6f3a2061aa11b25ebbbb049b10ff3dc6d041b7ddcbd0f86cfc84",
+        "package_bytes": 19849
+      },
+      "changes": [
+        "Exclude L from runnable data and selector; refuse unavailable mode; no L score denominator or rejected WAV",
+        "Engineering simulation cannot claim independent-context observation even in single skill mode",
+        "Existing manual rubric retained with explicit 0/1/2/not assessed descriptions; no automatic S/W grading",
+        "Response schema MR128 includes listening pending and zero assessed"
+      ],
+      "limitations": [
+        "Current browser QA not executed past blocked navigation; Windows rerun required",
+        "No audio received or heard, no learner evidence",
+        "Same-context exposure and known vocabulary prevent unfamiliar transfer claim",
+        "Existing manual rubric dimensions not independently validated; no unified mastery score",
+        "Page memory only; checkpoint export, no automatic resume"
+      ],
+      "learner_tests": 0,
+      "formal_application_acceptance": 0,
+      "canonical_admission": false,
+      "g04_global_pass": "NOT_PROVEN",
+      "g05_handoff": "LOCKED",
+      "mainline_distance": 3,
+      "next_short_step": "ELS-R06_G04_MR128_WindowsRSWBrowserQA_Then_BoundedLearnerTrial"
+    }
+  ]
 }
