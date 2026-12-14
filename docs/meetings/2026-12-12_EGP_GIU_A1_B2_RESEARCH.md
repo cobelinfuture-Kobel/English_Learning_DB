@@ -2011,3 +2011,31 @@ G04_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_RemainingAtomizationAndReuseBoundaryRepair
+
+
+## EGP-GIU-MR-087｜2026-12-14（Asia/Taipei）｜G03 GlobalQA02 重用邊界修正及剩餘語意複審
+
+- 使用者「下一輪」，依MR-086既有全域驗收續跑。前置ELS_R06_G03_GlobalQA01.zip，9412065 bytes SHA256 8483f6ef73edcf254bfcf88a0d8cb9d527e1cc403297acbdf7d5ef4a4acb1869，與Drive相符；305歷史檔及304 manifest hashes、CRC通過。前置PR794 OPEN未合併，head c96caf9f2139eda1e7c22c6aaa76b9dd8cbd0039，CI49188909460 SUCCESS。原scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a不改，1127來源digest回讀通過。
+- 15筆部分重用實際套用研究覆層：V3_REVIEW、DO_CHAIN_REVIEW、REUSE_BE_NEG、REUSE_HAVE_NEG、REUSE_MODAL_NEG、REUSE_DO_NEG、REUSE_BE_Q、REUSE_DO_Q、REUSE_HAVEQ、REUSE_BARE、REUSE_TO、DET_REVIEW、GENERAL_REF、TRANSFER_PRON、TIME_CLAUSE。移除有效版本中原單一reuse_core_id，改用具節點/來源身份及範圍的reuse_supports，所有關係SCOPED_RESEARCH_SUPPORT_NOT_EQUIVALENCE、full_coverage_claim=false。明確限制V3檢索、各BE功能、HAVE持有/完成式、情態詞項、do-support時態、to補語配價、限定詞/泛指、傳遞受者及時間從句。原指標與歷史資料逐byte保留；有效版本G03_GlobalQA02_effective_nodes.json須由研究消費者顯式選用，未改線上consumer。15筆為表示及範圍修正，不宣稱等價或教學效度閉合。每筆有未執行的驗收建議。
+- EGP981重開原始English Grammar Profile Online.xlsx，核對同一workbook SHA及stable ID、原始描述、三例證block hashes。依QA01實質例證判讀，將有效研究節點修為明示主詞（含you）+present simple指令/指路，與祈使句分離，保留R07風險，不准入原例。16筆有效研究節點變更、其餘1094完全不變，全部原始source_ids及review_evidence不變；原guard仍回1127 NORMALIZED、1110研究紀錄、handoff_ready=false。
+- 按QA01原950未複審清冊順序，逐筆核對前100筆保存來源及研究構式（F00、F01/F02、F03/F04相關GIU/EGP），作者判讀及驗收建議保存在G03_GlobalQA02_review.tsv/.json，55 KEEP、37 FACETS、3 ANALYSIS、2 REUSE_BOUNDARY、3 SOURCE_BOUNDARY。FACETS為多面向驗收要求、非新增能力或正式拆分；保留來源級別、詞彙限制、ASR/原音未驗邊界。累積260/1110模型來源約束複審，剩餘850；本輪決策非獨立審查、非學習測試，117項螺旋驗收仍PROPOSED_NOT_RUN。原六定向問題僅維持QA01判讀，尚未正式閉合。
+- MR-080/082：新增0、修改0、擴充0，累積4，補充通知獨立保存，真實語料頻率及學習成效null。原因為既有來源與重用範圍修正，模型自編驗收例不屬新知識缺口。9負例均拒絕：縮scope、完整重用主張、未知target、舊覆層digest、正式准入、正式等價、溯源破壞、改hash、提前交接。僅本地研究測試，非CI required gate。正式能力拆合、准入、G02新映射、硬依賴均0。GIU原書/音訊/字幕及教育成效未重驗。
+- 交付ELS_R06_G03_GlobalQA02.zip，9844861 bytes SHA256 e4dc5b165c77720ada17d41a7db1ef6e0225473a356b1faf2b31a76262cd6aae，共317檔（305歷史逐byte保留、12新增、316 manifest hashes、CRC通過）；Drive上傳及size/SHA256回讀相符：https://drive.google.com/file/d/1jBmDhRax6eiVsrv8b0vKlv9Tq6HZAV8s/view?usp=drivesdk 。下一輪沿有效研究版本及累積node_audit續審850筆，避免重審已完成部分，不擴張主線，不提前G04。
+
+LAST_COMPLETED_STATUS = G03_GLOBAL_QA02_RESEARCH_OVERLAY_APPLIED_PARTIAL_SEMANTIC_REVIEW
+TOTAL_SCOPE = 1127
+NORMALIZED = 1127
+PENDING = 0
+STRUCTURAL_NODE_CHECK = 1110/1110
+TARGETED_SEMANTIC_REVIEW = 260/1110
+REMAINING_NEW_SEMANTIC_REVIEW = 850
+REUSE_BOUNDARY_REPAIR_APPLIED = 15/15
+REUSE_FULL_EQUIVALENCE_PROVEN = 0
+EGP981_POSITIVE_USE_REPAIR = APPLIED_RESEARCH
+NEW_MODEL_SUPPLEMENT = 0
+CUMULATIVE_MODEL_SUPPLEMENT = 4
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_RemainingAtomizationReview
