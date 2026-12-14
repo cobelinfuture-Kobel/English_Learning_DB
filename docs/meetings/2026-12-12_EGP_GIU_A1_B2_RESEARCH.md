@@ -1858,3 +1858,34 @@ MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F21_F22
 下一輪沿用 MR-079 累積包及原固定scope/guard/來源覆層，處理F21/F22的34 GIU與相關未處置初級EGP，同時遵守MR-080補充及額外通知契約，並將契約引用納入下一輪累積包；不重開G02、不擴張支線、不提前交接G04。
+
+
+## EGP-GIU-MR-081｜2026-12-14（Asia/Taipei）｜G03 F21–F22 詞序、時間副詞及雙賓語正規化
+
+- 使用者「續跑任務」，承接MR-069固定scope、MR-071全域螺旋、MR-074來源覆層及MR-080。實讀ELS_R06_G03_F19_F20.zip，6339365 bytes SHA256 21ea5058188edc95510220f8f8db67c4c2e00af58a29ed351ecc4a1109f59df3，與Drive一致；237檔、236 manifest hashes、CRC PASS。包內guard blob 1b4968d08be9f7f453149eb588d987e8dc5a41ac；原scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a 不改。PR794 OPEN未合併，前置head 57d607163940589c530840c3c13e41b4b647b655，CI49183426115 in_progress。
+- 逐筆處置F21 27、F22 7 GIU；相關合資格初級EGP32，22已處置不重計，本輪10（85/87/90/121/124/131/135/136/394/801）。共44來源、44研究紀錄（36一般、5額外補充子集、2分析方法、1既有核心重用）；5補充85/121/131/136/394保留117清冊。92歷史引用（72既有/20候選；55初級/30較高級/7隔離）、59研究關係；原分類28字幕+原書+外部補證、6原書+相關字幕，非重驗。
+- SVO加時間，方式/地點/時間中性次序及前置/中位變體，區分動詞配價與介詞補語。頻率副詞通常實義V前、BE後、首助動詞後；sometimes可前置；not often與often not不同；all/both不是頻率。still持續、yet尚未、already先前成立；完成式非唯一時態；Not yet依前文恢復。雙賓語與to/for依詞義配價；give it/them to NP重用F13核心。EGP85連接功能不同於中位詞；87/90及124/135詞彙範圍分開；121功能不同於位置；131/136通常句尾；394 PP焦點不同於一般副詞；801 NP介詞補語非代名詞專項。外部補證採Cambridge可見搜尋摘錄，網址及支持範圍存於G03_F21_F22_external_review.json。未查原EGP例證、原書、字幕、音訊或獨立教學效度。
+- MR-080 GPT模型補充通知：新增1、修改0、擴充0；G03-MR080-F22-S001，GPT_MODEL_SUPPLEMENT，GPT-6.2提出show someone something / show something to someone 對照 explain something to someone；標準教學不接受explain someone something。F22保存摘要只有一般配價限制及give/lend/pass/send/show，未明列explain反例，並非已證全原書缺漏。防止雙賓語過度類推；陌生課堂請求與改錯驗收候選，Cambridge https://dictionary.cambridge.org/grammar/british-grammar/explain 可見摘錄支持一般文法；級別、先備與教學有效性待驗。正式准入0、原1127分母影響0。清冊G03_F21_F22_model_supplement_notice.json獨立保存，不混入GIU/EGP。
+- 原guard實跑1127=908 NORMALIZED+219 PENDING，DEFERRED/BLOCKED/UNACCOUNTED均0；GIU587/753、EGP321/374、額外補充90/117、GIU家族23/29、累積891研究紀錄（非最終能力數）。原864處置、其他未觸及身份及舊節點不變；7負例全拒絕（提前交接、縮6筆、漏補充、formal merge、改hash、範圍外來源、雙向追溯破壞）；753來源覆層核對hash/分類/索引/未重驗標記，383已分類/370未確認不變。原六窄範圍議題未宣稱閉合；正式合併/准入/G02新映射/硬依賴0。G04 LOCKED；guard尚非required CI，G05/G06實際覆蓋未證。
+- 交付ELS_R06_G03_F21_F22.zip，7003824 bytes SHA256 96616a10e0181bb2e22bd040aea1d242262594cbd8f8272434f2567447864b0b，共249檔（237歷史逐byte保留、12新增含獨立模型通知）。CRC、248 manifest hashes、歷史逐byte、guard及覆層斷言PASS。Drive原Grammar_Review已上傳，size/SHA256回讀一致：https://drive.google.com/file/d/1HCfxM3XIFRT1I349FVl2Otmmjl-LeVwD/view?usp=drivesdk 。初步粒度處置不等於全域語意或教育驗收。下一輪F23/F24共53 GIU（36+17），相關未處置初級EGP依原反向清冊集合。
+
+LAST_COMPLETED_STATUS = G03_F21_F22_NORMALIZATION_BATCH_PASS_SCOPED
+EXTERNAL_SEARCH_EXCERPT_ALLOWED = TRUE
+GPT_MODEL_SUPPLEMENT_ALLOWED = TRUE
+MODEL_SUPPLEMENT_NOTICE_REQUIRED = TRUE
+NEW_MODEL_SUPPLEMENT = 1
+CANONICAL_ADMISSION = FALSE
+TOTAL_SCOPE = 1127
+NORMALIZED = 908
+PENDING = 219
+DEFERRED = 0
+BLOCKED = 0
+UNACCOUNTED = 0
+PROVENANCE_SCHEMA_DISPOSITION = 753/753
+ORIGIN_TYPE_UNCONFIRMED = 370
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F23_F24
+下一輪回讀MR-081、PR/CI及累積包，按MR-069/071/074/080原範圍與補充通知政策續跑F23/F24，不重開G02、不提前交接G04、不以局部處置等同正式准入。
