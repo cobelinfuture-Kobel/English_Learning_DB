@@ -2177,3 +2177,32 @@ G04_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_RemainingAtomizationReview
+
+
+## EGP-GIU-MR-093｜2026-12-14（Asia/Taipei）｜G03 GlobalQA08 副詞、比較級、最高級及程度門檻逐筆複審
+
+- 使用者「下一輪」，依MR-092原350筆待審隊列取前100筆，不重審前760筆。實讀ELS_R06_G03_GlobalQA07.zip，10276403 bytes SHA256 164f83516147ad6afbca3e1fb3d30727e95a4ef474130646c7d97e0d1410075b，與Drive相符；357歷史檔、356 manifest hashes及CRC通過。PR794前置head 0dc1cdc4724910b0da7818b044f2bb179820e768，CI49201015610 in_progress，未合併。
+- 固定1127來源digest、1110有效節點核對；原guard及scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a保持不變。QA02有效版本逐byte保留，15筆重用及981修正均保留，本輪有效節點變更0；WH_NEG仍PROPOSED_NOT_APPLIED，scope_coverage_ready=true、handoff_ready=false。
+- 100筆逐筆閱讀保存source_record/effective_descriptor與現有form/meaning_use/boundary，個別判讀及驗收建議存G03_GlobalQA08_review.tsv/.json，附source ID/hash與node digest。65 GIU、35 EGP引用；31 KEEP、29 FACETS、35 SOURCE_BOUNDARY、5 ANALYSIS。方式副詞與連綴形容詞按功能分驗，-ly拼寫非普遍詞性規則，hard/hardly、good/well及健康義分離；EGP117/143時間與程度副詞範圍保留，132句尾位置非唯一位置。EGP115原描述僅「有限方式副詞修飾動詞」，現form為manner adverb + verb，可能被誤解為固定前置，已在逐筆清冊第19索引提出中性位置描述修正候選，尚未套用，列入既有G03驗收，不宣稱原描述有錯。EGP373原列各限定詞保留，GIU僅部分覆蓋；1220保留原there is/are+a lot of+複數描述及R07口語一致警示。比較級保留詞形、比較域、than後角色、可恢復基準、方向及尺度；not as X as 非僅不相等，保留教師反向改寫警示；正向as...as、farther外部補充不冒充原書主例。最高級保留同群體尺度、排除自身、並列最高與the變體；enough/too按明示需求門檻、名詞可數性、for/to角色及活動限制分驗；不足非零、過量非very、同尺度及適切反義才可改寫。保留ASR及R07警示，未重開GIU原書/字幕/音訊及EGP原例；自編例為驗收提案非來源例證。
+- 累積860/1110模型來源約束逐筆複審，剩250；前760台帳不變，本輪100筆更新；新驗收建議PROPOSED_NOT_RUN，117項螺旋驗收未實際執行。10項負例均拒絕：縮scope、改source hash、溯源破壞、漏審、重複、已審節點、過期節點、正式准入、未執行測試冒充PASS、提前交接。非獨立教育驗證、非CI required gate；原六定向問題、WH_NEG及EGP115位置修正未宣稱正式閉合。
+- MR-080/082獨立通知新增0、修改0、擴充0、累積4；本輪既有來源範圍及驗收研究，無新實質知識缺口。真實語料頻率及學習成效未測量，正式拆合、准入、新G02映射、硬依賴均0。
+- 交付ELS_R06_G03_GlobalQA08.zip，10361405 bytes SHA256 3221d5db41e452a3cdfdb8bb8f5403f5e20d8c43a2692be3b7f61b6e4f29826a，共365檔（357歷史逐byte保留、8新增、364 manifest hashes及CRC通過）。Drive上傳及size/SHA256回讀相符：https://drive.google.com/file/d/16-3OHtdw_q6ksI0IaLIYOLh8zFOKogtU/view?usp=drivesdk 。下一輪按QA08累積node_audit及QA02有效研究版本續審250筆，不增加主線。
+
+LAST_COMPLETED_STATUS = G03_GLOBAL_QA08_PARTIAL_SEMANTIC_REVIEW
+TOTAL_SCOPE = 1127
+NORMALIZED = 1127
+PENDING = 0
+STRUCTURAL_NODE_CHECK = 1110/1110
+TARGETED_SEMANTIC_REVIEW = 860/1110
+REMAINING_NEW_SEMANTIC_REVIEW = 250
+REUSE_BOUNDARY_REPAIR_RETAINED = 15/15
+EGP981_POSITIVE_USE_REPAIR = RETAINED_RESEARCH
+WH_NEG_SCOPE_REPAIR = PROPOSED_NOT_APPLIED
+EGP115_POSITION_REPAIR = PROPOSED_NOT_APPLIED
+NEW_MODEL_SUPPLEMENT = 0
+CUMULATIVE_MODEL_SUPPLEMENT = 4
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_RemainingAtomizationReview
