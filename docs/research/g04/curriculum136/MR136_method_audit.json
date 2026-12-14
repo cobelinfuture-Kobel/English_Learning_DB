@@ -1,0 +1,344 @@
+{
+  "decision_id": "EGP-GIU-MR-136",
+  "date": "2026-12-15",
+  "status": "SOURCE_CODE_AND_FULL_TEXT_COMPONENT_AUDIT_PARTIAL_REPRODUCTION",
+  "base_commit": "8186b0c74b8276685085645c3b7532fd04add562",
+  "baseline_blobs": [
+    "a0ea267f8b16751ae4d70f77c5c76c2f957ddc9b",
+    "9a08da1eeea0309cd718f2d10a15a7ae4aa13249"
+  ],
+  "source_code_inventory": [
+    {
+      "repo": "ginwind/LCPRE",
+      "commit": "6c7235e20453e8f5429248f924a958aa855aa885",
+      "files": [
+        [
+          "tfidf.py",
+          "18a2a74a2dc7331a2b32d2bb2ce76108fc83207e",
+          39
+        ],
+        [
+          "utils/rcGraph.py",
+          "5792ac7014c90259ff88efc6681c65dcb15c5d2c",
+          154
+        ],
+        [
+          "utils/data.py",
+          "5408fe9622cbaaa74380e3b92357d3859ac2ebe8",
+          83
+        ],
+        [
+          "model/lcpre.py",
+          "5b98e9326bf9ce1737ba852d07319d5abd239ec0",
+          259
+        ],
+        [
+          "train.py",
+          "52f7cca9894c3e24105b189a98ee119cd8558b8e",
+          223
+        ],
+        [
+          "utils/encode.py",
+          "723e74c46319e72e7f514bf08781fe36412f0125",
+          33
+        ]
+      ],
+      "review": "Core source files retrieved in full; selected methods inspected. TFIDF concept-resource mapping, typed graph traversal and sampling, BERT embeddings, intra/inter metapath attention, BCE supervised classification. Paper DOI 10.1145/3627673.3679597 closed/inaccessible; not full paper review."
+    },
+    {
+      "repo": "jina-ai/node-DeepResearch",
+      "commit": "5ece300e77c84c871f4f46a5ab13414ab53aae9f",
+      "files": [
+        [
+          "src/agent.ts",
+          "ff68b02e1bdc8ba57028c0eb2be052605d11f796",
+          1213
+        ],
+        [
+          "src/tools/evaluator.ts",
+          "6443f4d6b7f42f1ec5d8c26ed50c57358ec151cb",
+          678
+        ],
+        [
+          "src/utils/token-tracker.ts",
+          "522a77729f7d97ebf390cf2ca087b6cf7c9c8409",
+          77
+        ]
+      ],
+      "review": "Core source files retrieved; action and evaluator LLM, dedup/search/visit orchestration; normal budget 85%; failed checks may exhaust retries and force final answer (agent.ts 640-748, 1020-1088). Implementation guide not peer-reviewed educational evidence. No original live agent run."
+    },
+    {
+      "repo": "HKUDS/DeepTutor",
+      "commit": "1961fbe95a16f03c9e0b79834c4b9344454e42a0",
+      "files": [
+        [
+          "deeptutor/capabilities/mastery/pipeline.py",
+          "26bbf760fdbc9803f8d9275da03fbd95021337b7",
+          461
+        ],
+        [
+          "deeptutor/capabilities/mastery/tools.py",
+          "b29ebaf2a1eff9bd137769a10c365c196958cf36",
+          4384
+        ],
+        [
+          "deeptutor/capabilities/mastery/loop.py",
+          "73cbada9ba4d465079c6bb3feaa2e0e0c77d2ae9",
+          865
+        ],
+        [
+          "deeptutor/learning/mastery.py",
+          "95d1e87b549a78138af735b21f66c74e455711a6",
+          41
+        ],
+        [
+          "deeptutor/book/agents/spine_synthesizer.py",
+          "6d9582530dd6a034b0acb7947ee9da847f066f5a",
+          817
+        ],
+        [
+          "deeptutor/book/prompts/en/spine_synthesizer.yaml",
+          "57db6fe9a914d8a97763cd3623657aa48cbc7e60",
+          127
+        ],
+        [
+          "deeptutor/learning/policy.py",
+          "af06b9cc4d2fac93b3f3277b35edebc7726ae457",
+          616
+        ],
+        [
+          "deeptutor/learning/scheduler.py",
+          "4685863c36b045a283b2ab002658b9965f130160",
+          684
+        ]
+      ],
+      "review": "LLM draft critique revise (119-184); cycle removal and topological sorting (633-738); uncovered concepts via Jaccard (738+); graph closure in tools.py 876-914; weighted mastery last five with 1/2 caps, independent evidence and historical gate in policy.py 75-128. No end-to-end Book Engine run."
+    }
+  ],
+  "source_files_fetched": 17,
+  "papers": [
+    {
+      "url": "https://arxiv.org/html/2604.26962v3",
+      "status": "FULL_TEXT_ACCESS_METHOD_RESULTS_LIMITATIONS_INSPECTED",
+      "scope": "Sections 2,3.2,4,5.1-5.3,limitations and simulator appendix excerpts. Paper v3 July 9 2026; code pin later than paper; no claim all appendices or latest release reproduced.",
+      "findings": "TutorBench university-level five domains; LLM simulator and judge; reported overall 10.76% quality gain; 45-session blind human preference study, not student learning outcomes. Book Engine curricular extension not longitudinally validated."
+    },
+    {
+      "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ijal.70377",
+      "status": "FULL_PDF_TEXT_ACCESS_METHOD_RESULTS_LIMITATIONS_INSPECTED",
+      "scope": "13-page article text; screenshots attempted but provider returned inaccessible. Supplementary A/C and underlying restricted corpus not obtained.",
+      "findings": "234134 cleaned tokens, EGP 981 initial, 602 working, 524 attested, 465 consolidated; A1 73/72/62, A2 175/170/149 working/attested/final. Nine-person panel, POS/CQP, attestation, salience and consolidation; not acquisition order."
+    },
+    {
+      "url": "https://tjtesol.nccu.edu.tw/attachments/article/513/03_Graded%20Grammar%20Sequencing%20and%20the%20CEFR.pdf#page=15",
+      "status": "FULL_PDF_TEXT_ACCESS_METHOD_RESULTS_LIMITATIONS_INSPECTED",
+      "scope": "715 extracted lines; selected methodology, results and limits. Screenshot request failed. No corpus reproduction.",
+      "findings": "57 textbooks, grammar-designated sections, 244 distinct targeted GPs of 602 consolidated; three independent coder teams; SLR audit proposal links entry and more complex recycle descriptors with location and task, itself conceptual not validated. Explicit target coverage differs from full-text corpus."
+    },
+    {
+      "url": "https://doi.org/10.1145/3627673.3679597",
+      "status": "FULL_TEXT_BLOCKED",
+      "scope": "DOI inaccessible, DBLP access closed, ResearchGate no full text retrieved. Code analyzed separately, no paper metrics claimed."
+    }
+  ],
+  "benchmark": {
+    "scope": "COMPONENT_LEVEL_REPRODUCTION_ONLY",
+    "sqlite_sha256": "c5e98d49928768d8b5c009428147f0bceaa92f142e22e570e350a8728b236817",
+    "local_python_script_sha256": "56fef36b6e0ba4c534b33de6d8478fb52c8d429759db93942991ebe834773ae0",
+    "local_result_sha256": "158b75dba89fe6c24493a055e25b3a68b79b0fd959791b6fb123353a5fe306e8",
+    "repeat_byte_identical": true,
+    "sklearn": "1.8.0",
+    "groups": {
+      "N": [
+        777,
+        778,
+        781,
+        752,
+        311
+      ],
+      "B": [
+        1030,
+        1186,
+        1216,
+        804,
+        798,
+        179
+      ],
+      "D": [
+        329,
+        346,
+        751,
+        327
+      ],
+      "Q": [
+        787,
+        357,
+        318,
+        749
+      ]
+    },
+    "egp_rows": 19,
+    "GIU_links": 37,
+    "distinct_GIU": 27,
+    "CRC_shared_unordered_pairs": 11,
+    "CRC_cross_group_pairs": 3,
+    "CRC_bidirectional_arcs": 22,
+    "total_possible_ordered_pairs": 342,
+    "threshold_sensitivity": [
+      {
+        "threshold": 0.05,
+        "pairs": 109,
+        "cross": 83
+      },
+      {
+        "threshold": 0.1,
+        "pairs": 50,
+        "cross": 37
+      },
+      {
+        "threshold": 0.2,
+        "pairs": 14,
+        "cross": 8
+      },
+      {
+        "threshold": 0.3,
+        "pairs": 6,
+        "cross": 3
+      }
+    ],
+    "permutations_total": 24,
+    "permutations_meeting_two_inherited_soft_preferences": 8,
+    "baseline_compatible": true,
+    "KFold_control_flow_synthetic_100_indices_5_folds": {
+      "original_repeated_next": {
+        "unique": 65,
+        "never": 35,
+        "repeated": 30
+      },
+      "one_iterator": {
+        "unique": 100,
+        "never": 0,
+        "repeated": 0
+      },
+      "seed": 136
+    },
+    "TFIDF_duplicate_description_synthetic": {
+      "expected_resource": "R3",
+      "original_position_mapping": "R2"
+    },
+    "DeepTutor_cycle_length_proxy_synthetic": {
+      "dropped": "N→D (shorter rationale)",
+      "retained": "D→N (longer unsupported rationale)"
+    },
+    "mastery_formula_component": [
+      {
+        "history": [
+          1
+        ],
+        "score": 0.5
+      },
+      {
+        "history": [
+          1,
+          1
+        ],
+        "score": 0.8
+      },
+      {
+        "history": [
+          1,
+          1,
+          1
+        ],
+        "score": 1
+      },
+      {
+        "history": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "score": 0.714286
+      },
+      {
+        "history": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "score": 0.7
+      }
+    ],
+    "no_neural_training": true,
+    "no_live_LLM_agent_reproduction": true,
+    "prerequisite_precision_recall": "NOT_MEASURABLE_NO_INDEPENDENT_LABELS",
+    "learner_tests": 0,
+    "formal_admission": 0
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "source": "LCPRE train.py 203-211",
+      "risk": "Repeated next(split) does not traverse a single KFold partition. Demonstrated on seeded synthetic indices, not claim original reported scores invalid.",
+      "action": "Single split iterator, grouped/same-pair leakage controls; independent English labels before precision/recall."
+    },
+    {
+      "id": "F02",
+      "source": "LCPRE tfidf.py 12-32",
+      "risk": "Unique descriptions and positional mapping to original resource rows can drift on duplicates.",
+      "action": "Stable row IDs and explicit many-to-one join."
+    },
+    {
+      "id": "F03",
+      "source": "LCPRE utils/data.py 52-75",
+      "risk": "Random and reverse non-positive edges are sampled with replacement; absence of label not proof of negative; possible duplicates, no actual dataset prevalence measured.",
+      "action": "Unknown ≠ negative; preserve relation direction and evidence; independent review."
+    },
+    {
+      "id": "F04",
+      "source": "DeepSearch src/agent.ts 640-748,1034-1088",
+      "risk": "LLM evaluator and fallback final answer; cannot interpret final as verified.",
+      "action": "Use iterative evidence gaps and stopping budget, but fail closed and label unresolved."
+    },
+    {
+      "id": "F05",
+      "source": "DeepTutor spine_synthesizer.py 119-184,633-738 and YAML",
+      "risk": "LLM can add/drop/merge concepts; rationale-length cycle deletion and fallback to original order do not prove educational precedence.",
+      "action": "Preserve IDs, distinguish hard/soft/parallel/related and unresolved; report contradiction rather than auto-delete source-backed relation."
+    },
+    {
+      "id": "F06",
+      "source": "DeepTutor mastery.py and policy.py",
+      "risk": "Three correct responses yield numeric 1.0; historical pass logic and scheduling designed for its use case, not CEFR attainment proof.",
+      "action": "Reuse separation of independent and guided attempts, no score formula adoption until calibrated."
+    }
+  ],
+  "method_decision": {
+    "adopt_as_research_candidate": [
+      "DeepSearch bounded evidence-search and counterexample loop with unresolved stop",
+      "LCPRE resource-concept typed retrieval without automatic dependency inference",
+      "DeepTutor draft/critique/revise and deterministic ordering with source conservation",
+      "Education-paper distinction of exposure, explicit teaching and learner output; entry/growth review checklist"
+    ],
+    "reject_direct_adoption": [
+      "Forced final answer",
+      "Unverified LLM curriculum order",
+      "Automatic cycle edge deletion based on rationale length",
+      "Unlabelled negatives or use of uncalibrated mastery thresholds"
+    ],
+    "next": "MR137 existing 64-group internal scope refinement; begin with four-group comparison, retain same group identities, do not create new architecture. LCPRE full-paper/reproduction remains open, no winner claim. Use exact descriptor and task-specific cross-group link, record sources and counterexamples; independent labels before metrics. No automatic formal release."
+  },
+  "formal_curriculum": false,
+  "canonical_admission": false,
+  "shadow_only": true,
+  "effective": false,
+  "execution_allowed": false,
+  "g04_global_pass": "NOT_PROVEN",
+  "g05_handoff": "LOCKED",
+  "baseline_64_unchanged": true,
+  "CI": "NOT_RUN",
+  "next_short_step": "MR137_Existing64GroupScopeRefinement_EvidenceAndDependencyReview"
+}
