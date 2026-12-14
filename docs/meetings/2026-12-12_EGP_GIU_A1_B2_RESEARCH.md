@@ -2616,3 +2616,7 @@ G04_GLOBAL_PASS = NOT_PROVEN
 G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 NEXT_SHORT_STEP = ELS-R06_G04_ArticleRegistryNextSourceBatchAndFacetCoverageValidation
+
+### MR-108 補充｜教材回讀修復
+- AR02-M02-06 原口說情境卡不足以推出同學每週五不洗杯子的答案；補入明確每週五工作與否定資訊，保留原題ID及答案。新增AUDIT事件AR02-E011，重播與歷史前綴完整核對，累積32事件。僅作者範圍驗證，非獨立稽核。其餘5教材組不變。
+ARTICLE_REGISTRY_EVENTS = 32
