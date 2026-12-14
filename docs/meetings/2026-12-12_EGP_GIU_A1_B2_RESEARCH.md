@@ -2121,3 +2121,31 @@ G04_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_RemainingAtomizationReview
+
+
+## EGP-GIU-MR-091｜2026-12-14（Asia/Taipei）｜G03 GlobalQA06 所有格、名詞、冠詞及指示詞逐筆複審
+
+- 使用者「下一輪」，按MR-090原550筆待審隊列取前100筆，不重審前560筆。實讀ELS_R06_G03_GlobalQA05.zip，10101735 bytes SHA256 c5531d1c920ce560e3213fefb4fd8f633900fb93be8d28e2c48da55c1c404735，與Drive相符；341歷史檔、340 manifest hashes、CRC通過。PR794前置head f64b3db55066fe98275486606b2f8797193cff35，CI49199391162 in_progress，未合併。
+- 固定1127來源digest及1110有效研究節點核對，原scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a及guard不變；QA02有效研究版本逐byte保留，15筆重用及981正向使用修正均保留，本輪有效節點變更0。WH_NEG仍PROPOSED_NOT_APPLIED，舊審查記錄保留；guard回scope_coverage_ready=true、handoff_ready=false。
+- 本輪逐筆核對100筆保存source_record/effective_descriptor、現有form/meaning_use/boundary，作者判讀存G03_GlobalQA06_review.tsv/.json，附各source ID/hash、node digest、個別驗收建議。68 GIU、32 EGP引用；22 KEEP、35 FACETS、40 SOURCE_BOUNDARY、2 ANALYSIS、1 REUSE_BOUNDARY。所有格區分限定詞及獨立代名詞、持有人與物品數、反身/相互/獨處及獨力功能，教師預覽與書面來源不冒充講述；EGP992限yours單數指涉及指定位置，993 mine含單複數與主語等位置，1006限兩詞兩動詞，1025與1028介詞及直接受詞範圍分開；名詞可數性依義項，cake/chicken/paper保留個體及材料量差異，複數拼寫、pair中心詞、量詞搭配與主謂一致分開，786不機械泛化-o規則；冠詞辨定指、引入/回指、共享情境、機構活動與名稱慣例，不以是否唯一或of字面規則決定，the讀音仍缺音訊；指示詞近遠、數、限定詞/代詞、事件回指及BE疑問重用分開。保留R07、原書/ASR差異及詞彙範圍，未重新讀原書/音訊/字幕或EGP原例，驗收示例為自編提案。
+- 累積660/1110模型來源約束逐筆複審，剩450；前560台帳不變，100筆更新，新驗收建議均PROPOSED_NOT_RUN，117項螺旋驗收未實際執行。10項負例均拒絕：縮scope、改source hash、溯源破壞、漏審、重複、已審節點、過期節點、正式准入、未執行測試冒充PASS、提前交接。非獨立教育驗證、非CI required gate；不宣稱原六定向問題或WH_NEG已正式閉合。
+- MR-080/082獨立通知新增0、修改0、擴充0、累積4；本輪為原來源邊界及能力組合研究，不另計自編例或驗收facet為新實質缺口，語料頻率及學習成效未測量。固定來源分母不變，正式能力拆合、准入、新G02映射、硬依賴0。
+- 交付ELS_R06_G03_GlobalQA06.zip，10189597 bytes SHA256 cb71ee79c0adaee0b11f62fef43fef1c1a85d82657955840e0fa6cb5dcfb3a2e，共349檔（341歷史逐byte保留、8新增、348 manifest hashes、CRC通過），Drive上傳及size/SHA256回讀相符：https://drive.google.com/file/d/1gr2j7I_x3XFHNYVEQjqQljGMq7CrRr8n/view?usp=drivesdk 。下一輪按QA06累積node_audit及QA02有效研究版本繼續逐筆複審剩450筆，不增加主線。
+
+LAST_COMPLETED_STATUS = G03_GLOBAL_QA06_PARTIAL_SEMANTIC_REVIEW
+TOTAL_SCOPE = 1127
+NORMALIZED = 1127
+PENDING = 0
+STRUCTURAL_NODE_CHECK = 1110/1110
+TARGETED_SEMANTIC_REVIEW = 660/1110
+REMAINING_NEW_SEMANTIC_REVIEW = 450
+REUSE_BOUNDARY_REPAIR_RETAINED = 15/15
+EGP981_POSITIVE_USE_REPAIR = RETAINED_RESEARCH
+WH_NEG_SCOPE_REPAIR = PROPOSED_NOT_APPLIED
+NEW_MODEL_SUPPLEMENT = 0
+CUMULATIVE_MODEL_SUPPLEMENT = 4
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_RemainingAtomizationReview
