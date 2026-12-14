@@ -2417,3 +2417,44 @@ MAINLINE_DISTANCE = 3
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G04_GlobalResearchIdentityFacetAndRelationshipAcceptance
 下一輪在原G04驗收範圍內直接執行資料庫查詢→知識組裝→四技能研究教材生成→內容及限制回讀→缺陷修正與回歸；保留上游完整身份與未驗證限制，不增加主線。
+
+
+## EGP-GIU-MR-101｜2026-12-14（Asia/Taipei）｜G04 Application01 四技能研究教材組裝及有限應用驗收
+
+- 使用者「下一輪」，依MR-100執行原G04教學應用驗收。實讀Entry01 ZIP（13064278 bytes、SHA256 8d861e7c0f2860af07e4a3c51d18d794a408df16ecce52c951db61283c388845）、424歷史檔/423 manifest、原SQLite SHA256 c5e98d49928768d8b5c009428147f0bceaa92f142e22e570e350a8728b236817、MR-099 entry lock digest af73f725833b101c729c603daf90b28bc6bb57c82f1a9c13ab26e8eeecab91e9，均保留。原G03 guard實跑1127 NORMALIZED、handoff_ready=false，SQLite唯讀及完整性/外鍵檢查通過；未修改上游資料或放寬HOLD。前置PR794 head 703670f57cafcb1390be4afb198109dd180e8d7a，CI49218370706 SUCCESS。
+- 實際查詢知識、來源、語意邊界、路由及研究關係，組裝11個模型編寫的有限情境計畫（人物與BE、習慣及現在活動、過去事件、功課完成、參觀計畫、數量請求、書包比較、書籍轉交及條件、問路、穿脫衣物、購物搭配），每個2個變體，產出88項（L/S/R/W各22）及22個自編錯誤/修正對照。72唯一參與節點（69非分析、3分析支援）、76來源、29 GIU家族有代表性來源，21既有關係同時出現在所選情境。每項保留情境digest、節點/來源身份、限制、答案及診斷或開放作答rubric。情境為先選資料庫知識後模型編寫之有限探針；程式查詢/組裝及驗證真實執行，不宣稱任意知識自動生成、全家族教學覆蓋、全部技能面向或遷移已證。88項模型內容回讀非獨立教學驗證；讀題改為篇章事實/語意/條件理解而非純文法術語。聽力音訊未生成/驗證、口說未收錄、實際學生驗收0。
+- 重開6份原始詞彙/語塊資產（EVP、NGSL及四份Chunks JSON），核對固定SHA256。實際選32個EVP A1/A2詞義列參照、32個lemma查NGSL得30個精確字面命中（shopping、tired未命中，不推論詞族不存在）、6個原安全Chunks身份，保存原列hash/層級/guideword及canonical關係。既有詞彙權威不改、不新建完整詞庫、不以NGSL排名冒稱本研究實測頻率或全篇CEFR適切性。實質修正：take off的原SAFE_CHUNK_003030是FLY義，衣物情境應使用SAFE_CHUNK_003111 REMOVE與SAFE_CHUNK_002662 CLOTHES；加入詞義及情境身份守門，拒絕錯義及合法但不適用語塊。不重算原Chunks資產。另修正defaultdict查詢使空usage記錄被誤計為1110個參與節點的初始統計錯誤，重新實算72；閱讀理解題重新生成後完整重跑。
+- 1110逐身份技能處置台帳：69 CONTEXT_PROBED_NOT_FULLY_VALIDATED、999 SKILL_APPLICABILITY_PENDING、29 ANALYSIS_SUPPORT_ONLY（含3參與案例）、13 HOLD_RETAINED。1034研究關係端點及51狹義重用支持保留；21同案例關係不是逐條語意驗收，全部仍未獨立證實。44閉合參考答案/反例字串smoke tests通過（非完整答案變體評分）；12守門負例拒絕（缺節點、重複、347/753/1220 HOLD、預覽/語音待驗、未綁詞義及chunk、FLY錯義、合法但不適用chunk、開放口說自動判分、寫入唯讀DB）。原SQLite/entry lock不變，G04全域仍NOT_PROVEN，G05 LOCKED。
+- MR-080/082本輪新增/修改/擴充模型補充0、累積4；現有來源知識應用及例句不計實質補充。真實語料頻率/學習成效未測量，正式准入、正式合併、新硬先備0。未重新驗證原GIU原書/字幕/音訊。下一輪按現有能力面向分組處理技能適用性、關係語意及組合覆蓋缺口，不把999直接變成999×4題目任務，不重開G03、不增主線。
+- GitHub同分支實際新增docs/research/g04/application01/三檔並回讀內容及blob一致：G04_application_build.py 31d8d66c5b12fa17df1bb1d4e42acf702e700f6b；G04_application_specs.py 12290c627d09c0157c491943582f9aa0fcc61a07；pack_review.py 25714425001460b9478da15b7d653eccf2701759。程式commit e7c3cbe897558aebbefce1ae079462a473b9d675。建置腳本接受Entry01及原資產路徑；封裝腳本使用本輪工作環境路徑，並非正式跨平台部署。Drive程式轉送備份ID 16ExGBfrwcURgbuqsf7sSZZnPBckV6M4U，正式code權威GitHub。
+- 交付ELS_R06_G04_Application01.zip，13275399 bytes SHA256 938554931a77a3c44d7248c40fc5b25af8b1a9c5c2c88e412c0dbe8b11e278b1，共439檔（424歷史逐byte保留、15新增、438 manifest hashes、CRC通過）。Drive上傳及size/SHA256回讀相符：https://drive.google.com/file/d/1jzZ7La45WW5UjAtrRdJfyDVJsZU2GVaW/view?usp=drivesdk 。內含G04_App01_readable.md、contexts/items/skill_dispositions/relation_inventory/lexical_bridge/contrasts/smoke_tests/readback_review/audit及程式。
+
+LAST_COMPLETED_STATUS = G04_APPLICATION01_BOUNDED_PILOT_MATERIALIZED
+G04_ENTRY_LOCK_DIGEST = af73f725833b101c729c603daf90b28bc6bb57c82f1a9c13ab26e8eeecab91e9
+SOURCE_SCOPE = 1127
+RESEARCH_NODES = 1110
+APPLICATION_CASES = 11
+SCENARIO_VARIANTS = 22
+FOUR_SKILL_EXEMPLARS = 88
+CONTEXT_NODE_IDS = 72
+REPRESENTED_GIU_FAMILIES = 29/29
+CONTEXT_RELATION_IDS = 21/1034
+SKILL_DISPOSITIONS = 1110/1110
+CONTEXT_PROBED_NOT_FULLY_VALIDATED = 69
+SKILL_APPLICABILITY_PENDING = 999
+ANALYSIS_ONLY = 29
+HOLD = 13
+EVP_SELECTED_REFERENCES = 32
+NGSL_EXACT_LEMMA_MATCH = 30/32
+CHUNK_SENSE_REFERENCES = 6
+LITERAL_SMOKE_TESTS = 44/44
+GUARD_NEGATIVE_TESTS = 12/12
+REAL_LEARNER_ASSESSMENTS = 0
+AUDIO_VERIFIED = FALSE
+NEW_MODEL_SUPPLEMENT = 0
+CUMULATIVE_MODEL_SUPPLEMENT = 4
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G04_FacetRelationshipAndApplicationCoverageGapResolution
