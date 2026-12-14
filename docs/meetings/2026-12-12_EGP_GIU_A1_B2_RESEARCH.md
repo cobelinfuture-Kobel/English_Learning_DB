@@ -2396,3 +2396,24 @@ G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G04_GlobalResearchIdentityFacetAndRelationshipAcceptance
+
+
+## EGP-GIU-MR-100｜2026-12-14（Asia/Taipei）｜G04 教學應用導向驗收契約
+
+- 使用者確認：「要確認這份資料是要能夠實際用在教學上(聽說讀寫都可拿來用), 而不是個只能查詢卻無法應用的系統」。本決議延續MR-071全域螺旋契約及MR-099 G04既有驗收，不另增主線關卡、不重開G03、不變更固定1127來源、1110研究節點及G04 entry lock。資料完整、SQL查詢及結構測試通過只是必要條件，不能單獨作為G04全域PASS。
+- G04教學應用驗收：實際由已鎖定研究資料庫查詢組裝知識ID、來源、詞義及chunks參照、構式、語意/語用面向、關聯、重用範圍及限制，形成可供教材生成器消費的研究輸入；生成實際聽力文本/理解題及音訊需求、口說情境/問答/組句與支援撤除、閱讀句篇/理解題、寫作組句/連貫篇章與評分診斷提案。保留輸入追溯、生成結果、預期答案/可接受變體、逐項正反例及失敗原因。不得用未經資料庫查詢的模型自由生成結果冒充資料庫支援證據。核對句法、語意、自然度、來源限制、詞彙適切性、目標能力與技能對應；HOLD、預覽、音訊未驗、未確認來源及未核准先備不得洩漏為已准入教材。
+- 全域研究身份、粒度、面向及關聯驗收須包含每個研究節點的技能適用性/非適用性或待證理由；四技能整體均須有實際生成與驗收證據，並以代表性知識組合測試驗證共享核心、累積擴展、陌生情境及限制傳遞。不是每個知識節點強制生成四種題型，不能將1110×4當作新任務分母。樣本覆蓋與缺口依實際家族/技能/構式範圍列出，不把局部案例通過冒稱全域適切性。既有EVP、NGSL及chunks資產優先查證身份與連接可行性，不另建平行詞彙權威；Entry01的29筆EVP參照非完整詞彙能力覆蓋。
+- G04驗收研究資料能否支援應用，不提前建完整課程、全量題庫或正式學生端。G05負責先備與全域螺旋學習順序、G06負責實際導學部署、音訊/口說互動、學生學習及延遲再測證據；G04聽力腳本生成不等於已驗音訊或學習成效。模型內容審查非獨立教育驗證。發現資料結構、能力粒度、關係或詞彙連接缺陷依既有FullFix治理實際修正及回歸；實質模型新增知識依MR-080/082逐項通知。此輪為使用者目標與驗收契約記錄，未執行新生成測試、未變更SQLite、未新增模型補充（累積4）、未正式准入。
+ 
+LAST_COMPLETED_STATUS = G04_ENTRY01_RESEARCH_DATABASE_BASELINE_BUILT
+G04_PEDAGOGICAL_APPLICATION_ACCEPTANCE_REQUIRED = TRUE
+FOUR_SKILL_GENERATION_EVIDENCE_REQUIRED = TRUE
+UNIVERSAL_SPIRAL_SUPPORT_REQUIRED = TRUE
+DATABASE_QUERY_ONLY_ACCEPTANCE = FALSE
+G04_APPLICATION_TEST_EXECUTED_THIS_POLICY_UPDATE = FALSE
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G04_GlobalResearchIdentityFacetAndRelationshipAcceptance
+下一輪在原G04驗收範圍內直接執行資料庫查詢→知識組裝→四技能研究教材生成→內容及限制回讀→缺陷修正與回歸；保留上游完整身份與未驗證限制，不增加主線。
