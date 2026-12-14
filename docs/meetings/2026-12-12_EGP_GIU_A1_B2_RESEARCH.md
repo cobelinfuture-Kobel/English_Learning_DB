@@ -1831,3 +1831,30 @@ MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F21_F22
 唯一動作：回讀MR-079、最新PR/CI及累積包，核對MR-069固定scope、guard、753來源覆層與歷史定向處置；按MR-071全域螺旋契約處理F21/F22的34 GIU及相關尚未處置初級EGP，保留詞序、時間副詞、雙賓語配價邊界及既有核心重用；117僅額外補充子集，不重計、不重開G02。每輪實跑guard、回報1127全量進度、追加原會議主檔及Drive累積包；全域粒度/語意/教育驗收及覆層一致性未證不得進G04。
+
+
+## EGP-GIU-MR-080｜2026-12-14（Asia/Taipei）｜外部文法摘錄及 GPT 模型補充核准與通知契約
+
+- 使用者明確核准：「本輪外部文法補證採用 Cambridge 可見檢索摘錄，未核驗全文或原始 EGP 例證. 這個可以接收. 也可以接受GPT6-2 astro的大數據補充, 但需要額外通知, 這點寫入會議紀錄」。本決議適用後續 G03–G06 研究、統一資料庫、螺旋路徑及教材設計，不新增主線關卡，不修改 MR-069 固定來源範圍及原始證據身份。
+- EXTERNAL_SEARCH_EXCERPT：允許使用實際可見的 Cambridge English Grammar Today 檢索摘錄作一般文法補證。逐項保留來源網址、可見內容所支持的主張、核驗範圍與限制。若未讀全文或原始 EGP 例證，須明示，不得升格為全文已核、官方分級證明或來源完整語意等價。
+- GPT_MODEL_SUPPLEMENT：核准 GPT-6.2（使用者稱「GPT6-2 astro」）之模型知識與推理補充，可提出既有 GIU/EGP 未涵蓋的構式、詞彙搭配、語意語用、功能性 chunks、螺旋教學應用、診斷及驗收候選。實際使用的模型依可確認資訊標記；不得虛稱已調用另一模型、已直接檢索模型訓練語料、取得語料統計或完成外部實證研究。模型補充獨立標記 evidence_origin=GPT_MODEL_SUPPLEMENT，與既有GIU/EGP來源、外部檢索摘錄及獨立研究分離；保存候選ID、關聯核心/來源ID、原始缺口或補充原因、實質內容、適用能力範圍、限制、驗證狀態。例句示意與新增知識候選亦須區別，不能把一般自編例句計作新增知識。
+- MODEL_SUPPLEMENT_NOTICE_REQUIRED=true：每輪若實際採用模型知識提出新增/修改/擴充知識候選，須在交付報告中以獨立「GPT 模型補充通知」段落告知使用者，列出新增/修改/擴充項數、候選ID與內容摘要、補充理由、與原來源差異及待驗事項，並在同一累積會議紀錄及實際資料包保存對應清冊。若沒有此類實質模型補充，明示本輪新增模型補充為0；一般格式整理或來源摘要不冒稱模型新增知識。通知為批次交付必備，不以隱藏metadata、一般PASS或含混「外部查證」替代。
+- 使用者核准的是補充研究方法，並非無條件正式准入。沿用教學總綱、MR-071全域螺旋教學及MR-074來源覆層契約：模型補充須可追溯、具明確教學缺口、符合先備與階段、具可測驗目標，文法/語意/語用/詞彙/程度/教育驗收達標並經必要核准後才得正式納入。不得用模型推測補齊370筆未確認來源，不強制等價，不改原核准1127來源分母，不以模型候選替代原來源處置。本決議未實際新增候選、未重跑G03、未修改累積ZIP；本輪為治理紀錄追加，後續批次須承接本契約。
+
+LAST_COMPLETED_STATUS = G03_F19_F20_NORMALIZATION_BATCH_PASS_SCOPED
+EXTERNAL_SEARCH_EXCERPT_ALLOWED = TRUE
+GPT_MODEL_SUPPLEMENT_ALLOWED = TRUE
+MODEL_SUPPLEMENT_NOTICE_REQUIRED = TRUE
+NEW_MODEL_SUPPLEMENT_THIS_POLICY_UPDATE = 0
+CANONICAL_ADMISSION = FALSE
+TOTAL_SCOPE = 1127
+NORMALIZED = 864
+PENDING = 263
+PROVENANCE_SCHEMA_DISPOSITION = 753/753
+ORIGIN_TYPE_UNCONFIRMED = 370
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F21_F22
+下一輪沿用 MR-079 累積包及原固定scope/guard/來源覆層，處理F21/F22的34 GIU與相關未處置初級EGP，同時遵守MR-080補充及額外通知契約，並將契約引用納入下一輪累積包；不重開G02、不擴張支線、不提前交接G04。
