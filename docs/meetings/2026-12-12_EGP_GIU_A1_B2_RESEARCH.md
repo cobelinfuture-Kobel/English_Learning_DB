@@ -2777,3 +2777,19 @@ G04_GLOBAL_PASS = NOT_PROVEN
 G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 NEXT_SHORT_STEP = ELS-R06_G04_BoundedArticlePilotCloseoutAndGlobalFacetRelationGapValidation
+
+
+## EGP-GIU-MR-117｜2026-12-14｜Operator scope correction: independent curriculum, resources only
+
+- 使用者正式指示：「禁止A1FS的課程加入, 不使用舊有的教學方法, 但資源可以用」。立即生效。禁止A1FS 24單元、CP01/CP02順序與先備、舊教學法、舊Form/Drill/Reader架構及評分政策作為G04/後續課程權威；不可換名導入。既有素材、詞彙、句子、Chunks、RAZ/KET等資源及非教學綁定工具可在原始來源/權利/語意/適齡及用途核對後重用，不繼承舊課程位置。
+- MR116中52筆A1FS課程序列對標（17/34/1）全部撤銷作為現行教學順序/准入依據的資格，保留歷史稽核記錄；ACTIVE_A1FS_SEQUENCE_CREDIT=0。EGP原始row及語言證據可保留，不保留其Unit06/10/19等舊課程位置作為新課綱。原始EGP/EVP/GIU、CEFR/Cambridge、可追溯教育/語言研究及實際學習證據為獨立課程依據；新方法須有研究及可驗收理由，不自創或自動沿用舊法。原試驗內含的教學方式/評量格式（如提示撤除等）也不因曾使用即獲准入；待獨立研究支持，保留歷史素材而非生效政策。
+- 保留55詞次語境處置（13 HOLD）、3道研究修訂及原13篇/12組96題/51事件；50/46分類僅研究觀察，不是新教學制度的正式分類或准入。README新增現行限制，AR04R5_report.json附active_operator_scope_override保留原字段。不修改原教材、registry、context_gate、A1FS main、正式課程、評分或runtime。G04/G05仍NOT_PROVEN/LOCKED。
+
+A1FS_CURRICULUM_ALLOWED = false
+LEGACY_TEACHING_METHOD_ALLOWED = false
+A1FS_RESOURCE_REUSE_ALLOWED = true
+ACTIVE_A1FS_SEQUENCE_CREDIT = 0
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+NEXT_SHORT_STEP = ELS-R06_G04_BoundedArticlePilotCloseoutAndGlobalFacetRelationGapValidation_IndependentOfA1FS

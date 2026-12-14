@@ -3978,5 +3978,58 @@
   "canonical_admission": false,
   "learner_tests": 0,
   "independent_A1_admissions": 0,
-  "scope_end": "Bounded 96-item pilot dispositions complete; do not repeat 1008 non-core occurrence reviews or add new article batches merely for counts. Return to original G04 facet/relation gap validation using these reviewed candidate records and holds."
+  "scope_end": "Bounded 96-item pilot dispositions complete; do not repeat 1008 non-core occurrence reviews or add new article batches merely for counts. Return to original G04 facet/relation gap validation using these reviewed candidate records and holds.",
+  "active_operator_scope_override": {
+    "decision_id": "EGP-GIU-MR-117",
+    "status": "ACTIVE_OPERATOR_DIRECTIVE",
+    "operator_instruction": "禁止A1FS的課程加入, 不使用舊有的教學方法, 但資源可以用",
+    "applies_to": "ELS-R06 G04 and downstream research/course design",
+    "a1fs_curriculum_allowed": false,
+    "a1fs_sequence_allowed": false,
+    "a1fs_prerequisite_authority_allowed": false,
+    "legacy_teaching_method_allowed": false,
+    "legacy_assessment_framework_inheritance_allowed": false,
+    "resource_reuse_allowed": true,
+    "resource_conditions": [
+      "Trace to original evidence and verify permitted use; content does not inherit prior course placement or teaching assumptions.",
+      "Review language sense, function, age suitability, pedagogical purpose and source rights before new admission.",
+      "Tools may be reused only for source handling, validation or data processing, without imposing legacy pedagogy."
+    ],
+    "authority": [
+      "Original EGP and EVP source evidence",
+      "GIU evidence with scope and rights constraints",
+      "CEFR/Cambridge official standards",
+      "Traceable education and language-learning research",
+      "Observed learner evidence when available"
+    ],
+    "scope_correction": {
+      "historical_commit": "7a2c96f93cff7a379a552e9fabdedd2989312bf5",
+      "invalidated_for_current_course": [
+        "sequence_bridge",
+        "sequence_review_original_52",
+        "sequence_status_counts",
+        "A1FS CP01/CP02, runtime sequence and unit placement conclusions"
+      ],
+      "historical_bridge_count": 52,
+      "historical_bridge_distribution": {
+        "DIRECT_SOURCE_BRIDGE_CANDIDATE": 17,
+        "PARTIAL_SOURCE_BRIDGE": 34,
+        "MISSING_EXACT_ROW_BRIDGE": 1
+      },
+      "active_a1fs_sequence_credit": 0,
+      "prior_course_placement_credit": 0,
+      "retain": [
+        "Original EGP row identity and linguistic evidence independent of A1FS unit mapping",
+        "55 core lexical dispositions, including 13 holds",
+        "3 research-only item revisions and their tests",
+        "13 source notes, 12 sets, 96 items, 51 ledger events"
+      ],
+      "candidate_classification": "50 independent-assessment candidates and 46 supported-practice candidates remain author pilot observations only; not validated under a new teaching method. Do not reuse their pedagogical assumptions as authority.",
+      "methodology_review": "Any legacy method already present in pilot, including old task formats, starter withdrawal, scoring or staged practice, is not automatically adopted. Retain as historical material; select only through independent research and explicit rationale.",
+      "sequence_status": "NOT_PROVEN_INDEPENDENT_RESEARCH_REQUIRED"
+    },
+    "global_gate": "NOT_PROVEN",
+    "g05_handoff": "LOCKED",
+    "next_short_step": "ELS-R06_G04_BoundedArticlePilotCloseoutAndGlobalFacetRelationGapValidation_IndependentOfA1FS"
+  }
 }
