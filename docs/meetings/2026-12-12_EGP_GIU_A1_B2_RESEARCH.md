@@ -1925,3 +1925,32 @@ MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F25_F26
 下一輪回讀MR-083及累積包，依MR-069/071/074/080/082續跑，保持原始來源分母與獨立通知，勿提前交接。
+
+
+## EGP-GIU-MR-084｜2026-12-14（Asia/Taipei）｜G03 F25–F26 時間、地點與移動介詞正規化
+
+- 使用者「核准, 下一輪」，承接MR-069/071/074/080/082/083。實讀ELS_R06_G03_F23_F24.zip，7731458 bytes SHA256 d72d0e7bc7958e6ba170d8ce7520191bac089fde16041ff84d1b311936e0c5fe，與Drive一致；263檔、262 manifest hashes、CRC PASS。原scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a、guard blob 1b4968d08be9f7f453149eb588d987e8dc5a41ac不改。PR794 OPEN未合併，前置head ea1ff9c934e10754356ca17449c0230a6a54d65c，CI49185927327 in_progress。
+- 逐筆處置F25 27、F26 43 GIU；相關合資格初級EGP19，14已有，新增5（314/328/940/942/943），合計75來源、75研究紀錄（67一般、1額外補充子集328、3分析、3重用、1預覽）。85歷史引用（49既有/36候選；62初級/20較高級/3隔離），新增82研究關係，均非正式合併/硬依賴。70 GIU原分類68字幕+原書+外部補證、1教師額外補充、1原書獨立+相關字幕；非重新核驗。
+- F25：at/on/in時間尺度僅提示，保留特定日內時段、固定搭配、英美weekend變體、零介詞時間狀語、in偏移與耗時；until持續終點不等於on事件時點；for/since時間參照、before/after/during/while補語類型與非限定構式施事者，保留教師擴展預覽及ASR/書本差異。重用既有完成式時長/起點、F23時間子句。F26：in/at/on依內部/地點/表面視角及慣用搭配，非幾何大小規則；交通工具位置、樓層、機構、方向home、arrive/get/go配價、目的地不保證抵達；參照系、前後/對面、上下、來源終點、跨界/沿線/橫越/經過及多步路徑，保留原圖與字幕限制。EGP314時間定冠詞、328未來時間this、940/942級別詞彙範圍、943介詞-ing補語保留原描述，不把例句泛化為全級正式映射。Cambridge可見搜尋摘錄4項存external_review；不聲稱原書/字幕/音訊/原始EGP例證或獨立學習效度重驗。
+- MR-080新增1、修改0、擴充0：G03-MR080-F25-S004，GPT_MODEL_SUPPLEMENT，by截止期限（不晚於）與until持續終點，以及not...until延遲發生的區分。保存GIU摘要定向搜尋未找到明示by-deadline對照，不證明全原書缺漏。Cambridge https://dictionary.cambridge.org/grammar/british-grammar/until 可見摘錄支持一般文法。以陌生作息、課堂要求及行程獨立選擇/口說/寫作區分期限、持續與延遲，分開記錄形式及語意。正式級別與先備、教學效度待驗，准入0、原分母影響0。MR-082累積4唯一候選、11唯一原始引用、13唯一知識節點引用；語意邊界4、錯誤診斷4、跨知識組合3、生活轉移3、篇章組織2、詞彙組合1（多標籤重疊），外部摘錄支持4；實測語料頻率、真實學習成效、訓練語料統計均null，最優性未證。舊候選與通知不變。
+- 原guard實跑1127=1065 NORMALIZED+62 PENDING，DEFERRED/BLOCKED/UNACCOUNTED=0；GIU710/753、EGP355/374、額外補充100/117、GIU家族27/29、累積1048研究紀錄（非最終獨立能力數，另4模型候選）。原990處置及其他未觸及身份、舊節點不變；7負例全拒絕；753來源覆層逐筆核對hash/分類/索引及未重驗標記，383已分類/370未確認不變。此前六窄範圍問題仍未證閉合；本輪308為歷史引用，不宣稱重新驗收。正式合併、准入、新G02映射及硬依賴0。G04 LOCKED，guard尚非required CI。
+- 交付 ELS_R06_G03_F25_F26.zip，8491574 bytes SHA256 b98a2b3a063ded13c4852e2d851c867ba712d5564caf22e5fcd5e18979c5f77c，共276檔（263歷史逐byte、13新增、275 manifest hashes、CRC PASS）；Drive原Grammar_Review上傳及size/SHA256回讀一致：https://drive.google.com/file/d/1bYk0L0fz4kM8m_6yHCBX9uOWsYhR2uRG/view?usp=drivesdk 。剩餘F27（32 GIU搭配介詞）、F28（11 GIU片語動詞）共43 GIU，19未處置EGP中反向清冊與F27/F28直接相關3（33/407/1179），另外16須按固定清冊做全域剩餘來源逐筆處置，不得縮分母或在兩家族完畢時假稱G03全域PASS。保留後續全域語意/教育驗收關卡。
+
+LAST_COMPLETED_STATUS = G03_F25_F26_NORMALIZATION_BATCH_PASS_SCOPED
+TOTAL_SCOPE = 1127
+NORMALIZED = 1065
+PENDING = 62
+DEFERRED = 0
+BLOCKED = 0
+UNACCOUNTED = 0
+NEW_MODEL_SUPPLEMENT = 1
+CUMULATIVE_MODEL_SUPPLEMENT = 4
+CANONICAL_ADMISSION = FALSE
+PROVENANCE_SCHEMA_DISPOSITION = 753/753
+ORIGIN_TYPE_UNCONFIRMED = 370
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F27_F28
+下一輪回讀MR-084及累積包，處置F27/F28及直接相關未處置EGP，再依固定範圍處置剩餘EGP16；不可把來源處置等同全域語意或正式准入。沿用MR-080/082獨立通知及累積統計。
