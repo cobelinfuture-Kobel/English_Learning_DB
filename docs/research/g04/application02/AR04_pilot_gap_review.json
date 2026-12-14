@@ -2620,7 +2620,7 @@
   "canonical_admission": false,
   "global_pass": "NOT_PROVEN",
   "g05_handoff": "LOCKED",
-  "next_short_step": "ELS-R06_G04_RiskBasedApplicationValidation_ExistingApp02_TargetNecessity_TransferAndRubric",
+  "next_short_step": "ELS-R06_G04_BoundedApp02_ReadyForLearnerTrial_AudioAndResponseCapture",
   "active_individual_review_policy": {
     "decision_id": "EGP-GIU-MR-119",
     "status": "SUPERSEDED_FOR_GLOBAL_COVERAGE_BY_MR124",
@@ -4998,6 +4998,120 @@
       "g04_global_pass": "NOT_PROVEN",
       "g05_handoff": "LOCKED",
       "mainline_distance": 3
+    }
+  ],
+  "application_validity_batches": [
+    {
+      "decision_id": "EGP-GIU-MR-126",
+      "date": "2026-12-14",
+      "scope": "Existing App02 successor overlay only; no new items, knowledge, curriculum, G05 handoff or student claims",
+      "original_archive_sha256": "012e7da51c2a4729afd81b346df969c4e27824aa42e4da573e2c889ba2ebe64a",
+      "previous_report_sha256": "60b60d585c9e2a47f9af838c34a2bbb3620cc145d996f2faf26b428932761a63",
+      "sources": [
+        {
+          "url": "https://www.cambridgeenglish.org/research/academic/quality/",
+          "role": "Assessment validity and reliability principle; not approval of this pilot."
+        },
+        {
+          "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors",
+          "role": "CEFR 2020 descriptor framework."
+        },
+        {
+          "url": "https://www.coe.int/en/web/portfolio/the-common-european-framework-of-reference-for-languages-learning-teaching-assessment-cefr-",
+          "role": "Distinguish reception, production and interaction."
+        }
+      ],
+      "changes": {
+        "contexts": 8,
+        "changed_context_ids": [
+          "B01",
+          "T01",
+          "B04",
+          "T04"
+        ],
+        "same_item_ids": 32,
+        "new_items": 0,
+        "original_habit_current_cells": {
+          "read/read": 0,
+          "read/draw": 4,
+          "draw/read": 4,
+          "draw/draw": 0
+        },
+        "successor_cells": {
+          "read/read": 2,
+          "read/draw": 2,
+          "draw/read": 2,
+          "draw/draw": 2
+        },
+        "specific_opposite_activity_shortcut_correct_before": 8,
+        "specific_opposite_activity_shortcut_correct_after": 4,
+        "L": {
+          "items": 8,
+          "scope": "Current activity recognition only; affirmative form production not isolated; no audio yet"
+        },
+        "R": {
+          "items": 8,
+          "scope": "Habit proposition recognition; negative clause not independently necessary; affirmative alternative supplied",
+          "yes": 4,
+          "no": 4
+        },
+        "S": {
+          "guided": 4,
+          "changed_facts_without_starters": 4,
+          "scope": "No same-answer repeat counted as transfer; not unfamiliar lexical or interactive speaking; no recording"
+        },
+        "W": {
+          "items": 8,
+          "yes": 4,
+          "no": 4,
+          "yes_ids": [
+            "B01-W",
+            "B04-W",
+            "T02-W",
+            "T03-W"
+          ],
+          "yes_read": 2,
+          "yes_draw": 2,
+          "no_read": 2,
+          "no_draw": 2,
+          "scope": "Separate content, grammatical construction, polarity and time scope; alternatives allowed for meaning; required form scored separately"
+        }
+      },
+      "verification": {
+        "archive_hash": "PASS",
+        "prior_mr125_report_hash": "PASS",
+        "same_context_and_item_id_set": true,
+        "deterministic_repeat_byte_identical": true,
+        "reference_rule_checks": {
+          "L": 8,
+          "R": 8,
+          "S": 8,
+          "W": 8
+        },
+        "independent_scoped_inspection": "32 item IDs; 8 script marker counts; B/T S starter policy; W question answer polarity and 2x2 lexical/polarity distribution; not independent semantic review",
+        "initial_prompt_third_person_agreement_error_corrected": true,
+        "initial_writing_polarity_assignment_concentrated_question_verb_corrected": true,
+        "code_path": "docs/research/g04/G04_application_validity.py",
+        "code_sha256": "3df49594b14d5138b71b1267074b26d39e91f37c1673eb3cb5ea103b65b479e7",
+        "git_blob_sha": "2cb98564554705a922cf892cd4755a9a36e1d331",
+        "output_sha256": "d07084ce323f7dd64f4c7b31786ddebc5b7abb13c2da7f1c149ea7d979b5ca26",
+        "command": "python docs/research/g04/G04_application_validity.py ELS_R06_G04_Application02.zip MR126_overlay.json"
+      },
+      "limitations": [
+        "Only read/draw; full vocabulary and chunk coverage not proven.",
+        "Four changed-fact probes retain familiar people and lexical alternatives, no unfamiliar lexical transfer proven.",
+        "L/R shared script: control cross-skill exposure; cannot both claim independent observations if exposed.",
+        "Analytic rubric dimensions not an automated validated scorer. No independent scoring or real learner test.",
+        "Audio not rendered or recorded. No CI claim."
+      ],
+      "audio_verified": 0,
+      "learner_tests": 0,
+      "formal_application_acceptance": 0,
+      "canonical_admission": false,
+      "g04_global_pass": "NOT_PROVEN",
+      "g05_handoff": "LOCKED",
+      "mainline_distance": 3,
+      "next_short_step": "ELS-R06_G04_BoundedApp02_ReadyForLearnerTrial_AudioAndResponseCapture"
     }
   ]
 }
