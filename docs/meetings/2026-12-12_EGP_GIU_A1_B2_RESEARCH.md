@@ -2556,3 +2556,22 @@ G04_GLOBAL_PASS = NOT_PROVEN
 G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 NEXT_SHORT_STEP = ELS-R06_G04_FacetRelationshipAndApplicationCoverageGapResolution
+
+
+## EGP-GIU-MR-106｜2026-12-14（Asia/Taipei）｜Article Registry V1 及跨來源應用試驗
+
+- 承接MR-103/104/105，研究分支新增單一事件台帳與可重播投影，固定1127來源、1110節點、1034關係；不改SQLite或既有研究包、不准入。Node ESM純函式reducer於本輪JS執行環境實跑 22/22 合成測試及 9/9 真實記錄結構檢查；初稿事件數斷言錯誤，修正後重跑。權利及人工身份證據守門，網址保留語意參數，未知近似及版本衝突待核。無爬蟲、無自動近似語意去重、無權利撤銷或正式版本更新功能。跨批為JSON序列化/重播，Git提交保存；未執行獨立Node/CI。
+- 十個來源逐一查核，5篇作品事實/公版情節筆記（TIME、NatGeo Kids、Pitara、Smithsonian Teachers、Lit2Go），原文全文保存0、原文hash null、無出版社重製許可宣稱；其餘5個為取文失敗或單篇/權利未核，不計新增。真實同作品異網址/版本2組（Counting Penguins與Lion and Mouse）加1個追蹤參數測試，第二邏輯批3筆跳過，保存別名但不取作新內容；實際網頁已於預檢讀取，不宣稱已自動避免網路請求。5筆新增、5待核、3跳過、4個完整四技能小組/32題，3個唯一被使用來源，其中寓言1次額外內部重用，無原文再抓取。其餘兩筆已取筆記尚未使用。GPT-6.2完整自編文本/對話/問題/答案/口寫規準，未使用固定字段替換；作者回讀非獨立QA。依既有App02 facet檔選定知識ID；未回讀原SQLite及全部EVP/先備，CEFR僅候選，不是已准入；音訊及真人測試0。全域G04未通過，G05鎖定，主線距離3。程式、台帳、教材、驗證、操作說明在 docs/research/g04/article_registry/。
+
+ARTICLE_REGISTRY_IMPLEMENTED = TRUE_RESEARCH_MVP
+ARTICLE_NOTES_UNIQUE = 5
+FULL_ARTICLE_TEXT_SAVED = 0
+DUPLICATES_SKIPPED = 3
+PENDING_SOURCE_CANDIDATES = 5
+INTERNAL_ADAPTATIONS = 4
+NEW_FOUR_SKILL_ITEMS = 32
+INDEPENDENT_QA = NOT_RUN
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+NEXT_SHORT_STEP = ELS-R06_G04_ArticleRegistryActualBatchAndKnowledgeGateRevalidation
