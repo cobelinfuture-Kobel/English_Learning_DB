@@ -2066,3 +2066,30 @@ G04_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_RemainingAtomizationReview
+
+
+## EGP-GIU-MR-089｜2026-12-14（Asia/Taipei）｜G03 GlobalQA04 義務、建議、邀請、存在句與回應構式逐筆複審
+
+- 使用者「核准, 逐筆判讀. 下一輪」，延續MR-088，依原750筆待審隊列取前100筆，不重審已完成360筆。前置ELS_R06_G03_GlobalQA03.zip，9928701 bytes SHA256 911bb9fa941bb7255bf568b3ce149df9c0fa540ca67fe81025bc067b4ae518d7，與Drive相符；325歷史檔、324 manifest hashes及CRC通過。PR794前置head 631ede0293b56150a04137158188da2346371840，CI49195166504 in_progress，未合併。
+- 固定1127來源digest逐筆核對；原guard及scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a保持不變，1110有效研究節點與QA02覆層逐byte保留，15重用邊界修正及981正向使用修正均核對，無新節點修改。原guard仍回handoff_ready=false。
+- 本輪100筆逐筆讀取保存GIU source_record或EGP effective_descriptor、現有構式/語意/邊界，手工作者判讀存G03_GlobalQA04_review.tsv/.json，含各筆source ID/hash、node digest、具體驗收建議與限制。75 GIU、25 EGP來源引用；34 KEEP、40 FACETS、20 SOURCE_BOUNDARY、2 REUSE_BOUNDARY、4 ANALYSIS。mustn't禁止與don't need to/have to無義務分開；should建議、嵌入意見及徵詢、would like邀請及偏好分開；祈使形式不等同全部指令功能，used to昔日習慣/狀態與be/get used to預覽分開；there存在、it回指與空主語區分；助動省略、簡答、回應疑問、典型tag及附加回應分開。EGP189指令後負面強調須兩句驗收；495給予/拒絕許可不由徵詢單獨證明；587明限I/you，1133限modal詞彙，1197/1198保留同語境/R07詞彙及語意限制。原ASR極性矛盾、漏詞、口語頻率及語調未驗音訊，不重建原例、不宣稱語音PASS；研究重用建議不當正式等價。本輪未重開GIU原書/音訊/字幕或EGP工作表原例證，驗收例為自編提案。
+- 累積460/1110模型來源約束複審，剩650；原360筆台帳不變，本輪100筆更新；全部新驗收建議PROPOSED_NOT_RUN，117項螺旋驗收仍未執行。10項負例均拒絕：縮scope、來源hash改動、溯源破壞、漏審、重複、已審節點、過期節點、正式准入、未執行測試冒充PASS、提前交接。非獨立教育驗證或CI required gate；不宣稱原六定向問題正式閉合。
+- MR-080/082獨立通知新增0、修改0、擴充0、累積4；本輪既有來源構式及驗收研究未提出新實質缺口，自編例不計入補充候選。真實語料頻率、學習成效未測量；正式拆合、准入、新G02映射、硬依賴均0。
+- 交付ELS_R06_G03_GlobalQA04.zip，10011512 bytes SHA256 71f5696cc1d5d755ac22e5573ce3553e2586fe663fd2fd1285609247a0b633b3，共333檔（325歷史逐byte保留、8新增、332 manifest hashes、CRC通過）。Drive上傳及size/SHA256回讀相符：https://drive.google.com/file/d/1I3hW3CMctkhUq0pqQ9pXtC1rUfu6EJDq/view?usp=drivesdk 。下一輪按QA04累積node_audit與QA02有效研究節點繼續逐筆複審剩650筆，既有主線不擴張。
+
+LAST_COMPLETED_STATUS = G03_GLOBAL_QA04_PARTIAL_SEMANTIC_REVIEW
+TOTAL_SCOPE = 1127
+NORMALIZED = 1127
+PENDING = 0
+STRUCTURAL_NODE_CHECK = 1110/1110
+TARGETED_SEMANTIC_REVIEW = 460/1110
+REMAINING_NEW_SEMANTIC_REVIEW = 650
+REUSE_BOUNDARY_REPAIR_RETAINED = 15/15
+EGP981_POSITIVE_USE_REPAIR = RETAINED_RESEARCH
+NEW_MODEL_SUPPLEMENT = 0
+CUMULATIVE_MODEL_SUPPLEMENT = 4
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_RemainingAtomizationReview
