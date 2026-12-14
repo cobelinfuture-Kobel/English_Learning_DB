@@ -1954,3 +1954,33 @@ MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalKnowledgeGranularityNormalization_F27_F28
 下一輪回讀MR-084及累積包，處置F27/F28及直接相關未處置EGP，再依固定範圍處置剩餘EGP16；不可把來源處置等同全域語意或正式准入。沿用MR-080/082獨立通知及累積統計。
+
+
+## EGP-GIU-MR-085｜2026-12-14（Asia/Taipei）｜G03 F27–F28 與剩餘 EGP 全數來源初步處置
+
+- 使用者「下一輪」，依MR-069/071/074/080/082/084原範圍續跑。實讀前置ELS_R06_G03_F25_F26.zip，8491574 bytes SHA256 b98a2b3a063ded13c4852e2d851c867ba712d5564caf22e5fcd5e18979c5f77c，與Drive一致；276檔、275 manifest hashes、CRC PASS。原scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a、guard blob 1b4968d08be9f7f453149eb588d987e8dc5a41ac不改；前置PR794 OPEN未合併，head 17e0c884b980d99aa0b51e8b8fa02890cc61fe84，CI49186521996 in_progress。
+- 本輪F27 32、F28 11 GIU，直接相關合資格初級EGP9（6已有、3新增33/407/1179）；固定範圍另16殘餘EGP（42/81/96/130/138/209/210/381/409/753/972/1031/1050/1091/1098/1162）逐筆處置，不另創G02映射。合計62來源、62初步研究紀錄（41一般、17額外補充子集、4分析方法）；52歷史引用（34既有/18候選，29初級/19較高級/4隔離）及52研究關係，非正式合併或硬依賴。43 GIU來源均原分類ASR_AND_BOOK_WITH_SCOPED_EXTERNAL_CHECK，非重驗。
+- F27保留慣用搭配與語意義項：交通方式vs車內位置、作者vs作品主題vs被動施事、工具vs方式、形容詞介詞補語、介詞to vs不定詞to、動詞直接賓語vs介詞補語；look at/for/after不可任意替代，ASR與原書差異及教師擴展邊界保留。F28保留方向小品詞、可分離義項、NP兩種詞序與代詞中置、設備/物件操控及返回語意，不泛化到look after it。EGP 407/409未來進行形式與用途分離，407歷史back引用不推論等價；753非限定關係子句與GIU限定性保持邊界；130/972 really形式與用途不硬合併；96功能標記詞類不強統一；138/1179原R07書面風險保留；81/1031/1050/1162書信及口語功能保持語域限制。外部補證僅Cambridge可見摘錄（phrasal-verbs、look-forward-to），非正式級別或原始證據重驗。
+- MR-080獨立通知：新增0、修改0、擴充0。原因：保存來源已明列可分離代詞位置、look after對照、介詞與不定詞to及EGP1162 look forward to；本輪研究關係不冒充新模型缺口。MR-082累積4唯一候選、11原始引用、13知識節點引用；原4候選保持，正式准入0、實測語料頻率/學習成效/訓練語料統計null，最優性未證。
+- 固定scope實跑1127=1127 NORMALIZED+0 PENDING；GIU753/753、EGP374/374、額外補充117/117、家族29/29、累積1110初步研究紀錄（不是最終能力數；另4模型候選）；DEFERRED/BLOCKED/UNACCOUNTED=0。原1065處置與全部歷史節點不變，753來源覆層核對通過，383明示/370未確認不變。8負例拒絕（G04提前交接、未完範圍請求、縮6筆、漏補充、formal merge、改hash、範圍外來源、雙向追溯破壞）。重要：原guard在範圍完成後即使requested_handoff=True也只回scope_coverage_ready=True、handoff_ready=False；本輪build追加G04拒絕測試，不改原guard，不是正式部署或CI required gate。下一輪仍需全域粒度去重、語意邊界、先備教學適切性及原六定向問題（35/112、441/617、443/656、137、308、729）驗收，不把來源處置100%當全域語意PASS。不重驗原書、字幕、音訊、原始EGP例證或學習效度；正式合併/准入、新G02映射、硬依賴0。
+- 交付ELS_R06_G03_F27_F28.zip，9285322 bytes，SHA256 9296ed62b766daad31db2d7592c27ebaa7d23afa5e7409c9a71608ee68a7e2c7，共289檔（276歷史逐byte保留、13新增、288 manifest hashes、CRC PASS）；Drive原目錄上傳與size/SHA256回讀一致：https://drive.google.com/file/d/13hJ7hSPFy0QXyZ2DybAXgjoEOavOOOQt/view?usp=drivesdk 。
+
+LAST_COMPLETED_STATUS = G03_ALL_SOURCE_DISPOSITIONS_COMPLETE_SEMANTIC_ACCEPTANCE_PENDING
+TOTAL_SCOPE = 1127
+NORMALIZED = 1127
+PENDING = 0
+DEFERRED = 0
+BLOCKED = 0
+UNACCOUNTED = 0
+SCOPE_COVERAGE_READY = TRUE
+NEW_MODEL_SUPPLEMENT = 0
+CUMULATIVE_MODEL_SUPPLEMENT = 4
+CANONICAL_ADMISSION = FALSE
+PROVENANCE_SCHEMA_DISPOSITION = 753/753
+ORIGIN_TYPE_UNCONFIRMED = 370
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance
+下一輪依固定1127來源與1110初步研究紀錄進行原定G03全域語意/教育驗收，保留MR-080/082補充通知與統計，不增加主線、不提前交接。
