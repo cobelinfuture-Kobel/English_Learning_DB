@@ -2458,3 +2458,35 @@ G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G04_FacetRelationshipAndApplicationCoverageGapResolution
+
+
+## EGP-GIU-MR-102｜2026-12-14（Asia/Taipei）｜G04 Application02 技能面向、關係消費及有限欄位生成
+
+- 使用者「下一輪」，承接MR-101，依MR-100實際應用驗收。實讀Application01 ZIP（13275399 bytes，SHA256 938554931a77a3c44d7248c40fc5b25af8b1a9c5c2c88e412c0dbe8b11e278b1），439檔及438 manifest hashes、CRC通過，Drive相符。原entry lock af73f725833b101c729c603daf90b28bc6bb57c82f1a9c13ab26e8eeecab91e9、SQLite SHA256 c5e98d49928768d8b5c009428147f0bceaa92f142e22e570e350a8728b236817及固定1127來源、1110節點、1034關係身份核對通過；唯讀、原guard 1127 NORMALIZED/handoff_ready=false、完整性/外鍵均通過。前置PR794 head 6373c755aa22dbea0c0b2af854ea500e47dc94e6，CI49221376184查詢時in_progress。
+- 實讀F01/F02的30 GIU研究節點及對應保存來源、14個關聯EGP節點與2基礎框架，合46筆。個別LSRW應用提案及來源邊界存facet_reviews.tsv與G04_App02_facet_review.json；-ing拼字的L/S非直接驗收、BE縮寫L/S音訊待證、EGP719書面變體及語音分開；不把A1有限範圍當成A2擴充。全域技能覆層保留1110身份，46 BOUNDED_MODEL_APPLICABILITY_REVIEW（其中38原pending、8原context），61原context未逐面向判讀、961 pending、29 analysis、13 HOLD；非全域適用性、獨立或學習驗收。實讀F01/F02原24條研究關係及兩端點，6狹義共享支持、9對照、6狹義範圍、3詞彙廣度待驗；保存原理由、ID及具體教學對照，不批准等價或硬先備。1010歷史關係尚未逐條判讀。
+- 實際全域1034歷史關係按有向端點及原關係類型建立1033個消費群組。F15F16-SOME_ANY→EGP729 PARTIAL_SCOPE歷史兩條（F15_F16:68、F17_F18:78）保留各自理由；消費介面回歸實測一群組、兩份證據，非語意合併或刪除原資料。其他群組保留研究狀態，不能由群組身份推導等價。原51狹義重用支持仍保留在未變SQLite。
+- 以原DB查詢15個明確選定節點/來源、既有Application01八個A1 EVP詞義參照（read/draw/book/picture/park/classroom/happy/tired），8組typed fact cards經模型編寫的有限構式規則實際生成文本及LSRW各8項，共32項（累積120）。四組原始/變化情境保持主詞人數、交換位置、狀態、日常與當下動作；6個目標節點此前未參與App01情境。各技能具體目標ID、來源/節點雜湊、情境digest、5個實際選用關係群組、詞義參照、答案或開放rubric。這是資料庫追溯及限定欄位生成，而非DB本身自動推導文法規則或任意英文生成；名詞與代名詞欄位明確給定，不猜性別，有限read/draw詞形，不宣稱所有主詞、所有動詞/詞義或全文CEFR適切性。當下動作與日常動作不同只是本探針的情境設計約束，不是普遍文法規則。全部音訊及學生實測未執行。
+- 初稿閱讀答案全部No、口說無明確句首支援，實際修正為4 Yes/4 No，加入句首提示及撤除，重新生成並回讀；寫作加入do/does後原形錯誤對照。16/16閉合答案字面smoke tests及9/9守門負例拒絕（不支援的詞彙/地點/狀態、主詞數不符、情境對照缺失、開放題字面判分、未知節點、HOLD、寫入唯讀DB）。模型內容回讀不等於獨立教育驗證。未建立新正式課程、音訊、正式合併/准入、硬先備，未改原SQLite或重開G03。
+- MR-080/082獨立通知新增/修改/擴充模型補充0，累積4；本輪模型編寫應用規則與教材示例皆依既有知識範圍，不另計新知識候選，真實語料頻率/學習成效null。
+- GitHub同研究分支實際新增docs/research/g04/application02/三檔並逐檔回讀一致：G04_App02_build.py c07980a51aec56b36d47d235094dbfc1b7b01f8c、facet_reviews.tsv 6ec9f7421d6e99ebf3cd952489355d289e246bff、relation_reviews.tsv 2c9a5803dc249da554fafa37d538b510d3124196。程式commit cf219ff1683c147a4188aa530b8c820bb62a9892；Drive程式轉送備份ID 180uy7w2jR6bormpOWKXHoFq98OWpKcp0。交付ELS_R06_G04_Application02.zip，13503719 bytes，SHA256 012e7da51c2a4729afd81b346df969c4e27824aa42e4da573e2c889ba2ebe64a，共454檔（439歷史逐byte保留、15新增、453 manifest hashes及CRC通過），Drive size/SHA256回讀相符：https://drive.google.com/file/d/1ACuYPth3Azq8rliMq_Rzx71EnOhTBFHY/view?usp=drivesdk 。後續按既有構式/語意面向分組優先驗證高影響的知識組合、關係語意及詞彙/語塊連接，避免每筆乘以四技能或以大量同型樣本取代驗收；不重開G03、不增主線、不提前G05。
+
+LAST_COMPLETED_STATUS = G04_APPLICATION02_FACET_REVIEW_AND_TYPED_FACT_PILOT
+FACET_REVIEWS = 46
+NEWLY_REVIEWED_PREVIOUS_PENDING = 38
+SKILL_APPLICABILITY_PENDING = 961
+RELATION_REVIEWS = 24/1034
+RELATION_CONSUMER_GROUPS = 1033
+HISTORICAL_RELATION_RECORDS = 1034
+NEW_FOUR_SKILL_EXEMPLARS = 32
+CUMULATIVE_FOUR_SKILL_EXEMPLARS = 120
+NEW_TARGET_NODES_VS_APP01 = 6
+LITERAL_SMOKE_TESTS = 16/16
+GUARD_NEGATIVE_TESTS = 9/9
+REAL_LEARNER_ASSESSMENTS = 0
+NEW_MODEL_SUPPLEMENT = 0
+CUMULATIVE_MODEL_SUPPLEMENT = 4
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G04_FacetRelationshipAndApplicationCoverageGapResolution
