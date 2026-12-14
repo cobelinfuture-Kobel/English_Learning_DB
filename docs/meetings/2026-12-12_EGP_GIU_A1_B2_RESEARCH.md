@@ -2490,3 +2490,23 @@ G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G04_FacetRelationshipAndApplicationCoverageGapResolution
+
+
+## EGP-GIU-MR-103｜2026-12-14（Asia/Taipei）｜多出版社真實情境驅動的 GPT 完整題庫生成方向
+
+- 使用者指出少量例句不足以顯示大規模出題問題，建議採多家出版社持續出版的週刊/月刊作情境來源，配合英文知識資料庫範圍，由GPT-6.2（使用者稱astro）生成完整題庫與答案，而非只修改既有題目部分。記錄此方向及下輪建議驗收規格，非宣稱已完成來源蒐集、授權、生成或實測。MR-100四技能及MR-071全域螺旋契約不變。
+- Application02的模型編寫事實欄位、Python有限構式生成保留為歷史結構/組合探針，不作正式教材主要生成機制；不要求重做8組同型例題來證明大規模品質。habit!=now只屬原對照情境約束，不是普遍文法規則。GPT主責理解原始素材、設計適合既有知識範圍的完整新篇章、對話、情境、四技能題目、參考答案/可接受變體、診斷規準；不以人名、地點、動詞欄位替換冒稱新情境。Code主責檢索、身份與範圍守門、版本、去重、批次管理、答案引用與可程式化檢查，不以字串符合或SQL完整性替代語意審查；同模型生成及另輪稽核非獨立第三方，實際模型身份須如實記錄，不宣稱另行調用未可確認模型。
+- 建議在原G04應用驗收內以多出版社可合法取得的實際刊物做有限代表性試驗：記錄出版者、刊名、期號/日期、篇名、頁碼或網址、取得方式、使用權限、可核事實、情境主題及來源限制。刊物是情境參照，不新增GIU/EGP權威或固定1127分母；禁止未授權批量複製付費原文、圖片或完整刊物；可依合法來源的事實/主題獨立撰寫新材料，必要時使用具授權或開放授權內容。保留改編與來源事實的區別；不能把未取得的刊物描述為已讀。來源難度不等於教材CEFR難度；科普等必要高階詞彙、知識或文法不可無提示洩入初級目標，不足以自然表達時更換情境、拆分或延後。
+- 每個完整生成組須由原鎖定DB取得目標及允許重用的知識身份、詞義/Chunks、相關限制與先備候選；GPT在有界範圍內完成整套題目及答案而非固定模板局部替換。聽力文本及理解、口說互動及支援撤除、閱讀篇章與理解、寫作及連貫診斷按適用能力設計；各題保留獨立目標與答案證據，不強制每節點四技能。生成後逐筆語法/語意/自然度/指涉/事實/題答對齊/程度審查，Code查完整性、詞義、重複、限制與覆蓋。大量出題前需有跨來源、跨主題、跨知識組合及陌生情境的代表性驗收；規模、批次量及門檻依真實來源和試驗再定，不捏造通過率、不單憑少數樣本宣布品質。後續量產須記錄全批語意審查與錯誤類型、修正及回歸，無法驗證的題目隔離，不自動准入。實際音訊/口語及學習成效仍在適當下游驗收。
+- 本輪只記錄使用者方向及建議試驗，未更新SQLite、未蒐集實際雜誌、未新增題庫或模型知識候選（新增0，累積4），未變更G04 entry lock、1127來源、1110研究節點、1034歷史關係或既有未驗證狀態。G04仍NOT_PROVEN、G05 LOCKED、MAINLINE_DISTANCE=3。下一輪建議在現有G04應用驗收內先做多出版社情境來源選取、資料庫配對、GPT完整生成及逐項稽核的有限試驗，並同步處理所暴露的技能/關係缺口；不另設主線、先不建立大規模雜誌庫或購買訂閱。
+
+LAST_COMPLETED_STATUS = G04_APPLICATION02_FACET_REVIEW_AND_TYPED_FACT_PILOT
+USER_PROPOSED_SOURCE_DRIVEN_FULL_ITEM_GENERATION = TRUE
+PERIODICAL_SOURCE_SELECTION_AND_PILOT = PROPOSED_NOT_RUN
+CODE_TEMPLATE_ONLY_CANONICAL_ADMISSION = FALSE
+NEW_MODEL_SUPPLEMENT = 0
+CUMULATIVE_MODEL_SUPPLEMENT = 4
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+NEXT_SHORT_STEP = ELS-R06_G04_FacetRelationshipAndApplicationCoverageGapResolution
