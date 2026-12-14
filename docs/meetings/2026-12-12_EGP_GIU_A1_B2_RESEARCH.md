@@ -2758,3 +2758,22 @@ G04_GLOBAL_PASS = NOT_PROVEN
 G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 NEXT_SHORT_STEP = ELS-R06_G04_AR04R5_RepairAndSequenceEligibilityPilot
+
+
+## EGP-GIU-MR-116｜2026-12-14（Asia/Taipei）｜AR04R5 RepairAndSequenceEligibilityPilot
+
+- 固定13篇/51事件/12組96題，原materials 5ce69341efa8db4f92d858c17ee4ed00a57c0a61、registry f40db9186d748a8a532f8861f7309d10db565e15 不變。R2/R3/R4逐步重建、22 reducer測試與歷史重播通過。原App02 ZIP CRC/SHA、SQLite SHA quick_check ok/FK 0、MR112 lexical ZIP CRC/SHA、EGP Data 109 A1 rows實讀。55核心待核位置全部逐筆處置：{"HOLD":13,"SENSE":19,"CHUNK":1,"SUPPORT":22}；13個保留明確義項/片語邊界HOLD。開始/結束不等義，start名詞B1、request noun/verb B1、response B2、after + clause B1 與 after NP A1區分；不硬配 set the table/get ready/finished with/put by，保留語境支援。原1063待核歷史不覆寫，1008非核心不再為清零拆輪；語境作者處置不等正式准入。
+- 實際建立並套用三題研究修訂view，AR01-M03-06借鉛筆（Can I have，不再問位置）、AR02-M02-06指定問答角色、AR03-M01-05固定虛構早餐前洗手角色。原96 ID不變，其餘93題逐物件相等，12組metadata不變，拒絕stale原題；修訂版本及完整原題保存於AR04R5_report。既有context_gate.mjs追加applyResearchRevisions，不切正式consumer，不新增題目。三題作者驗收，非語音/真人/獨立審核。借物題含A2 handover支援，研究層已修正但歸支援練習。
+- 回讀main d34589e77cad3afe3026e1daaaf4cc41fab9546f runtime sequence、CP01/CP02 24單元及grammar query canonical A1。核對原SQLite20節點id/hash/route，hard_dependency relation=0，117 prerequisite_research皆屬研究假說，不新增硬依賴。EGP原始A1 present continuous row953/956實際映射Unit10（名稱present simple，舊base PC unmapped不等於canonical source absent），can question row489/request row496映射Unit06；BE+adj row48在U05，不由單元標題或EVP alone推定順序。52原獨立候選逐題對標，{"DIRECT_SOURCE_BRIDGE_CANDIDATE":17,"PARTIAL_SOURCE_BRIDGE":34,"MISSING_EXACT_ROW_BRIDGE":1}；精確source bridge不等於正式教學/學生先備通過。HOW_QUANT保留缺直接橋，兩題Two不給there are產出掌握。原52中兩題因start名詞/ask for必要語境重分支援；修訂後全96題{"SUPPORTED_PRACTICE_REQUIRED":46,"INDEPENDENT_ASSESSMENT_CANDIDATE":50}；獨立正式准入0。
+- 本輪有界pilot處置完畢，不新增文章/題目/平行架構、不以操作字詞清零為目標。保留未證義項、正式順序、獨立/音訊/真人、全文lexical/chunks、G04 global全部NOT_PROVEN；下一輪回原G04 facet/relation覆蓋缺口投影與驗證，而非無限續修同一96題。G05 LOCKED、主線距離3。
+
+LAST_COMPLETED_STATUS = G04_AR04R5_BOUNDED_REPAIR_SEQUENCE_PILOT
+CORE_OCCURRENCE_DISPOSITION = 55/55
+CORE_HOLD = 13
+RESEARCH_ITEM_REVISIONS = 3
+SEQUENCE_CANDIDATE_REVIEW = 52/52
+INDEPENDENT_A1_ADMISSION = 0
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+NEXT_SHORT_STEP = ELS-R06_G04_BoundedArticlePilotCloseoutAndGlobalFacetRelationGapValidation

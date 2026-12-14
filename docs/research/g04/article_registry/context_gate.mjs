@@ -144,4 +144,23 @@ function reviewClosure(e,r3,rules){
  return{changes,counts,by_role:byRole,presentation,assessment_counts:rules.item_review.reduce((a,x)=>(add(a,x.classification),a),{}),pending_before:statuses.filter((_,i)=>pend.has(prior.get(i)?.route||e.occurrences[i][4])).length,pending_after:statuses.filter(s=>pend.has(s)).length,unresolved_occurrence_indices:statuses.flatMap((s,i)=>pend.has(s)?[i]:[])};
 }
 
-export {build,reviewResidual,reviewClosure};
+
+function applyResearchRevisions(materials,revisions){
+ const cloned=JSON.parse(JSON.stringify(materials)),rev=new Map(revisions.map(x=>[x.id,x]));
+ if(rev.size!==revisions.length)throw Error("duplicate revision");
+ const applied=[];
+ for(const z of cloned)for(let i=0;i<z.tasks.length;i++){
+  const t=z.tasks[i],r=rev.get(t.id);if(!r)continue;
+  if(JSON.stringify(t)!==JSON.stringify(r.original)||t.skill!=="S")throw Error("original revision mismatch "+t.id);
+  const n={...t,prompt:r.prompt,answer:r.answer,knowledge_ids:r.knowledge_ids,revision_id:t.id+"-"+r.version,research_item_role_card:r.role_card,research_item_role_card_zh:r.role_card_zh,research_scoring_rubric:r.rubric,canonical_admission:false,research_only:true,runtime_enabled:false};
+  if("knowledge_scope" in n)n.knowledge_scope=r.knowledge_ids;
+  if("evidence_or_rubric" in n)n.evidence_or_rubric=r.rubric;
+  if("evidence" in n)n.evidence=[r.rubric];
+  if("negative_answers" in n)n.negative_answers=[];
+  z.tasks[i]=n;applied.push(n.id);
+ }
+ if(applied.length!==revisions.length)throw Error("missing revision");
+ return {materials:cloned,applied};
+}
+
+export {build,reviewResidual,reviewClosure,applyResearchRevisions};

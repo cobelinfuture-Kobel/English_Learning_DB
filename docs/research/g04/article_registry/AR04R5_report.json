@@ -1,0 +1,3982 @@
+{
+  "schema": "AR04R5_REPAIR_SEQUENCE_ELIGIBILITY_PILOT_V1",
+  "previous_commit": "f486044e24534f4890bcb03ec467e57f1f51335a",
+  "baseline": {
+    "articles": 13,
+    "events": 51,
+    "sets": 12,
+    "items": 96,
+    "materials_blob": "5ce69341efa8db4f92d858c17ee4ed00a57c0a61",
+    "registry_blob": "f40db9186d748a8a532f8861f7309d10db565e15",
+    "r4_report_blob": "4c0396dce4de02f7a2f272429c9573f4344b3c71"
+  },
+  "source_evidence": {
+    "application02_zip_sha256": "012e7da51c2a4729afd81b346df969c4e27824aa42e4da573e2c889ba2ebe64a",
+    "application02_crc": "PASS",
+    "sqlite_sha256": "c5e98d49928768d8b5c009428147f0bceaa92f142e22e570e350a8728b236817",
+    "sqlite_quick_check": "ok",
+    "foreign_key_errors": 0,
+    "research_relations": 1034,
+    "hard_dependency_relations": 0,
+    "prerequisite_research_hypotheses": 117,
+    "lexical_zip_sha256": "b5b0a61b3215908483b27887acdb8bc1197061b09668bd543c4ce2fba42a19b1",
+    "lexical_zip_crc": "PASS",
+    "egp_workbook_sha256": "2d3f59db3192e322fc2308cae780ac389e1cf72f95c4cbdeaa087598a08bef36",
+    "egp_A1_rows_read": 109,
+    "egp_sheet": "Data",
+    "main_commit": "d34589e77cad3afe3026e1daaaf4cc41fab9546f",
+    "sequence_blob": "e13c70b4d14476cde900e91861db38aa8ba3ce03",
+    "cp01_blob": "16941b2aa85cc089664d5be0313667d0c922dca8",
+    "cp02_blob": "536b566010abc818251d6670b1afa5ba9cf95492",
+    "grammar_query_blob": "6bbf392fdec7086fffcbdc6c01914bb7fdf6f32d",
+    "pc_legacy_base_status": "UNMAPPED",
+    "scope": "Original local ZIP/SQLite/EVP evidence/EGP workbook inspected in current turn; selected row and node results transferred. Current main CP01/CP02/sequence are exact fetched files. Not a new mapping authority."
+  },
+  "core_pending_before": 55,
+  "core_dispositions": [
+    {
+      "occurrence_index": 28,
+      "field_id": "AR01-M01:R",
+      "offset": 150,
+      "surface": "in",
+      "text": "Mia and Leo are in the classroom. They have a photo of some penguins. Mia is counting the birds. Leo is writing the number. There are twelve penguins in their photo.",
+      "reference": null,
+      "level": null,
+      "status": "HOLD",
+      "note": "Representation in a photo, not a literal container; A1 INSIDE is insufficient evidence.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 107,
+      "field_id": "AR01-M01-02:P",
+      "offset": 22,
+      "surface": "in",
+      "text": "How many penguins are in the photo?",
+      "reference": null,
+      "level": null,
+      "status": "HOLD",
+      "note": "Representation in a photo; same boundary.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 175,
+      "field_id": "AR01-M01-06:A",
+      "offset": 15,
+      "surface": "class",
+      "text": "Do you draw in class? — Yes, I do. / No, I don't.",
+      "reference": 397,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "In class refers to lesson/class time; teaching group not the intended sense.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 249,
+      "field_id": "AR01-M02:R",
+      "offset": 147,
+      "surface": "at",
+      "text": "Sam and his sister are at an animal park. A giraffe is eating leaves from a tree. It has a long neck. Sam is taking a photo. His sister is looking at the giraffe.",
+      "reference": 10847,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "At an animal park: physical location.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 424,
+      "field_id": "AR01-M03:R",
+      "offset": 21,
+      "surface": "hall",
+      "text": "Amy is in the school hall. She has two heavy boxes. Dan is near the door. He opens the door for Amy. Later, Dan is looking for his pencil. Amy sees it on the floor and gives it to him.",
+      "reference": null,
+      "level": null,
+      "status": "HOLD",
+      "note": "School hall may be a large room, building or entrance; EVP 3697 BUILDING/3698 ENTRANCE require exact context; use gloss provisionally.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 475,
+      "field_id": "AR01-M03:L",
+      "offset": 73,
+      "surface": "Here",
+      "text": "Dan: Where is my pencil? Amy: Is it in your bag? Dan: No, it isn't. Amy: Here it is, on the floor. Dan: Thank you!",
+      "reference": "SAFE_CHUNK_001801",
+      "level": "A2",
+      "status": "CHUNK",
+      "note": "Here it is, on the floor: locative discovery/presentation; source includes here it is; no claim entire utterance A1.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 529,
+      "field_id": "AR01-M03-03:P",
+      "offset": 14,
+      "surface": "in",
+      "text": "Is the pencil in Dan's bag?",
+      "reference": 10978,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "Inside Dan's bag.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 624,
+      "field_id": "AR01-M03-08:A",
+      "offset": 31,
+      "surface": "hall",
+      "text": "Tom and Lily are in the school hall.",
+      "reference": null,
+      "level": null,
+      "status": "HOLD",
+      "note": "Same school-hall ambiguity, no blanket source match.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 638,
+      "field_id": "AR01-M04:R",
+      "offset": 77,
+      "surface": "Today",
+      "text": "Ella waters the plants every morning. Her brother Max usually feeds the cat. Today Ella is helping Max with his school bag. Max is watering the plants now. The cat is asleep.",
+      "reference": 10764,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "This day, adverb.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 643,
+      "field_id": "AR01-M04:R",
+      "offset": 103,
+      "surface": "with",
+      "text": "Ella waters the plants every morning. Her brother Max usually feeds the cat. Today Ella is helping Max with his school bag. Max is watering the plants now. The cat is asleep.",
+      "reference": 11231,
+      "level": "B1",
+      "status": "SUPPORT",
+      "note": "Help with school bag: topic/thing needing help; contextual candidate, not together.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 681,
+      "field_id": "AR01-M04:L",
+      "offset": 129,
+      "surface": "today",
+      "text": "Max: Do you water the plants every morning, Ella? Ella: Yes, I do. But I'm helping you now. Max: Thanks. I'm watering the plants today.",
+      "reference": 10764,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "This day, adverb.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 744,
+      "field_id": "AR01-M04-04:P",
+      "offset": 18,
+      "surface": "today",
+      "text": "What is Max doing today?",
+      "reference": 10764,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "This day, adverb.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 775,
+      "field_id": "AR01-M04-05:A",
+      "offset": 25,
+      "surface": "Today",
+      "text": "I usually wash the cups. Today I am setting the table.",
+      "reference": 10764,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "This day, adverb.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 778,
+      "field_id": "AR01-M04-05:A",
+      "offset": 36,
+      "surface": "setting",
+      "text": "I usually wash the cups. Today I am setting the table.",
+      "reference": null,
+      "level": null,
+      "status": "HOLD",
+      "note": "Set the table has no exact entry in inspected workbook or safe chunks. Supply meaning of whole phrase, not lowest set sense.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 940,
+      "field_id": "AR02-M01-01:P",
+      "offset": 18,
+      "surface": "at",
+      "text": "Where is the ball at the start?",
+      "reference": 10898,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "Temporal position at beginning.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 941,
+      "field_id": "AR02-M01-01:P",
+      "offset": 21,
+      "surface": "the",
+      "text": "Where is the ball at the start?",
+      "reference": 11177,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "Specific beginning in this story.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 942,
+      "field_id": "AR02-M01-01:P",
+      "offset": 25,
+      "surface": "start",
+      "text": "Where is the ball at the start?",
+      "reference": 9684,
+      "level": "B1",
+      "status": "SUPPORT",
+      "note": "Beginning noun; not A1 verb start. Affects question comprehension.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 955,
+      "field_id": "AR02-M01-02:P",
+      "offset": 18,
+      "surface": "at",
+      "text": "Where is the ball at the end?",
+      "reference": 10898,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "Temporal position at ending.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 956,
+      "field_id": "AR02-M01-02:P",
+      "offset": 21,
+      "surface": "the",
+      "text": "Where is the ball at the end?",
+      "reference": 11177,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "Specific end of story.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 957,
+      "field_id": "AR02-M01-02:P",
+      "offset": 25,
+      "surface": "end",
+      "text": "Where is the ball at the end?",
+      "reference": 2557,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "Final part, noun.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 1579,
+      "field_id": "AR03-M02:R",
+      "offset": 149,
+      "surface": "with",
+      "text": "Leo is sad. He is drawing a house, but his picture is not ready. His teacher is near him. Leo says, 'Can you help me, please?' The teacher helps Leo with the picture.",
+      "reference": 11231,
+      "level": "B1",
+      "status": "SUPPORT",
+      "note": "Help with picture: topic/object of help, not accompaniment.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 1654,
+      "field_id": "AR03-M02-02:P",
+      "offset": 6,
+      "surface": "question",
+      "text": "Which question does Leo use to request help?",
+      "reference": 6644,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "Question utterance, not exam item.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 1658,
+      "field_id": "AR03-M02-02:P",
+      "offset": 28,
+      "surface": "to",
+      "text": "Which question does Leo use to request help?",
+      "reference": 96,
+      "level": "A2",
+      "status": "SUPPORT",
+      "note": "Purpose infinitive: to request help; not simple infinitive form.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 1659,
+      "field_id": "AR03-M02-02:P",
+      "offset": 31,
+      "surface": "request",
+      "text": "Which question does Leo use to request help?",
+      "reference": 6692,
+      "level": "B1",
+      "status": "SUPPORT",
+      "note": "Verb request help; actual learner-facing question.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 1660,
+      "field_id": "AR03-M02-02:P",
+      "offset": 39,
+      "surface": "help",
+      "text": "Which question does Leo use to request help?",
+      "reference": 3743,
+      "level": "A2",
+      "status": "SUPPORT",
+      "note": "Noun help, not verb.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 1916,
+      "field_id": "AR03-M03-04:P",
+      "offset": 6,
+      "surface": "question",
+      "text": "Which question does Eva use to ask Dad to act?",
+      "reference": 6644,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "Question utterance.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 1920,
+      "field_id": "AR03-M03-04:P",
+      "offset": 28,
+      "surface": "to",
+      "text": "Which question does Eva use to ask Dad to act?",
+      "reference": 96,
+      "level": "A2",
+      "status": "SUPPORT",
+      "note": "Purpose infinitive: to ask Dad to act.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 1924,
+      "field_id": "AR03-M03-04:P",
+      "offset": 42,
+      "surface": "act",
+      "text": "Which question does Eva use to ask Dad to act?",
+      "reference": 526,
+      "level": "B2",
+      "status": "SUPPORT",
+      "note": "Do something, not theatrical performance.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2050,
+      "field_id": "AR04-M01:R",
+      "offset": 73,
+      "surface": "getting",
+      "text": "There is a blue cup on the table. It is next to a plate. Dad and May are getting ready for dinner. Dad says, 'Please put a spoon by the plate and bring a cup for me.' May helps Dad.",
+      "reference": null,
+      "level": null,
+      "status": "HOLD",
+      "note": "Get ready for dinner is a change-of-state expression; no exact phrase in inspected sources.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2057,
+      "field_id": "AR04-M01:R",
+      "offset": 117,
+      "surface": "put",
+      "text": "There is a blue cup on the table. It is next to a plate. Dad and May are getting ready for dinner. Dad says, 'Please put a spoon by the plate and bring a cup for me.' May helps Dad.",
+      "reference": null,
+      "level": null,
+      "status": "HOLD",
+      "note": "SAFE_CHUNK_002450 explicitly lists down/in/on etc.; by variant remains a semantic extension candidate, not exact certified match.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2094,
+      "field_id": "AR04-M01:L",
+      "offset": 107,
+      "surface": "here",
+      "text": "Dad: There are two plates on the table. May: Where is your cup? Dad: It is in the kitchen. Please bring it here and put it by my plate.",
+      "reference": 4866,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "Bring it to this place.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2096,
+      "field_id": "AR04-M01:L",
+      "offset": 116,
+      "surface": "put",
+      "text": "Dad: There are two plates on the table. May: Where is your cup? Dad: It is in the kitchen. Please bring it here and put it by my plate.",
+      "reference": null,
+      "level": null,
+      "status": "HOLD",
+      "note": "Physical placement with by variant; preserve same boundary.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2148,
+      "field_id": "AR04-M01-02:P",
+      "offset": 9,
+      "surface": "things",
+      "text": "What two things does Dad ask May to do?",
+      "reference": 8932,
+      "level": "A2",
+      "status": "SUPPORT",
+      "note": "Two things to do: activities, not physical objects.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2155,
+      "field_id": "AR04-M01-02:A",
+      "offset": 0,
+      "surface": "Put",
+      "text": "Put a spoon by the plate and bring a cup for him.",
+      "reference": null,
+      "level": null,
+      "status": "HOLD",
+      "note": "Physical placement with by variant.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2283,
+      "field_id": "AR04-M02:R",
+      "offset": 58,
+      "surface": "in",
+      "text": "Ali and Bea are at the art table. There is a green pencil in Bea's hand. Ali wants a green pencil, too. He asks, 'Can I have the green pencil, please?' Bea says, 'I'm using it now.' Ali uses a blue pencil first.",
+      "reference": 10978,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "Physical pencil held in hand; bounded literal grasp context, not idiom.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2312,
+      "field_id": "AR04-M02:R",
+      "offset": 205,
+      "surface": "first",
+      "text": "Ali and Bea are at the art table. There is a green pencil in Bea's hand. Ali wants a green pencil, too. He asks, 'Can I have the green pencil, please?' Bea says, 'I'm using it now.' Ali uses a blue pencil first.",
+      "reference": 4851,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "Before other action, adverb.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2315,
+      "field_id": "AR04-M02:L",
+      "offset": 9,
+      "surface": "finished",
+      "text": "Bea: I'm finished with the green pencil. Ali: Can you pass me the green pencil, please? Bea: Yes. Here you are. Ali: Thank you.",
+      "reference": null,
+      "level": null,
+      "status": "HOLD",
+      "note": "I'm finished with the pencil is adjectival/predicative completion; source verb finish not enough to certify phrase.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2316,
+      "field_id": "AR04-M02:L",
+      "offset": 18,
+      "surface": "with",
+      "text": "Bea: I'm finished with the green pencil. Ali: Can you pass me the green pencil, please? Bea: Yes. Here you are. Ali: Thank you.",
+      "reference": null,
+      "level": null,
+      "status": "HOLD",
+      "note": "Finished with item phrase; avoid unrelated with sense.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2384,
+      "field_id": "AR04-M02-01:P",
+      "offset": 6,
+      "surface": "question",
+      "text": "Which question does Ali ask for the pencil?",
+      "reference": 6644,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "Question utterance.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2406,
+      "field_id": "AR04-M02-02:P",
+      "offset": 14,
+      "surface": "choose",
+      "text": "What does Ali choose while Bea uses the green pencil?",
+      "reference": 578,
+      "level": "A1",
+      "status": "SENSE",
+      "note": "Select one pencil.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2426,
+      "field_id": "AR04-M02-03:P",
+      "offset": 6,
+      "surface": "request",
+      "text": "Which request does Ali make after Bea finishes?",
+      "reference": 6660,
+      "level": "B1",
+      "status": "SUPPORT",
+      "note": "Noun request.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2429,
+      "field_id": "AR04-M02-03:P",
+      "offset": 23,
+      "surface": "make",
+      "text": "Which request does Ali make after Bea finishes?",
+      "reference": 5293,
+      "level": "A2",
+      "status": "SUPPORT",
+      "note": "Make a request: perform an action.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2430,
+      "field_id": "AR04-M02-03:P",
+      "offset": 28,
+      "surface": "after",
+      "text": "Which request does Ali make after Bea finishes?",
+      "reference": 16,
+      "level": "B1",
+      "status": "SUPPORT",
+      "note": "Temporal conjunction followed by a finite clause; not A1 NP preposition.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2447,
+      "field_id": "AR04-M02-04:P",
+      "offset": 6,
+      "surface": "response",
+      "text": "Which response shows Bea agrees to give him the pencil?",
+      "reference": 6661,
+      "level": "B2",
+      "status": "SUPPORT",
+      "note": "Answer noun, learner question.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2448,
+      "field_id": "AR04-M02-04:P",
+      "offset": 15,
+      "surface": "shows",
+      "text": "Which response shows Bea agrees to give him the pencil?",
+      "reference": null,
+      "level": null,
+      "status": "HOLD",
+      "note": "Shows agreement: abstract evidence/information; B1 8339/B2 9096 possible, not A1 MAKE SEEN.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2450,
+      "field_id": "AR04-M02-04:P",
+      "offset": 25,
+      "surface": "agrees",
+      "text": "Which response shows Bea agrees to give him the pencil?",
+      "reference": 1071,
+      "level": "B2",
+      "status": "SUPPORT",
+      "note": "Says yes to giving pencil, not merely shares opinion.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2577,
+      "field_id": "AR04-M03:R",
+      "offset": 162,
+      "surface": "meeting",
+      "text": "There is a family plan on the wall. It is by the door. There are two names on the plan: Aunt Jo and Uncle Ben. The family reads the plan together. Mum says, 'Our meeting place is the school gate. This is our practice plan.'",
+      "reference": 4966,
+      "level": "A2",
+      "status": "SUPPORT",
+      "note": "Noun modifier in meeting place, entire phrase not certified; support with 集合地點.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2586,
+      "field_id": "AR04-M03:R",
+      "offset": 208,
+      "surface": "practice",
+      "text": "There is a family plan on the wall. It is by the door. There are two names on the plan: Aunt Jo and Uncle Ben. The family reads the plan together. Mum says, 'Our meeting place is the school gate. This is our practice plan.'",
+      "reference": 6815,
+      "level": "A2",
+      "status": "SUPPORT",
+      "note": "Noun modifier for rehearsal plan, whole phrase not certified.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2592,
+      "field_id": "AR04-M03:L",
+      "offset": 18,
+      "surface": "practice",
+      "text": "Mum: Where is our practice plan? Tim: It is on the wall. Mum: Where is our meeting place? Tim: It is the school gate. Mum: Good. Please read the plan and tell me the two names.",
+      "reference": 6815,
+      "level": "A2",
+      "status": "SUPPORT",
+      "note": "Same rehearsal-plan context.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2604,
+      "field_id": "AR04-M03:L",
+      "offset": 75,
+      "surface": "meeting",
+      "text": "Mum: Where is our practice plan? Tim: It is on the wall. Mum: Where is our meeting place? Tim: It is the school gate. Mum: Good. Please read the plan and tell me the two names.",
+      "reference": 4966,
+      "level": "A2",
+      "status": "SUPPORT",
+      "note": "Meeting place; whole phrase remains support.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2613,
+      "field_id": "AR04-M03:L",
+      "offset": 123,
+      "surface": "Good",
+      "text": "Mum: Where is our practice plan? Tim: It is on the wall. Mum: Where is our meeting place? Tim: It is the school gate. Mum: Good. Please read the plan and tell me the two names.",
+      "reference": null,
+      "level": null,
+      "status": "HOLD",
+      "note": "Standalone approving response; original adjective senses not automatic match.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2686,
+      "field_id": "AR04-M03-03:P",
+      "offset": 13,
+      "surface": "fictional",
+      "text": "Where is the fictional meeting place?",
+      "reference": 4659,
+      "level": "C2",
+      "status": "SUPPORT",
+      "note": "Fictional is visible in the English comprehension question; removable only via validated revision.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2687,
+      "field_id": "AR04-M03-03:P",
+      "offset": 23,
+      "surface": "meeting",
+      "text": "Where is the fictional meeting place?",
+      "reference": 4966,
+      "level": "A2",
+      "status": "SUPPORT",
+      "note": "Meeting place; phrase support.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2696,
+      "field_id": "AR04-M03-04:P",
+      "offset": 9,
+      "surface": "actions",
+      "text": "What two actions does Mum ask Tim to do?",
+      "reference": 167,
+      "level": "B1",
+      "status": "SUPPORT",
+      "note": "Two activities in an instruction, not fighting.",
+      "author_review": true,
+      "canonical_admission": false
+    },
+    {
+      "occurrence_index": 2731,
+      "field_id": "AR04-M03-05:A",
+      "offset": 13,
+      "surface": "meeting",
+      "text": "Where is the meeting place? It is the library entrance.",
+      "reference": 4966,
+      "level": "A2",
+      "status": "SUPPORT",
+      "note": "Meeting place production model; phrase support, not proof of required exact wording.",
+      "author_review": true,
+      "canonical_admission": false
+    }
+  ],
+  "core_disposition_counts": {
+    "HOLD": 13,
+    "SENSE": 19,
+    "CHUNK": 1,
+    "SUPPORT": 22
+  },
+  "core_held_after": 13,
+  "full_original_corpus_pending_not_recomputed": "Original 1063 stays in immutable historical R4; R5 superseding research route closes review dispositions for 55 core positions, not formal validation; 1008 non-core positions intentionally excluded from this bounded pilot.",
+  "revisions": [
+    {
+      "id": "AR01-M03-06",
+      "version": "R1",
+      "issue": "Object request vs location question mismatch",
+      "prompt": "You are A. B has an extra pencil. Ask B for a pencil. B gives it to you. Respond politely.",
+      "role_card": "A needs a pencil. B has an extra pencil and agrees to give it to A.",
+      "role_card_zh": "A需要一支鉛筆；B有多一支，願意給A。A禮貌請求鉛筆，B回應並交給A，A道謝。",
+      "answer": "A: Can I have a pencil, please? B: Yes. Here you are. A: Thank you.",
+      "rubric": "A requests the object rather than its location; B agrees and hands it over; A thanks B. Accept natural object-request equivalents; if Can I have is the explicit form target, record that form separately. Here you are A2 is a supported response, not an A1 independent lexical requirement.",
+      "knowledge_ids": [
+        "G03-F07F08-CAN_HAVE"
+      ],
+      "classification": "SUPPORTED_PRACTICE_REQUIRED",
+      "accepted_examples": [
+        "A: Can I have a pencil, please? B: Yes. Here you are. A: Thank you."
+      ],
+      "rejected_examples": [
+        "A: Where is my pencil? B: It's on the floor. A: Thank you."
+      ],
+      "test_boundary": "No automatic natural-language grading; role and communicative purpose reviewed.",
+      "original": {
+        "id": "AR01-M03-06",
+        "skill": "S",
+        "prompt": "Role-play asking for a pencil and responding politely.",
+        "answer": "Where is my pencil? — It's on the floor. — Thank you.",
+        "evidence_or_rubric": "Appropriate interaction; location may vary if role-play context changes.",
+        "scoring": "OPEN_RUBRIC",
+        "knowledge_scope": [
+          "G03-F01F02-BE_AGREE",
+          "G03-F01F02-BE_NP_SUBJECT",
+          "G03-F01F02-PC_AFF_FORM",
+          "G03-F01F02-PC_IN_PROGRESS",
+          "G03-F01F02-PS_AGREE"
+        ],
+        "canonical_admission": false
+      },
+      "original_item_unchanged": true,
+      "canonical_admission": false,
+      "runtime_enabled": false
+    },
+    {
+      "id": "AR02-M02-06",
+      "version": "R1",
+      "issue": "Speaker/answer role ambiguity",
+      "prompt": "A washes the cups every Friday. B cleans the desks and does not wash the cups every Friday. A asks B about washing cups on Fridays. B answers. Then change roles using the same role cards.",
+      "role_card": "A: washes cups every Friday. B: cleans desks; does not wash cups every Friday.",
+      "role_card_zh": "A每週五洗杯子。B每週五擦書桌、不洗杯子。A問B是否每週五洗杯子，B回答。再交換角色卡練習。",
+      "answer": "A: Do you wash the cups every Friday? B: No, I don't.",
+      "rubric": "For A→B, require question + negative role-consistent answer; after exchanging cards, the learner playing B still answers No. If asking A instead, accept Yes, I do. Do not grade the same surface reply without identifying respondent's role.",
+      "knowledge_ids": [
+        "G03-F01F02-PS_NEG",
+        "G03-F01F02-PS_YN"
+      ],
+      "classification": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "accepted_examples": [
+        "A: Do you wash the cups every Friday? B: No, I don't.",
+        "B: Do you wash the cups every Friday? A: Yes, I do."
+      ],
+      "rejected_examples": [
+        "A: Do you wash the cups every Friday? B: Yes, I do."
+      ],
+      "test_boundary": "Role-card labels are not production targets. Independent retest uses unseen facts, not repeated model.",
+      "original": {
+        "id": "AR02-M02-06",
+        "skill": "S",
+        "prompt": "Ask your classmate whether they wash the cups every Friday and respond according to the fact card.",
+        "answer": "Do you wash the cups every Friday? No, I don't.",
+        "evidence": [
+          "Do + subject + base verb; classmate explicitly does not wash cups every Friday. Answer as the classmate; accept equivalent negative responses."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_NEG",
+          "G03-F01F02-PS_YN"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "canonical_admission": false
+      },
+      "original_item_unchanged": true,
+      "canonical_admission": false,
+      "runtime_enabled": false
+    },
+    {
+      "id": "AR03-M01-05",
+      "version": "R1",
+      "issue": "Partner's response not fixed by original role card",
+      "prompt": "A asks B about washing hands before breakfast. B's card says B washes hands before breakfast. First use the starter Do you ...? Then ask and answer again without the starter.",
+      "role_card": "A asks the question. B washes hands before breakfast. For a later independent retest assign a new fictional role and use the response that matches that card.",
+      "role_card_zh": "A詢問B早餐前是否洗手。B的虛構角色早餐前會洗手。先用Do you…?提示，再移除句首重說。另以新角色卡測驗，不把生活自述當成固定答案。",
+      "answer": "A: Do you wash your hands before breakfast? B: Yes, I do.",
+      "rubric": "Question uses do + subject + base verb and before breakfast. B's reply matches supplied role. A later negative-role card allows No, I don't; distinguish fictional answer accuracy from judgement of real hygiene.",
+      "knowledge_ids": [
+        "G03-F01F02-PS_YN",
+        "G03-F25F26-BEFORE_N"
+      ],
+      "classification": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "accepted_examples": [
+        "A: Do you wash your hands before breakfast? B: Yes, I do."
+      ],
+      "rejected_examples": [
+        "A: Do you wash your hands after breakfast? B: Yes, I do.",
+        "A: Do you wash your hands before breakfast? B: No, I don't."
+      ],
+      "test_boundary": "Correct temporal and role facts; no learner tested.",
+      "original": {
+        "id": "AR03-M01-05",
+        "skill": "S",
+        "prompt": "Ask and answer about washing hands before breakfast in your fictional role. Start with Do you ...? Repeat without the starter.",
+        "answer": "Do you wash your hands before breakfast? Yes, I do.",
+        "evidence": [
+          "Do + base verb; role-consistent reply and time."
+        ],
+        "knowledge_ids": [
+          "G03-F01F02-PS_YN",
+          "G03-F25F26-BEFORE_N"
+        ],
+        "negative_answers": [],
+        "scoring": "OPEN_RUBRIC",
+        "learning_role": "RESEARCH_CANDIDATE",
+        "canonical_admission": false
+      },
+      "original_item_unchanged": true,
+      "canonical_admission": false,
+      "runtime_enabled": false
+    }
+  ],
+  "revision_execution": {
+    "applied": [
+      "AR01-M03-06",
+      "AR02-M02-06",
+      "AR03-M01-05"
+    ],
+    "unchanged_other_items": 93,
+    "material_sets_unchanged": 12,
+    "original_preserved": true,
+    "official_consumer_enabled": false,
+    "semantic_review": "Author-reviewed role and prompt/answer consistency; no independent rater or actual speaking assessment",
+    "tests": [
+      "original prompt/answer entire-object equality",
+      "same 96 IDs",
+      "93 unchanged items",
+      "same set metadata",
+      "exact 3 revisions",
+      "deterministic replay",
+      "reject stale original",
+      "object request vs location fixture"
+    ]
+  },
+  "effective_research_task_snapshot": [
+    {
+      "id": "AR01-M03-06",
+      "skill": "S",
+      "prompt": "You are A. B has an extra pencil. Ask B for a pencil. B gives it to you. Respond politely.",
+      "answer": "A: Can I have a pencil, please? B: Yes. Here you are. A: Thank you.",
+      "evidence_or_rubric": "A requests the object rather than its location; B agrees and hands it over; A thanks B. Accept natural object-request equivalents; if Can I have is the explicit form target, record that form separately. Here you are A2 is a supported response, not an A1 independent lexical requirement.",
+      "scoring": "OPEN_RUBRIC",
+      "knowledge_scope": [
+        "G03-F07F08-CAN_HAVE"
+      ],
+      "canonical_admission": false,
+      "knowledge_ids": [
+        "G03-F07F08-CAN_HAVE"
+      ],
+      "revision_id": "AR01-M03-06-R1",
+      "research_item_role_card": "A needs a pencil. B has an extra pencil and agrees to give it to A.",
+      "research_item_role_card_zh": "A需要一支鉛筆；B有多一支，願意給A。A禮貌請求鉛筆，B回應並交給A，A道謝。",
+      "research_scoring_rubric": "A requests the object rather than its location; B agrees and hands it over; A thanks B. Accept natural object-request equivalents; if Can I have is the explicit form target, record that form separately. Here you are A2 is a supported response, not an A1 independent lexical requirement.",
+      "research_only": true,
+      "runtime_enabled": false
+    },
+    {
+      "id": "AR02-M02-06",
+      "skill": "S",
+      "prompt": "A washes the cups every Friday. B cleans the desks and does not wash the cups every Friday. A asks B about washing cups on Fridays. B answers. Then change roles using the same role cards.",
+      "answer": "A: Do you wash the cups every Friday? B: No, I don't.",
+      "evidence": [
+        "For A→B, require question + negative role-consistent answer; after exchanging cards, the learner playing B still answers No. If asking A instead, accept Yes, I do. Do not grade the same surface reply without identifying respondent's role."
+      ],
+      "knowledge_ids": [
+        "G03-F01F02-PS_NEG",
+        "G03-F01F02-PS_YN"
+      ],
+      "negative_answers": [],
+      "scoring": "OPEN_RUBRIC",
+      "canonical_admission": false,
+      "revision_id": "AR02-M02-06-R1",
+      "research_item_role_card": "A: washes cups every Friday. B: cleans desks; does not wash cups every Friday.",
+      "research_item_role_card_zh": "A每週五洗杯子。B每週五擦書桌、不洗杯子。A問B是否每週五洗杯子，B回答。再交換角色卡練習。",
+      "research_scoring_rubric": "For A→B, require question + negative role-consistent answer; after exchanging cards, the learner playing B still answers No. If asking A instead, accept Yes, I do. Do not grade the same surface reply without identifying respondent's role.",
+      "research_only": true,
+      "runtime_enabled": false
+    },
+    {
+      "id": "AR03-M01-05",
+      "skill": "S",
+      "prompt": "A asks B about washing hands before breakfast. B's card says B washes hands before breakfast. First use the starter Do you ...? Then ask and answer again without the starter.",
+      "answer": "A: Do you wash your hands before breakfast? B: Yes, I do.",
+      "evidence": [
+        "Question uses do + subject + base verb and before breakfast. B's reply matches supplied role. A later negative-role card allows No, I don't; distinguish fictional answer accuracy from judgement of real hygiene."
+      ],
+      "knowledge_ids": [
+        "G03-F01F02-PS_YN",
+        "G03-F25F26-BEFORE_N"
+      ],
+      "negative_answers": [],
+      "scoring": "OPEN_RUBRIC",
+      "learning_role": "RESEARCH_CANDIDATE",
+      "canonical_admission": false,
+      "revision_id": "AR03-M01-05-R1",
+      "research_item_role_card": "A asks the question. B washes hands before breakfast. For a later independent retest assign a new fictional role and use the response that matches that card.",
+      "research_item_role_card_zh": "A詢問B早餐前是否洗手。B的虛構角色早餐前會洗手。先用Do you…?提示，再移除句首重說。另以新角色卡測驗，不把生活自述當成固定答案。",
+      "research_scoring_rubric": "Question uses do + subject + base verb and before breakfast. B's reply matches supplied role. A later negative-role card allows No, I don't; distinguish fictional answer accuracy from judgement of real hygiene.",
+      "research_only": true,
+      "runtime_enabled": false
+    }
+  ],
+  "sequence_bridge": [
+    {
+      "id": "G03-F01F02-PC_AFF_FORM",
+      "node_hash": "453ccc4f026fc7de1a20f05b45fab0f5013866b0bacebdcb6059998aadfd5987",
+      "route": "DEFER_SEQUENCE_WITH_REASON",
+      "status": "DIRECT",
+      "unit_indexes": [
+        10
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 953,
+          "egp_id": "1741163713121x244049823776565150",
+          "concept": "Present continuous affirmative",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            10
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Source form/use alignment, not proof of deployed unit content or learner mastery."
+    },
+    {
+      "id": "G03-F01F02-PC_IN_PROGRESS",
+      "node_hash": "913f359e02b27ad0d7303d0455079cd1a97577d61195eacc6dd3f4ac1aaaa39b",
+      "route": "REUSE_OR_SHARED_RESEARCH_CANDIDATE",
+      "status": "DIRECT",
+      "unit_indexes": [
+        10
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 956,
+          "egp_id": "1741163713121x758287721695059000",
+          "concept": "Present continuous events in progress",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            10
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Source form/use alignment, not proof of deployed unit content or learner mastery."
+    },
+    {
+      "id": "G03-F01F02-PS_YN",
+      "node_hash": "d50f4a492e40e2175fa09dc53267b0558998b31ee77f55239fd6e1adc1463abe",
+      "route": "DEFER_SEQUENCE_WITH_REASON",
+      "status": "PARTIAL",
+      "unit_indexes": [
+        24
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 1027,
+          "egp_id": "1741163713867x609205291409504700",
+          "concept": "Subject pronouns after auxiliary/modal",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            24
+          ]
+        },
+        {
+          "workbook_row": 1133,
+          "egp_id": "1741163715032x756418004139892900",
+          "concept": "Yes/no questions with modals",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            24
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Broad row mapping supports context, not exact facet/production/sequence equivalence."
+    },
+    {
+      "id": "G03-F01F02-BE_NP_SUBJECT",
+      "node_hash": "a4bad8aa237c8720bf5d3392a2c781ffe7b2826f501da2b9f985be0c46eb592c",
+      "route": "DEFER_SEQUENCE_WITH_REASON",
+      "status": "PARTIAL",
+      "unit_indexes": [
+        23,
+        15
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 798,
+          "egp_id": "1741163711828x633639966955607000",
+          "concept": "NP as subject",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            23
+          ]
+        },
+        {
+          "workbook_row": 285,
+          "egp_id": "1741163708775x236006169337418240",
+          "concept": "Conjunction joins phrases",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            15
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Broad row mapping supports context, not exact facet/production/sequence equivalence."
+    },
+    {
+      "id": "G03-F01F02-BE_AGREE",
+      "node_hash": "ea6817bfa2354cef340715da3fbfcfe3a47b6bed7fa8bb3d5648414c68101833",
+      "route": "DEFER_SEQUENCE_WITH_REASON",
+      "status": "PARTIAL",
+      "unit_indexes": [
+        5
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 1186,
+          "egp_id": "1741163715288x539616242661052000",
+          "concept": "Linking BE",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            5
+          ]
+        },
+        {
+          "workbook_row": 1216,
+          "egp_id": "1741163715608x123988758899529200",
+          "concept": "BE + complements",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            5
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Broad row mapping supports context, not exact facet/production/sequence equivalence."
+    },
+    {
+      "id": "G03-F01F02-PS_AGREE",
+      "node_hash": "9380781d8233f5de2a295fc2f2beb54331510d794aa7a35c987a9a49e38ce2d9",
+      "route": "DEFER_SEQUENCE_WITH_REASON",
+      "status": "PARTIAL",
+      "unit_indexes": [
+        10
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 971,
+          "egp_id": "1741163713626x486355013779909760",
+          "concept": "Present simple affirmative",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            10
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Broad row mapping supports context, not exact facet/production/sequence equivalence."
+    },
+    {
+      "id": "G03-F01F02-BE_YN",
+      "node_hash": "732928c6033aa59cd320aaf7e859f5e49c7bc1dbfb2588f388cb0a29eae0fcc1",
+      "route": "REUSE_OR_SHARED_RESEARCH_CANDIDATE",
+      "status": "DIRECT",
+      "unit_indexes": [
+        13
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 206,
+          "egp_id": "1741163708336x928067678664856700",
+          "concept": "Interrogative with BE",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            13
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Source form/use alignment, not proof of deployed unit content or learner mastery."
+    },
+    {
+      "id": "G03-F25F26-IN_PLACE",
+      "node_hash": "32669be8514b0ab90689c8cc8025ddbd6722dd548a7cbad62610ba4ff86f140a",
+      "route": "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE",
+      "status": "PARTIAL",
+      "unit_indexes": [
+        4
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 938,
+          "egp_id": "1741163713112x603850914179882600",
+          "concept": "Preposition plus NP",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            4
+          ]
+        },
+        {
+          "workbook_row": 940,
+          "egp_id": "1741163713112x806003192035927200",
+          "concept": "Simple prepositions",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            4
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Broad row mapping supports context, not exact facet/production/sequence equivalence."
+    },
+    {
+      "id": "G03-F25F26-ON_SURFACE",
+      "node_hash": "9a5186a4d6b22cd4caa14e1ab9e8ea37ac2f2e9f7a7af8470a6c3e2ae9a49032",
+      "route": "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE",
+      "status": "PARTIAL",
+      "unit_indexes": [
+        4
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 938,
+          "egp_id": "1741163713112x603850914179882600",
+          "concept": "Preposition plus NP",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            4
+          ]
+        },
+        {
+          "workbook_row": 940,
+          "egp_id": "1741163713112x806003192035927200",
+          "concept": "Simple prepositions",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            4
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Broad row mapping supports context, not exact facet/production/sequence equivalence."
+    },
+    {
+      "id": "G03-F01F02-PS_NEG",
+      "node_hash": "7b7d91bfc0a64d6c3255595b968eaa01a625b53bbbdb2eb02e8d278369620a80",
+      "route": "REUSE_OR_SHARED_RESEARCH_CANDIDATE",
+      "status": "DIRECT",
+      "unit_indexes": [
+        18
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 969,
+          "egp_id": "1741163713626x335670389512142900",
+          "concept": "Present simple negative",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            18
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Source form/use alignment, not proof of deployed unit content or learner mastery."
+    },
+    {
+      "id": "G03-F01F02-BE_WH_LOCATION",
+      "node_hash": "42acadbef3ed8a23094bd42a73b1b4a364c67d4203865cb884a3e947382ef4ab",
+      "route": "DEFER_SEQUENCE_WITH_REASON",
+      "status": "PARTIAL",
+      "unit_indexes": [
+        13
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 206,
+          "egp_id": "1741163708336x928067678664856700",
+          "concept": "Interrogative with BE",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            13
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Broad row mapping supports context, not exact facet/production/sequence equivalence."
+    },
+    {
+      "id": "G03-F01F02-PS_HABIT",
+      "node_hash": "096d7734d659788938f2db07f751526db1c7a293b4b27d7887b9da7d2e9dac33",
+      "route": "DEFER_SEQUENCE_WITH_REASON",
+      "status": "DIRECT",
+      "unit_indexes": [
+        10
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 970,
+          "egp_id": "1741163713626x414037782388433340",
+          "concept": "Present simple habits/facts",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            10
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Source form/use alignment, not proof of deployed unit content or learner mastery."
+    },
+    {
+      "id": "G03-F25F26-BEFORE_N",
+      "node_hash": "b969bcebd1dbb31dc6bc2a61b757d1aae13ef1a5eefaccbf4ff31af73b1c8204",
+      "route": "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE",
+      "status": "PARTIAL",
+      "unit_indexes": [
+        4
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 938,
+          "egp_id": "1741163713112x603850914179882600",
+          "concept": "Preposition plus NP",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            4
+          ]
+        },
+        {
+          "workbook_row": 940,
+          "egp_id": "1741163713112x806003192035927200",
+          "concept": "Simple prepositions",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            4
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Broad row mapping supports context, not exact facet/production/sequence equivalence."
+    },
+    {
+      "id": "G03-F17F18-BE_ADJ",
+      "node_hash": "4345563e2a64c2ada9b953866a65cc4abb480550c8cd36312e90251b859644a8",
+      "route": "REUSE_OR_SHARED_RESEARCH_CANDIDATE",
+      "status": "DIRECT",
+      "unit_indexes": [
+        5
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 48,
+          "egp_id": "1741163706530x753542801715210100",
+          "concept": "Predicative adjective with BE",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            5
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Source form/use alignment, not proof of deployed unit content or learner mastery."
+    },
+    {
+      "id": "G03-F07F08-CAN_COULD_REQ",
+      "node_hash": "50b7d23a60a91a5ff84eccfa1c016e9182305d84a76ec5ea9ff3953989d38a30",
+      "route": "FOUNDATIONAL_RESEARCH_CANDIDATE",
+      "status": "DIRECT_CAN_ONLY",
+      "unit_indexes": [
+        6
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 489,
+          "egp_id": "1741163710388x273734335473510240",
+          "concept": "Can affirmative question",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            6
+          ]
+        },
+        {
+          "workbook_row": 496,
+          "egp_id": "1741163710391x459074403345042000",
+          "concept": "Can request",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            6
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Source form/use alignment, not proof of deployed unit content or learner mastery."
+    },
+    {
+      "id": "G03-F07F08-THERE_PL",
+      "node_hash": "52d8003b4d014be673e0fe383310c7576ab41d2c5dc4210ec6841e4226aafe70",
+      "route": "FOUNDATIONAL_RESEARCH_CANDIDATE",
+      "status": "DIRECT",
+      "unit_indexes": [
+        19
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 1214,
+          "egp_id": "1741163715607x671128268905876200",
+          "concept": "There are + plural NP",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            19
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Source form/use alignment, not proof of deployed unit content or learner mastery."
+    },
+    {
+      "id": "G03-F07F08-THERE_SG",
+      "node_hash": "e81e8b30c3da710a488c9be3e0f870dedc439f0536825c91c1ad590498e485d2",
+      "route": "FOUNDATIONAL_RESEARCH_CANDIDATE",
+      "status": "DIRECT",
+      "unit_indexes": [
+        19
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 1212,
+          "egp_id": "1741163715607x526138276437947400",
+          "concept": "There is + singular NP",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            19
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Source form/use alignment, not proof of deployed unit content or learner mastery."
+    },
+    {
+      "id": "G03-F07F08-THERE_IT_REF",
+      "node_hash": "0275dce0fff2d6bf463a7e61fea14e6df5c698a431b2c95213eebfb6536a0790",
+      "route": "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE",
+      "status": "PARTIAL",
+      "unit_indexes": [
+        19,
+        3
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 1212,
+          "egp_id": "1741163715607x526138276437947400",
+          "concept": "There is + singular NP",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            19
+          ]
+        },
+        {
+          "workbook_row": 1030,
+          "egp_id": "1741163713868x463659211645272000",
+          "concept": "Subject pronouns before verb",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            3
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Broad row mapping supports context, not exact facet/production/sequence equivalence."
+    },
+    {
+      "id": "G03-F07F08-CAN_HAVE",
+      "node_hash": "4f722083771f4c54947816afa46b7645dad1c0c87d17fca579bdb9e8547e53c8",
+      "route": "FOUNDATIONAL_RESEARCH_CANDIDATE",
+      "status": "PARTIAL",
+      "unit_indexes": [
+        6
+      ],
+      "source_rows": [
+        {
+          "workbook_row": 489,
+          "egp_id": "1741163710388x273734335473510240",
+          "concept": "Can affirmative question",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            6
+          ]
+        },
+        {
+          "workbook_row": 496,
+          "egp_id": "1741163710391x459074403345042000",
+          "concept": "Can request",
+          "level": "A1",
+          "mapped_unit_indexes": [
+            6
+          ]
+        }
+      ],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "Broad row mapping supports context, not exact facet/production/sequence equivalence."
+    },
+    {
+      "id": "G03-F17F18-HOW_QUANT",
+      "node_hash": "15583ffe7c60f59543da555249af929d8285fad1f9818e993532a375a1ff3b8c",
+      "route": "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE",
+      "status": "NO_DIRECT_BRIDGE",
+      "unit_indexes": [],
+      "source_rows": [],
+      "canonical_admission": false,
+      "hard_dependency": false,
+      "notes": "No exact canonical unit/row bridge established in inspected sources."
+    }
+  ],
+  "sequence_review_original_52": [
+    {
+      "item_id": "AR01-M01-05",
+      "skill": "S",
+      "original_target_ids": [
+        "G03-F01F02-PC_AFF_FORM",
+        "G03-F01F02-PC_IN_PROGRESS"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PC_AFF_FORM",
+        "G03-F01F02-PC_IN_PROGRESS"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "DIRECT_SOURCE_BRIDGE_CANDIDATE",
+      "unit_indexes": [
+        10
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR01-M01-06",
+      "skill": "S",
+      "original_target_ids": [
+        "G03-F01F02-PS_YN"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PS_YN"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        24
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_YES_NO_QUESTIONS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS",
+        "GRAMMAR_PRESENT_SIMPLE_NEGATIVES"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR01-M01-07",
+      "skill": "W",
+      "original_target_ids": [
+        "G03-F01F02-PC_AFF_FORM",
+        "G03-F01F02-PC_IN_PROGRESS"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PC_AFF_FORM",
+        "G03-F01F02-PC_IN_PROGRESS"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "DIRECT_SOURCE_BRIDGE_CANDIDATE",
+      "unit_indexes": [
+        10
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR01-M01-08",
+      "skill": "W",
+      "original_target_ids": [
+        "G03-F01F02-BE_NP_SUBJECT",
+        "G03-F01F02-BE_AGREE"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-BE_NP_SUBJECT",
+        "G03-F01F02-BE_AGREE"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        5,
+        15,
+        23
+      ],
+      "unit_ids": [
+        "GRAMMAR_BE_VERB_BASIC",
+        "GRAMMAR_COORDINATION_A1",
+        "GRAMMAR_NOUN_PHRASES_A1"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_ARTICLES_BASIC",
+        "GRAMMAR_REGULAR_PLURAL_NOUNS",
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_BE_VERB_BASIC",
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS",
+        "GRAMMAR_ADJECTIVE_PHRASES_A1"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "DEFER_SEQUENCE_WITH_REASON"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR01-M02-02",
+      "skill": "R",
+      "original_target_ids": [
+        "G03-F01F02-PC_IN_PROGRESS"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PC_IN_PROGRESS"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "DIRECT_SOURCE_BRIDGE_CANDIDATE",
+      "unit_indexes": [
+        10
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR01-M02-05",
+      "skill": "S",
+      "original_target_ids": [
+        "G03-F01F02-PC_AFF_FORM",
+        "G03-F01F02-PC_IN_PROGRESS"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PC_AFF_FORM",
+        "G03-F01F02-PC_IN_PROGRESS"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "DIRECT_SOURCE_BRIDGE_CANDIDATE",
+      "unit_indexes": [
+        10
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR01-M02-08",
+      "skill": "W",
+      "original_target_ids": [
+        "G03-F01F02-PS_AGREE"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PS_AGREE"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        10
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR01-M03-01",
+      "skill": "R",
+      "original_target_ids": [
+        "G03-F01F02-PS_AGREE"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PS_AGREE"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        10
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR01-M03-02",
+      "skill": "R",
+      "original_target_ids": [
+        "G03-F01F02-PC_IN_PROGRESS"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PC_IN_PROGRESS"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "DIRECT_SOURCE_BRIDGE_CANDIDATE",
+      "unit_indexes": [
+        10
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR01-M03-03",
+      "skill": "L",
+      "original_target_ids": [
+        "G03-F01F02-BE_YN",
+        "G03-F25F26-IN_PLACE"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-BE_YN",
+        "G03-F25F26-IN_PLACE"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        4,
+        13
+      ],
+      "unit_ids": [
+        "GRAMMAR_BASIC_PREPOSITIONS_PLACE",
+        "GRAMMAR_BE_INTERROGATIVES_A1"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_ARTICLES_BASIC",
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_BE_VERB_BASIC"
+      ],
+      "research_routes": [
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE",
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR01-M03-04",
+      "skill": "L",
+      "original_target_ids": [
+        "G03-F25F26-ON_SURFACE"
+      ],
+      "assessed_target_candidates": [
+        "G03-F25F26-ON_SURFACE"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        4
+      ],
+      "unit_ids": [
+        "GRAMMAR_BASIC_PREPOSITIONS_PLACE"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_ARTICLES_BASIC"
+      ],
+      "research_routes": [
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR01-M03-07",
+      "skill": "W",
+      "original_target_ids": [
+        "G03-F01F02-PC_AFF_FORM",
+        "G03-F01F02-PC_IN_PROGRESS"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PC_AFF_FORM",
+        "G03-F01F02-PC_IN_PROGRESS"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "DIRECT_SOURCE_BRIDGE_CANDIDATE",
+      "unit_indexes": [
+        10
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR01-M04-06",
+      "skill": "S",
+      "original_target_ids": [
+        "G03-F01F02-PS_YN"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PS_YN"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        24
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_YES_NO_QUESTIONS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS",
+        "GRAMMAR_PRESENT_SIMPLE_NEGATIVES"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR01-M04-08",
+      "skill": "W",
+      "original_target_ids": [
+        "G03-F01F02-PS_NEG"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PS_NEG"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "DIRECT_SOURCE_BRIDGE_CANDIDATE",
+      "unit_indexes": [
+        18
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_NEGATIVES"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "research_routes": [
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR02-M01-01",
+      "skill": "R",
+      "original_target_ids": [
+        "G03-F25F26-IN_PLACE"
+      ],
+      "assessed_target_candidates": [
+        "G03-F25F26-IN_PLACE"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        4
+      ],
+      "unit_ids": [
+        "GRAMMAR_BASIC_PREPOSITIONS_PLACE"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_ARTICLES_BASIC"
+      ],
+      "research_routes": [
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "SUPPORTED_PRACTICE_REQUIRED",
+      "reason": "B1 start noun in English question is necessary for chronological comprehension; support or revise."
+    },
+    {
+      "item_id": "AR02-M01-02",
+      "skill": "R",
+      "original_target_ids": [
+        "G03-F25F26-ON_SURFACE"
+      ],
+      "assessed_target_candidates": [
+        "G03-F25F26-ON_SURFACE"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        4
+      ],
+      "unit_ids": [
+        "GRAMMAR_BASIC_PREPOSITIONS_PLACE"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_ARTICLES_BASIC"
+      ],
+      "research_routes": [
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR02-M01-03",
+      "skill": "L",
+      "original_target_ids": [
+        "G03-F25F26-ON_SURFACE"
+      ],
+      "assessed_target_candidates": [
+        "G03-F25F26-ON_SURFACE"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        4
+      ],
+      "unit_ids": [
+        "GRAMMAR_BASIC_PREPOSITIONS_PLACE"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_ARTICLES_BASIC"
+      ],
+      "research_routes": [
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR02-M01-04",
+      "skill": "L",
+      "original_target_ids": [
+        "G03-F25F26-IN_PLACE"
+      ],
+      "assessed_target_candidates": [
+        "G03-F25F26-IN_PLACE"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        4
+      ],
+      "unit_ids": [
+        "GRAMMAR_BASIC_PREPOSITIONS_PLACE"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_ARTICLES_BASIC"
+      ],
+      "research_routes": [
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR02-M01-05",
+      "skill": "S",
+      "original_target_ids": [
+        "G03-F01F02-BE_WH_LOCATION",
+        "G03-F25F26-IN_PLACE"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-BE_WH_LOCATION",
+        "G03-F25F26-IN_PLACE"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        4,
+        13
+      ],
+      "unit_ids": [
+        "GRAMMAR_BASIC_PREPOSITIONS_PLACE",
+        "GRAMMAR_BE_INTERROGATIVES_A1"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_ARTICLES_BASIC",
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_BE_VERB_BASIC"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR02-M01-06",
+      "skill": "S",
+      "original_target_ids": [
+        "G03-F01F02-PC_AFF_FORM",
+        "G03-F01F02-PC_IN_PROGRESS"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PC_AFF_FORM",
+        "G03-F01F02-PC_IN_PROGRESS"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "DIRECT_SOURCE_BRIDGE_CANDIDATE",
+      "unit_indexes": [
+        10
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR02-M01-07",
+      "skill": "W",
+      "original_target_ids": [
+        "G03-F01F02-BE_AGREE",
+        "G03-F25F26-IN_PLACE",
+        "G03-F25F26-ON_SURFACE"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-BE_AGREE",
+        "G03-F25F26-IN_PLACE",
+        "G03-F25F26-ON_SURFACE"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        4,
+        5
+      ],
+      "unit_ids": [
+        "GRAMMAR_BASIC_PREPOSITIONS_PLACE",
+        "GRAMMAR_BE_VERB_BASIC"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_ARTICLES_BASIC",
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE",
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR02-M01-08",
+      "skill": "W",
+      "original_target_ids": [
+        "G03-F01F02-BE_AGREE",
+        "G03-F01F02-PC_AFF_FORM"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-BE_AGREE",
+        "G03-F01F02-PC_AFF_FORM"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        5,
+        10
+      ],
+      "unit_ids": [
+        "GRAMMAR_BE_VERB_BASIC",
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "DEFER_SEQUENCE_WITH_REASON"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR02-M02-01",
+      "skill": "R",
+      "original_target_ids": [
+        "G03-F01F02-PS_HABIT"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PS_HABIT"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "DIRECT_SOURCE_BRIDGE_CANDIDATE",
+      "unit_indexes": [
+        10
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR02-M02-02",
+      "skill": "R",
+      "original_target_ids": [
+        "G03-F01F02-PS_NEG",
+        "G03-F01F02-PS_YN"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PS_NEG",
+        "G03-F01F02-PS_YN"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        18,
+        24
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_NEGATIVES",
+        "GRAMMAR_PRESENT_SIMPLE_YES_NO_QUESTIONS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS",
+        "GRAMMAR_PRESENT_SIMPLE_NEGATIVES"
+      ],
+      "research_routes": [
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE",
+        "DEFER_SEQUENCE_WITH_REASON"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR02-M02-03",
+      "skill": "L",
+      "original_target_ids": [
+        "G03-F01F02-PS_NEG",
+        "G03-F01F02-PS_YN"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PS_NEG",
+        "G03-F01F02-PS_YN"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        18,
+        24
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_NEGATIVES",
+        "GRAMMAR_PRESENT_SIMPLE_YES_NO_QUESTIONS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS",
+        "GRAMMAR_PRESENT_SIMPLE_NEGATIVES"
+      ],
+      "research_routes": [
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE",
+        "DEFER_SEQUENCE_WITH_REASON"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR02-M02-04",
+      "skill": "L",
+      "original_target_ids": [
+        "G03-F01F02-PS_HABIT",
+        "G03-F01F02-PS_YN"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PS_HABIT",
+        "G03-F01F02-PS_YN"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        10,
+        24
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS",
+        "GRAMMAR_PRESENT_SIMPLE_YES_NO_QUESTIONS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS",
+        "GRAMMAR_PRESENT_SIMPLE_NEGATIVES"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "DEFER_SEQUENCE_WITH_REASON"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR02-M02-06",
+      "skill": "S",
+      "original_target_ids": [
+        "G03-F01F02-PS_NEG",
+        "G03-F01F02-PS_YN"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PS_NEG",
+        "G03-F01F02-PS_YN"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        18,
+        24
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_NEGATIVES",
+        "GRAMMAR_PRESENT_SIMPLE_YES_NO_QUESTIONS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS",
+        "GRAMMAR_PRESENT_SIMPLE_NEGATIVES"
+      ],
+      "research_routes": [
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE",
+        "DEFER_SEQUENCE_WITH_REASON"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": true,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR02-M02-07",
+      "skill": "W",
+      "original_target_ids": [
+        "G03-F01F02-PS_AGREE",
+        "G03-F01F02-PS_HABIT"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PS_AGREE",
+        "G03-F01F02-PS_HABIT"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        10
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "DEFER_SEQUENCE_WITH_REASON"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR02-M02-08",
+      "skill": "W",
+      "original_target_ids": [
+        "G03-F01F02-PS_NEG"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PS_NEG"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "DIRECT_SOURCE_BRIDGE_CANDIDATE",
+      "unit_indexes": [
+        18
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_NEGATIVES"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "research_routes": [
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR03-M01-01",
+      "skill": "R",
+      "original_target_ids": [
+        "G03-F01F02-PS_YN",
+        "G03-F25F26-BEFORE_N"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PS_YN",
+        "G03-F25F26-BEFORE_N"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        4,
+        24
+      ],
+      "unit_ids": [
+        "GRAMMAR_BASIC_PREPOSITIONS_PLACE",
+        "GRAMMAR_PRESENT_SIMPLE_YES_NO_QUESTIONS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_ARTICLES_BASIC",
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS",
+        "GRAMMAR_PRESENT_SIMPLE_NEGATIVES"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR03-M01-03",
+      "skill": "L",
+      "original_target_ids": [
+        "G03-F01F02-PS_YN",
+        "G03-F25F26-BEFORE_N"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PS_YN",
+        "G03-F25F26-BEFORE_N"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        4,
+        24
+      ],
+      "unit_ids": [
+        "GRAMMAR_BASIC_PREPOSITIONS_PLACE",
+        "GRAMMAR_PRESENT_SIMPLE_YES_NO_QUESTIONS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_ARTICLES_BASIC",
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS",
+        "GRAMMAR_PRESENT_SIMPLE_NEGATIVES"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR03-M01-05",
+      "skill": "S",
+      "original_target_ids": [
+        "G03-F01F02-PS_YN",
+        "G03-F25F26-BEFORE_N"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PS_YN",
+        "G03-F25F26-BEFORE_N"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        4,
+        24
+      ],
+      "unit_ids": [
+        "GRAMMAR_BASIC_PREPOSITIONS_PLACE",
+        "GRAMMAR_PRESENT_SIMPLE_YES_NO_QUESTIONS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_ARTICLES_BASIC",
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS",
+        "GRAMMAR_PRESENT_SIMPLE_NEGATIVES"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": true,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR03-M01-06",
+      "skill": "S",
+      "original_target_ids": [
+        "G03-F01F02-PS_HABIT",
+        "G03-F25F26-BEFORE_N"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PS_HABIT",
+        "G03-F25F26-BEFORE_N"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        4,
+        10
+      ],
+      "unit_ids": [
+        "GRAMMAR_BASIC_PREPOSITIONS_PLACE",
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_ARTICLES_BASIC",
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR03-M01-08",
+      "skill": "W",
+      "original_target_ids": [
+        "G03-F01F02-PS_AGREE"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PS_AGREE"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        10
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR03-M02-01",
+      "skill": "R",
+      "original_target_ids": [
+        "G03-F17F18-BE_ADJ"
+      ],
+      "assessed_target_candidates": [
+        "G03-F17F18-BE_ADJ"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "DIRECT_SOURCE_BRIDGE_CANDIDATE",
+      "unit_indexes": [
+        5
+      ],
+      "unit_ids": [
+        "GRAMMAR_BE_VERB_BASIC"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR03-M02-03",
+      "skill": "L",
+      "original_target_ids": [
+        "G03-F17F18-BE_ADJ"
+      ],
+      "assessed_target_candidates": [
+        "G03-F17F18-BE_ADJ"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "DIRECT_SOURCE_BRIDGE_CANDIDATE",
+      "unit_indexes": [
+        5
+      ],
+      "unit_ids": [
+        "GRAMMAR_BE_VERB_BASIC"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR03-M02-04",
+      "skill": "L",
+      "original_target_ids": [
+        "G03-F01F02-PC_AFF_FORM",
+        "G03-F01F02-PC_IN_PROGRESS"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PC_AFF_FORM",
+        "G03-F01F02-PC_IN_PROGRESS"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "DIRECT_SOURCE_BRIDGE_CANDIDATE",
+      "unit_indexes": [
+        10
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR03-M02-05",
+      "skill": "S",
+      "original_target_ids": [
+        "G03-F01F02-BE_AGREE",
+        "G03-F17F18-BE_ADJ",
+        "G03-F07F08-CAN_COULD_REQ"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-BE_AGREE",
+        "G03-F17F18-BE_ADJ",
+        "G03-F07F08-CAN_COULD_REQ"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        5,
+        6
+      ],
+      "unit_ids": [
+        "GRAMMAR_BE_VERB_BASIC",
+        "GRAMMAR_CAN_STATEMENT"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE",
+        "FOUNDATIONAL_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR03-M02-06",
+      "skill": "S",
+      "original_target_ids": [
+        "G03-F01F02-PC_AFF_FORM",
+        "G03-F01F02-PC_IN_PROGRESS"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PC_AFF_FORM",
+        "G03-F01F02-PC_IN_PROGRESS"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "DIRECT_SOURCE_BRIDGE_CANDIDATE",
+      "unit_indexes": [
+        10
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR03-M02-07",
+      "skill": "W",
+      "original_target_ids": [
+        "G03-F01F02-BE_AGREE",
+        "G03-F17F18-BE_ADJ"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-BE_AGREE",
+        "G03-F17F18-BE_ADJ"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        5
+      ],
+      "unit_ids": [
+        "GRAMMAR_BE_VERB_BASIC"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR03-M02-08",
+      "skill": "W",
+      "original_target_ids": [
+        "G03-F07F08-CAN_COULD_REQ"
+      ],
+      "assessed_target_candidates": [
+        "G03-F07F08-CAN_COULD_REQ"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "DIRECT_SOURCE_BRIDGE_CANDIDATE",
+      "unit_indexes": [
+        6
+      ],
+      "unit_ids": [
+        "GRAMMAR_CAN_STATEMENT"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "FOUNDATIONAL_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR03-M03-05",
+      "skill": "S",
+      "original_target_ids": [
+        "G03-F07F08-CAN_COULD_REQ"
+      ],
+      "assessed_target_candidates": [
+        "G03-F07F08-CAN_COULD_REQ"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "DIRECT_SOURCE_BRIDGE_CANDIDATE",
+      "unit_indexes": [
+        6
+      ],
+      "unit_ids": [
+        "GRAMMAR_CAN_STATEMENT"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "FOUNDATIONAL_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR03-M03-08",
+      "skill": "W",
+      "original_target_ids": [
+        "G03-F01F02-PS_NEG"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-PS_NEG"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "DIRECT_SOURCE_BRIDGE_CANDIDATE",
+      "unit_indexes": [
+        18
+      ],
+      "unit_ids": [
+        "GRAMMAR_PRESENT_SIMPLE_NEGATIVES"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_PRESENT_SIMPLE_BASIC_STATEMENTS"
+      ],
+      "research_routes": [
+        "REUSE_OR_SHARED_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR04-M01-01",
+      "skill": "R",
+      "original_target_ids": [
+        "G03-F25F26-ON_SURFACE",
+        "G03-F01F02-BE_WH_LOCATION"
+      ],
+      "assessed_target_candidates": [
+        "G03-F25F26-ON_SURFACE",
+        "G03-F01F02-BE_WH_LOCATION"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        4,
+        13
+      ],
+      "unit_ids": [
+        "GRAMMAR_BASIC_PREPOSITIONS_PLACE",
+        "GRAMMAR_BE_INTERROGATIVES_A1"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_ARTICLES_BASIC",
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_BE_VERB_BASIC"
+      ],
+      "research_routes": [
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE",
+        "DEFER_SEQUENCE_WITH_REASON"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR04-M01-03",
+      "skill": "L",
+      "original_target_ids": [
+        "G03-F07F08-THERE_PL"
+      ],
+      "assessed_target_candidates": [
+        "G03-F17F18-HOW_QUANT"
+      ],
+      "input_exposure_ids": [
+        "G03-F07F08-THERE_PL"
+      ],
+      "mapping_status": "MISSING_EXACT_ROW_BRIDGE",
+      "unit_indexes": [],
+      "unit_ids": [],
+      "existing_cp01_prerequisite_units": [],
+      "research_routes": [
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR04-M01-04",
+      "skill": "L",
+      "original_target_ids": [
+        "G03-F25F26-IN_PLACE",
+        "G03-F01F02-BE_WH_LOCATION"
+      ],
+      "assessed_target_candidates": [
+        "G03-F25F26-IN_PLACE",
+        "G03-F01F02-BE_WH_LOCATION"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        4,
+        13
+      ],
+      "unit_ids": [
+        "GRAMMAR_BASIC_PREPOSITIONS_PLACE",
+        "GRAMMAR_BE_INTERROGATIVES_A1"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_ARTICLES_BASIC",
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_BE_VERB_BASIC"
+      ],
+      "research_routes": [
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE",
+        "DEFER_SEQUENCE_WITH_REASON"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR04-M01-05",
+      "skill": "S",
+      "original_target_ids": [
+        "G03-F01F02-BE_WH_LOCATION",
+        "G03-F25F26-ON_SURFACE"
+      ],
+      "assessed_target_candidates": [
+        "G03-F01F02-BE_WH_LOCATION",
+        "G03-F25F26-ON_SURFACE"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        4,
+        13
+      ],
+      "unit_ids": [
+        "GRAMMAR_BASIC_PREPOSITIONS_PLACE",
+        "GRAMMAR_BE_INTERROGATIVES_A1"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_ARTICLES_BASIC",
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_BE_VERB_BASIC"
+      ],
+      "research_routes": [
+        "DEFER_SEQUENCE_WITH_REASON",
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR04-M01-07",
+      "skill": "W",
+      "original_target_ids": [
+        "G03-F07F08-THERE_SG",
+        "G03-F07F08-THERE_IT_REF"
+      ],
+      "assessed_target_candidates": [
+        "G03-F07F08-THERE_SG",
+        "G03-F07F08-THERE_IT_REF"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        3,
+        19
+      ],
+      "unit_ids": [
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_THERE_IS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_ARTICLES_BASIC",
+        "GRAMMAR_REGULAR_PLURAL_NOUNS",
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_BE_VERB_BASIC"
+      ],
+      "research_routes": [
+        "FOUNDATIONAL_RESEARCH_CANDIDATE",
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR04-M01-08",
+      "skill": "W",
+      "original_target_ids": [
+        "G03-F07F08-THERE_PL",
+        "G03-F25F26-IN_PLACE"
+      ],
+      "assessed_target_candidates": [
+        "G03-F07F08-THERE_PL",
+        "G03-F25F26-IN_PLACE"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        4,
+        19
+      ],
+      "unit_ids": [
+        "GRAMMAR_BASIC_PREPOSITIONS_PLACE",
+        "GRAMMAR_THERE_IS"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_ARTICLES_BASIC",
+        "GRAMMAR_REGULAR_PLURAL_NOUNS",
+        "GRAMMAR_SUBJECT_PRONOUNS",
+        "GRAMMAR_BE_VERB_BASIC"
+      ],
+      "research_routes": [
+        "FOUNDATIONAL_RESEARCH_CANDIDATE",
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR04-M02-01",
+      "skill": "R",
+      "original_target_ids": [
+        "G03-F07F08-CAN_HAVE"
+      ],
+      "assessed_target_candidates": [
+        "G03-F07F08-CAN_HAVE"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        6
+      ],
+      "unit_ids": [
+        "GRAMMAR_CAN_STATEMENT"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "FOUNDATIONAL_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "SUPPORTED_PRACTICE_REQUIRED",
+      "reason": "Ask for a pencil question uses B1 request sense; support/reword to avoid extraneous difficulty."
+    },
+    {
+      "item_id": "AR04-M02-05",
+      "skill": "S",
+      "original_target_ids": [
+        "G03-F07F08-CAN_HAVE"
+      ],
+      "assessed_target_candidates": [
+        "G03-F07F08-CAN_HAVE"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        6
+      ],
+      "unit_ids": [
+        "GRAMMAR_CAN_STATEMENT"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "FOUNDATIONAL_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    },
+    {
+      "item_id": "AR04-M02-07",
+      "skill": "W",
+      "original_target_ids": [
+        "G03-F07F08-CAN_HAVE"
+      ],
+      "assessed_target_candidates": [
+        "G03-F07F08-CAN_HAVE"
+      ],
+      "input_exposure_ids": [],
+      "mapping_status": "PARTIAL_SOURCE_BRIDGE",
+      "unit_indexes": [
+        6
+      ],
+      "unit_ids": [
+        "GRAMMAR_CAN_STATEMENT"
+      ],
+      "existing_cp01_prerequisite_units": [
+        "GRAMMAR_SUBJECT_PRONOUNS"
+      ],
+      "research_routes": [
+        "FOUNDATIONAL_RESEARCH_CANDIDATE"
+      ],
+      "current_learner_mastery_evidence": false,
+      "sequence_eligibility": "HOLD_FORMAL_SEQUENCE_AND_PREREQUISITE_EVIDENCE",
+      "revised_this_round": false,
+      "item_disposition": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "reason": "Review candidate, not assigned to an actual learner or unit. Source bridge does not prove taught skill, full lexical/chunk quality, or an unseen retest."
+    }
+  ],
+  "sequence_status_counts": {
+    "DIRECT_SOURCE_BRIDGE_CANDIDATE": 17,
+    "PARTIAL_SOURCE_BRIDGE": 34,
+    "MISSING_EXACT_ROW_BRIDGE": 1
+  },
+  "all_item_dispositions": [
+    {
+      "id": "AR01-M01-01",
+      "skill": "R",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M01-02",
+      "skill": "R",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M01-03",
+      "skill": "L",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M01-04",
+      "skill": "L",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M01-05",
+      "skill": "S",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M01-06",
+      "skill": "S",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M01-07",
+      "skill": "W",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M01-08",
+      "skill": "W",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M02-01",
+      "skill": "R",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M02-02",
+      "skill": "R",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M02-03",
+      "skill": "L",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M02-04",
+      "skill": "L",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M02-05",
+      "skill": "S",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M02-06",
+      "skill": "S",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M02-07",
+      "skill": "W",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M02-08",
+      "skill": "W",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M03-01",
+      "skill": "R",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M03-02",
+      "skill": "R",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M03-03",
+      "skill": "L",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M03-04",
+      "skill": "L",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M03-05",
+      "skill": "S",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M03-06",
+      "skill": "S",
+      "prior": "REPAIR_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": "AR01-M03-06-R1",
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M03-07",
+      "skill": "W",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M03-08",
+      "skill": "W",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M04-01",
+      "skill": "R",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M04-02",
+      "skill": "R",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M04-03",
+      "skill": "L",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M04-04",
+      "skill": "L",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M04-05",
+      "skill": "S",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M04-06",
+      "skill": "S",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M04-07",
+      "skill": "W",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR01-M04-08",
+      "skill": "W",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR02-M01-01",
+      "skill": "R",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR02-M01-02",
+      "skill": "R",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR02-M01-03",
+      "skill": "L",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR02-M01-04",
+      "skill": "L",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR02-M01-05",
+      "skill": "S",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR02-M01-06",
+      "skill": "S",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR02-M01-07",
+      "skill": "W",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR02-M01-08",
+      "skill": "W",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR02-M02-01",
+      "skill": "R",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR02-M02-02",
+      "skill": "R",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR02-M02-03",
+      "skill": "L",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR02-M02-04",
+      "skill": "L",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR02-M02-05",
+      "skill": "S",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR02-M02-06",
+      "skill": "S",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": "AR02-M02-06-R1",
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR02-M02-07",
+      "skill": "W",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR02-M02-08",
+      "skill": "W",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M01-01",
+      "skill": "R",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M01-02",
+      "skill": "R",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M01-03",
+      "skill": "L",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M01-04",
+      "skill": "L",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M01-05",
+      "skill": "S",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": "AR03-M01-05-R1",
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M01-06",
+      "skill": "S",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M01-07",
+      "skill": "W",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M01-08",
+      "skill": "W",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M02-01",
+      "skill": "R",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M02-02",
+      "skill": "R",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M02-03",
+      "skill": "L",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M02-04",
+      "skill": "L",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M02-05",
+      "skill": "S",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M02-06",
+      "skill": "S",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M02-07",
+      "skill": "W",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M02-08",
+      "skill": "W",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M03-01",
+      "skill": "R",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M03-02",
+      "skill": "R",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M03-03",
+      "skill": "L",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M03-04",
+      "skill": "L",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M03-05",
+      "skill": "S",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M03-06",
+      "skill": "S",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M03-07",
+      "skill": "W",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR03-M03-08",
+      "skill": "W",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M01-01",
+      "skill": "R",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M01-02",
+      "skill": "R",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M01-03",
+      "skill": "L",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M01-04",
+      "skill": "L",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M01-05",
+      "skill": "S",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M01-06",
+      "skill": "S",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M01-07",
+      "skill": "W",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M01-08",
+      "skill": "W",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M02-01",
+      "skill": "R",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M02-02",
+      "skill": "R",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M02-03",
+      "skill": "L",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M02-04",
+      "skill": "L",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M02-05",
+      "skill": "S",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M02-06",
+      "skill": "S",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M02-07",
+      "skill": "W",
+      "prior": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "after": "INDEPENDENT_ASSESSMENT_CANDIDATE",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M02-08",
+      "skill": "W",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M03-01",
+      "skill": "R",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M03-02",
+      "skill": "R",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M03-03",
+      "skill": "L",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M03-04",
+      "skill": "L",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M03-05",
+      "skill": "S",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M03-06",
+      "skill": "S",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M03-07",
+      "skill": "W",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    },
+    {
+      "id": "AR04-M03-08",
+      "skill": "W",
+      "prior": "SUPPORTED_PRACTICE_REQUIRED",
+      "after": "SUPPORTED_PRACTICE_REQUIRED",
+      "revision_id": null,
+      "independent_A1_admitted": false
+    }
+  ],
+  "all_item_counts": {
+    "SUPPORTED_PRACTICE_REQUIRED": 46,
+    "INDEPENDENT_ASSESSMENT_CANDIDATE": 50
+  },
+  "sequence_note": "EGP PC rows 953/956 are A1 and canonical mapped Unit10; Can requests 496 and question 489 are mapped Unit06, though base grammar name/legacy status is narrower. This is existing source mapping, not proof each skill is deployed; CP01 prerequisites retained, 0 G04 hard relations. No change to current runtime or sequence. Unit names alone cannot establish facet equivalence.",
+  "full_lexical_gate": false,
+  "full_chunks_gate": false,
+  "formal_sequence_validated": false,
+  "independent_qa": false,
+  "canonical_admission": false,
+  "learner_tests": 0,
+  "independent_A1_admissions": 0,
+  "scope_end": "Bounded 96-item pilot dispositions complete; do not repeat 1008 non-core occurrence reviews or add new article batches merely for counts. Return to original G04 facet/relation gap validation using these reviewed candidate records and holds."
+}
