@@ -2698,3 +2698,23 @@ G04_GLOBAL_PASS = NOT_PROVEN
 G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 NEXT_SHORT_STEP = ELS-R06_G04_AR04R2_ContextOccurrenceAndSupportGate
+
+
+## EGP-GIU-MR-113｜2026-12-14（Asia/Taipei）｜AR04R2 ContextOccurrenceAndSupportGate
+
+- 核准後停止新增文章/題目。GitHub原materials 5ce69341efa8db4f92d858c17ee4ed00a57c0a61、registry f40db9186d748a8a532f8861f7309d10db565e15保留，13文章/51事件/12組96題。重開MR112 ZIP，CRC PASS、SHA b5b0a61b3215908483b27887acdb8bc1197061b09668bd543c4ce2fba42a19b1；原EVP、safe chunks、SQLite及逐詞候選JSON SHA均相符。候選類別依實際證據重讀轉錄，240有A1候選/88無A1候選/23人名/6未匹配，逐詞次不等於已證語境義項。
+- 建立context_gate.mjs、AR04R2_policy.json、AR04R2_occurrences.json、AR04R2_support_overlay.json、AR04R2_report.json。272字段2791詞次、357字形完整索引，offset逐一驗證、兩次結果一致；保留閱讀/聽力、混合角色卡、題目指令、嵌入目標、參考答案與未確認是否顯示的錯誤對照角色。對40組選定詞義及6語塊使用作者規則；按上下文區分leaves名詞B1、can請求A1/許可A2預覽、put位置A1語塊及by變體待核。未決詞次2341/2791，全部有可追溯位置與路由但非全部語境驗收。選定來源列與語塊ID不代表正式准入；非獨立語意審查。上輪全域詞次未分離問題已進入結構化路由；混合欄位仍需人工分段語意判定。
+- 建立12組24張中文角色卡、48題S/W操作指令候選，保留英語目標、原文、答案及錯誤句；R/L意義問題不預先翻譯，避免答案洩漏。詞彙支援在練習提供，獨立再測不得提示目標，支援/預覽不計A1獨立掌握。AR01借鉛筆修訂尚未套用；禁止runtime切換；無新權威、無新增題目或文章。22回歸、完整歷史重播及13項scope驗證記錄通過。G04全域NOT_PROVEN、G05 LOCKED、主線距離3。下一步先逐組處理未決語境、支援詞是否進入考題評量與順序待核，採用或退回overlay需驗收；不擴張。
+
+ARTICLE_NOTES_UNIQUE = 13
+CUMULATIVE_REGISTRY_ITEMS = 96
+ARTICLE_REGISTRY_EVENTS = 51
+CONTEXT_OCCURRENCE_INDEX = 2791/2791
+CONTEXT_PENDING_OCCURRENCES = 2341
+SUPPORT_OVERLAY = RESEARCH_ONLY
+FULL_LEXICAL_GATE = NOT_PROVEN
+FULL_CHUNKS_GATE = NOT_PROVEN
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+NEXT_SHORT_STEP = ELS-R06_G04_AR04R3_ResidualContextAndAssessmentBoundaryReview
