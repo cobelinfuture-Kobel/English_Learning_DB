@@ -2738,3 +2738,23 @@ G04_GLOBAL_PASS = NOT_PROVEN
 G05_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 3
 NEXT_SHORT_STEP = ELS-R06_G04_AR04R4_ResidualGrammarLexisAndSupportDecisionClosure
+
+
+## EGP-GIU-MR-115｜2026-12-14（Asia/Taipei）｜AR04R4 ResidualGrammarLexisAndSupportDecisionClosure
+
+- 固定13篇、51事件、12組96題；原materials/registry不變。原MR112 ZIP CRC與SHA、EVP、safe chunks、SQLite SHA相符；SQLite quick_check ok/FK 0。R2及R3 exact rebuild，22 registry回歸及歷史重播通過。核對高頻詞義及16個原知識節點：有限BE形式與EVP POSITION/CONTINUE義項區分，there is/are存在構式不視為there位置副詞；do/does簡答不套用單一最低詞義。不把文法形態候選冒充A1詞義核准。
+- 在既有context_gate.mjs追加reviewClosure；560筆R4新增作者層路由候選、待核1623→1063，保留R2/R3歷史與逐位置差分。查出on the computer B1 USING、give address A2 TELL、know person B1；維持研究級支援/改寫方案。72欄位原中文指令及卡片候選以呈現角色標記，未切換介面，未扣減其原英文詞次待核，內嵌目標句需複核；不以中文翻譯偷換閱讀能力。
+- 96題逐題評量用途作者分類：獨立評量候選52、支援練習43、必須修訂1；分離必要詞義與背景接觸、詞彙提示與構式評量、接收及產出。全部independent_A1_admitted=false；AR01-M03-06借物/位置錯配仍未套用，AR02-M02-06及AR03-M01-05角色/答案條件待確認。改寫及支援並非已正式准入。未新增文章、題目、權威或平行系統。
+- 下一輪不再追求所有原始操作文字詞次清零。固定本輪分類，優先實質修訂錯配題與必要支援/語義邊界、驗證中文卡與英語目標保留；根據原教學順序/先備鎖定可評量候選，保留不能通過項及缺口。仍未完成全文義項、Chunks、教學順序、獨立稽核與學生實測。G04 NOT_PROVEN，G05 LOCKED，主線距離3。
+
+CONTEXT_PENDING_BEFORE = 1623
+CONTEXT_AUTHOR_REVIEW_DELTA = 560
+CONTEXT_PENDING_AFTER = 1063
+ASSESSMENT_DISPOSITION = 96/96_RESEARCH_ONLY
+INDEPENDENT_A1_ADMISSION = 0
+FULL_LEXICAL_GATE = NOT_PROVEN
+FULL_CHUNKS_GATE = NOT_PROVEN
+G04_GLOBAL_PASS = NOT_PROVEN
+G05_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 3
+NEXT_SHORT_STEP = ELS-R06_G04_AR04R5_RepairAndSequenceEligibilityPilot

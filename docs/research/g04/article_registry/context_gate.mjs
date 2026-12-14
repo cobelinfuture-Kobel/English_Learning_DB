@@ -95,4 +95,53 @@ function reviewResidual(e,materials,rules){
  return {changes,counts,by_role:byRole,item_results:itemResults,pending_before:e.occurrences.filter(o=>pending.has(o[4])).length,pending_after:statusByIndex.filter(s=>pending.has(s)).length};
 }
 
-export {build,reviewResidual};
+
+function reviewClosure(e,r3,rules){
+ const prior=new Map(r3.changes.map(c=>[c.occurrence_index,c])),fidx=new Map(e.fields.map(f=>[f.id,f])),pend=new Set(rules.pending_routes),exact=new Map(rules.exact_occurrence_decisions.map(x=>[x.i,x])),nodes=new Set(rules.grammar_nodes.map(x=>x.id)),changes=[],statuses=[],counts={},byRole={};
+ const add=(m,k)=>m[k]=(m[k]||0)+1;
+ const eligible=f=>["reading","listening","answer"].includes(f.kind)||f.role==="RECEPTIVE_QUESTION_MIXED";
+ const lex=(row,note)=>{let a=rules.source_rows[row];if(!a)throw Error("missing row "+row);return{route:a.level==="A1"?"R4_LEXICAL_CONTEXT_CANDIDATE":"R4_SUPPORT_CONTEXT_CANDIDATE",reference:row,level:a.level,note:note||a.guideword,authority:"EVP_SELECTED_CONTEXT"}};
+ const gram=(id,note)=>{id="G03-"+id;if(!nodes.has(id))throw Error("unknown grammar "+id);return{route:"R4_GRAMMAR_FORM_CONTEXT_CANDIDATE",reference:id,level:null,note,authority:"G04_RESEARCH_NODE_NOT_LEXICAL_CEFR"}};
+ const chunk=(id,note)=>{let a=rules.chunk_refs[id];if(!a)throw Error("unknown chunk");return{route:a.level==="A1"?"R4_CHUNK_CONTEXT_CANDIDATE":"R4_SUPPORT_CONTEXT_CANDIDATE",reference:id,level:a.level,note,authority:"SAFE_CHUNK_RESEARCH"}};
+ const map={his:10988,their:11184,they:11208,them:11204,we:11292,some:11168,friday:4179,dad:1719,"dad's":1719,mum:4916,day:2504};
+ for(const [i,o] of e.occurrences.entries()){
+  let f=fidx.get(o[0]),w=o[2].toLowerCase(),old=prior.get(i)?.route||o[4],pre=f.text.slice(0,o[1]),post=f.text.slice(o[1]),q=pre.slice(Math.max(pre.lastIndexOf("."),pre.lastIndexOf("?"),pre.lastIndexOf("!"),pre.lastIndexOf(":"))+1),dec=null;
+  if(eligible(f)&&pend.has(old)){
+   if(exact.has(i)){let x=exact.get(i);if(o[2]!==x.surface)throw Error("concordance drift "+i);if(x.ref!=null)dec=typeof x.ref==="string"?chunk(x.ref,x.note):lex(x.ref,x.note);}
+   else if(w==="the"&&/^the same\b/i.test(post))dec=chunk("SAFE_CHUNK_002946","Same items across days; no lexical-level transfer from unrelated uses.");
+   else if(w==="the"&&!/^the (start|end|first)\b/i.test(post))dec=lex(11177,"Specific object/person/place in bounded sentence, not superlative.");
+   else if(w==="a")dec=lex(10862,"Indefinite NP; surrounding phrase can still exceed A1.");
+   else if(w==="an")dec=lex(10875,"Indefinite article before vowel sound.");
+   else if(w==="and")dec=lex(/\bplease\b/i.test(q)||/^(?:put|read)\b/i.test(q.trim())?8:7,"Coordinated people/objects or actions; instruction order separate.");
+   else if(w==="it")dec=lex(11097,"Refers to previously introduced animal/object; existential there is distinct.");
+   else if(w==="her")dec=lex(10987,"Possessive determiner in bounded text; recipient her is explicit exception.");
+   else if(w==="this")dec=lex(11240,"Previously introduced email.");
+   else if(map[w])dec=lex(map[w],"Bounded referent or time noun.");
+   else if(w==="what")dec=lex(/^what (?:two|colour|kind|number)\b/i.test(post)?11244:11294,"Question form; embedded construction checked separately.");
+   else if(w==="which")dec=lex(11247,"Question determiner before noun.");
+   else if(w==="when")dec=lex(10784,"Direct question asking time.");
+   else if(["am","is","are","i'm","he's","it's","isn't"].includes(w)){
+    if(/\bthere\s*$/i.test(pre))dec=gram(w==="are"?"F07F08-THERE_PL":"F07F08-THERE_SG","Existential finite BE; not EVP PLACE sense.");
+    else if(w==="isn't")dec=gram("F01F02-BE_NEG","Negative finite BE short response; independent level not inferred.");
+    else dec=gram("F01F02-BE_AGREE","Finite BE form in source text. This is an agreement-form candidate only; copula vs progressive vs question not collapsed. EVP lexical and auxiliary senses remain distinct.");
+   }
+   else if(w==="there"&&/^there (?:is|are)\b/i.test(post))dec=gram(/^there are\b/i.test(post)?"F07F08-THERE_PL":"F07F08-THERE_SG","Existential introduction, not locative adverb.");
+   else if(["do","does","don't","doesn't"].includes(w)){
+    if(/^(?:don't|doesn't)\b/i.test(post)&&!/[?]/.test(q))dec=gram("F01F02-PS_NEG","Negative contracted auxiliary or elliptical reply; not lexical action.");
+    else if(/^(?:do|does)\s+not\b/i.test(post))dec=gram("F01F02-PS_NEG","Explicit negative auxiliary.");
+    else if(/^(?:do|does)\s*(?:[.!?]|$)/i.test(post))dec=gram("F01F02-PS_YN","Elliptical short-answer form. EVP AVOID REPEATING row 10946 B1 not used to infer whole construction CEFR.");
+    else if(/^(?:do|does)\s+(?:[A-Za-z]+)\b/i.test(post))dec=gram("F01F02-PS_YN","Question auxiliary; full interrogative subtype not asserted.");
+   }
+   else if(w==="writing")dec=lex(10346,"Producing written marks/number, not a noun or written genre.");
+   else if(w==="have"&&/\bcan i\s*$/i.test(pre))dec=gram("F07F08-CAN_HAVE","Requesting an object, not permission or simple possession.");
+   else if(w==="in"&&/^in (?:their|the) photo\b/i.test(post))dec=null;
+  }
+  if(dec)changes.push({i,field_id:o[0],offset:o[1],surface:o[2],prior_route:old,...dec});
+  let status=dec?.route||old;statuses.push(status);add(counts,status);
+  byRole[f.role]??={total:0,pending_before:0,pending_after:0,review_delta:0};let b=byRole[f.role];b.total++;if(pend.has(old))b.pending_before++;if(pend.has(status))b.pending_after++;if(dec)b.review_delta++;
+ }
+ const presentation=rules.translations.map(x=>{let f=fidx.get(x.field_id);if(!f)throw Error("overlay field missing");const indices=e.occurrences.flatMap((o,i)=>o[0]===x.field_id?[i]:[]);return{field_id:x.field_id,original_text:f.text,role:x.role,zh_candidate:x.zh,revision_pending:!!x.revision_pending,source_occurrences:indices.length,pending_source_occurrences:indices.filter(i=>pend.has(statuses[i])).length,embedded_english_requires_separate_review:/[A-Za-z]/.test(x.zh),status:"DELIVERY_CANDIDATE_NOT_APPLIED_NOT_LEXICALLY_ADMITTED"}});
+ return{changes,counts,by_role:byRole,presentation,assessment_counts:rules.item_review.reduce((a,x)=>(add(a,x.classification),a),{}),pending_before:statuses.filter((_,i)=>pend.has(prior.get(i)?.route||e.occurrences[i][4])).length,pending_after:statuses.filter(s=>pend.has(s)).length,unresolved_occurrence_indices:statuses.flatMap((s,i)=>pend.has(s)?[i]:[])};
+}
+
+export {build,reviewResidual,reviewClosure};
