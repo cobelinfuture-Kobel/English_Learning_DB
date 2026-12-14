@@ -2294,3 +2294,39 @@ G04_HANDOFF = LOCKED
 MAINLINE_DISTANCE = 4
 REQUIRED_OPERATOR_ACTION = NONE
 NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_GlobalClosureAcceptance
+
+
+## EGP-GIU-MR-097｜2026-12-14（Asia/Taipei）｜G03 GlobalClosure01 修正覆層、六項定向研究及117教學提案內容驗收
+
+- 使用者「下一輪」，依MR-096進入原定G03閉合驗收，不新增逐筆複審批次或主線。實讀ELS_R06_G03_GlobalQA11.zip，10599592 bytes SHA256 6cef9bf15ce7c05d08ddac36e5551c40910873cbba9c5a9ac647f6e4d42a0bc8，與Drive相符；389歷史檔、388 manifest hashes、CRC通過。前置PR794 head a3828f3817e3df00eb0f426e9d36e7b1e870a2cb，CI49207666796查詢時in_progress，未合併。
+- 原固定1127來源digest與1110研究紀錄集合完整。QA01 160筆及QA02–QA11 950筆跨批無重複缺漏，QA03–11以reviewed_node_digest核對，QA02歷史未存此欄，改核對form/meaning_use/boundary及source hashes，未修改歷史或補造舊digest；初次建置因QA02 schema差異拒絕，修正相容讀取後完整重跑。原scope digest 6ed7b31f7e0bc9d6b9d6cd67023e6e261c4ac82a1cb94b7d59a379a874dacf1a及guard不改。753來源覆層、370未確認、117位置保留；1034歷史關係端點及研究旗標核對通過。
+- 重開原English Grammar Profile Online.xlsx，固定範圍374/374 stable ID、原描述、去尾空白級別及全例證block hashes相符。讀取時額外26個初級列未納入正式範圍；結果嚴格按scope lock過濾，分母不變。11筆有效研究節點實際修正，G03_GlobalClosure01_effective_nodes.json取代QA02為本輪顯式研究authority：WH_NEG限否定finite BE原因問句；EGP115原兩例均支持動詞後方式副詞，改位置中性描述，不由原例證明前置。原六項涉及9節點亦修正過時邊界：35/112、441/617、443/656保留狹義共享練習及各自來源/詞彙/語用，137限原例a lot/so much，308保留原分類並分驗if/when/while/結果so，729按any/much/many各自原例區分可數性及零量/少量。六案均有模型內容對照判讀，不宣稱正式等價或學習驗收；16筆QA02既有修正保留，11筆外1099有效節點不變，全部source_ids及review_evidence不變。
+- 117項原G02_Spiral117_ledger逐筆比對can-do、model_example_original、assessment_target_proposed、先備標籤與R07/HOLD。102有限示例可保留、12內容覆蓋缺口、3來源/先備保留。實際補足138、259、285、328、338、495、515、979共8組模型示例及驗收提案，保留原版本；675、778、781、847仍需詞彙範圍/來源證據。347、1220既有映射HOLD不解除，753非限定關係子句保留級別/先備未驗，非將三項合稱原映射HOLD。110/117僅有限示例模型內容檢查可保留，7仍待處置。全部117真實學生驗收PROPOSED_NOT_RUN，先備僅語意標籤未證硬邊，並非課程適切性或獨立驗證PASS。
+- 全域1110研究路由台帳依既有來源角色與研究kind分類，908一般候選、117螺旋補充、31狹義重用、15共享核心、29分析/框架、8預覽、2語音待證；原27同形式群、43近似候選、31重用/15共享群證據保留。395個來源角色仍未唯一確定首次/延伸（104 reconstructed來源角色未確認、34 introduction_or_extension、257 EGP非117來源無教學順序）；如實標記候選或未定，非395新知識缺口或395節點。未建立實際路徑或硬先備，不把路由台帳當最終獨立核心計數。
+- 12項負例成功拒絕（縮scope、來源hash變更、破壞溯源、正式准入、過期修正、漏路由、錯誤等價、漏螺旋、未執行學生測驗冒充PASS、移除原HOLD、未核准硬先備、提前交接）。原guard仍scope_coverage_ready=true、handoff_ready=false；本輪本地研究檢查非CI required gate。MR-080/082獨立通知新增/修改/擴充0，累積4，真實語料頻率與學習成效null，正式能力拆合/准入/新G02映射/硬依賴0。GIU原書/字幕/音訊未重驗，原EGP學習者例證未准入；模型自我審查非獨立教育驗證。
+- 交付ELS_R06_G03_GlobalClosure01.zip，11265192 bytes SHA256 a799731e491a3439d4262d580383c4530979c66a6f9db94a08db078d16c22757，共402檔（389歷史逐byte保留、13新增、401 manifest hashes、CRC通過）。Drive上傳及size/SHA256回讀相符：https://drive.google.com/file/d/1r-cteIYGO4ZhaqZAel_ilUN2QTWIKhBe/view?usp=drivesdk 。下一輪在原G03閉合內處理4內容缺口、3證據/先備保留及未定來源角色/先備可驗範圍，明確區分研究階段資料交接與正式教材准入門檻，不能自行解除HOLD或把未取得學生證據冒稱PASS；不重做1110複審、不增加主線。
+
+LAST_COMPLETED_STATUS = G03_GLOBAL_CLOSURE_RESEARCH_REPAIRS_APPLIED_ACCEPTANCE_PENDING
+TOTAL_SCOPE = 1127
+NORMALIZED = 1127
+PENDING = 0
+TARGETED_SEMANTIC_REVIEW = 1110/1110
+NEW_RESEARCH_BOUNDARY_REPAIRS = 11/11
+PRIOR_RESEARCH_REPAIRS_RETAINED = 16/16
+WH_NEG_SCOPE_REPAIR = APPLIED_RESEARCH
+EGP115_POSITION_REPAIR = APPLIED_RESEARCH
+SIX_TARGETED_RESEARCH_DISPOSITIONS = 6/6
+SPIRAL_CONTENT_REVIEW = 117/117
+SPIRAL_BOUNDED_EXEMPLAR_RETAINED = 110/117
+SPIRAL_CONTENT_GAP_OPEN = 4
+SPIRAL_SOURCE_OR_PREREQUISITE_HOLD = 3
+SPIRAL_LEARNER_ASSESSMENT_EXECUTED = 0/117
+GLOBAL_RESEARCH_ROUTE_DISPOSITIONS = 1110/1110
+PREREQUISITE_VALIDATION = NOT_PROVEN
+NEW_MODEL_SUPPLEMENT = 0
+CUMULATIVE_MODEL_SUPPLEMENT = 4
+G03_GLOBAL_PASS = NOT_PROVEN
+G04_HANDOFF = LOCKED
+MAINLINE_DISTANCE = 4
+REQUIRED_OPERATOR_ACTION = NONE
+NEXT_SHORT_STEP = ELS-R06_G03_GlobalSemanticPedagogicalAcceptance_ClosureEvidenceAndPrerequisiteResolution
