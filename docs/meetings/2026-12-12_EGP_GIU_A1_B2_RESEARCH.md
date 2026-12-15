@@ -1138,3 +1138,10 @@ NEXT_SHORT_STEP = ELS-Evidence-V1_R03_M1_GuidedTutorInteractionAndSpiralPilot
 
 NEXT_SHORT_STEP = ELS-Evidence-V1_R04_M1_GPT_Tutor_ContractAndObservedInteraction
 唯一動作：先核對PR791 postmerge及PR792 CI/合併，將已保存R03分支及MR-044以新main為基準驗收、提交PR，不重做本輪；沿用R03 C01–C04與學習狀態，建立GPT逐步導學/單回合作答/錯誤面向判讀/成人確認/補救與複習接口，實際對話驗收不聲稱真人精熟；保持口語與文字分離、HOLD與正式准入鎖。若無外部模型/真人則明示限制，優先在ChatGPT內進行研究導學，不增加課程或無限開發測驗。既有S05–S10補證及正式驗收仍須完成。
+
+
+## MR139 — 2026-12-15 多來源教材及全量視覺驗收決議
+- 使用者明確禁止沿用舊 Unit01–05 的 Sentence Assets、QuestionBank、Forms、Speaking、Drill Book 架構；歷史檔保留但不作新教材生成依據。
+- 新教材按導學、練習、測驗、補強區分；以 GitHub 網站文章與 corpus_B1_cumulative_1to80_graded.zip 為情境來源，GPT-6.2 直接閱讀正文、提取情境及判定語意；EGP/EVP 限制當前範圍。不得以程式代替語意判斷。原文及改寫須區分，來源權利未確認不得公開轉載。
+- 凍結前：真實瀏覽器模擬學生逐題操作，所有題目截圖及 PDF 全頁渲染，GPT-6.2 實際閱讀全部圖片、獨立解題、核對語意/答案/提示/版面/先備；缺陷修正後重新截圖及稽核。程式只負責操作、保存及完整性統計。未讀圖片不得計入 PASS。
+- 本輪 ZIP 正文已重新開啟；GitHub 搜尋 corpus_A1、SNExplores、article 均無結果，網站文章路徑未定位，不推論資料不存在。44題 R1 仍為候選，不凍結；未執行網頁或 PDF 視覺驗收。下一步定位網站文章並與 ZIP 情境共同開發，不另開研究分支。
