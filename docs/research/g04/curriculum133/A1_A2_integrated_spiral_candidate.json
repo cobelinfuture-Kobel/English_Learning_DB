@@ -1,0 +1,5752 @@
+{
+  "decision_id": "EGP-GIU-MR-133",
+  "date": "2026-12-14",
+  "status": "INTEGRATED_DESIGN_CANDIDATE_WITH_TARGETED_AUDIT_FIXES",
+  "base_commit": "2ae3101c044f128dd392e258ff5f61c1fef13ad8",
+  "source_blobs": {
+    "docs/research/g04/curriculum131/A1_spiral_sequence_candidates.json": "b551e95821c6c797643de3784e1fe1fe62326f98",
+    "docs/research/g04/curriculum132/A2_outcome_A1_bridge_candidates.json": "4f5ddb0e3e36b996bfb134bc06143cc9bc19dae8",
+    "docs/research/g04/curriculum130/A1_outcome_source_mapping.json": "dcffa430993cab03406b443d33171adebcf464de",
+    "docs/research/g04/curriculum129/A1_A2_gap_blueprint.json": "06ee1370b9ee71f2acd21449ec9e4a5ed998c3ff"
+  },
+  "source_verification": {
+    "zip_sha256": "012e7da51c2a4729afd81b346df969c4e27824aa42e4da573e2c889ba2ebe64a",
+    "sqlite_sha256": "c5e98d49928768d8b5c009428147f0bceaa92f142e22e570e350a8728b236817",
+    "archive_files": 454,
+    "CRC": "PASS",
+    "integrity": "PASS",
+    "foreign_key_errors": 0,
+    "all_four_resource_hashes_match": true,
+    "MR130R1_full_mapping_sha256": "198205bda34bc160888849f655b31b40ef2de6689b33fad2c4e6fa00b6e03718",
+    "frozen_EGP_route_counts": {
+      "A1": {
+        "DEFER_SEQUENCE_WITH_REASON": 72,
+        "FOUNDATIONAL_RESEARCH_CANDIDATE": 14,
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE": 13
+      },
+      "A2": {
+        "DEFER_SEQUENCE_WITH_REASON": 185,
+        "DEFER_TEACHING_WITH_REASON": 3,
+        "FOUNDATIONAL_RESEARCH_CANDIDATE": 12,
+        "REUSE_OR_EXTENSION_RESEARCH_CANDIDATE": 75
+      }
+    },
+    "GIU_HOLD_identity": [
+      "S04-P103-FUTURE_EXTRA",
+      "S04-P103-PAST_EXTRA",
+      "S04-P108-EXTRA",
+      "S04-P25-FUTPREVIEW",
+      "S04-P29-GOBARE",
+      "S04-P39-ACCUSTOM",
+      "S04-P40-EXTRAP",
+      "S04-P44-INTON",
+      "S04-P63-GENPREVIEW",
+      "S04-P68-ANOTHER",
+      "S04-P68-DEFCON",
+      "S04-P72-SOUND",
+      "S04-P79-COMPOUND"
+    ],
+    "source_hold_note": "13 GIU source-role OR node-route holds (10 GIU node-route holds, plus 3 additional source-role holds); separate from 13 frozen teaching-hold nodes (10 GIU + 3 EGP). Do not add as distinct overlapping denominators."
+  },
+  "A1": {
+    "original_groups": 18,
+    "successor_groups": {
+      "N": {
+        "title": "命名、冠詞與辨認物件",
+        "egp_rows": [
+          777,
+          778,
+          781,
+          752,
+          311
+        ],
+        "outcome_route_candidates": [
+          1,
+          5,
+          10,
+          11,
+          22,
+          27
+        ],
+        "model_example": "a book; an apple; Ben",
+        "task_focus": "辨認、命名物品"
+      },
+      "B": {
+        "title": "主詞、be與身分描述",
+        "egp_rows": [
+          1030,
+          1186,
+          1216,
+          804,
+          798,
+          179
+        ],
+        "outcome_route_candidates": [
+          1,
+          5,
+          8,
+          10,
+          11,
+          13,
+          16,
+          17,
+          19,
+          22,
+          24,
+          27,
+          29
+        ],
+        "model_example": "I am Ben. She is Mia.",
+        "task_focus": "介紹自己與人物"
+      },
+      "D": {
+        "title": "基本名詞片語與指示",
+        "egp_rows": [
+          329,
+          346,
+          751,
+          327
+        ],
+        "outcome_route_candidates": [
+          1,
+          5,
+          10,
+          11,
+          22,
+          27
+        ],
+        "model_example": "This is my bag.",
+        "task_focus": "指認、所屬"
+      },
+      "Q": {
+        "title": "複數與數量",
+        "egp_rows": [
+          787,
+          357,
+          318,
+          749
+        ],
+        "outcome_route_candidates": [
+          1,
+          5,
+          10,
+          11,
+          22,
+          27
+        ],
+        "model_example": "two books; red books",
+        "task_focus": "數量辨識"
+      },
+      "A": {
+        "title": "描述性形容詞與程度",
+        "egp_rows": [
+          44,
+          48,
+          313,
+          750,
+          35,
+          86,
+          112,
+          127,
+          312,
+          3,
+          52
+        ],
+        "outcome_route_candidates": [
+          1,
+          5,
+          10,
+          11,
+          22,
+          27,
+          28
+        ],
+        "model_example": "a small red bag; The bag is very old.",
+        "task_focus": "比較描述"
+      },
+      "L": {
+        "title": "位置與介系詞片語",
+        "egp_rows": [
+          82,
+          118,
+          136,
+          938,
+          940,
+          801,
+          315
+        ],
+        "outcome_route_candidates": [
+          1,
+          2,
+          5,
+          9,
+          10,
+          11,
+          16,
+          22,
+          25,
+          27,
+          28
+        ],
+        "model_example": "The book is on the table.",
+        "task_focus": "位置資訊"
+      },
+      "Y": {
+        "title": "be問句及否定",
+        "egp_rows": [
+          181,
+          719,
+          206,
+          1023
+        ],
+        "outcome_route_candidates": [
+          3,
+          6,
+          10,
+          11,
+          13,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22,
+          27,
+          29
+        ],
+        "model_example": "Are you ready? No, I am not.",
+        "task_focus": "交換資訊"
+      },
+      "E": {
+        "title": "存在及數量描述",
+        "egp_rows": [
+          1212,
+          1214
+        ],
+        "outcome_route_candidates": [
+          10,
+          11,
+          13,
+          17,
+          19,
+          22,
+          27,
+          29
+        ],
+        "model_example": "There are two books.",
+        "task_focus": "場景描述"
+      },
+      "V": {
+        "title": "動作、一般現在與受詞",
+        "egp_rows": [
+          1188,
+          971,
+          802,
+          1169
+        ],
+        "outcome_route_candidates": [
+          1,
+          5,
+          10,
+          11,
+          12,
+          13,
+          17,
+          19,
+          22,
+          24,
+          27,
+          29
+        ],
+        "model_example": "I read books.",
+        "task_focus": "日常活動"
+      },
+      "R": {
+        "title": "受詞代名詞、身分短語與指涉延伸",
+        "egp_rows": [
+          1025,
+          1028,
+          1029,
+          1084,
+          1086
+        ],
+        "outcome_route_candidates": [
+          8,
+          10,
+          16,
+          22,
+          24,
+          27
+        ],
+        "model_example": "I play with them.",
+        "task_focus": "人物指涉"
+      },
+      "X": {
+        "title": "一般現在否定",
+        "egp_rows": [
+          182,
+          718,
+          969
+        ],
+        "outcome_route_candidates": [
+          3,
+          10,
+          11,
+          13,
+          16,
+          17,
+          19,
+          22,
+          27,
+          29
+        ],
+        "model_example": "I don't play tennis.",
+        "task_focus": "否定與修正"
+      },
+      "C": {
+        "title": "能力、請求及情態問答",
+        "egp_rows": [
+          183,
+          488,
+          490,
+          493,
+          496,
+          497,
+          724,
+          1133,
+          1027,
+          1184
+        ],
+        "outcome_route_candidates": [
+          3,
+          6,
+          10,
+          11,
+          13,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22,
+          27,
+          29
+        ],
+        "model_example": "Can you help me?",
+        "task_focus": "能力、請求"
+      },
+      "T": {
+        "title": "時間、頻率與語序",
+        "egp_rows": [
+          87,
+          117,
+          121,
+          124,
+          128,
+          131,
+          143,
+          314,
+          803
+        ],
+        "outcome_route_candidates": [
+          1,
+          2,
+          5,
+          9,
+          10,
+          11,
+          13,
+          16,
+          22,
+          24,
+          25,
+          27,
+          28
+        ],
+        "model_example": "I sometimes read in the morning.",
+        "task_focus": "日程資訊"
+      },
+      "P": {
+        "title": "喜好及常用動詞補語",
+        "egp_rows": [
+          84,
+          130,
+          972,
+          1192,
+          1197
+        ],
+        "outcome_route_candidates": [
+          10,
+          11,
+          13,
+          17,
+          19,
+          22,
+          27,
+          28,
+          29
+        ],
+        "model_example": "I really like reading.",
+        "task_focus": "興趣、偏好"
+      },
+      "I": {
+        "title": "正在發生的事件",
+        "egp_rows": [
+          1182,
+          953,
+          956
+        ],
+        "outcome_route_candidates": [
+          12,
+          13,
+          22,
+          24,
+          29
+        ],
+        "model_example": "She is reading.",
+        "task_focus": "當下活動"
+      },
+      "H": {
+        "title": "過去日常事件",
+        "egp_rows": [
+          887,
+          889
+        ],
+        "outcome_route_candidates": [
+          8,
+          14,
+          24,
+          29
+        ],
+        "model_example": "I played yesterday.",
+        "task_focus": "簡短敘事"
+      },
+      "J": {
+        "title": "詞組及子句連接、原因",
+        "egp_rows": [
+          172,
+          173,
+          241,
+          285,
+          288,
+          289,
+          291,
+          304
+        ],
+        "outcome_route_candidates": [
+          7,
+          8,
+          14,
+          24,
+          28
+        ],
+        "model_example": "I like apples because they are sweet.",
+        "task_focus": "連接、理由"
+      },
+      "F": {
+        "title": "計畫、邀請與結語",
+        "egp_rows": [
+          328,
+          657,
+          661,
+          670,
+          671,
+          672,
+          81
+        ],
+        "outcome_route_candidates": [
+          1,
+          2,
+          3,
+          9,
+          11,
+          13,
+          16,
+          17,
+          19,
+          22,
+          24,
+          25,
+          28,
+          29
+        ],
+        "model_example": "See you soon.",
+        "task_focus": "計畫、邀請和告別；held future and offer constructions not unlocked"
+      }
+    },
+    "order": [
+      "N",
+      "B",
+      "D",
+      "Y",
+      "Q",
+      "V",
+      "C",
+      "L",
+      "A",
+      "E",
+      "X",
+      "T",
+      "P",
+      "R",
+      "I",
+      "J",
+      "H",
+      "F"
+    ],
+    "overlays": [
+      {
+        "outcome": 4,
+        "focus": "follow simple instructions",
+        "first": 2,
+        "revisit": [
+          4,
+          8,
+          15
+        ],
+        "source_refs": [
+          "GIU:S04-P38-PLEASE",
+          "G03-F07F08-IMP_POLITE_SEQ",
+          "SAFE_CHUNK_002450",
+          "SAFE_CHUNK_001440"
+        ],
+        "model_example": "Please put the book on the table.",
+        "condition": "Use familiar objects and physical demonstration first; locative wording after L; GIU candidate not assigned CEFR, verify exact imperative scope and level; no hard dependency."
+      },
+      {
+        "outcome": 15,
+        "focus": "social greeting and response",
+        "first": 1,
+        "revisit": [
+          4,
+          7,
+          18
+        ],
+        "source_refs": [
+          "SAFE_CHUNK_000147",
+          "SAFE_CHUNK_000161",
+          "SAFE_CHUNK_001454",
+          "SAFE_CHUNK_002933"
+        ],
+        "model_example": "Good morning. How are you?",
+        "condition": "Introduce formulaically; do not infer all grammar from chunks."
+      },
+      {
+        "outcome": 21,
+        "focus": "personal information form",
+        "first": 2,
+        "revisit": [
+          5,
+          12,
+          18
+        ],
+        "source_refs": [
+          "CEFR A1 personal information",
+          "EGP:777",
+          "SAFE_CHUNK_003385"
+        ],
+        "model_example": "Name: Ben. Age: 8.",
+        "condition": "Form field task, not full-sentence or spelling mastery."
+      },
+      {
+        "outcome": 23,
+        "focus": "short purposeful message",
+        "first": 4,
+        "revisit": [
+          7,
+          13,
+          18
+        ],
+        "source_refs": [
+          "SAFE_CHUNK_001448",
+          "SAFE_CHUNK_002925",
+          "CEFR A1 written interaction"
+        ],
+        "model_example": "Happy birthday, Mia!",
+        "condition": "First simple greeting card; later connected messages after relevant forms; exact descriptor audit pending."
+      },
+      {
+        "outcome": 26,
+        "focus": "simple supported word relay",
+        "first": 3,
+        "revisit": [
+          8,
+          12,
+          18
+        ],
+        "source_refs": [
+          "MR130R1:EVP rows 2013,2573,5076,9822,10330,11952,12697",
+          "CEFR mediation scale"
+        ],
+        "model_example": "Tell a partner the word on a picture card.",
+        "condition": "Seven retrieval candidates only; exact sense and age-appropriate descriptor not yet independently verified; no mandatory translation gate."
+      },
+      {
+        "outcome": 30,
+        "focus": "intelligibility, spelling, pragmatic fluency",
+        "first": 1,
+        "revisit": [
+          4,
+          7,
+          12,
+          18
+        ],
+        "source_refs": [
+          "CEFR Table 3",
+          "SAFE_CHUNK_000776",
+          "SAFE_CHUNK_003328"
+        ],
+        "model_example": "Excuse me.",
+        "condition": "Embed spelling, listening discrimination and repair across windows; audio evidence and actual pronunciation assessment pending."
+      }
+    ],
+    "route_status": "Research candidate; original outcome routing unchanged and not semantic admission"
+  },
+  "A2": {
+    "original_groups": 16,
+    "packets": [
+      {
+        "id": "G01a",
+        "group": "G01",
+        "title": "基本物品、複數及所有格",
+        "rows": [
+          345,
+          754,
+          761,
+          784,
+          786,
+          789,
+          792
+        ],
+        "A1_retrieval_candidates": [
+          "N",
+          "Q",
+          "D"
+        ],
+        "soft_before": [],
+        "purpose": "辨認及標示生活物品",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G02a",
+        "group": "G02",
+        "title": "指示詞、空主詞與指認",
+        "rows": [
+          325,
+          330,
+          335,
+          344,
+          1032,
+          1040,
+          1042,
+          1045
+        ],
+        "A1_retrieval_candidates": [
+          "B",
+          "D"
+        ],
+        "soft_before": [
+          "G01a"
+        ],
+        "purpose": "指認人物、物品與天氣",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G05a",
+        "group": "G05",
+        "title": "一般現在擴展及常用否定",
+        "rows": [
+          967,
+          975,
+          977,
+          978
+        ],
+        "A1_retrieval_candidates": [
+          "V",
+          "X",
+          "T"
+        ],
+        "soft_before": [],
+        "purpose": "理解及描述日常習慣",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G06a",
+        "group": "G06",
+        "title": "常用 be/do 問句與追問",
+        "rows": [
+          207,
+          208,
+          976,
+          1126,
+          1130,
+          1136,
+          1138
+        ],
+        "A1_retrieval_candidates": [
+          "Y",
+          "V",
+          "X"
+        ],
+        "soft_before": [
+          "G05a"
+        ],
+        "purpose": "日常資訊差問答；早期只用現在式，過去式範圍在 G07a 重現",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G04a",
+        "group": "G04",
+        "title": "時間、頻率、方式及位置",
+        "rows": [
+          88,
+          89,
+          90,
+          115,
+          132,
+          133,
+          135
+        ],
+        "A1_retrieval_candidates": [
+          "T",
+          "L"
+        ],
+        "soft_before": [
+          "G05a"
+        ],
+        "purpose": "聽取及傳達日程",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G03a",
+        "group": "G03",
+        "title": "多形容詞、評價與連綴動詞",
+        "rows": [
+          2,
+          42,
+          43,
+          51,
+          756,
+          1190,
+          1223,
+          319
+        ],
+        "A1_retrieval_candidates": [
+          "A",
+          "B"
+        ],
+        "soft_before": [
+          "G01a"
+        ],
+        "purpose": "物品描述；42 尚缺 GIU 直接錨點",
+        "prior_N_gap_only": [
+          42
+        ],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G01b",
+        "group": "G01",
+        "title": "不可數名詞及容器量詞",
+        "rows": [
+          361,
+          755,
+          791,
+          793,
+          796,
+          797,
+          1218
+        ],
+        "A1_retrieval_candidates": [
+          "Q",
+          "E",
+          "N"
+        ],
+        "soft_before": [
+          "G01a"
+        ],
+        "purpose": "食物與購物資訊",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G01c",
+        "group": "G01",
+        "title": "數量詞與數量否定",
+        "rows": [
+          358,
+          362,
+          365,
+          366,
+          373,
+          729,
+          730
+        ],
+        "A1_retrieval_candidates": [
+          "Q",
+          "E",
+          "X"
+        ],
+        "soft_before": [
+          "G01b",
+          "G05a"
+        ],
+        "purpose": "詢問及修正數量",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G11a",
+        "group": "G11",
+        "title": "情態肯否、能力及常用形式",
+        "rows": [
+          185,
+          702,
+          703,
+          706,
+          721,
+          1189
+        ],
+        "A1_retrieval_candidates": [
+          "C",
+          "X"
+        ],
+        "soft_before": [
+          "G05a"
+        ],
+        "purpose": "能力與限制",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G06b",
+        "group": "G06",
+        "title": "情態問句",
+        "rows": [
+          203,
+          1128,
+          1139
+        ],
+        "A1_retrieval_candidates": [
+          "C",
+          "Y"
+        ],
+        "soft_before": [
+          "G11a",
+          "G06a"
+        ],
+        "purpose": "求助和追問",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G10a",
+        "group": "G10",
+        "title": "許可、禮貌請求及建議",
+        "rows": [
+          495,
+          633,
+          637,
+          701,
+          705,
+          707,
+          979,
+          1129
+        ],
+        "A1_retrieval_candidates": [
+          "C",
+          "P",
+          "Y"
+        ],
+        "soft_before": [
+          "G06a",
+          "G06b"
+        ],
+        "purpose": "請求、建議及接受拒絕",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G02b",
+        "group": "G02",
+        "title": "指示詞回指與簡短回應",
+        "rows": [
+          332,
+          336,
+          338,
+          341,
+          1041,
+          1043,
+          1044,
+          1046
+        ],
+        "A1_retrieval_candidates": [
+          "D",
+          "R",
+          "B"
+        ],
+        "soft_before": [
+          "G02a"
+        ],
+        "purpose": "在短對話或短文追蹤指涉",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G03b",
+        "group": "G03",
+        "title": "比較級形式及比較",
+        "rows": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "A1_retrieval_candidates": [
+          "A",
+          "Q",
+          "B"
+        ],
+        "soft_before": [
+          "G03a"
+        ],
+        "purpose": "比較兩個選項",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G03c",
+        "group": "G03",
+        "title": "程度、介系詞補語及類比",
+        "rows": [
+          32,
+          33,
+          34,
+          36,
+          154
+        ],
+        "A1_retrieval_candidates": [
+          "A",
+          "L"
+        ],
+        "soft_before": [
+          "G03a"
+        ],
+        "purpose": "描述合適程度與相似性",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G04b",
+        "group": "G04",
+        "title": "程度、焦點與副詞組合",
+        "rows": [
+          83,
+          91,
+          92,
+          120,
+          134,
+          137,
+          144
+        ],
+        "A1_retrieval_candidates": [
+          "A",
+          "T"
+        ],
+        "soft_before": [
+          "G03a",
+          "G04a"
+        ],
+        "purpose": "描述程度及偏好",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G02c",
+        "group": "G02",
+        "title": "所有格、替代詞與反身詞",
+        "rows": [
+          991,
+          992,
+          993,
+          1006,
+          1072,
+          1073,
+          1074,
+          1098
+        ],
+        "A1_retrieval_candidates": [
+          "D",
+          "R",
+          "B"
+        ],
+        "soft_before": [
+          "G02b",
+          "G03a"
+        ],
+        "purpose": "描述物件所屬與選擇；1098 待來源審查",
+        "prior_N_gap_only": [
+          1098
+        ],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G01d",
+        "group": "G01",
+        "title": "數量代名詞及回指",
+        "rows": [
+          1057,
+          1058,
+          1060,
+          1062
+        ],
+        "A1_retrieval_candidates": [
+          "Q",
+          "R"
+        ],
+        "soft_before": [
+          "G01c",
+          "G02b"
+        ],
+        "purpose": "回指已知的物品與數量",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G05b",
+        "group": "G05",
+        "title": "現在進行、問句及暫時狀態",
+        "rows": [
+          954,
+          955,
+          957,
+          958,
+          960
+        ],
+        "A1_retrieval_candidates": [
+          "I",
+          "B",
+          "V"
+        ],
+        "soft_before": [
+          "G05a"
+        ],
+        "purpose": "比較習慣及當下情形",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G16a",
+        "group": "G16",
+        "title": "動詞補語及片語動詞",
+        "rows": [
+          782,
+          1177,
+          1179,
+          1198,
+          1199,
+          1201
+        ],
+        "A1_retrieval_candidates": [
+          "P",
+          "V",
+          "R"
+        ],
+        "soft_before": [
+          "G05a",
+          "G02c"
+        ],
+        "purpose": "興趣及常用動作；逐動詞限制",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G02d",
+        "group": "G02",
+        "title": "不定代名詞及否定擴展",
+        "rows": [
+          720,
+          1083,
+          1087,
+          1088,
+          1089,
+          1090,
+          1091,
+          1092
+        ],
+        "A1_retrieval_candidates": [
+          "R",
+          "X",
+          "P"
+        ],
+        "soft_before": [
+          "G02c",
+          "G16a",
+          "G05a"
+        ],
+        "purpose": "辨識非特定人物及事物；1091 待審",
+        "prior_N_gap_only": [
+          1091
+        ],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G03d",
+        "group": "G03",
+        "title": "最高級基本形式",
+        "rows": [
+          62,
+          64,
+          65,
+          66,
+          67,
+          70,
+          321
+        ],
+        "A1_retrieval_candidates": [
+          "A",
+          "Q"
+        ],
+        "soft_before": [
+          "G03b"
+        ],
+        "purpose": "在多個選項中選擇",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G03e",
+        "group": "G03",
+        "title": "最高級範圍及省略",
+        "rows": [
+          59,
+          60,
+          61,
+          63,
+          68
+        ],
+        "A1_retrieval_candidates": [
+          "A",
+          "D",
+          "L"
+        ],
+        "soft_before": [
+          "G03d",
+          "G02c"
+        ],
+        "purpose": "說明範圍及偏好",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G04c",
+        "group": "G04",
+        "title": "步驟、連接及篇章前置",
+        "rows": [
+          85,
+          93,
+          96,
+          113,
+          138,
+          394
+        ],
+        "A1_retrieval_candidates": [
+          "T",
+          "J",
+          "L"
+        ],
+        "soft_before": [
+          "G04a"
+        ],
+        "purpose": "讀取次序及組織訊息；96/138 待審",
+        "prior_N_gap_only": [
+          96,
+          138
+        ],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G12a",
+        "group": "G12",
+        "title": "指令、合作及連續步驟",
+        "rows": [
+          170,
+          184,
+          188,
+          189,
+          190,
+          191,
+          192,
+          722,
+          981
+        ],
+        "A1_retrieval_candidates": [
+          "V",
+          "J",
+          "L",
+          "C"
+        ],
+        "soft_before": [
+          "G04c",
+          "G05a"
+        ],
+        "purpose": "理解、傳達及執行指令",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G11b",
+        "group": "G11",
+        "title": "義務、禁止、必要與建議",
+        "rows": [
+          540,
+          541,
+          542,
+          543,
+          579,
+          582,
+          587,
+          627,
+          631
+        ],
+        "A1_retrieval_candidates": [
+          "C",
+          "X"
+        ],
+        "soft_before": [
+          "G11a",
+          "G06a"
+        ],
+        "purpose": "規則、旅行及生活安全",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G11c",
+        "group": "G11",
+        "title": "可能性、確定性及情態修飾",
+        "rows": [
+          482,
+          546,
+          552,
+          568,
+          573,
+          693,
+          694
+        ],
+        "A1_retrieval_candidates": [
+          "C",
+          "A"
+        ],
+        "soft_before": [
+          "G11a",
+          "G04b"
+        ],
+        "purpose": "評估選項及不確定訊息",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G07a",
+        "group": "G07",
+        "title": "一般過去肯否問與時間",
+        "rows": [
+          725,
+          885,
+          886,
+          890,
+          892
+        ],
+        "A1_retrieval_candidates": [
+          "H",
+          "J",
+          "V"
+        ],
+        "soft_before": [
+          "G06a"
+        ],
+        "purpose": "描述過去事件，重現 do 問句的過去式範圍",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G07b",
+        "group": "G07",
+        "title": "過去進行及事件背景",
+        "rows": [
+          845,
+          847,
+          848,
+          850
+        ],
+        "A1_retrieval_candidates": [
+          "H",
+          "I",
+          "J"
+        ],
+        "soft_before": [
+          "G07a",
+          "G05b"
+        ],
+        "purpose": "圖片故事、事件背景",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G06c",
+        "group": "G06",
+        "title": "進行式助動詞 be 問句",
+        "rows": [
+          1127,
+          1135
+        ],
+        "A1_retrieval_candidates": [
+          "Y",
+          "I",
+          "H"
+        ],
+        "soft_before": [
+          "G05b",
+          "G07b"
+        ],
+        "purpose": "現在及過去進行的問答",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G04d",
+        "group": "G04",
+        "title": "複合介系詞、-ing 與介系詞留置",
+        "rows": [
+          941,
+          942,
+          943,
+          944
+        ],
+        "A1_retrieval_candidates": [
+          "L",
+          "R",
+          "P"
+        ],
+        "soft_before": [
+          "G06a",
+          "G16a"
+        ],
+        "purpose": "詢問位置及活動搭配",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G08a",
+        "group": "G08",
+        "title": "現在完成式與經驗",
+        "rows": [
+          913,
+          914,
+          917,
+          918,
+          922,
+          925,
+          929
+        ],
+        "A1_retrieval_candidates": [
+          "H",
+          "T",
+          "V"
+        ],
+        "soft_before": [
+          "G07a",
+          "G04a"
+        ],
+        "purpose": "交換經驗，區分過去時間與延續至今",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G06d",
+        "group": "G06",
+        "title": "have/do 複合助動詞及完成式問否",
+        "rows": [
+          205,
+          1125,
+          1137,
+          1191,
+          186,
+          723
+        ],
+        "A1_retrieval_candidates": [
+          "Y",
+          "V",
+          "I",
+          "X"
+        ],
+        "soft_before": [
+          "G08a",
+          "G06c"
+        ],
+        "purpose": "現階段只核對 A2 現在完成式；1125 的過去完成式交叉參照不准入",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G06e",
+        "group": "G06",
+        "title": "否定問句與附加問句",
+        "rows": [
+          215,
+          216,
+          1119
+        ],
+        "A1_retrieval_candidates": [
+          "Y",
+          "C",
+          "X"
+        ],
+        "soft_before": [
+          "G06d",
+          "G11a"
+        ],
+        "purpose": "確認與修復對話",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G09a",
+        "group": "G09",
+        "title": "will/shall 基本未來問否與計畫",
+        "rows": [
+          438,
+          439,
+          440,
+          443,
+          656,
+          658,
+          659
+        ],
+        "A1_retrieval_candidates": [
+          "F",
+          "T",
+          "C"
+        ],
+        "soft_before": [
+          "G06a",
+          "G11a"
+        ],
+        "purpose": "討論計畫；不解除 A1 will 隔離",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G09b",
+        "group": "G09",
+        "title": "be going to 意圖與預測",
+        "rows": [
+          451,
+          452,
+          454,
+          460
+        ],
+        "A1_retrieval_candidates": [
+          "F",
+          "B",
+          "I"
+        ],
+        "soft_before": [
+          "G09a"
+        ],
+        "purpose": "提出意圖、詢問及預測",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G09c",
+        "group": "G09",
+        "title": "現在式與進行式表示未來",
+        "rows": [
+          466,
+          467,
+          471,
+          472,
+          473
+        ],
+        "A1_retrieval_candidates": [
+          "F",
+          "I",
+          "T"
+        ],
+        "soft_before": [
+          "G09b",
+          "G05b"
+        ],
+        "purpose": "行程及約定",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G10b",
+        "group": "G10",
+        "title": "shall/will 提議、請求與意願",
+        "rows": [
+          441,
+          442,
+          444,
+          450,
+          617,
+          619,
+          620,
+          624
+        ],
+        "A1_retrieval_candidates": [
+          "C",
+          "F",
+          "Y"
+        ],
+        "soft_before": [
+          "G09a",
+          "G10a"
+        ],
+        "purpose": "安排及協商",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G10c",
+        "group": "G10",
+        "title": "would/will 偏好、邀請及禮貌互動",
+        "rows": [
+          660,
+          664,
+          673,
+          674,
+          675,
+          676,
+          679,
+          680
+        ],
+        "A1_retrieval_candidates": [
+          "C",
+          "P",
+          "F"
+        ],
+        "soft_before": [
+          "G10b",
+          "G16a"
+        ],
+        "purpose": "接受拒絕及偏好；不解除 would like to HOLD",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G13a",
+        "group": "G13",
+        "title": "限定關係子句",
+        "rows": [
+          219,
+          220,
+          222,
+          227,
+          233,
+          759
+        ],
+        "A1_retrieval_candidates": [
+          "J",
+          "D",
+          "R"
+        ],
+        "soft_before": [
+          "G02d",
+          "G06a"
+        ],
+        "purpose": "具體說明人物與物品",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G13b",
+        "group": "G13",
+        "title": "目的、時間與基本從屬連接",
+        "rows": [
+          245,
+          246,
+          308
+        ],
+        "A1_retrieval_candidates": [
+          "J",
+          "T",
+          "V"
+        ],
+        "soft_before": [
+          "G07b",
+          "G04c"
+        ],
+        "purpose": "說明原因以外的目的及事件關係",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G13c",
+        "group": "G13",
+        "title": "條件、指令及將來情境",
+        "rows": [
+          244,
+          259,
+          260,
+          262,
+          263,
+          663,
+          968
+        ],
+        "A1_retrieval_candidates": [
+          "J",
+          "V",
+          "F",
+          "C"
+        ],
+        "soft_before": [
+          "G09a",
+          "G12a",
+          "G13b"
+        ],
+        "purpose": "處理簡單條件；不可直接引入較高級反事實形式",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G14a",
+        "group": "G14",
+        "title": "短訊、感嘆、回應及篇章標記",
+        "rows": [
+          209,
+          210,
+          381,
+          384,
+          1031,
+          1050
+        ],
+        "A1_retrieval_candidates": [
+          "R",
+          "J",
+          "F"
+        ],
+        "soft_before": [
+          "G04c",
+          "G10c"
+        ],
+        "purpose": "寫有目的的短訊；五項無直接 GIU 錨點待審",
+        "prior_N_gap_only": [
+          209,
+          210,
+          381,
+          1031,
+          1050
+        ],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G14b",
+        "group": "G14",
+        "title": "說與告知的簡單轉述",
+        "rows": [
+          1145,
+          1147,
+          1167,
+          1172,
+          1173
+        ],
+        "A1_retrieval_candidates": [
+          "R",
+          "J",
+          "B"
+        ],
+        "soft_before": [
+          "G02d",
+          "G13b"
+        ],
+        "purpose": "轉達訊息；區分 say/tell 配價與代名詞變化",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G15a",
+        "group": "G15",
+        "title": "有限被動構式",
+        "rows": [
+          806,
+          807,
+          808
+        ],
+        "A1_retrieval_candidates": [
+          "B",
+          "H",
+          "V"
+        ],
+        "soft_before": [
+          "G07a",
+          "G08a"
+        ],
+        "purpose": "辨識施事與受事，核對過去分詞及單數主詞",
+        "prior_N_gap_only": [],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G16b",
+        "group": "G16",
+        "title": "願望與通信結語",
+        "rows": [
+          1162,
+          1200
+        ],
+        "A1_retrieval_candidates": [
+          "P",
+          "F",
+          "J"
+        ],
+        "soft_before": [
+          "G16a",
+          "G10c",
+          "G14a"
+        ],
+        "purpose": "通信語塊；1162 待審，不將 1200 作為 1196 解除依據",
+        "prior_N_gap_only": [
+          1162
+        ],
+        "status": "CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "id": "G09d",
+        "group": "G09",
+        "title": "未來能力與未來進行式缺口",
+        "rows": [
+          407,
+          409,
+          515
+        ],
+        "A1_retrieval_candidates": [
+          "F",
+          "I",
+          "C"
+        ],
+        "soft_before": [
+          "G09c",
+          "G11a"
+        ],
+        "purpose": "407/409 僅缺口研究，不列作已準備的 A2 教學或 KET 必修",
+        "prior_N_gap_only": [
+          407,
+          409
+        ],
+        "status": "CANDIDATE_NOT_APPROVED"
+      }
+    ],
+    "focus_moves": [
+      {
+        "row": 185,
+        "original_group": "G05",
+        "successor_focus_group": "G11"
+      },
+      {
+        "row": 186,
+        "original_group": "G05",
+        "successor_focus_group": "G06"
+      },
+      {
+        "row": 723,
+        "original_group": "G05",
+        "successor_focus_group": "G06"
+      },
+      {
+        "row": 756,
+        "original_group": "G01",
+        "successor_focus_group": "G03"
+      },
+      {
+        "row": 976,
+        "original_group": "G05",
+        "successor_focus_group": "G06"
+      },
+      {
+        "row": 979,
+        "original_group": "G05",
+        "successor_focus_group": "G10"
+      },
+      {
+        "row": 981,
+        "original_group": "G05",
+        "successor_focus_group": "G12"
+      },
+      {
+        "row": 1129,
+        "original_group": "G06",
+        "successor_focus_group": "G10"
+      }
+    ],
+    "row_provenance": [
+      {
+        "row": 345,
+        "original_group": "G01",
+        "packet": "G01a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 754,
+        "original_group": "G01",
+        "packet": "G01a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 761,
+        "original_group": "G01",
+        "packet": "G01a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 784,
+        "original_group": "G01",
+        "packet": "G01a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 786,
+        "original_group": "G01",
+        "packet": "G01a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 789,
+        "original_group": "G01",
+        "packet": "G01a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 792,
+        "original_group": "G01",
+        "packet": "G01a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 325,
+        "original_group": "G02",
+        "packet": "G02a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 330,
+        "original_group": "G02",
+        "packet": "G02a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 335,
+        "original_group": "G02",
+        "packet": "G02a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 344,
+        "original_group": "G02",
+        "packet": "G02a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1032,
+        "original_group": "G02",
+        "packet": "G02a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1040,
+        "original_group": "G02",
+        "packet": "G02a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1042,
+        "original_group": "G02",
+        "packet": "G02a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1045,
+        "original_group": "G02",
+        "packet": "G02a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 967,
+        "original_group": "G05",
+        "packet": "G05a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 975,
+        "original_group": "G05",
+        "packet": "G05a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 977,
+        "original_group": "G05",
+        "packet": "G05a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 978,
+        "original_group": "G05",
+        "packet": "G05a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 207,
+        "original_group": "G06",
+        "packet": "G06a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 208,
+        "original_group": "G06",
+        "packet": "G06a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 976,
+        "original_group": "G05",
+        "packet": "G06a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1126,
+        "original_group": "G06",
+        "packet": "G06a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1130,
+        "original_group": "G06",
+        "packet": "G06a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1136,
+        "original_group": "G06",
+        "packet": "G06a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1138,
+        "original_group": "G06",
+        "packet": "G06a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 88,
+        "original_group": "G04",
+        "packet": "G04a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 89,
+        "original_group": "G04",
+        "packet": "G04a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 90,
+        "original_group": "G04",
+        "packet": "G04a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 115,
+        "original_group": "G04",
+        "packet": "G04a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 132,
+        "original_group": "G04",
+        "packet": "G04a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 133,
+        "original_group": "G04",
+        "packet": "G04a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 135,
+        "original_group": "G04",
+        "packet": "G04a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 2,
+        "original_group": "G03",
+        "packet": "G03a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 42,
+        "original_group": "G03",
+        "packet": "G03a",
+        "status": "GAP_ONLY_NO_DIRECT_GIU_ANCHOR"
+      },
+      {
+        "row": 43,
+        "original_group": "G03",
+        "packet": "G03a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 51,
+        "original_group": "G03",
+        "packet": "G03a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 756,
+        "original_group": "G01",
+        "packet": "G03a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1190,
+        "original_group": "G03",
+        "packet": "G03a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1223,
+        "original_group": "G03",
+        "packet": "G03a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 319,
+        "original_group": "G03",
+        "packet": "G03a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 361,
+        "original_group": "G01",
+        "packet": "G01b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 755,
+        "original_group": "G01",
+        "packet": "G01b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 791,
+        "original_group": "G01",
+        "packet": "G01b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 793,
+        "original_group": "G01",
+        "packet": "G01b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 796,
+        "original_group": "G01",
+        "packet": "G01b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 797,
+        "original_group": "G01",
+        "packet": "G01b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1218,
+        "original_group": "G01",
+        "packet": "G01b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 358,
+        "original_group": "G01",
+        "packet": "G01c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 362,
+        "original_group": "G01",
+        "packet": "G01c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 365,
+        "original_group": "G01",
+        "packet": "G01c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 366,
+        "original_group": "G01",
+        "packet": "G01c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 373,
+        "original_group": "G01",
+        "packet": "G01c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 729,
+        "original_group": "G01",
+        "packet": "G01c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 730,
+        "original_group": "G01",
+        "packet": "G01c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 185,
+        "original_group": "G05",
+        "packet": "G11a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 702,
+        "original_group": "G11",
+        "packet": "G11a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 703,
+        "original_group": "G11",
+        "packet": "G11a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 706,
+        "original_group": "G11",
+        "packet": "G11a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 721,
+        "original_group": "G11",
+        "packet": "G11a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1189,
+        "original_group": "G11",
+        "packet": "G11a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 203,
+        "original_group": "G06",
+        "packet": "G06b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1128,
+        "original_group": "G06",
+        "packet": "G06b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1139,
+        "original_group": "G06",
+        "packet": "G06b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 495,
+        "original_group": "G10",
+        "packet": "G10a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 633,
+        "original_group": "G10",
+        "packet": "G10a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 637,
+        "original_group": "G10",
+        "packet": "G10a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 701,
+        "original_group": "G10",
+        "packet": "G10a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 705,
+        "original_group": "G10",
+        "packet": "G10a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 707,
+        "original_group": "G10",
+        "packet": "G10a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 979,
+        "original_group": "G05",
+        "packet": "G10a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1129,
+        "original_group": "G06",
+        "packet": "G10a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 332,
+        "original_group": "G02",
+        "packet": "G02b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 336,
+        "original_group": "G02",
+        "packet": "G02b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 338,
+        "original_group": "G02",
+        "packet": "G02b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 341,
+        "original_group": "G02",
+        "packet": "G02b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1041,
+        "original_group": "G02",
+        "packet": "G02b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1043,
+        "original_group": "G02",
+        "packet": "G02b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1044,
+        "original_group": "G02",
+        "packet": "G02b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1046,
+        "original_group": "G02",
+        "packet": "G02b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 14,
+        "original_group": "G03",
+        "packet": "G03b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 15,
+        "original_group": "G03",
+        "packet": "G03b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 16,
+        "original_group": "G03",
+        "packet": "G03b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 17,
+        "original_group": "G03",
+        "packet": "G03b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 18,
+        "original_group": "G03",
+        "packet": "G03b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 19,
+        "original_group": "G03",
+        "packet": "G03b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 20,
+        "original_group": "G03",
+        "packet": "G03b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 21,
+        "original_group": "G03",
+        "packet": "G03b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 32,
+        "original_group": "G03",
+        "packet": "G03c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 33,
+        "original_group": "G03",
+        "packet": "G03c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 34,
+        "original_group": "G03",
+        "packet": "G03c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 36,
+        "original_group": "G03",
+        "packet": "G03c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 154,
+        "original_group": "G03",
+        "packet": "G03c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 83,
+        "original_group": "G04",
+        "packet": "G04b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 91,
+        "original_group": "G04",
+        "packet": "G04b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 92,
+        "original_group": "G04",
+        "packet": "G04b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 120,
+        "original_group": "G04",
+        "packet": "G04b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 134,
+        "original_group": "G04",
+        "packet": "G04b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 137,
+        "original_group": "G04",
+        "packet": "G04b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 144,
+        "original_group": "G04",
+        "packet": "G04b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 991,
+        "original_group": "G02",
+        "packet": "G02c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 992,
+        "original_group": "G02",
+        "packet": "G02c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 993,
+        "original_group": "G02",
+        "packet": "G02c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1006,
+        "original_group": "G02",
+        "packet": "G02c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1072,
+        "original_group": "G02",
+        "packet": "G02c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1073,
+        "original_group": "G02",
+        "packet": "G02c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1074,
+        "original_group": "G02",
+        "packet": "G02c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1098,
+        "original_group": "G02",
+        "packet": "G02c",
+        "status": "GAP_ONLY_NO_DIRECT_GIU_ANCHOR"
+      },
+      {
+        "row": 1057,
+        "original_group": "G01",
+        "packet": "G01d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1058,
+        "original_group": "G01",
+        "packet": "G01d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1060,
+        "original_group": "G01",
+        "packet": "G01d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1062,
+        "original_group": "G01",
+        "packet": "G01d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 954,
+        "original_group": "G05",
+        "packet": "G05b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 955,
+        "original_group": "G05",
+        "packet": "G05b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 957,
+        "original_group": "G05",
+        "packet": "G05b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 958,
+        "original_group": "G05",
+        "packet": "G05b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 960,
+        "original_group": "G05",
+        "packet": "G05b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 782,
+        "original_group": "G16",
+        "packet": "G16a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1177,
+        "original_group": "G16",
+        "packet": "G16a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1179,
+        "original_group": "G16",
+        "packet": "G16a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1198,
+        "original_group": "G16",
+        "packet": "G16a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1199,
+        "original_group": "G16",
+        "packet": "G16a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1201,
+        "original_group": "G16",
+        "packet": "G16a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 720,
+        "original_group": "G02",
+        "packet": "G02d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1083,
+        "original_group": "G02",
+        "packet": "G02d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1087,
+        "original_group": "G02",
+        "packet": "G02d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1088,
+        "original_group": "G02",
+        "packet": "G02d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1089,
+        "original_group": "G02",
+        "packet": "G02d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1090,
+        "original_group": "G02",
+        "packet": "G02d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1091,
+        "original_group": "G02",
+        "packet": "G02d",
+        "status": "GAP_ONLY_NO_DIRECT_GIU_ANCHOR"
+      },
+      {
+        "row": 1092,
+        "original_group": "G02",
+        "packet": "G02d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 62,
+        "original_group": "G03",
+        "packet": "G03d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 64,
+        "original_group": "G03",
+        "packet": "G03d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 65,
+        "original_group": "G03",
+        "packet": "G03d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 66,
+        "original_group": "G03",
+        "packet": "G03d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 67,
+        "original_group": "G03",
+        "packet": "G03d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 70,
+        "original_group": "G03",
+        "packet": "G03d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 321,
+        "original_group": "G03",
+        "packet": "G03d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 59,
+        "original_group": "G03",
+        "packet": "G03e",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 60,
+        "original_group": "G03",
+        "packet": "G03e",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 61,
+        "original_group": "G03",
+        "packet": "G03e",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 63,
+        "original_group": "G03",
+        "packet": "G03e",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 68,
+        "original_group": "G03",
+        "packet": "G03e",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 85,
+        "original_group": "G04",
+        "packet": "G04c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 93,
+        "original_group": "G04",
+        "packet": "G04c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 96,
+        "original_group": "G04",
+        "packet": "G04c",
+        "status": "GAP_ONLY_NO_DIRECT_GIU_ANCHOR"
+      },
+      {
+        "row": 113,
+        "original_group": "G04",
+        "packet": "G04c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 138,
+        "original_group": "G04",
+        "packet": "G04c",
+        "status": "GAP_ONLY_NO_DIRECT_GIU_ANCHOR"
+      },
+      {
+        "row": 394,
+        "original_group": "G04",
+        "packet": "G04c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 170,
+        "original_group": "G12",
+        "packet": "G12a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 184,
+        "original_group": "G12",
+        "packet": "G12a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 188,
+        "original_group": "G12",
+        "packet": "G12a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 189,
+        "original_group": "G12",
+        "packet": "G12a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 190,
+        "original_group": "G12",
+        "packet": "G12a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 191,
+        "original_group": "G12",
+        "packet": "G12a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 192,
+        "original_group": "G12",
+        "packet": "G12a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 722,
+        "original_group": "G12",
+        "packet": "G12a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 981,
+        "original_group": "G05",
+        "packet": "G12a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 540,
+        "original_group": "G11",
+        "packet": "G11b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 541,
+        "original_group": "G11",
+        "packet": "G11b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 542,
+        "original_group": "G11",
+        "packet": "G11b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 543,
+        "original_group": "G11",
+        "packet": "G11b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 579,
+        "original_group": "G11",
+        "packet": "G11b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 582,
+        "original_group": "G11",
+        "packet": "G11b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 587,
+        "original_group": "G11",
+        "packet": "G11b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 627,
+        "original_group": "G11",
+        "packet": "G11b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 631,
+        "original_group": "G11",
+        "packet": "G11b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 482,
+        "original_group": "G11",
+        "packet": "G11c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 546,
+        "original_group": "G11",
+        "packet": "G11c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 552,
+        "original_group": "G11",
+        "packet": "G11c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 568,
+        "original_group": "G11",
+        "packet": "G11c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 573,
+        "original_group": "G11",
+        "packet": "G11c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 693,
+        "original_group": "G11",
+        "packet": "G11c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 694,
+        "original_group": "G11",
+        "packet": "G11c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 725,
+        "original_group": "G07",
+        "packet": "G07a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 885,
+        "original_group": "G07",
+        "packet": "G07a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 886,
+        "original_group": "G07",
+        "packet": "G07a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 890,
+        "original_group": "G07",
+        "packet": "G07a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 892,
+        "original_group": "G07",
+        "packet": "G07a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 845,
+        "original_group": "G07",
+        "packet": "G07b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 847,
+        "original_group": "G07",
+        "packet": "G07b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 848,
+        "original_group": "G07",
+        "packet": "G07b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 850,
+        "original_group": "G07",
+        "packet": "G07b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1127,
+        "original_group": "G06",
+        "packet": "G06c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1135,
+        "original_group": "G06",
+        "packet": "G06c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 941,
+        "original_group": "G04",
+        "packet": "G04d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 942,
+        "original_group": "G04",
+        "packet": "G04d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 943,
+        "original_group": "G04",
+        "packet": "G04d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 944,
+        "original_group": "G04",
+        "packet": "G04d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 913,
+        "original_group": "G08",
+        "packet": "G08a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 914,
+        "original_group": "G08",
+        "packet": "G08a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 917,
+        "original_group": "G08",
+        "packet": "G08a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 918,
+        "original_group": "G08",
+        "packet": "G08a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 922,
+        "original_group": "G08",
+        "packet": "G08a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 925,
+        "original_group": "G08",
+        "packet": "G08a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 929,
+        "original_group": "G08",
+        "packet": "G08a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 205,
+        "original_group": "G06",
+        "packet": "G06d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1125,
+        "original_group": "G06",
+        "packet": "G06d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1137,
+        "original_group": "G06",
+        "packet": "G06d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1191,
+        "original_group": "G06",
+        "packet": "G06d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 186,
+        "original_group": "G05",
+        "packet": "G06d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 723,
+        "original_group": "G05",
+        "packet": "G06d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 215,
+        "original_group": "G06",
+        "packet": "G06e",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 216,
+        "original_group": "G06",
+        "packet": "G06e",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1119,
+        "original_group": "G06",
+        "packet": "G06e",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 438,
+        "original_group": "G09",
+        "packet": "G09a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 439,
+        "original_group": "G09",
+        "packet": "G09a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 440,
+        "original_group": "G09",
+        "packet": "G09a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 443,
+        "original_group": "G09",
+        "packet": "G09a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 656,
+        "original_group": "G09",
+        "packet": "G09a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 658,
+        "original_group": "G09",
+        "packet": "G09a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 659,
+        "original_group": "G09",
+        "packet": "G09a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 451,
+        "original_group": "G09",
+        "packet": "G09b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 452,
+        "original_group": "G09",
+        "packet": "G09b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 454,
+        "original_group": "G09",
+        "packet": "G09b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 460,
+        "original_group": "G09",
+        "packet": "G09b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 466,
+        "original_group": "G09",
+        "packet": "G09c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 467,
+        "original_group": "G09",
+        "packet": "G09c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 471,
+        "original_group": "G09",
+        "packet": "G09c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 472,
+        "original_group": "G09",
+        "packet": "G09c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 473,
+        "original_group": "G09",
+        "packet": "G09c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 441,
+        "original_group": "G10",
+        "packet": "G10b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 442,
+        "original_group": "G10",
+        "packet": "G10b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 444,
+        "original_group": "G10",
+        "packet": "G10b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 450,
+        "original_group": "G10",
+        "packet": "G10b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 617,
+        "original_group": "G10",
+        "packet": "G10b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 619,
+        "original_group": "G10",
+        "packet": "G10b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 620,
+        "original_group": "G10",
+        "packet": "G10b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 624,
+        "original_group": "G10",
+        "packet": "G10b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 660,
+        "original_group": "G10",
+        "packet": "G10c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 664,
+        "original_group": "G10",
+        "packet": "G10c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 673,
+        "original_group": "G10",
+        "packet": "G10c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 674,
+        "original_group": "G10",
+        "packet": "G10c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 675,
+        "original_group": "G10",
+        "packet": "G10c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 676,
+        "original_group": "G10",
+        "packet": "G10c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 679,
+        "original_group": "G10",
+        "packet": "G10c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 680,
+        "original_group": "G10",
+        "packet": "G10c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 219,
+        "original_group": "G13",
+        "packet": "G13a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 220,
+        "original_group": "G13",
+        "packet": "G13a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 222,
+        "original_group": "G13",
+        "packet": "G13a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 227,
+        "original_group": "G13",
+        "packet": "G13a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 233,
+        "original_group": "G13",
+        "packet": "G13a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 759,
+        "original_group": "G13",
+        "packet": "G13a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 245,
+        "original_group": "G13",
+        "packet": "G13b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 246,
+        "original_group": "G13",
+        "packet": "G13b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 308,
+        "original_group": "G13",
+        "packet": "G13b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 244,
+        "original_group": "G13",
+        "packet": "G13c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 259,
+        "original_group": "G13",
+        "packet": "G13c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 260,
+        "original_group": "G13",
+        "packet": "G13c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 262,
+        "original_group": "G13",
+        "packet": "G13c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 263,
+        "original_group": "G13",
+        "packet": "G13c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 663,
+        "original_group": "G13",
+        "packet": "G13c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 968,
+        "original_group": "G13",
+        "packet": "G13c",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 209,
+        "original_group": "G14",
+        "packet": "G14a",
+        "status": "GAP_ONLY_NO_DIRECT_GIU_ANCHOR"
+      },
+      {
+        "row": 210,
+        "original_group": "G14",
+        "packet": "G14a",
+        "status": "GAP_ONLY_NO_DIRECT_GIU_ANCHOR"
+      },
+      {
+        "row": 381,
+        "original_group": "G14",
+        "packet": "G14a",
+        "status": "GAP_ONLY_NO_DIRECT_GIU_ANCHOR"
+      },
+      {
+        "row": 384,
+        "original_group": "G14",
+        "packet": "G14a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1031,
+        "original_group": "G14",
+        "packet": "G14a",
+        "status": "GAP_ONLY_NO_DIRECT_GIU_ANCHOR"
+      },
+      {
+        "row": 1050,
+        "original_group": "G14",
+        "packet": "G14a",
+        "status": "GAP_ONLY_NO_DIRECT_GIU_ANCHOR"
+      },
+      {
+        "row": 1145,
+        "original_group": "G14",
+        "packet": "G14b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1147,
+        "original_group": "G14",
+        "packet": "G14b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1167,
+        "original_group": "G14",
+        "packet": "G14b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1172,
+        "original_group": "G14",
+        "packet": "G14b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1173,
+        "original_group": "G14",
+        "packet": "G14b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 806,
+        "original_group": "G15",
+        "packet": "G15a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 807,
+        "original_group": "G15",
+        "packet": "G15a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 808,
+        "original_group": "G15",
+        "packet": "G15a",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 1162,
+        "original_group": "G16",
+        "packet": "G16b",
+        "status": "GAP_ONLY_NO_DIRECT_GIU_ANCHOR"
+      },
+      {
+        "row": 1200,
+        "original_group": "G16",
+        "packet": "G16b",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      },
+      {
+        "row": 407,
+        "original_group": "G09",
+        "packet": "G09d",
+        "status": "GAP_ONLY_NO_DIRECT_GIU_ANCHOR"
+      },
+      {
+        "row": 409,
+        "original_group": "G09",
+        "packet": "G09d",
+        "status": "GAP_ONLY_NO_DIRECT_GIU_ANCHOR"
+      },
+      {
+        "row": 515,
+        "original_group": "G09",
+        "packet": "G09d",
+        "status": "RESEARCH_CANDIDATE_NOT_APPROVED"
+      }
+    ],
+    "bridge_evidence_successor": [
+      {
+        "a1_rows": [
+          181,
+          206
+        ],
+        "a2_rows": [
+          203,
+          205,
+          208,
+          1126,
+          1136
+        ],
+        "GIU": [
+          "S04-P47-AUXQ",
+          "S04-P48-OBJQ",
+          "S04-P47-DOQ",
+          "S04-R03-P07-YN",
+          "S04-R03-P18-NEGQ",
+          "S04-P47-GAP"
+        ],
+        "scope": "BE interrogative to additional auxiliaries and object WH; A1 BE questions are not proof of do-support.",
+        "risk": "A2 have questions revisit after relevant form",
+        "guard": "Candidate evidence only, preserve existing source route; no hard dependency"
+      },
+      {
+        "a1_rows": [
+          887,
+          889
+        ],
+        "a2_rows": [
+          885,
+          886,
+          890,
+          929
+        ],
+        "GIU": [
+          "S04-R03-P14-REG",
+          "S04-R03-P14-IRREG",
+          "S04-R03-P15-YN",
+          "S04-R03-P15-WH",
+          "S04-R03-P20-EXP",
+          "S04-R03-P20-FREQ"
+        ],
+        "scope": "Limited past statements to broader forms, questions and experience contrast.",
+        "risk": "GIU sequence deferred; present perfect not equivalent to past",
+        "guard": "Candidate evidence only, preserve existing source route; no hard dependency"
+      },
+      {
+        "a1_rows": [
+          953,
+          956,
+          1182,
+          661
+        ],
+        "a2_rows": [
+          438,
+          443,
+          454,
+          467
+        ],
+        "GIU": [
+          "S04-P30-FORM",
+          "S04-P30-PLANCON",
+          "S04-P29-FORM",
+          "S04-P29-INTENT",
+          "S04-P28-ARRANGE",
+          "S04-P28-NEGQ"
+        ],
+        "scope": "Progressive and retained will intention toward future forms and arrangements.",
+        "risk": "Sequence-deferred source roles; no auto release of A1 436/437",
+        "guard": "Candidate evidence only, preserve existing source route; no hard dependency"
+      },
+      {
+        "a1_rows": [
+          488,
+          490,
+          724,
+          672
+        ],
+        "a2_rows": [
+          680,
+          701,
+          675
+        ],
+        "GIU": [
+          "S04-P37-INVITE",
+          "S04-P37-OFFER",
+          "S04-P33-REQ",
+          "S04-P37-WANT",
+          "S04-R03-P55-WOULD"
+        ],
+        "scope": "Extend basic modality and wishes to polite request and offer.",
+        "risk": "Do not unlock quarantined can offer/question or would like to by analogy.",
+        "guard": "Candidate evidence only, preserve existing source route; no hard dependency"
+      },
+      {
+        "a1_rows": [
+          1192,
+          1197
+        ],
+        "a2_rows": [
+          1198,
+          1200
+        ],
+        "GIU": [
+          "S04-R03-P55-BOTH",
+          "S04-P37-PREF",
+          "S04-P37-REPLY",
+          "S04-R03-P55-WOULD"
+        ],
+        "scope": "Expand verb-specific complement alternatives; do not generalize all verbs allow both.",
+        "risk": "Partial prior mapping and deferred sequence",
+        "guard": "Candidate evidence only, preserve existing source route; no hard dependency"
+      },
+      {
+        "a1_rows": [
+          179,
+          971
+        ],
+        "a2_rows": [
+          184,
+          188,
+          190,
+          191,
+          170
+        ],
+        "GIU": [
+          "S04-P38-BASE",
+          "S04-P38-NEG",
+          "S04-P38-LETS",
+          "S04-P100-MULTI",
+          "S04-P113-ROUTE"
+        ],
+        "scope": "A1 supported instruction overlay to imperative/sequence production; statement not equivalent to imperative.",
+        "risk": "Not retroactive A1 grammar admission",
+        "guard": "Candidate evidence only, preserve existing source route; no hard dependency"
+      },
+      {
+        "a1_rows": [
+          179,
+          1216
+        ],
+        "a2_rows": [
+          806,
+          807
+        ],
+        "GIU": [
+          "S04-P24-PAST",
+          "S04-P24-PRESENT"
+        ],
+        "scope": "BE complement is not passive; need past participle and agent/patient contrast.",
+        "risk": "Sequence deferred, no automatic admission.",
+        "guard": "Candidate evidence only, preserve existing source route; no hard dependency"
+      },
+      {
+        "a1_rows": [
+          179,
+          1025
+        ],
+        "a2_rows": [
+          1145,
+          1147
+        ],
+        "GIU": [
+          "S04-P53-VALENCY",
+          "S04-P53-REF",
+          "S04-P53-THAT",
+          "S04-P53-REPORT"
+        ],
+        "scope": "Simple statement and reference to reported statements with relevant pronoun shift.",
+        "risk": "Do not require broad tense backshift or B1 reporting forms.",
+        "guard": "Candidate evidence only, preserve existing source route; no hard dependency"
+      }
+    ],
+    "assessment_candidates": [
+      {
+        "outcome": "MR132-A2-001",
+        "domain": "L",
+        "primary_candidate_packet": "G06a",
+        "primary_packet_group": "G06",
+        "A1_outcome_candidates": [
+          "MR130-A1-001",
+          "MR130-A1-002",
+          "MR130-A1-003"
+        ],
+        "evidence": "找出人物、時間、地點或選項；不依賴已看過的逐字稿",
+        "source_scope": "KET L1 L3 L5",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-002",
+        "domain": "L",
+        "primary_candidate_packet": "G04a",
+        "primary_packet_group": "G04",
+        "A1_outcome_candidates": [
+          "MR130-A1-002",
+          "MR130-A1-003"
+        ],
+        "evidence": "聽取新公告後填寫指定資訊欄",
+        "source_scope": "KET L2 L4",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-003",
+        "domain": "L",
+        "primary_candidate_packet": "G12a",
+        "primary_packet_group": "G12",
+        "A1_outcome_candidates": [
+          "MR130-A1-004"
+        ],
+        "evidence": "依清楚口語完成新情境的兩至數個步驟",
+        "source_scope": "CEFR reception",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-004",
+        "domain": "L",
+        "primary_candidate_packet": "G10a",
+        "primary_packet_group": "G10",
+        "A1_outcome_candidates": [
+          "MR130-A1-003",
+          "MR130-A1-006"
+        ],
+        "evidence": "選出主要訊息並指出一項可聽得的理由",
+        "source_scope": "KET L4",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-005",
+        "domain": "R",
+        "primary_candidate_packet": "G09c",
+        "primary_packet_group": "G09",
+        "A1_outcome_candidates": [
+          "MR130-A1-005",
+          "MR130-A1-009"
+        ],
+        "evidence": "讀懂告示、短訊或通知的目的",
+        "source_scope": "KET RW1",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-006",
+        "domain": "R",
+        "primary_candidate_packet": "G03b",
+        "primary_packet_group": "G03",
+        "A1_outcome_candidates": [
+          "MR130-A1-005",
+          "MR130-A1-007",
+          "MR130-A1-009"
+        ],
+        "evidence": "在陌生文本中尋找符合條件的資訊",
+        "source_scope": "KET RW2",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-007",
+        "domain": "R",
+        "primary_candidate_packet": "G07b",
+        "primary_packet_group": "G07",
+        "A1_outcome_candidates": [
+          "MR130-A1-007",
+          "MR130-A1-008"
+        ],
+        "evidence": "回答主旨、事件次序、人物指涉及明示細節",
+        "source_scope": "KET RW3",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-008",
+        "domain": "R",
+        "primary_candidate_packet": "G16a",
+        "primary_packet_group": "G16",
+        "A1_outcome_candidates": [
+          "MR130-A1-005",
+          "MR130-A1-007",
+          "MR130-A1-026"
+        ],
+        "evidence": "在新文本辨識語境適切詞彙，不只依字面翻譯",
+        "source_scope": "KET RW4",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-009",
+        "domain": "R",
+        "primary_candidate_packet": "G14a",
+        "primary_packet_group": "G14",
+        "A1_outcome_candidates": [
+          "MR130-A1-005",
+          "MR130-A1-009"
+        ],
+        "evidence": "辨識文本類型及主要話題，說明可觀察線索",
+        "source_scope": "CEFR identifying cues",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-010",
+        "domain": "SP",
+        "primary_candidate_packet": "G05b",
+        "primary_packet_group": "G05",
+        "A1_outcome_candidates": [
+          "MR130-A1-010",
+          "MR130-A1-011",
+          "MR130-A1-012",
+          "MR130-A1-013"
+        ],
+        "evidence": "以相連短句介紹熟悉主題；保留可理解性",
+        "source_scope": "CEFR spoken production",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-011",
+        "domain": "SP",
+        "primary_candidate_packet": "G07b",
+        "primary_packet_group": "G07",
+        "A1_outcome_candidates": [
+          "MR130-A1-014",
+          "MR130-A1-024"
+        ],
+        "evidence": "由圖片或新提示描述事件及先後關係",
+        "source_scope": "CEFR spoken production",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-012",
+        "domain": "SP",
+        "primary_candidate_packet": "G09c",
+        "primary_packet_group": "G09",
+        "A1_outcome_candidates": [
+          "MR130-A1-013",
+          "MR130-A1-019",
+          "MR130-A1-024"
+        ],
+        "evidence": "提出一項計畫及可理解理由",
+        "source_scope": "CEFR spoken production; KET S2 reason",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-013",
+        "domain": "SP",
+        "primary_candidate_packet": "G03e",
+        "primary_packet_group": "G03",
+        "A1_outcome_candidates": [
+          "MR130-A1-011",
+          "MR130-A1-013",
+          "MR130-A1-019"
+        ],
+        "evidence": "比較兩個選項並給理由",
+        "source_scope": "KET S2",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-014",
+        "domain": "SI",
+        "primary_candidate_packet": "G06a",
+        "primary_packet_group": "G06",
+        "A1_outcome_candidates": [
+          "MR130-A1-015",
+          "MR130-A1-016"
+        ],
+        "evidence": "在雙向對話中回答並提出相關問題",
+        "source_scope": "KET S1",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-015",
+        "domain": "SI",
+        "primary_candidate_packet": "G10a",
+        "primary_packet_group": "G10",
+        "A1_outcome_candidates": [
+          "MR130-A1-017",
+          "MR130-A1-018"
+        ],
+        "evidence": "在角色互動中取得所需資訊或物件",
+        "source_scope": "CEFR routine exchange",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-016",
+        "domain": "SI",
+        "primary_candidate_packet": "G10c",
+        "primary_packet_group": "G10",
+        "A1_outcome_candidates": [
+          "MR130-A1-017",
+          "MR130-A1-019"
+        ],
+        "evidence": "對新的邀請提出回應及可行安排",
+        "source_scope": "CEFR interaction; KET S2",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-017",
+        "domain": "SI",
+        "primary_candidate_packet": "G03e",
+        "primary_packet_group": "G03",
+        "A1_outcome_candidates": [
+          "MR130-A1-013",
+          "MR130-A1-019"
+        ],
+        "evidence": "提出看法、詢問對方、回應對方理由",
+        "source_scope": "KET S2",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-018",
+        "domain": "SI",
+        "primary_candidate_packet": "G06e",
+        "primary_packet_group": "G06",
+        "A1_outcome_candidates": [
+          "MR130-A1-020"
+        ],
+        "evidence": "資訊缺失時主動求澄清，取得正確訊息",
+        "source_scope": "CEFR interaction strategy",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-019",
+        "domain": "W",
+        "primary_candidate_packet": "G12a",
+        "primary_packet_group": "G12",
+        "A1_outcome_candidates": [
+          "MR130-A1-021",
+          "MR130-A1-025"
+        ],
+        "evidence": "依目的填入所需資訊，辨識關鍵內容",
+        "source_scope": "CEFR notes and forms",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-020",
+        "domain": "W",
+        "primary_candidate_packet": "G14a",
+        "primary_packet_group": "G14",
+        "A1_outcome_candidates": [
+          "MR130-A1-022",
+          "MR130-A1-023",
+          "MR130-A1-024"
+        ],
+        "evidence": "KET 模式至少25詞並完成題意；另有非考試短訊模式",
+        "source_scope": "KET RW6",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-021",
+        "domain": "W",
+        "primary_candidate_packet": "G07b",
+        "primary_packet_group": "G07",
+        "A1_outcome_candidates": [
+          "MR130-A1-014",
+          "MR130-A1-022",
+          "MR130-A1-024"
+        ],
+        "evidence": "KET 模式至少35詞，三圖內容相連；不以字數代替品質",
+        "source_scope": "KET RW7",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-022",
+        "domain": "M",
+        "primary_candidate_packet": "G14b",
+        "primary_packet_group": "G14",
+        "A1_outcome_candidates": [
+          "MR130-A1-025",
+          "MR130-A1-026"
+        ],
+        "evidence": "保持原文關鍵資訊；依來源與語言條件評估",
+        "source_scope": "CEFR mediation selected candidate",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-023",
+        "domain": "M",
+        "primary_candidate_packet": "G12a",
+        "primary_packet_group": "G12",
+        "A1_outcome_candidates": [
+          "MR130-A1-004",
+          "MR130-A1-025",
+          "MR130-A1-026"
+        ],
+        "evidence": "按原順序轉達步驟，允許適切支援",
+        "source_scope": "CEFR mediation selected candidate",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-024",
+        "domain": "LP",
+        "primary_candidate_packet": "G16a",
+        "primary_packet_group": "G16",
+        "A1_outcome_candidates": [
+          "MR130-A1-027",
+          "MR130-A1-028",
+          "MR130-A1-029"
+        ],
+        "evidence": "在新語境選擇合適形式及詞義；KET 填空僅為部分證據",
+        "source_scope": "KET RW4 RW5; CEFR linguistic",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-025",
+        "domain": "LP",
+        "primary_candidate_packet": "G13b",
+        "primary_packet_group": "G13",
+        "A1_outcome_candidates": [
+          "MR130-A1-024",
+          "MR130-A1-027",
+          "MR130-A1-028"
+        ],
+        "evidence": "新短文或口語可辨事件、指涉、原因",
+        "source_scope": "CEFR pragmatic; KET RW5 RW6 RW7",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      },
+      {
+        "outcome": "MR132-A2-026",
+        "domain": "LP",
+        "primary_candidate_packet": "G06e",
+        "primary_packet_group": "G06",
+        "A1_outcome_candidates": [
+          "MR130-A1-020",
+          "MR130-A1-030"
+        ],
+        "evidence": "不同任務辨識可理解性、詞句連接、修復及書寫；音訊實測待補",
+        "source_scope": "CEFR qualitative aspects; KET S",
+        "status": "ASSESSMENT_DESIGN_ONLY",
+        "test_modes": [
+          "supported practice",
+          "unseen comparable task",
+          "delayed check"
+        ],
+        "guard": "No group-wide prerequisite or attainment inference; audio and learner evidence required for L or pronunciation, reciprocal interaction requires partner response"
+      }
+    ]
+  },
+  "integrated": {
+    "order": [
+      "A1_N",
+      "A1_B",
+      "A1_D",
+      "A1_Y",
+      "A1_Q",
+      "A1_V",
+      "A1_C",
+      "A1_L",
+      "A1_A",
+      "A1_E",
+      "A1_X",
+      "A1_T",
+      "A1_P",
+      "A1_R",
+      "A1_I",
+      "A1_J",
+      "A1_H",
+      "A1_F",
+      "G01a",
+      "G02a",
+      "G05a",
+      "G06a",
+      "G04a",
+      "G03a",
+      "G01b",
+      "G01c",
+      "G11a",
+      "G06b",
+      "G10a",
+      "G02b",
+      "G03b",
+      "G03c",
+      "G04b",
+      "G02c",
+      "G01d",
+      "G05b",
+      "G16a",
+      "G02d",
+      "G03d",
+      "G03e",
+      "G04c",
+      "G12a",
+      "G11b",
+      "G11c",
+      "G07a",
+      "G07b",
+      "G06c",
+      "G04d",
+      "G08a",
+      "G06d",
+      "G06e",
+      "G09a",
+      "G09b",
+      "G09c",
+      "G10b",
+      "G10c",
+      "G13a",
+      "G13b",
+      "G13c",
+      "G14a",
+      "G14b",
+      "G15a",
+      "G16b",
+      "G09d"
+    ],
+    "windows": [
+      {
+        "window": 1,
+        "introduce": "A1_N",
+        "new_rows": 5,
+        "review": [],
+        "review_row_proxy": 0,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": [
+          15,
+          30
+        ]
+      },
+      {
+        "window": 2,
+        "introduce": "A1_B",
+        "new_rows": 6,
+        "review": [
+          "A1_N"
+        ],
+        "review_row_proxy": 5,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": [
+          4,
+          21
+        ]
+      },
+      {
+        "window": 3,
+        "introduce": "A1_D",
+        "new_rows": 4,
+        "review": [
+          "A1_B"
+        ],
+        "review_row_proxy": 6,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": [
+          26
+        ]
+      },
+      {
+        "window": 4,
+        "introduce": "A1_Y",
+        "new_rows": 4,
+        "review": [
+          "A1_N",
+          "A1_D"
+        ],
+        "review_row_proxy": 9,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": [
+          4,
+          15,
+          23,
+          30
+        ]
+      },
+      {
+        "window": 5,
+        "introduce": "A1_Q",
+        "new_rows": 4,
+        "review": [
+          "A1_B",
+          "A1_Y"
+        ],
+        "review_row_proxy": 10,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": [
+          21
+        ]
+      },
+      {
+        "window": 6,
+        "introduce": "A1_V",
+        "new_rows": 4,
+        "review": [
+          "A1_D",
+          "A1_Q"
+        ],
+        "review_row_proxy": 8,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 7,
+        "introduce": "A1_C",
+        "new_rows": 10,
+        "review": [
+          "A1_N",
+          "A1_Y",
+          "A1_V"
+        ],
+        "review_row_proxy": 13,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": [
+          15,
+          23,
+          30
+        ]
+      },
+      {
+        "window": 8,
+        "introduce": "A1_L",
+        "new_rows": 7,
+        "review": [
+          "A1_B",
+          "A1_Q",
+          "A1_C"
+        ],
+        "review_row_proxy": 20,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": [
+          4,
+          26
+        ]
+      },
+      {
+        "window": 9,
+        "introduce": "A1_A",
+        "new_rows": 11,
+        "review": [
+          "A1_D",
+          "A1_V",
+          "A1_L"
+        ],
+        "review_row_proxy": 15,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 10,
+        "introduce": "A1_E",
+        "new_rows": 2,
+        "review": [
+          "A1_Y",
+          "A1_C",
+          "A1_A"
+        ],
+        "review_row_proxy": 25,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 11,
+        "introduce": "A1_X",
+        "new_rows": 3,
+        "review": [
+          "A1_Q",
+          "A1_L",
+          "A1_E"
+        ],
+        "review_row_proxy": 13,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 12,
+        "introduce": "A1_T",
+        "new_rows": 9,
+        "review": [
+          "A1_V",
+          "A1_A",
+          "A1_X"
+        ],
+        "review_row_proxy": 18,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": [
+          21,
+          26,
+          30
+        ]
+      },
+      {
+        "window": 13,
+        "introduce": "A1_P",
+        "new_rows": 5,
+        "review": [
+          "A1_C",
+          "A1_E",
+          "A1_T"
+        ],
+        "review_row_proxy": 21,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": [
+          23
+        ]
+      },
+      {
+        "window": 14,
+        "introduce": "A1_R",
+        "new_rows": 5,
+        "review": [
+          "A1_L",
+          "A1_X",
+          "A1_P"
+        ],
+        "review_row_proxy": 15,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 15,
+        "introduce": "A1_I",
+        "new_rows": 3,
+        "review": [
+          "A1_A",
+          "A1_T",
+          "A1_R"
+        ],
+        "review_row_proxy": 25,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": [
+          4
+        ]
+      },
+      {
+        "window": 16,
+        "introduce": "A1_J",
+        "new_rows": 8,
+        "review": [
+          "A1_E",
+          "A1_P",
+          "A1_I"
+        ],
+        "review_row_proxy": 10,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 17,
+        "introduce": "A1_H",
+        "new_rows": 2,
+        "review": [
+          "A1_X",
+          "A1_R",
+          "A1_J"
+        ],
+        "review_row_proxy": 16,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 18,
+        "introduce": "A1_F",
+        "new_rows": 7,
+        "review": [
+          "A1_T",
+          "A1_I",
+          "A1_H"
+        ],
+        "review_row_proxy": 14,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": [
+          15,
+          21,
+          23,
+          26,
+          30
+        ]
+      },
+      {
+        "window": 19,
+        "introduce": "G01a",
+        "new_rows": 7,
+        "review": [
+          "A1_P",
+          "A1_J",
+          "A1_F"
+        ],
+        "review_row_proxy": 20,
+        "A1_targeted_retrieval": [
+          "N",
+          "Q",
+          "D"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 20,
+        "introduce": "G02a",
+        "new_rows": 8,
+        "review": [
+          "A1_R",
+          "A1_H",
+          "G01a"
+        ],
+        "review_row_proxy": 14,
+        "A1_targeted_retrieval": [
+          "B",
+          "D"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 21,
+        "introduce": "G05a",
+        "new_rows": 4,
+        "review": [
+          "A1_I",
+          "A1_F",
+          "G02a"
+        ],
+        "review_row_proxy": 18,
+        "A1_targeted_retrieval": [
+          "V",
+          "X",
+          "T"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 22,
+        "introduce": "G06a",
+        "new_rows": 7,
+        "review": [
+          "A1_J",
+          "G01a",
+          "G05a"
+        ],
+        "review_row_proxy": 19,
+        "A1_targeted_retrieval": [
+          "Y",
+          "V",
+          "X"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 23,
+        "introduce": "G04a",
+        "new_rows": 7,
+        "review": [
+          "A1_H",
+          "G02a",
+          "G06a"
+        ],
+        "review_row_proxy": 17,
+        "A1_targeted_retrieval": [
+          "T",
+          "L"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 24,
+        "introduce": "G03a",
+        "new_rows": 8,
+        "review": [
+          "A1_F",
+          "G05a",
+          "G04a"
+        ],
+        "review_row_proxy": 18,
+        "A1_targeted_retrieval": [
+          "A",
+          "B"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 25,
+        "introduce": "G01b",
+        "new_rows": 7,
+        "review": [
+          "G01a",
+          "G06a",
+          "G03a"
+        ],
+        "review_row_proxy": 22,
+        "A1_targeted_retrieval": [
+          "Q",
+          "E",
+          "N"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 26,
+        "introduce": "G01c",
+        "new_rows": 7,
+        "review": [
+          "G02a",
+          "G04a",
+          "G01b"
+        ],
+        "review_row_proxy": 22,
+        "A1_targeted_retrieval": [
+          "Q",
+          "E",
+          "X"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 27,
+        "introduce": "G11a",
+        "new_rows": 6,
+        "review": [
+          "G05a",
+          "G03a",
+          "G01c"
+        ],
+        "review_row_proxy": 19,
+        "A1_targeted_retrieval": [
+          "C",
+          "X"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 28,
+        "introduce": "G06b",
+        "new_rows": 3,
+        "review": [
+          "G06a",
+          "G01b",
+          "G11a"
+        ],
+        "review_row_proxy": 20,
+        "A1_targeted_retrieval": [
+          "C",
+          "Y"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 29,
+        "introduce": "G10a",
+        "new_rows": 8,
+        "review": [
+          "G04a",
+          "G01c",
+          "G06b"
+        ],
+        "review_row_proxy": 17,
+        "A1_targeted_retrieval": [
+          "C",
+          "P",
+          "Y"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 30,
+        "introduce": "G02b",
+        "new_rows": 8,
+        "review": [
+          "G03a",
+          "G11a",
+          "G10a"
+        ],
+        "review_row_proxy": 22,
+        "A1_targeted_retrieval": [
+          "D",
+          "R",
+          "B"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 31,
+        "introduce": "G03b",
+        "new_rows": 8,
+        "review": [
+          "G01b",
+          "G06b",
+          "G02b"
+        ],
+        "review_row_proxy": 18,
+        "A1_targeted_retrieval": [
+          "A",
+          "Q",
+          "B"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 32,
+        "introduce": "G03c",
+        "new_rows": 5,
+        "review": [
+          "G01c",
+          "G10a",
+          "G03b"
+        ],
+        "review_row_proxy": 23,
+        "A1_targeted_retrieval": [
+          "A",
+          "L"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 33,
+        "introduce": "G04b",
+        "new_rows": 7,
+        "review": [
+          "G11a",
+          "G02b",
+          "G03c"
+        ],
+        "review_row_proxy": 19,
+        "A1_targeted_retrieval": [
+          "A",
+          "T"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 34,
+        "introduce": "G02c",
+        "new_rows": 8,
+        "review": [
+          "G06b",
+          "G03b",
+          "G04b"
+        ],
+        "review_row_proxy": 18,
+        "A1_targeted_retrieval": [
+          "D",
+          "R",
+          "B"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 35,
+        "introduce": "G01d",
+        "new_rows": 4,
+        "review": [
+          "G10a",
+          "G03c",
+          "G02c"
+        ],
+        "review_row_proxy": 21,
+        "A1_targeted_retrieval": [
+          "Q",
+          "R"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 36,
+        "introduce": "G05b",
+        "new_rows": 5,
+        "review": [
+          "G02b",
+          "G04b",
+          "G01d"
+        ],
+        "review_row_proxy": 19,
+        "A1_targeted_retrieval": [
+          "I",
+          "B",
+          "V"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 37,
+        "introduce": "G16a",
+        "new_rows": 6,
+        "review": [
+          "G03b",
+          "G02c",
+          "G05b"
+        ],
+        "review_row_proxy": 21,
+        "A1_targeted_retrieval": [
+          "P",
+          "V",
+          "R"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 38,
+        "introduce": "G02d",
+        "new_rows": 8,
+        "review": [
+          "G03c",
+          "G01d",
+          "G16a"
+        ],
+        "review_row_proxy": 15,
+        "A1_targeted_retrieval": [
+          "R",
+          "X",
+          "P"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 39,
+        "introduce": "G03d",
+        "new_rows": 7,
+        "review": [
+          "G04b",
+          "G05b",
+          "G02d"
+        ],
+        "review_row_proxy": 20,
+        "A1_targeted_retrieval": [
+          "A",
+          "Q"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 40,
+        "introduce": "G03e",
+        "new_rows": 5,
+        "review": [
+          "G02c",
+          "G16a",
+          "G03d"
+        ],
+        "review_row_proxy": 21,
+        "A1_targeted_retrieval": [
+          "A",
+          "D",
+          "L"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 41,
+        "introduce": "G04c",
+        "new_rows": 6,
+        "review": [
+          "G01d",
+          "G02d",
+          "G03e"
+        ],
+        "review_row_proxy": 17,
+        "A1_targeted_retrieval": [
+          "T",
+          "J",
+          "L"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 42,
+        "introduce": "G12a",
+        "new_rows": 9,
+        "review": [
+          "G05b",
+          "G03d",
+          "G04c"
+        ],
+        "review_row_proxy": 18,
+        "A1_targeted_retrieval": [
+          "V",
+          "J",
+          "L",
+          "C"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 43,
+        "introduce": "G11b",
+        "new_rows": 9,
+        "review": [
+          "G16a",
+          "G03e",
+          "G12a"
+        ],
+        "review_row_proxy": 20,
+        "A1_targeted_retrieval": [
+          "C",
+          "X"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 44,
+        "introduce": "G11c",
+        "new_rows": 7,
+        "review": [
+          "G02d",
+          "G04c",
+          "G11b"
+        ],
+        "review_row_proxy": 23,
+        "A1_targeted_retrieval": [
+          "C",
+          "A"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 45,
+        "introduce": "G07a",
+        "new_rows": 5,
+        "review": [
+          "G03d",
+          "G12a",
+          "G11c"
+        ],
+        "review_row_proxy": 23,
+        "A1_targeted_retrieval": [
+          "H",
+          "J",
+          "V"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 46,
+        "introduce": "G07b",
+        "new_rows": 4,
+        "review": [
+          "G03e",
+          "G11b",
+          "G07a"
+        ],
+        "review_row_proxy": 19,
+        "A1_targeted_retrieval": [
+          "H",
+          "I",
+          "J"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 47,
+        "introduce": "G06c",
+        "new_rows": 2,
+        "review": [
+          "G04c",
+          "G11c",
+          "G07b"
+        ],
+        "review_row_proxy": 17,
+        "A1_targeted_retrieval": [
+          "Y",
+          "I",
+          "H"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 48,
+        "introduce": "G04d",
+        "new_rows": 4,
+        "review": [
+          "G12a",
+          "G07a",
+          "G06c"
+        ],
+        "review_row_proxy": 16,
+        "A1_targeted_retrieval": [
+          "L",
+          "R",
+          "P"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 49,
+        "introduce": "G08a",
+        "new_rows": 7,
+        "review": [
+          "G11b",
+          "G07b",
+          "G04d"
+        ],
+        "review_row_proxy": 17,
+        "A1_targeted_retrieval": [
+          "H",
+          "T",
+          "V"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 50,
+        "introduce": "G06d",
+        "new_rows": 6,
+        "review": [
+          "G11c",
+          "G06c",
+          "G08a"
+        ],
+        "review_row_proxy": 16,
+        "A1_targeted_retrieval": [
+          "Y",
+          "V",
+          "I",
+          "X"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 51,
+        "introduce": "G06e",
+        "new_rows": 3,
+        "review": [
+          "G07a",
+          "G04d",
+          "G06d"
+        ],
+        "review_row_proxy": 15,
+        "A1_targeted_retrieval": [
+          "Y",
+          "C",
+          "X"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 52,
+        "introduce": "G09a",
+        "new_rows": 7,
+        "review": [
+          "G07b",
+          "G08a",
+          "G06e"
+        ],
+        "review_row_proxy": 14,
+        "A1_targeted_retrieval": [
+          "F",
+          "T",
+          "C"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 53,
+        "introduce": "G09b",
+        "new_rows": 4,
+        "review": [
+          "G06c",
+          "G06d",
+          "G09a"
+        ],
+        "review_row_proxy": 15,
+        "A1_targeted_retrieval": [
+          "F",
+          "B",
+          "I"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 54,
+        "introduce": "G09c",
+        "new_rows": 5,
+        "review": [
+          "G04d",
+          "G06e",
+          "G09b"
+        ],
+        "review_row_proxy": 11,
+        "A1_targeted_retrieval": [
+          "F",
+          "I",
+          "T"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 55,
+        "introduce": "G10b",
+        "new_rows": 8,
+        "review": [
+          "G08a",
+          "G09a",
+          "G09c"
+        ],
+        "review_row_proxy": 19,
+        "A1_targeted_retrieval": [
+          "C",
+          "F",
+          "Y"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 56,
+        "introduce": "G10c",
+        "new_rows": 8,
+        "review": [
+          "G06d",
+          "G09b",
+          "G10b"
+        ],
+        "review_row_proxy": 18,
+        "A1_targeted_retrieval": [
+          "C",
+          "P",
+          "F"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 57,
+        "introduce": "G13a",
+        "new_rows": 6,
+        "review": [
+          "G06e",
+          "G09c",
+          "G10c"
+        ],
+        "review_row_proxy": 16,
+        "A1_targeted_retrieval": [
+          "J",
+          "D",
+          "R"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 58,
+        "introduce": "G13b",
+        "new_rows": 3,
+        "review": [
+          "G09a",
+          "G10b",
+          "G13a"
+        ],
+        "review_row_proxy": 21,
+        "A1_targeted_retrieval": [
+          "J",
+          "T",
+          "V"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 59,
+        "introduce": "G13c",
+        "new_rows": 7,
+        "review": [
+          "G09b",
+          "G10c",
+          "G13b"
+        ],
+        "review_row_proxy": 15,
+        "A1_targeted_retrieval": [
+          "J",
+          "V",
+          "F",
+          "C"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 60,
+        "introduce": "G14a",
+        "new_rows": 6,
+        "review": [
+          "G09c",
+          "G13a",
+          "G13c"
+        ],
+        "review_row_proxy": 18,
+        "A1_targeted_retrieval": [
+          "R",
+          "J",
+          "F"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 61,
+        "introduce": "G14b",
+        "new_rows": 5,
+        "review": [
+          "G10b",
+          "G13b",
+          "G14a"
+        ],
+        "review_row_proxy": 17,
+        "A1_targeted_retrieval": [
+          "R",
+          "J",
+          "B"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 62,
+        "introduce": "G15a",
+        "new_rows": 3,
+        "review": [
+          "G10c",
+          "G13c",
+          "G14b"
+        ],
+        "review_row_proxy": 20,
+        "A1_targeted_retrieval": [
+          "B",
+          "H",
+          "V"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 63,
+        "introduce": "G16b",
+        "new_rows": 2,
+        "review": [
+          "G13a",
+          "G14a",
+          "G15a"
+        ],
+        "review_row_proxy": 15,
+        "A1_targeted_retrieval": [
+          "P",
+          "F",
+          "J"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 64,
+        "introduce": "G09d",
+        "new_rows": 3,
+        "review": [
+          "G13b",
+          "G14b",
+          "G16b"
+        ],
+        "review_row_proxy": 10,
+        "A1_targeted_retrieval": [
+          "F",
+          "I",
+          "C"
+        ],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 65,
+        "introduce": null,
+        "new_rows": 0,
+        "review": [
+          "G13c",
+          "G15a",
+          "G09d"
+        ],
+        "review_row_proxy": 13,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 66,
+        "introduce": null,
+        "new_rows": 0,
+        "review": [
+          "G14a",
+          "G16b"
+        ],
+        "review_row_proxy": 8,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 67,
+        "introduce": null,
+        "new_rows": 0,
+        "review": [
+          "G14b",
+          "G09d"
+        ],
+        "review_row_proxy": 8,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 68,
+        "introduce": null,
+        "new_rows": 0,
+        "review": [
+          "G15a"
+        ],
+        "review_row_proxy": 3,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 69,
+        "introduce": null,
+        "new_rows": 0,
+        "review": [
+          "G16b"
+        ],
+        "review_row_proxy": 2,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": []
+      },
+      {
+        "window": 70,
+        "introduce": null,
+        "new_rows": 0,
+        "review": [
+          "G09d"
+        ],
+        "review_row_proxy": 3,
+        "A1_targeted_retrieval": [],
+        "A1_overlay_candidates": []
+      }
+    ],
+    "review_offsets": [
+      1,
+      3,
+      6
+    ],
+    "comparison": {
+      "unsplit_baseline": {
+        "introduction_packets": 34,
+        "total_planning_windows": 40,
+        "new_descriptor_peak": 32,
+        "combined_descriptor_proxy_peak": 90,
+        "review_packet_events": 102,
+        "review_row_opportunities": 1113,
+        "A2_introduction_packets": 16
+      },
+      "integrated_candidate": {
+        "introduction_packets": 64,
+        "total_planning_windows": 70,
+        "new_descriptor_peak": 11,
+        "combined_descriptor_proxy_peak": 30,
+        "review_packet_events": 192,
+        "review_row_opportunities": 1113,
+        "A2_introduction_packets": 46
+      },
+      "limitations": "Both are scheduling proxies with 371 research rows. More smaller packets do not imply more actual lessons or longer course; no common time budget or measured cognitive load. All 13 A2 N rows counted in research workload only. A1 tail review overlaps initial A2 candidate windows only after target-specific readiness, not automatic promotion."
+    },
+    "cross_level_retrieval": "Each listed A1 group is a retrieval candidate, choose relevant form/meaning after learner check, not all mandatory in one window. A1 tail reviews preserved. Fail target check => retrieve/reteach/reassess target; maintain other progress.",
+    "four_skill_contract": {
+      "A1_outcome_candidates": [
+        {
+          "id": "MR130-A1-001",
+          "domain": "L"
+        },
+        {
+          "id": "MR130-A1-002",
+          "domain": "L"
+        },
+        {
+          "id": "MR130-A1-003",
+          "domain": "L"
+        },
+        {
+          "id": "MR130-A1-004",
+          "domain": "L"
+        },
+        {
+          "id": "MR130-A1-005",
+          "domain": "R"
+        },
+        {
+          "id": "MR130-A1-006",
+          "domain": "R"
+        },
+        {
+          "id": "MR130-A1-007",
+          "domain": "R"
+        },
+        {
+          "id": "MR130-A1-008",
+          "domain": "R"
+        },
+        {
+          "id": "MR130-A1-009",
+          "domain": "R"
+        },
+        {
+          "id": "MR130-A1-010",
+          "domain": "S_PRODUCTION"
+        },
+        {
+          "id": "MR130-A1-011",
+          "domain": "S_PRODUCTION"
+        },
+        {
+          "id": "MR130-A1-012",
+          "domain": "S_PRODUCTION"
+        },
+        {
+          "id": "MR130-A1-013",
+          "domain": "S_PRODUCTION"
+        },
+        {
+          "id": "MR130-A1-014",
+          "domain": "S_PRODUCTION"
+        },
+        {
+          "id": "MR130-A1-015",
+          "domain": "S_INTERACTION"
+        },
+        {
+          "id": "MR130-A1-016",
+          "domain": "S_INTERACTION"
+        },
+        {
+          "id": "MR130-A1-017",
+          "domain": "S_INTERACTION"
+        },
+        {
+          "id": "MR130-A1-018",
+          "domain": "S_INTERACTION"
+        },
+        {
+          "id": "MR130-A1-019",
+          "domain": "S_INTERACTION"
+        },
+        {
+          "id": "MR130-A1-020",
+          "domain": "S_INTERACTION"
+        },
+        {
+          "id": "MR130-A1-021",
+          "domain": "W"
+        },
+        {
+          "id": "MR130-A1-022",
+          "domain": "W"
+        },
+        {
+          "id": "MR130-A1-023",
+          "domain": "W"
+        },
+        {
+          "id": "MR130-A1-024",
+          "domain": "W"
+        },
+        {
+          "id": "MR130-A1-025",
+          "domain": "MEDIATION"
+        },
+        {
+          "id": "MR130-A1-026",
+          "domain": "MEDIATION"
+        },
+        {
+          "id": "MR130-A1-027",
+          "domain": "LINGUISTIC_PRAGMATIC"
+        },
+        {
+          "id": "MR130-A1-028",
+          "domain": "LINGUISTIC_PRAGMATIC"
+        },
+        {
+          "id": "MR130-A1-029",
+          "domain": "LINGUISTIC_PRAGMATIC"
+        },
+        {
+          "id": "MR130-A1-030",
+          "domain": "LINGUISTIC_PRAGMATIC"
+        }
+      ],
+      "A2_outcome_candidates": [
+        {
+          "id": "MR132-A2-001",
+          "domain": "L",
+          "packet": "G06a"
+        },
+        {
+          "id": "MR132-A2-002",
+          "domain": "L",
+          "packet": "G04a"
+        },
+        {
+          "id": "MR132-A2-003",
+          "domain": "L",
+          "packet": "G12a"
+        },
+        {
+          "id": "MR132-A2-004",
+          "domain": "L",
+          "packet": "G10a"
+        },
+        {
+          "id": "MR132-A2-005",
+          "domain": "R",
+          "packet": "G09c"
+        },
+        {
+          "id": "MR132-A2-006",
+          "domain": "R",
+          "packet": "G03b"
+        },
+        {
+          "id": "MR132-A2-007",
+          "domain": "R",
+          "packet": "G07b"
+        },
+        {
+          "id": "MR132-A2-008",
+          "domain": "R",
+          "packet": "G16a"
+        },
+        {
+          "id": "MR132-A2-009",
+          "domain": "R",
+          "packet": "G14a"
+        },
+        {
+          "id": "MR132-A2-010",
+          "domain": "SP",
+          "packet": "G05b"
+        },
+        {
+          "id": "MR132-A2-011",
+          "domain": "SP",
+          "packet": "G07b"
+        },
+        {
+          "id": "MR132-A2-012",
+          "domain": "SP",
+          "packet": "G09c"
+        },
+        {
+          "id": "MR132-A2-013",
+          "domain": "SP",
+          "packet": "G03e"
+        },
+        {
+          "id": "MR132-A2-014",
+          "domain": "SI",
+          "packet": "G06a"
+        },
+        {
+          "id": "MR132-A2-015",
+          "domain": "SI",
+          "packet": "G10a"
+        },
+        {
+          "id": "MR132-A2-016",
+          "domain": "SI",
+          "packet": "G10c"
+        },
+        {
+          "id": "MR132-A2-017",
+          "domain": "SI",
+          "packet": "G03e"
+        },
+        {
+          "id": "MR132-A2-018",
+          "domain": "SI",
+          "packet": "G06e"
+        },
+        {
+          "id": "MR132-A2-019",
+          "domain": "W",
+          "packet": "G12a"
+        },
+        {
+          "id": "MR132-A2-020",
+          "domain": "W",
+          "packet": "G14a"
+        },
+        {
+          "id": "MR132-A2-021",
+          "domain": "W",
+          "packet": "G07b"
+        },
+        {
+          "id": "MR132-A2-022",
+          "domain": "M",
+          "packet": "G14b"
+        },
+        {
+          "id": "MR132-A2-023",
+          "domain": "M",
+          "packet": "G12a"
+        },
+        {
+          "id": "MR132-A2-024",
+          "domain": "LP",
+          "packet": "G16a"
+        },
+        {
+          "id": "MR132-A2-025",
+          "domain": "LP",
+          "packet": "G13b"
+        },
+        {
+          "id": "MR132-A2-026",
+          "domain": "LP",
+          "packet": "G06e"
+        }
+      ],
+      "instruction": "Ensure reception, production and reciprocal interaction in each multi-packet planning block; separate authentic listening audio, reading, spoken interaction, writing, selected mediation, and linguistic/pragmatic evidence. No claim of simultaneous full skill mastery, no fixed ratios.",
+      "actual_audio_tests": 0,
+      "learner_tests": 0
+    }
+  },
+  "holds": {
+    "A1_quarantine": [
+      286,
+      287,
+      359,
+      436,
+      437,
+      489,
+      491,
+      970,
+      1024,
+      1196
+    ],
+    "A2_quarantine": [
+      25,
+      100,
+      223,
+      225,
+      228,
+      331,
+      333,
+      334,
+      337,
+      342,
+      360,
+      634,
+      939,
+      982,
+      1113,
+      1195
+    ],
+    "A2_frozen_teaching_hold": [
+      347,
+      753,
+      1220
+    ],
+    "A2_prior_N_gap_only": [
+      42,
+      96,
+      138,
+      209,
+      210,
+      381,
+      407,
+      409,
+      1031,
+      1050,
+      1091,
+      1098,
+      1162
+    ],
+    "GIU_source_or_node_holds": [
+      "S04-P103-FUTURE_EXTRA",
+      "S04-P103-PAST_EXTRA",
+      "S04-P108-EXTRA",
+      "S04-P25-FUTPREVIEW",
+      "S04-P29-GOBARE",
+      "S04-P39-ACCUSTOM",
+      "S04-P40-EXTRAP",
+      "S04-P44-INTON",
+      "S04-P63-GENPREVIEW",
+      "S04-P68-ANOTHER",
+      "S04-P68-DEFCON",
+      "S04-P72-SOUND",
+      "S04-P79-COMPOUND"
+    ]
+  },
+  "audit": {
+    "findings": [
+      {
+        "id": "B01",
+        "type": "ORDER_BUG",
+        "evidence": "MR131 N example uses indefinite article before EGP311 in D; B example also used my before 346",
+        "fix": "Move 311 from D to N; revise B example to proper-name complements. Retain A1 group identities and 99-row denominator.",
+        "status": "FIXED_IN_SUCCESSOR"
+      },
+      {
+        "id": "B02",
+        "type": "MISCLASSIFIED_FOCUS",
+        "evidence": "Frozen EGP756 multiple adjective NP, 185 modal negative, 186/723 have/auxiliary negative, 976 present questions, 979/1129 suggestions, 981 instructions.",
+        "fix": "Eight row focus corrections in successor only, retain original MR132 group in row provenance.",
+        "status": "FIXED_IN_SUCCESSOR",
+        "rows": [
+          185,
+          186,
+          723,
+          756,
+          976,
+          979,
+          981,
+          1129
+        ]
+      },
+      {
+        "id": "B03",
+        "type": "ORDER_BUG",
+        "evidence": "205,1125,1137,1191 mix have and other auxiliaries; 1127/1135 include continuous; 1125 crossref past perfect.",
+        "fix": "Separate do, modal, continuous and have questions, place mixed have after G08a; defer past-perfect expansion. Present-only preview for 1126 then past review after G07a.",
+        "status": "FIXED_IN_CANDIDATE_SEQUENCE"
+      },
+      {
+        "id": "B04",
+        "type": "EVIDENCE_LINK_GAP",
+        "evidence": "EGP170 direct GIU S04-P100-MULTI/S04-P113-ROUTE and EGP1200 direct S04-P37-REPLY/S04-R03-P55-WOULD; MR132 omitted these specific evidence links. 205/208 additional direct evidence recovered.",
+        "fix": "Add exact recorded GIU identities to 3 targeted bridge records; preserve original source limitations.",
+        "status": "FIXED_IN_SUCCESSOR"
+      },
+      {
+        "id": "B05",
+        "type": "ADMISSION_RISK",
+        "evidence": "EGP407/409 historical N, future continuous not GIU-supported in current frozen mapping; 13 non-held A2 N rows total.",
+        "fix": "All 13 N rows explicitly GAP_ONLY in research packet; G09d future continuous not production/mandatory KET. Three A2 teaching holds and all 26 quarantine rows excluded.",
+        "status": "CONTAINED_NOT_ADMITTED"
+      },
+      {
+        "id": "B06",
+        "type": "LOAD_OPTIMIZATION",
+        "evidence": "A2 G02/G03 each 32 descriptors; 16 raw clusters not teachable lesson units.",
+        "fix": "Partition A2 into semantic packets; compare peak and review proxy to unsplit control; no claim of shorter duration.",
+        "status": "CANDIDATE_OPTIMIZED"
+      },
+      {
+        "id": "B07",
+        "type": "METRIC_BUG_RISK",
+        "evidence": "Group route coverage does not prove exposure of every descriptor or student competence; 56 outcomes not official exhaustive CEFR.",
+        "fix": "Row identities, per-outcome assessment candidate, separate retrieval vs mastery; all planned review opportunities are not actual exposure.",
+        "status": "CONTAINED"
+      },
+      {
+        "id": "B08",
+        "type": "REMAINING_EVIDENCE_GAP",
+        "evidence": "A1 72 and A2 185 EGP routes DEFER_SEQUENCE_WITH_REASON; 1594 A2 EVP and 231/243 safe chunks lack full individual admission; independent semantic review and learner/audio evidence absent.",
+        "fix": "No production admission; target gaps in next mainline gate, no mass legacy import.",
+        "status": "OPEN"
+      }
+    ],
+    "checks": {
+      "EGP_unique_research_rows": 371,
+      "A1": 99,
+      "A2": 272,
+      "duplicate": 0,
+      "quarantine_or_teaching_hold_in_packets": 0,
+      "prior_N_explicit_gap_only": 13,
+      "soft_packet_edges": 77,
+      "forward_edge_conflicts": 0,
+      "A1_bridge_group_breadth": 18,
+      "A2_packet_review_count": 3,
+      "all_packet_review_count": 3,
+      "review_row_proxy_count": 1113,
+      "A2_assessment_routes": 26,
+      "A1_outcome_ids": 30,
+      "KET_part_projection_retained": 14,
+      "independent_human_review": "NOT_DONE",
+      "CI": "NOT_RUN"
+    },
+    "scope": "Same model targeted review, not independent human educational audit. Source excerpts checked locally; no broad learner/corpus claims."
+  },
+  "research_refs": [
+    {
+      "url": "https://www.coe.int/en/web/common-European-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale",
+      "role": "action and familiar tasks, level not fixed syllabus"
+    },
+    {
+      "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-in-the-classroom",
+      "role": "action-oriented learning"
+    },
+    {
+      "url": "https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/format/",
+      "role": "14-part endpoint and specific writing tasks"
+    },
+    {
+      "url": "https://doi.org/10.1111/lang.12479",
+      "role": "spacing general support, not validation of offsets"
+    }
+  ],
+  "formal_curriculum": false,
+  "canonical_admission": false,
+  "hard_dependency": false,
+  "shadow_only": true,
+  "effective": false,
+  "execution_allowed": false,
+  "g04_global_pass": "NOT_PROVEN",
+  "g05_handoff": "LOCKED",
+  "mainline_distance": 2,
+  "next_short_step": "MR134_TargetedAdmissionAndIntegratedCourseAcceptanceContract"
+}

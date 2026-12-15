@@ -1,0 +1,122 @@
+{
+  "decision_id": "EGP-GIU-MR-133",
+  "base_commit": "2ae3101c044f128dd392e258ff5f61c1fef13ad8",
+  "status": "TARGETED_AUDIT_WITH_FIXES_NOT_GLOBAL_PASS",
+  "findings": [
+    {
+      "id": "B01",
+      "type": "ORDER_BUG",
+      "evidence": "MR131 N example uses indefinite article before EGP311 in D; B example also used my before 346",
+      "fix": "Move 311 from D to N; revise B example to proper-name complements. Retain A1 group identities and 99-row denominator.",
+      "status": "FIXED_IN_SUCCESSOR"
+    },
+    {
+      "id": "B02",
+      "type": "MISCLASSIFIED_FOCUS",
+      "evidence": "Frozen EGP756 multiple adjective NP, 185 modal negative, 186/723 have/auxiliary negative, 976 present questions, 979/1129 suggestions, 981 instructions.",
+      "fix": "Eight row focus corrections in successor only, retain original MR132 group in row provenance.",
+      "status": "FIXED_IN_SUCCESSOR",
+      "rows": [
+        185,
+        186,
+        723,
+        756,
+        976,
+        979,
+        981,
+        1129
+      ]
+    },
+    {
+      "id": "B03",
+      "type": "ORDER_BUG",
+      "evidence": "205,1125,1137,1191 mix have and other auxiliaries; 1127/1135 include continuous; 1125 crossref past perfect.",
+      "fix": "Separate do, modal, continuous and have questions, place mixed have after G08a; defer past-perfect expansion. Present-only preview for 1126 then past review after G07a.",
+      "status": "FIXED_IN_CANDIDATE_SEQUENCE"
+    },
+    {
+      "id": "B04",
+      "type": "EVIDENCE_LINK_GAP",
+      "evidence": "EGP170 direct GIU S04-P100-MULTI/S04-P113-ROUTE and EGP1200 direct S04-P37-REPLY/S04-R03-P55-WOULD; MR132 omitted these specific evidence links. 205/208 additional direct evidence recovered.",
+      "fix": "Add exact recorded GIU identities to 3 targeted bridge records; preserve original source limitations.",
+      "status": "FIXED_IN_SUCCESSOR"
+    },
+    {
+      "id": "B05",
+      "type": "ADMISSION_RISK",
+      "evidence": "EGP407/409 historical N, future continuous not GIU-supported in current frozen mapping; 13 non-held A2 N rows total.",
+      "fix": "All 13 N rows explicitly GAP_ONLY in research packet; G09d future continuous not production/mandatory KET. Three A2 teaching holds and all 26 quarantine rows excluded.",
+      "status": "CONTAINED_NOT_ADMITTED"
+    },
+    {
+      "id": "B06",
+      "type": "LOAD_OPTIMIZATION",
+      "evidence": "A2 G02/G03 each 32 descriptors; 16 raw clusters not teachable lesson units.",
+      "fix": "Partition A2 into semantic packets; compare peak and review proxy to unsplit control; no claim of shorter duration.",
+      "status": "CANDIDATE_OPTIMIZED"
+    },
+    {
+      "id": "B07",
+      "type": "METRIC_BUG_RISK",
+      "evidence": "Group route coverage does not prove exposure of every descriptor or student competence; 56 outcomes not official exhaustive CEFR.",
+      "fix": "Row identities, per-outcome assessment candidate, separate retrieval vs mastery; all planned review opportunities are not actual exposure.",
+      "status": "CONTAINED"
+    },
+    {
+      "id": "B08",
+      "type": "REMAINING_EVIDENCE_GAP",
+      "evidence": "A1 72 and A2 185 EGP routes DEFER_SEQUENCE_WITH_REASON; 1594 A2 EVP and 231/243 safe chunks lack full individual admission; independent semantic review and learner/audio evidence absent.",
+      "fix": "No production admission; target gaps in next mainline gate, no mass legacy import.",
+      "status": "OPEN"
+    }
+  ],
+  "checks": {
+    "EGP_unique_research_rows": 371,
+    "A1": 99,
+    "A2": 272,
+    "duplicate": 0,
+    "quarantine_or_teaching_hold_in_packets": 0,
+    "prior_N_explicit_gap_only": 13,
+    "soft_packet_edges": 77,
+    "forward_edge_conflicts": 0,
+    "A1_bridge_group_breadth": 18,
+    "A2_packet_review_count": 3,
+    "all_packet_review_count": 3,
+    "review_row_proxy_count": 1113,
+    "A2_assessment_routes": 26,
+    "A1_outcome_ids": 30,
+    "KET_part_projection_retained": 14,
+    "independent_human_review": "NOT_DONE",
+    "CI": "NOT_RUN"
+  },
+  "comparison": {
+    "unsplit_baseline": {
+      "introduction_packets": 34,
+      "total_planning_windows": 40,
+      "new_descriptor_peak": 32,
+      "combined_descriptor_proxy_peak": 90,
+      "review_packet_events": 102,
+      "review_row_opportunities": 1113,
+      "A2_introduction_packets": 16
+    },
+    "integrated_candidate": {
+      "introduction_packets": 64,
+      "total_planning_windows": 70,
+      "new_descriptor_peak": 11,
+      "combined_descriptor_proxy_peak": 30,
+      "review_packet_events": 192,
+      "review_row_opportunities": 1113,
+      "A2_introduction_packets": 46
+    },
+    "limitations": "Both are scheduling proxies with 371 research rows. More smaller packets do not imply more actual lessons or longer course; no common time budget or measured cognitive load. All 13 A2 N rows counted in research workload only. A1 tail review overlaps initial A2 candidate windows only after target-specific readiness, not automatic promotion."
+  },
+  "remaining": [
+    "No independent human semantic review",
+    "No per-sense A2 admission (1594) or remaining 231 safe chunk individual candidate mapping",
+    "No actual student or audio evidence",
+    "No validated time-based load, no CI",
+    "Do not promote or generate full course until admission gate"
+  ],
+  "g04_global_pass": "NOT_PROVEN",
+  "g05_handoff": "LOCKED"
+}

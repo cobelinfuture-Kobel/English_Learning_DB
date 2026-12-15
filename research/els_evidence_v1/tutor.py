@@ -82,7 +82,9 @@ def current(curr,s,now,adult=False):
     if p=='REPAIR':return {**base,'status':'REPAIR','repair':r['repair'],'demo':c['demo'],'adult_action':'先補教，再提供新情境及確認其未超出本卡詞彙/構式。'}
     t=r['fresh_task'] or next(x for x in c['tasks'] if x['stage']==p)
     result={**base,'status':'TASK','task_id':t['id'],'prompt':t['prompt'],'criteria':t['criteria'],'support':'GUIDED' if p.startswith('guided') else 'NO_HINT'}
-    if adult:result['reference_for_adult']=t['reference']
+    if adult:
+        result['reference_for_adult']=t['reference']
+        if t.get('observation_required'):result['observation_protocol']=t['observation_protocol']
     return result
 
 def mark_taught(curr,s,cid,word_checks,demo_observed,now,observer):
@@ -94,13 +96,22 @@ def mark_taught(curr,s,cid,word_checks,demo_observed,now,observer):
     if all(word_checks.values()) and demo_observed:r['taught']=True;r['phase']='guided_full'
     s['last_at']=now.isoformat();return r['phase']
 
-def submit(curr,s,task_id,response,now,hint_used=False,oral_observed=False):
+def submit(curr,s,task_id,response,now,hint_used=False,oral_observed=False,observation=None):
     q=current(curr,s,now);require(q['status']=='TASK' and q['task_id']==task_id,'not current task')
     require(type(hint_used) is bool and type(oral_observed) is bool and isinstance(response,str) and response.strip(),'missing response')
     require(q['channel']!='oral' or oral_observed,'oral task requires adult-observed response; text cannot substitute')
     require(q['channel']!='written' or not oral_observed,'written channel cannot claim oral observation')
     r=s['records'][q['card']];require(r['taught'] and all(r['word_checks'].values()),'not taught')
-    s['pending']={'card':q['card'],'task_id':task_id,'phase':q['phase'],'response':response,'hint_used':hint_used,'oral_observed':oral_observed,'channel':q['channel'],'at':now.isoformat()};s['last_at']=now.isoformat()
+    c=get_card(curr,q['card']); task=r['fresh_task'] or next(x for x in c['tasks'] if x['id']==task_id)
+    if task.get('observation_required'):
+        keys={'context','answer_modelled','answer_cued'} | ({'communication_outcome'} if c['id']=='C02' else set())
+        require(isinstance(observation,dict) and set(observation)==keys,'adult observation fields required')
+        require(isinstance(observation['context'],str) and bool(observation['context'].strip()),'record actual context')
+        require(type(observation['answer_modelled']) is bool and type(observation['answer_cued']) is bool,'declare answer support')
+        if c['id']=='C02':require(observation['communication_outcome'] in ('UNDERSTOOD_AND_REPEATED','NOT_ACHIEVED'),'communication outcome not observed; do not submit for scoring')
+        hint_used=hint_used or observation['answer_modelled'] or observation['answer_cued']
+    else:require(observation is None,'unexpected observation payload')
+    s['pending']={'card':q['card'],'task_id':task_id,'phase':q['phase'],'response':response,'hint_used':hint_used,'oral_observed':oral_observed,'channel':q['channel'],'at':now.isoformat(),'observation':copy.deepcopy(observation)};s['last_at']=now.isoformat()
     return {'status':'AWAIT_ADULT_REVIEW'}
 
 def review(curr,s,criteria,reason,observer,now):
@@ -108,6 +119,10 @@ def review(curr,s,criteria,reason,observer,now):
     c=get_card(curr,p['card']);r=s['records'][c['id']];t=r['fresh_task'] or next(x for x in c['tasks'] if x['stage']==p['phase'])
     require(t['id']==p['task_id'] and r['phase']==p['phase'],'review mismatch')
     require(set(criteria)==set(t['criteria']) and all(type(x) is bool for x in criteria.values()),'rubric completeness')
+    if c['id']=='C02' and t.get('observation_required'):
+        outcome=p['observation']['communication_outcome']
+        require(outcome!='NOT_OBSERVED','communication outcome unresolved; keep pending for adult evidence')
+        require(criteria['meaning']==(outcome=='UNDERSTOOD_AND_REPEATED'),'meaning rating must match observed communication outcome')
     stage=p['phase'];passed=all(criteria.values()) and (stage.startswith('guided') or not p['hint_used'])
     event={**p,'event':'REVIEWED','criteria':dict(criteria),'reason':reason,'observer':observer,'review_at':now.isoformat(),'passed':passed,'adult_supplied_task':bool(r['fresh_task'])};r['events'].append(event)
     r['fresh_task']=None;s['pending']=None;s['last_at']=now.isoformat()
@@ -142,4 +157,10 @@ def report(curr,s,now):
     guard(curr,s,now);rows=[]
     for c in curr['cards']:
         r=s['records'][c['id']];rows.append({'card':c['id'],'nodes':c['node_ids'],'taught':r['taught'],'channel':channel(c,s),'guided':sum(x in r['passed'] for x in STAGES[:2]),'independent':'independent' in r['passed'],'transfer':'transfer' in r['passed'],'retention':sum(x in r['passed'] for x in STAGES[4:]),'phase':r['phase']})
+    if 'C02' in s['records']:
+        tracks=[]
+        for e in s['records']['C02']['events']:
+            if e.get('event')!='REVIEWED':continue
+            tracks.append({'task_id':e['task_id'],'stage':e['phase'],'support':'GUIDED_OR_HINTED' if e['phase'].startswith('guided') or e['hint_used'] else 'NO_HINT', 'communication_function':'PASS' if e['criteria']['meaning'] else 'FAIL','target_chunk':'PASS' if e['criteria']['target_form'] else 'FAIL','actual_interaction':(e.get('observation') or {}).get('communication_outcome','NOT_OBSERVED'),'sequence_pass':e['passed']})
+        next(x for x in rows if x['card']=='C02')['outcome_tracks']=tracks
     return {'mode':'RESEARCH_ONLY','formal_mastery':False,'cards':rows,'parallel_observations':s['parallel_observations'],'note':'Adult-observed scoped pilot performance; no CEFR or whole-book claim.'}

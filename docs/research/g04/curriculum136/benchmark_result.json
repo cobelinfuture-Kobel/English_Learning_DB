@@ -1,0 +1,281 @@
+{
+  "CRC_bidirectional_candidate_arcs": 22,
+  "CRC_cross_group_pairs": 3,
+  "CRC_direction_inference": "NOT_IDENTIFIABLE_FROM_SHARED_RESOURCE_ALONE",
+  "CRC_pairs": [
+    [
+      778,
+      751,
+      [
+        "S04-P70-DET"
+      ]
+    ],
+    [
+      778,
+      787,
+      [
+        "S04-P69-REG"
+      ]
+    ],
+    [
+      781,
+      752,
+      [
+        "S04-P88-HEAD"
+      ]
+    ],
+    [
+      1186,
+      1216,
+      [
+        "S04-P88-BE"
+      ]
+    ],
+    [
+      1186,
+      804,
+      [
+        "S04-R03-P02-SVC"
+      ]
+    ],
+    [
+      1186,
+      179,
+      [
+        "S04-R03-P02-SVC"
+      ]
+    ],
+    [
+      1216,
+      804,
+      [
+        "S04-P68-CLASS"
+      ]
+    ],
+    [
+      804,
+      179,
+      [
+        "S04-R03-P02-SVC"
+      ]
+    ],
+    [
+      798,
+      179,
+      [
+        "S04-R03-P02-SVO"
+      ]
+    ],
+    [
+      751,
+      357,
+      [
+        "S04-P70-MATRIX"
+      ]
+    ],
+    [
+      318,
+      749,
+      [
+        "S04-P75-PLGEN"
+      ]
+    ]
+  ],
+  "CRC_shared_pairs": 11,
+  "DeepTutor_cycle_counterexample": {
+    "dropped_edge": [
+      "N",
+      "D",
+      "source row 311",
+      "SUPPORTED_CANDIDATE"
+    ],
+    "validity": "constructed test; not an actual educational edge proof"
+  },
+  "DeepTutor_mastery_component_cases": [
+    {
+      "history": [
+        1
+      ],
+      "score": 0.5
+    },
+    {
+      "history": [
+        1,
+        1
+      ],
+      "score": 0.8
+    },
+    {
+      "history": [
+        1,
+        1,
+        1
+      ],
+      "score": 1.0
+    },
+    {
+      "history": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "score": 0.714286
+    },
+    {
+      "history": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "score": 0.7
+    }
+  ],
+  "GIU_refs": 37,
+  "KFold_synthetic_original_control_flow": {
+    "max_test_count": 3,
+    "never_tested": 35,
+    "test_assignments": 100,
+    "tested_more_than_once": 30,
+    "unique_test_indices": 65
+  },
+  "KFold_synthetic_single_iterator": {
+    "max_test_count": 1,
+    "never_tested": 0,
+    "test_assignments": 100,
+    "tested_more_than_once": 0,
+    "unique_test_indices": 100
+  },
+  "TFIDF_duplicate_counterexample": {
+    "mismatch": true,
+    "original_position_mapping": [
+      "R2"
+    ],
+    "source_expected": [
+      "R3"
+    ]
+  },
+  "all_possible_directed_pairs": 342,
+  "baseline_satisfies": true,
+  "distinct_GIU_refs": 27,
+  "formal_admission": 0,
+  "group_ids": {
+    "B": [
+      1030,
+      1186,
+      1216,
+      804,
+      798,
+      179
+    ],
+    "D": [
+      329,
+      346,
+      751,
+      327
+    ],
+    "N": [
+      777,
+      778,
+      781,
+      752,
+      311
+    ],
+    "Q": [
+      787,
+      357,
+      318,
+      749
+    ]
+  },
+  "group_link_counts": {
+    "D-N": 1,
+    "D-Q": 1,
+    "N-Q": 1
+  },
+  "learner_tests": 0,
+  "permutations_satisfying_inherited_soft_edges": [
+    [
+      "N",
+      "B",
+      "D",
+      "Q"
+    ],
+    [
+      "N",
+      "B",
+      "Q",
+      "D"
+    ],
+    [
+      "N",
+      "D",
+      "B",
+      "Q"
+    ],
+    [
+      "N",
+      "D",
+      "Q",
+      "B"
+    ],
+    [
+      "N",
+      "Q",
+      "B",
+      "D"
+    ],
+    [
+      "N",
+      "Q",
+      "D",
+      "B"
+    ],
+    [
+      "B",
+      "N",
+      "D",
+      "Q"
+    ],
+    [
+      "B",
+      "N",
+      "Q",
+      "D"
+    ]
+  ],
+  "permutations_total": 24,
+  "prerequisite_precision_recall": "NOT_MEASURABLE_NO_INDEPENDENT_LABELS",
+  "scope": "MR136 source-linked component benchmark, not pedagogical efficacy or neural model reproduction",
+  "sklearn": "1.8.0",
+  "source_rows": 19,
+  "sqlite_sha256": "c5e98d49928768d8b5c009428147f0bceaa92f142e22e570e350a8728b236817",
+  "threshold_sensitivity": [
+    {
+      "cross_group_pairs": 83,
+      "directed_candidates_if_both": 218,
+      "threshold": 0.05,
+      "unordered_pairs": 109
+    },
+    {
+      "cross_group_pairs": 37,
+      "directed_candidates_if_both": 100,
+      "threshold": 0.1,
+      "unordered_pairs": 50
+    },
+    {
+      "cross_group_pairs": 8,
+      "directed_candidates_if_both": 28,
+      "threshold": 0.2,
+      "unordered_pairs": 14
+    },
+    {
+      "cross_group_pairs": 3,
+      "directed_candidates_if_both": 12,
+      "threshold": 0.3,
+      "unordered_pairs": 6
+    }
+  ]
+}

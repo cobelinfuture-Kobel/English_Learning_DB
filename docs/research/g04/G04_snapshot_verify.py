@@ -1,0 +1,30 @@
+"""Recheck the typed research snapshot against its frozen Closure02 source.
+This is a database consistency check, not a new semantic or educational audit.
+"""
+import argparse, json, sqlite3, zipfile
+from pathlib import Path
+from G04_entry_build import BASE_SHA, SCOPE_SHA, dg, sha, req, idx
+
+def verify(base, db, lock_path, expected_entry_digest):
+    req(sha(base.read_bytes())==BASE_SHA,'upstream hash mismatch')
+    z=zipfile.ZipFile(base); j=lambda n:json.loads(z.read(n))
+    e=json.loads(lock_path.read_text(encoding='utf-8'))
+    req(dg(e)==expected_entry_digest and e['scope_digest']==SCOPE_SHA and e['upstream_sha256']==BASE_SHA,'entry lock mismatch')
+    req(all(sha(z.read(n))==h for n,h in e['input_file_hashes'].items()),'entry input hash mismatch')
+    ns=idx(j('G03_GlobalClosure01_effective_nodes.json'),'id'); rs=idx(j('G03_GlobalClosure02_research_routes.json'),'node'); ls=idx(j('G03_F27_F28_ledger.json'),'id'); bs=idx(j('G03_ScopeFullFix_lock.json')['sources'],'id'); ar=j('eligibility_reconciliation.json'); sources={'GIU:'+x['id']:x for x in ar['giu']}|{'EGP:'+str(x['row']):x for x in ar['egp']}; sr={v['source']:v for r in rs.values() for v in r['source_routes']}
+    sp=idx(j('G03_GlobalClosure02_spiral_effective_content.json'),'source_id'); pr=idx(j('G03_GlobalClosure02_prerequisite_dispositions.json'),'row'); su=idx(j('G03_F27_F28_model_supplement_registry.json')['candidates'],'id'); ev=j('G03_GlobalClosure02_spiral_evidence.json'); pv=idx(j('G03_F09_F10_provenance_overlay.json'),'giu_id'); rel={f'{f}:{i}':v for f in sorted(z.namelist()) if f.startswith('G03_F') and f.endswith('_research_relations.json') for i,v in enumerate(j(f),1)}
+    with sqlite3.connect(db.resolve().as_uri()+'?mode=ro',uri=True) as c:
+        c.execute('PRAGMA query_only=ON');req(c.execute('PRAGMA integrity_check').fetchall()==[('ok',)] and not c.execute('PRAGMA foreign_key_check').fetchall(),'integrity')
+        checks={}
+        def compare(name,sql,expected):
+            actual=list(c.execute(sql)); expected=list(expected);req(len(actual)==len(expected) and set(actual)==set(expected),name);checks[name]=len(actual)
+        compare('node_indexed_fields','SELECT id,kind,form,meaning_use,boundary,node_hash,route,route_reason,canonical_admission,formal_merge,hard_dependency FROM node',[(k,n['kind'],n['form'],n['meaning_use'],n['boundary'],dg(n),rs[k]['closure02_disposition'],rs[k]['closure02_reason'],0,0,0) for k,n in ns.items()]);compare('source_indexed_fields','SELECT id,kind,family_id,source_hash,level,disposition,role,reason,canonical_admission FROM source',[(k,b['kind'],b.get('family'),b['source_hash'],sources[k].get('level'),ls[k]['status'],sr[k]['closure02_disposition'],sr[k]['closure02_reason'],0) for k,b in bs.items()]);compare('relation_indexed_fields','SELECT id,from_node,to_node,relation_type,reason,hard_dependency,formal_merge FROM relation',[(k,r['from'],r['to'],r['relation'],r['reason'],0,0) for k,r in rel.items()]);compare('spiral_status_and_link','SELECT source_id,node_id,status,learner_status FROM spiral',[(k,x['node'],x['content_status'],'PROPOSED_NOT_RUN') for k,x in sp.items()]);compare('source_trace_links','SELECT node_id,source_id FROM source_trace',[(k,s) for k,n in ns.items() for s in n['source_ids']]);compare('reuse_support_links','SELECT node_id,ordinal,target_node,facet FROM reuse_support',[(k,i,s['target'],s['facet']) for k,n in ns.items() for i,s in enumerate(n.get('reuse_supports',[]),1)]);compare('supplement_node_links','SELECT supplement_id,node_id FROM supplement_node',[(k,n) for k,s in su.items() for n in s['related_nodes']]);compare('supplement_source_links','SELECT supplement_id,source_id FROM supplement_source',[(k,n) for k,s in su.items() for n in s['related_source_ids']]);compare('spiral_lexical_links','SELECT source_id,workbook_row FROM spiral_lexical',[(x['source_id'],v['workbook_row']) for x in ev for v in x['evp_rows']]);compare('provenance_classification','SELECT source_id,classification FROM provenance',[('GIU:'+k,v['origin_classification']) for k,v in pv.items()]);compare('family_catalog','SELECT id,label FROM family',[(v['id'],v['label']) for v in ar['families']]);compare('holds','SELECT id FROM deployment_holds',[(k,) for k,r in rs.items() if r['closure02_disposition']=='DEFER_TEACHING_WITH_REASON']);req(c.execute("SELECT value FROM metadata WHERE key='entry_lock_digest'").fetchone()==(expected_entry_digest,),'metadata lock');req(c.execute("SELECT value FROM metadata WHERE key='G05_handoff'").fetchone()==('LOCKED',),'G05 locked')
+        # Check all stored payloads against the actual source archive, including supplementary research records.
+        for table,key,expected in [('node','id',ns),('source','id',{k:sources[k] for k in bs}),('relation','id',rel),('spiral','source_id',sp),('route','node_id',rs),('review','node_id',idx(j('G03_GlobalQA11_node_audit.json'),'node')),('provenance','source_id',{'GIU:'+k:v for k,v in pv.items()}),('prerequisite_research','source_id',{k:pr[v['row']] for k,v in sp.items()}),('supplement','id',su)]:
+            req({k:json.loads(p) for k,p in c.execute(f'SELECT {key},payload FROM {table}')}==expected,table+' payload');checks[table+'_payload']=len(expected)
+        for f,count in c.execute('SELECT collection,count(*) FROM research_record GROUP BY collection'):
+            data=j(f);data=data if isinstance(data,list) else [data];req([json.loads(p) for p, in c.execute('SELECT payload FROM research_record WHERE collection=? ORDER BY ordinal',(f,))]==data,'research record '+f)
+        checks['research_record_payload']=c.execute('SELECT count(*) FROM research_record').fetchone()[0]
+    return {'status':'PASS_READ_ONLY_ROUNDTRIP','entry_lock_digest':expected_entry_digest,'checks':checks,'G05_handoff':'LOCKED','semantic_or_learner_acceptance_claimed':False}
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('base',type=Path);p.add_argument('database',type=Path);p.add_argument('lock',type=Path);p.add_argument('expected_digest');a=p.parse_args();print(json.dumps(verify(a.base,a.database,a.lock,a.expected_digest),ensure_ascii=False,indent=2))
