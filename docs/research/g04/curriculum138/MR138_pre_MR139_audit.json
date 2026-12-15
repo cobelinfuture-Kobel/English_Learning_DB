@@ -1,0 +1,626 @@
+{
+  "id": "MR138_PRE_MR139_ADVERSARIAL_AUDIT",
+  "date": "2026-12-15",
+  "base_commit": "c620396c5bd373e34708b286045ca517ce3669e6",
+  "source_blobs": {
+    "curriculum138/MR138_sequence_comparison.json": "c7e021b823660c19a57617eec8e720f4208eba69",
+    "curriculum138/compare_sequences.mjs": "08252ea4b2e71075f6defa39b92445dd631cb241",
+    "curriculum137/MR137_scope_refinement.json": "bb41babc196f0bc6725ff1a95cb12878c9b11f8c",
+    "curriculum133/A1_A2_integrated_spiral_candidate.json": "9a08da1eeea0309cd718f2d10a15a7ae4aa13249",
+    "curriculum134/MR134_acceptance_contract.json": "b367d359aed965cd67b2e7405669694830a868f0",
+    "curriculum135/MR135_global_audit_decision.json": "a0ea267f8b16751ae4d70f77c5c76c2f957ddc9b"
+  },
+  "status": "REVIEW_COMPLETE_REPAIR_RECOMMENDED_NOT_IMPLEMENTED",
+  "source_replay": {
+    "archive_sha256": "012e7da51c2a4729afd81b346df969c4e27824aa42e4da573e2c889ba2ebe64a",
+    "sqlite_sha256": "c5e98d49928768d8b5c009428147f0bceaa92f142e22e570e350a8728b236817",
+    "python_script_blob": "16d5074b9907d4982b6367d85a58e8cd6317ebc9",
+    "output_sha256": "a25380538c5400f9e06b8d78558df31fea4c73ffacd17664781a3c1344cf14ab",
+    "actual_replay": "PASS_BYTE_IDENTICAL"
+  },
+  "results": {
+    "exact_replay": true,
+    "mutations": [
+      {
+        "id": "unknown_scope_move",
+        "rejected": false,
+        "alignment": 4,
+        "total": 4
+      },
+      {
+        "id": "unknown_packet_move",
+        "rejected": true,
+        "error": "Error: level move"
+      },
+      {
+        "id": "incorrect_origin_packet",
+        "rejected": false,
+        "alignment": 4,
+        "total": 4
+      },
+      {
+        "id": "duplicate_task_block_id",
+        "rejected": false,
+        "alignment": 4,
+        "total": 4
+      },
+      {
+        "id": "stage_unknown_row",
+        "rejected": false,
+        "alignment": 4,
+        "total": 4
+      },
+      {
+        "id": "stage_wrong_first_window",
+        "rejected": false,
+        "alignment": 4,
+        "total": 4
+      },
+      {
+        "id": "stage_gap_row",
+        "rejected": false,
+        "alignment": 4,
+        "total": 4
+      },
+      {
+        "id": "duplicate_outcome_id",
+        "rejected": false,
+        "alignment": 4,
+        "total": 4
+      },
+      {
+        "id": "A1_outcome_to_A2",
+        "rejected": false,
+        "alignment": 4,
+        "total": 4
+      },
+      {
+        "id": "missing_test_endpoint",
+        "rejected": false,
+        "alignment": 3,
+        "total": 4
+      },
+      {
+        "id": "empty_checks",
+        "rejected": false,
+        "alignment": 0,
+        "total": 0
+      },
+      {
+        "id": "held_stage",
+        "rejected": false,
+        "alignment": 4,
+        "total": 4
+      }
+    ],
+    "mutation_total": 12,
+    "unexpectedly_accepted": 11,
+    "current": {
+      "wrong_origin_rows": [],
+      "wrong_stage_rows": [],
+      "duplicate_block_ids": 0,
+      "duplicate_outcomes": 0,
+      "level_mismatch": []
+    },
+    "stageOverlap": [
+      {
+        "row": 311,
+        "window": 3,
+        "already_review": false
+      },
+      {
+        "row": 311,
+        "window": 5,
+        "already_review": false
+      },
+      {
+        "row": 179,
+        "window": 6,
+        "already_review": false
+      },
+      {
+        "row": 1216,
+        "window": 8,
+        "already_review": true
+      },
+      {
+        "row": 1216,
+        "window": 9,
+        "already_review": false
+      },
+      {
+        "row": 751,
+        "window": 5,
+        "already_review": false
+      },
+      {
+        "row": 1188,
+        "window": 17,
+        "already_review": false
+      },
+      {
+        "row": 183,
+        "window": 18,
+        "already_review": false
+      },
+      {
+        "row": 1184,
+        "window": 18,
+        "already_review": false
+      },
+      {
+        "row": 1027,
+        "window": 22,
+        "already_review": false
+      },
+      {
+        "row": 1126,
+        "window": 45,
+        "already_review": false
+      },
+      {
+        "row": 1139,
+        "window": 29,
+        "already_review": true
+      },
+      {
+        "row": 1139,
+        "window": 55,
+        "already_review": false
+      },
+      {
+        "row": 88,
+        "window": 45,
+        "already_review": false
+      },
+      {
+        "row": 88,
+        "window": 49,
+        "already_review": false
+      }
+    ],
+    "stage_count": 15,
+    "stage_overlap_count": 2,
+    "trials": [
+      {
+        "proper": "A1_N",
+        "adj": "A1_A",
+        "should": "G06b",
+        "shall": "G09a",
+        "metrics": {
+          "introduction_windows": 64,
+          "review_tail_windows": 6,
+          "active_research_rows": 355,
+          "gap_rows": 16,
+          "review_row_proxy": 1065,
+          "peak_new_rows": 12,
+          "peak_combined_proxy": 29,
+          "peak_review_rows": 26,
+          "target_order_aligned": 4,
+          "target_order_total": 4,
+          "soft_anchor_conflicts": 0,
+          "whole_packet_anchor_positions_changed": 0,
+          "cross_group_scope_moves": 3
+        },
+        "peak_with_distinct_stage_rows": 30
+      },
+      {
+        "proper": "A1_N",
+        "adj": "A1_A",
+        "should": "G06b",
+        "shall": "G10b",
+        "metrics": {
+          "introduction_windows": 64,
+          "review_tail_windows": 6,
+          "active_research_rows": 355,
+          "gap_rows": 16,
+          "review_row_proxy": 1065,
+          "peak_new_rows": 12,
+          "peak_combined_proxy": 29,
+          "peak_review_rows": 26,
+          "target_order_aligned": 4,
+          "target_order_total": 4,
+          "soft_anchor_conflicts": 0,
+          "whole_packet_anchor_positions_changed": 0,
+          "cross_group_scope_moves": 3
+        },
+        "peak_with_distinct_stage_rows": 30
+      },
+      {
+        "proper": "A1_N",
+        "adj": "A1_A",
+        "should": "G10a",
+        "shall": "G09a",
+        "metrics": {
+          "introduction_windows": 64,
+          "review_tail_windows": 6,
+          "active_research_rows": 355,
+          "gap_rows": 16,
+          "review_row_proxy": 1065,
+          "peak_new_rows": 12,
+          "peak_combined_proxy": 31,
+          "peak_review_rows": 26,
+          "target_order_aligned": 4,
+          "target_order_total": 4,
+          "soft_anchor_conflicts": 0,
+          "whole_packet_anchor_positions_changed": 0,
+          "cross_group_scope_moves": 3
+        },
+        "peak_with_distinct_stage_rows": 31
+      },
+      {
+        "proper": "A1_N",
+        "adj": "A1_A",
+        "should": "G10a",
+        "shall": "G10b",
+        "metrics": {
+          "introduction_windows": 64,
+          "review_tail_windows": 6,
+          "active_research_rows": 355,
+          "gap_rows": 16,
+          "review_row_proxy": 1065,
+          "peak_new_rows": 12,
+          "peak_combined_proxy": 31,
+          "peak_review_rows": 26,
+          "target_order_aligned": 4,
+          "target_order_total": 4,
+          "soft_anchor_conflicts": 0,
+          "whole_packet_anchor_positions_changed": 0,
+          "cross_group_scope_moves": 3
+        },
+        "peak_with_distinct_stage_rows": 31
+      },
+      {
+        "proper": "A1_N",
+        "adj": "A1_E",
+        "should": "G06b",
+        "shall": "G09a",
+        "metrics": {
+          "introduction_windows": 64,
+          "review_tail_windows": 6,
+          "active_research_rows": 355,
+          "gap_rows": 16,
+          "review_row_proxy": 1065,
+          "peak_new_rows": 11,
+          "peak_combined_proxy": 29,
+          "peak_review_rows": 25,
+          "target_order_aligned": 4,
+          "target_order_total": 4,
+          "soft_anchor_conflicts": 0,
+          "whole_packet_anchor_positions_changed": 0,
+          "cross_group_scope_moves": 3
+        },
+        "peak_with_distinct_stage_rows": 30
+      },
+      {
+        "proper": "A1_N",
+        "adj": "A1_E",
+        "should": "G06b",
+        "shall": "G10b",
+        "metrics": {
+          "introduction_windows": 64,
+          "review_tail_windows": 6,
+          "active_research_rows": 355,
+          "gap_rows": 16,
+          "review_row_proxy": 1065,
+          "peak_new_rows": 11,
+          "peak_combined_proxy": 29,
+          "peak_review_rows": 25,
+          "target_order_aligned": 4,
+          "target_order_total": 4,
+          "soft_anchor_conflicts": 0,
+          "whole_packet_anchor_positions_changed": 0,
+          "cross_group_scope_moves": 3
+        },
+        "peak_with_distinct_stage_rows": 30
+      },
+      {
+        "proper": "A1_N",
+        "adj": "A1_E",
+        "should": "G10a",
+        "shall": "G09a",
+        "metrics": {
+          "introduction_windows": 64,
+          "review_tail_windows": 6,
+          "active_research_rows": 355,
+          "gap_rows": 16,
+          "review_row_proxy": 1065,
+          "peak_new_rows": 11,
+          "peak_combined_proxy": 31,
+          "peak_review_rows": 25,
+          "target_order_aligned": 4,
+          "target_order_total": 4,
+          "soft_anchor_conflicts": 0,
+          "whole_packet_anchor_positions_changed": 0,
+          "cross_group_scope_moves": 3
+        },
+        "peak_with_distinct_stage_rows": 31
+      },
+      {
+        "proper": "A1_N",
+        "adj": "A1_E",
+        "should": "G10a",
+        "shall": "G10b",
+        "metrics": {
+          "introduction_windows": 64,
+          "review_tail_windows": 6,
+          "active_research_rows": 355,
+          "gap_rows": 16,
+          "review_row_proxy": 1065,
+          "peak_new_rows": 11,
+          "peak_combined_proxy": 31,
+          "peak_review_rows": 25,
+          "target_order_aligned": 4,
+          "target_order_total": 4,
+          "soft_anchor_conflicts": 0,
+          "whole_packet_anchor_positions_changed": 0,
+          "cross_group_scope_moves": 3
+        },
+        "peak_with_distinct_stage_rows": 31
+      },
+      {
+        "proper": "A1_B",
+        "adj": "A1_A",
+        "should": "G06b",
+        "shall": "G09a",
+        "metrics": {
+          "introduction_windows": 64,
+          "review_tail_windows": 6,
+          "active_research_rows": 355,
+          "gap_rows": 16,
+          "review_row_proxy": 1065,
+          "peak_new_rows": 12,
+          "peak_combined_proxy": 29,
+          "peak_review_rows": 26,
+          "target_order_aligned": 4,
+          "target_order_total": 4,
+          "soft_anchor_conflicts": 0,
+          "whole_packet_anchor_positions_changed": 0,
+          "cross_group_scope_moves": 4
+        },
+        "peak_with_distinct_stage_rows": 30
+      },
+      {
+        "proper": "A1_B",
+        "adj": "A1_A",
+        "should": "G06b",
+        "shall": "G10b",
+        "metrics": {
+          "introduction_windows": 64,
+          "review_tail_windows": 6,
+          "active_research_rows": 355,
+          "gap_rows": 16,
+          "review_row_proxy": 1065,
+          "peak_new_rows": 12,
+          "peak_combined_proxy": 29,
+          "peak_review_rows": 26,
+          "target_order_aligned": 4,
+          "target_order_total": 4,
+          "soft_anchor_conflicts": 0,
+          "whole_packet_anchor_positions_changed": 0,
+          "cross_group_scope_moves": 4
+        },
+        "peak_with_distinct_stage_rows": 30
+      },
+      {
+        "proper": "A1_B",
+        "adj": "A1_A",
+        "should": "G10a",
+        "shall": "G09a",
+        "metrics": {
+          "introduction_windows": 64,
+          "review_tail_windows": 6,
+          "active_research_rows": 355,
+          "gap_rows": 16,
+          "review_row_proxy": 1065,
+          "peak_new_rows": 12,
+          "peak_combined_proxy": 31,
+          "peak_review_rows": 26,
+          "target_order_aligned": 4,
+          "target_order_total": 4,
+          "soft_anchor_conflicts": 0,
+          "whole_packet_anchor_positions_changed": 0,
+          "cross_group_scope_moves": 4
+        },
+        "peak_with_distinct_stage_rows": 31
+      },
+      {
+        "proper": "A1_B",
+        "adj": "A1_A",
+        "should": "G10a",
+        "shall": "G10b",
+        "metrics": {
+          "introduction_windows": 64,
+          "review_tail_windows": 6,
+          "active_research_rows": 355,
+          "gap_rows": 16,
+          "review_row_proxy": 1065,
+          "peak_new_rows": 12,
+          "peak_combined_proxy": 31,
+          "peak_review_rows": 26,
+          "target_order_aligned": 4,
+          "target_order_total": 4,
+          "soft_anchor_conflicts": 0,
+          "whole_packet_anchor_positions_changed": 0,
+          "cross_group_scope_moves": 4
+        },
+        "peak_with_distinct_stage_rows": 31
+      },
+      {
+        "proper": "A1_B",
+        "adj": "A1_E",
+        "should": "G06b",
+        "shall": "G09a",
+        "metrics": {
+          "introduction_windows": 64,
+          "review_tail_windows": 6,
+          "active_research_rows": 355,
+          "gap_rows": 16,
+          "review_row_proxy": 1065,
+          "peak_new_rows": 11,
+          "peak_combined_proxy": 29,
+          "peak_review_rows": 25,
+          "target_order_aligned": 4,
+          "target_order_total": 4,
+          "soft_anchor_conflicts": 0,
+          "whole_packet_anchor_positions_changed": 0,
+          "cross_group_scope_moves": 4
+        },
+        "peak_with_distinct_stage_rows": 30
+      },
+      {
+        "proper": "A1_B",
+        "adj": "A1_E",
+        "should": "G06b",
+        "shall": "G10b",
+        "metrics": {
+          "introduction_windows": 64,
+          "review_tail_windows": 6,
+          "active_research_rows": 355,
+          "gap_rows": 16,
+          "review_row_proxy": 1065,
+          "peak_new_rows": 11,
+          "peak_combined_proxy": 29,
+          "peak_review_rows": 25,
+          "target_order_aligned": 4,
+          "target_order_total": 4,
+          "soft_anchor_conflicts": 0,
+          "whole_packet_anchor_positions_changed": 0,
+          "cross_group_scope_moves": 4
+        },
+        "peak_with_distinct_stage_rows": 30
+      },
+      {
+        "proper": "A1_B",
+        "adj": "A1_E",
+        "should": "G10a",
+        "shall": "G09a",
+        "metrics": {
+          "introduction_windows": 64,
+          "review_tail_windows": 6,
+          "active_research_rows": 355,
+          "gap_rows": 16,
+          "review_row_proxy": 1065,
+          "peak_new_rows": 11,
+          "peak_combined_proxy": 31,
+          "peak_review_rows": 25,
+          "target_order_aligned": 4,
+          "target_order_total": 4,
+          "soft_anchor_conflicts": 0,
+          "whole_packet_anchor_positions_changed": 0,
+          "cross_group_scope_moves": 4
+        },
+        "peak_with_distinct_stage_rows": 31
+      },
+      {
+        "proper": "A1_B",
+        "adj": "A1_E",
+        "should": "G10a",
+        "shall": "G10b",
+        "metrics": {
+          "introduction_windows": 64,
+          "review_tail_windows": 6,
+          "active_research_rows": 355,
+          "gap_rows": 16,
+          "review_row_proxy": 1065,
+          "peak_new_rows": 11,
+          "peak_combined_proxy": 31,
+          "peak_review_rows": 25,
+          "target_order_aligned": 4,
+          "target_order_total": 4,
+          "soft_anchor_conflicts": 0,
+          "whole_packet_anchor_positions_changed": 0,
+          "cross_group_scope_moves": 4
+        },
+        "peak_with_distinct_stage_rows": 31
+      }
+    ],
+    "chosen": {
+      "proper": "A1_B",
+      "adj": "A1_E",
+      "should": "G10a",
+      "shall": "G10b",
+      "metrics": {
+        "introduction_windows": 64,
+        "review_tail_windows": 6,
+        "active_research_rows": 355,
+        "gap_rows": 16,
+        "review_row_proxy": 1065,
+        "peak_new_rows": 11,
+        "peak_combined_proxy": 31,
+        "peak_review_rows": 25,
+        "target_order_aligned": 4,
+        "target_order_total": 4,
+        "soft_anchor_conflicts": 0,
+        "whole_packet_anchor_positions_changed": 0,
+        "cross_group_scope_moves": 4
+      },
+      "peak_with_distinct_stage_rows": 31
+    },
+    "alternative": {
+      "proper": "A1_B",
+      "adj": "A1_E",
+      "should": "G06b",
+      "shall": "G10b",
+      "metrics": {
+        "introduction_windows": 64,
+        "review_tail_windows": 6,
+        "active_research_rows": 355,
+        "gap_rows": 16,
+        "review_row_proxy": 1065,
+        "peak_new_rows": 11,
+        "peak_combined_proxy": 29,
+        "peak_review_rows": 25,
+        "target_order_aligned": 4,
+        "target_order_total": 4,
+        "soft_anchor_conflicts": 0,
+        "whole_packet_anchor_positions_changed": 0,
+        "cross_group_scope_moves": 4
+      },
+      "peak_with_distinct_stage_rows": 30
+    }
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "kind": "CONFIRMED_VALIDATOR_DEFECT",
+      "detail": "11 of 12 intentionally invalid mutations accepted by original compare function. Current immutable baseline exact replay; current original scope assignments, stage start, block/outcome IDs and outcome levels pass separately. Fix comprehensive validation, not rewrite content."
+    },
+    {
+      "id": "F02",
+      "kind": "CONFIRMED_PROXY_LIMITATION",
+      "detail": "Four tests cover only three target themes, T02/T03 both depend on row631. Tests assess <= window order only, not within-window ordering or evidence-supported task supply. No independent labels. A1/A2 inherited edges are anchor-level only."
+    },
+    {
+      "id": "F03",
+      "kind": "CONFIRMED_UNEXPLORED_CANDIDATE",
+      "detail": "16 combinations of two choices for each of four scope placement decisions. Alternative changes only G11b.S03 destination G10a to G06b; retains other three moves. 4/4, zero anchor conflicts, 11 new peak, combined31->29, distinct-stage-inclusive31->30. Should affirmative/negative preview in G06b then should question/suggestion in G10a; function and evidence need review. No claim better learning."
+    },
+    {
+      "id": "F04",
+      "kind": "REVIEW_SEMANTICS_GAP",
+      "detail": "15 staged growth obligations, two overlap existing row reviews (1216 at8,1139 at29); 13 extra distinct row-window pairs. 1065 base plus13=1078 distinct review/growth row-window pairs under C; separate activities could be 1080 events, not measured. Every staged row has ordinary review before final growth. Need facet-specific coverage, not full row attainment; later facets require their own retrieval schedule. Avoid arbitrary extra lesson count."
+    },
+    {
+      "id": "F05",
+      "kind": "SOURCE_SCOPE_MISMATCH_RISK",
+      "detail": "A1-02 examples This is my bag / Is this your bag use standalone demonstrative pronoun. EGP329 this with singular noun;327 refers to places, GIU P77-DEIXIS broader; exact standalone singular this EGP1040 A2. Permit source-backed formulaic A1 preview if justified; don't count productive generalized standalone this as A1 EGP mastery. A1 I outcome012 weather: source956 ongoing situations limited, empty it weather/time source1032 A2; weather vocabulary and fixed chunks/alternative subject patterns need exact task split. A1 location WH: EGP206 broad BE interrogative, direct links P47-BEQ and R03-P05-YN both yes/no; explicit WH source1130 A2. Keep supported contextual formula/partial goal and verify alternative evidence before full assessment."
+    },
+    {
+      "id": "F06",
+      "kind": "UNRESOLVED_SUPPLY",
+      "detail": "355 excludes historical N16 only; 257 sequence deferred,98 other source candidates. Rows752/781 unresolved compound evidence still in A1-01. 111 rows have deferred GIU links,6 analysis links. Do not label as admitted. All 41 task blocks remain candidates. 56 outcome anchors are routing not full readiness, no independent semantic review of remaining352."
+    },
+    {
+      "id": "F07",
+      "kind": "BLOCK_BALANCE_REVIEW",
+      "detail": "41 provisional blocks vary from1 to17 non-gap descriptor rows; A2-25 has1 non-gap and5 gaps, A2-28 and29 have1 non-gap each. Do not turn these into mandatory standalone units; A2-22 17 rows may need distinct lessons. Check actual lexical/chunk and four skill task supply, not counts alone."
+    }
+  ],
+  "proposed_next": "MR138R1_SequenceValidatorFullFix_FacetReviewAndTaskReadiness_PreMR139",
+  "scope": "Audit-only successor; no changes to MR138 plan or source data; no extra group; recommended fixes pending operator decision. Full education admission and independent testing not claimed.",
+  "run": "Exact fetched original comparison code executed in tool JS runtime; two identical audit results. Node runner provided, not separately executed. Python source audit rerun actual local. CI not run.",
+  "g04_global_pass": "NOT_PROVEN",
+  "g05_handoff": "LOCKED",
+  "canonical_admission": false
+}
