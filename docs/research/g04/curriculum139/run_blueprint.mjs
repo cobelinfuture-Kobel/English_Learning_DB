@@ -1,0 +1,3 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {build} from './build_blueprint.mjs';
+const load=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));const f=load('../curriculum138r1/MR138R1_fullfix.json'),d=load('../curriculum137/MR137_scope_refinement.json'),c=load('../curriculum134/MR134_acceptance_contract.json'),j=load('../curriculum138/MR138_sequence_comparison.json'),r=load('./MR139_blueprint.json');const out=build(f,d,c,j,r.plan,6);if(JSON.stringify(out)!==JSON.stringify(r.results))throw Error('output mismatch');if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(out,null,2)+'\n');console.log(JSON.stringify(out.metrics,null,2));
