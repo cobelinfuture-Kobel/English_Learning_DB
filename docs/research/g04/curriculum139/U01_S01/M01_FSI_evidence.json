@@ -1,0 +1,74 @@
+{
+  "status": "FSI_STYLE_CANDIDATE_NOT_FROZEN",
+  "approved": true,
+  "predecessor": "9bf3033fd17917d5624dcfa12bd0a94107b20c57",
+  "material_commit": "edeca4366967828049617515769049882f521387",
+  "blob": "b9538a9765e40dbfa881f207be813dc89a296c89",
+  "sha256": "a9cd763bd43dc8e7667c31ef46ea7111020051611842ca42917575b5b0e4999c",
+  "schema": "id|lesson|stage|kind|source alias|cue|reference output|scoped EGP rows",
+  "counts": {
+    "practice": 70,
+    "test": 17,
+    "remedial": 17,
+    "retest": 15,
+    "delayed": 8,
+    "total": 127,
+    "unique_reference_outputs": 70
+  },
+  "practice": {
+    "naming_and_compounds": 16,
+    "proper_names": 4,
+    "repetition": 8,
+    "single_slot": 12,
+    "correlated": 8,
+    "multi_slot": 14,
+    "context": 8
+  },
+  "policy": {
+    "four_functions": [
+      "guide",
+      "practice",
+      "test",
+      "remediation"
+    ],
+    "retest": "within remediation",
+    "delayed": "within test",
+    "legacy_reuse": false,
+    "design_polish": "DEFERRED",
+    "no_fixed_mastery_threshold": true
+  },
+  "source_aliases": "Reuse scoped aliases in M01_candidate_evidence.json; F is fictional; source context is inspiration, not quotation or original fact claim.",
+  "evidence": {
+    "browser_reference_attempts": 127,
+    "web_screenshots": 127,
+    "web_full_images_directly_viewed": [
+      "M05"
+    ],
+    "student_pdf_pages_contact_sheet_viewed": 25,
+    "coach_pdf_pages_contact_sheet_viewed": 7,
+    "manual_review": "T05 to F06 and export PASS",
+    "wrong_remedial": "PASS",
+    "random_start": "PASS",
+    "retest_start": "PASS",
+    "actual_audio": "NOT_TESTED",
+    "actual_speech_onset": "NOT_MEASURED",
+    "actual_learner": "NOT_TESTED"
+  },
+  "local_package": {
+    "student_html_sha256": "c166529f777778345e531f584e9be71be36c1d3b8b26f57785723cecd0033664",
+    "student_pdf_sha256": "643f6da656e20c14d6954e28fedb2cf9c0ca1674dfb951762f86e800b47f719d",
+    "coach_pdf_sha256": "4f87835c6a52c68ef89a6409482cd4dc9ce8e6a4f1c15c19fadef5d1d42ee786",
+    "build_sha256": "180776ae30677e031bae49366e2dfa8c86baf6c5d3d38bd64bbe0de231cb6285",
+    "report_sha256": "b603d299c5375ecec0f18d1339e173b4ace2016bc6e075eb58f77c96a779ec74"
+  },
+  "limitations": [
+    "No full independent or direct web image audit; author already knows answers",
+    "Some outputs overlap training; unseen transfer not proven",
+    "No actual listening/speaking or retention evidence",
+    "Current-session manual rating, button latency proxy and export; persistent learner history and mastery clearance not implemented",
+    "EGP facets and lexical admission remain scoped",
+    "HTML, PDF, builder, screenshots in download package, not synced to GitHub",
+    "Source registry full dedup/rights and historical predecessor disposition pending"
+  ],
+  "freeze": false
+}
