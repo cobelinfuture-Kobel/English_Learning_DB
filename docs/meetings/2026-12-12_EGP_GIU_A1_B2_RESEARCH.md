@@ -1153,3 +1153,10 @@ NEXT_SHORT_STEP = ELS-Evidence-V1_R04_M1_GPT_Tutor_ContractAndObservedInteractio
 - Chromium 55/55 參考答案輸入及核對，空白與錯誤提交檢查、Q09→Q14 補強連結點擊成功；16網頁區及16 PDF頁圖片由 GPT-6.2 實際閱讀。多句輸入及書寫空間、中文渲染已修。視覺稽核非未見答案的獨立解題。
 - 教材 TSV commit 9bf3033fd17917d5624dcfa12bd0a94107b20c57，blob 與本機完全相同。證據 manifest commit bf053643dd8a4e018af80ccea44ae7622db82a15。HTML、PDF、build.py、截圖、報告以本輪 ZIP 交付，未同步到 GitHub。
 - 尚未證明練習容量、完整先備與四技能、獨立陌生測驗、完整補強再測、舊候選逐題去留；同頁 HTML 可回看導學，不能當正式測驗。M01 未完整結案；M02 排版延後，freeze=false，主線距離0，不增設子里程碑。
+
+
+## MR139 M01 — 2026-12-15 家長教材審查：自動化訓練缺口（設計修正待核准）
+- 家長實際閱讀55題16頁PDF後指出：單題一觀念，寫完仍可能不會，缺少FSI立即反射訓練。此為使用者教學審查意見，不是已取得的學習者實測結果。
+- 原PDF L2 Q18–24各代名詞一次，Q26單題BE填空；L3 Q48–50只有三道完整句練習。原有題目覆蓋及工程PASS不得推論自動化能力。
+- 研究參考：FSI German Basic Course（https://eric.ed.gov/?id=ED074818）、Spanish Basic Course（https://eric.ed.gov/?id=ED056583）、DeKeyser技能習得與自動化（https://doi.org/10.1002/9781405198431.wbeal0067）、技能習得三階段研究（https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/testing-the-threestage-model-of-second-language-skill-acquisition/DF879921EDE594E795CBD8C18A87E86E）、Suzuki與Sunada技能轉移研究（https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/abs/dynamic-interplay-between-practice-type-and-practice-schedule-in-a-second-language/C01D682D82EDBD00AF29965FCA57BAF3）。
+- 提案：保留導學、練習、測驗、補強四種用途與11項EGP範圍；將FSI式模仿、單槽/連動/多槽替換、提示撤除、隨機全句回應、陌生情境、間隔再測嵌入練習及驗收，非恢復舊Sentence Assets/QuestionBank/Forms/Drill Book架構。以正確性、提示依賴、口語起始時間及完整度、陌生情境轉移、延遲保留分開評估；不設未經驗證的固定秒數或題數為正式標準。PDF不能單獨證明口語自動化；須實際聽說任務及學習證據。提案待核准，未修改教材，M01維持OPEN，排版延後，freeze=false。
