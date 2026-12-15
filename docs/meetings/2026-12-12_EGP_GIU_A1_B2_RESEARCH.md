@@ -1160,3 +1160,10 @@ NEXT_SHORT_STEP = ELS-Evidence-V1_R04_M1_GPT_Tutor_ContractAndObservedInteractio
 - 原PDF L2 Q18–24各代名詞一次，Q26單題BE填空；L3 Q48–50只有三道完整句練習。原有題目覆蓋及工程PASS不得推論自動化能力。
 - 研究參考：FSI German Basic Course（https://eric.ed.gov/?id=ED074818）、Spanish Basic Course（https://eric.ed.gov/?id=ED056583）、DeKeyser技能習得與自動化（https://doi.org/10.1002/9781405198431.wbeal0067）、技能習得三階段研究（https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/testing-the-threestage-model-of-second-language-skill-acquisition/DF879921EDE594E795CBD8C18A87E86E）、Suzuki與Sunada技能轉移研究（https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/abs/dynamic-interplay-between-practice-type-and-practice-schedule-in-a-second-language/C01D682D82EDBD00AF29965FCA57BAF3）。
 - 提案：保留導學、練習、測驗、補強四種用途與11項EGP範圍；將FSI式模仿、單槽/連動/多槽替換、提示撤除、隨機全句回應、陌生情境、間隔再測嵌入練習及驗收，非恢復舊Sentence Assets/QuestionBank/Forms/Drill Book架構。以正確性、提示依賴、口語起始時間及完整度、陌生情境轉移、延遲保留分開評估；不設未經驗證的固定秒數或題數為正式標準。PDF不能單獨證明口語自動化；須實際聽說任務及學習證據。提案待核准，未修改教材，M01維持OPEN，排版延後，freeze=false。
+
+
+## MR139 M01 — 2026-12-15 FSI 式完整輸出訓練 FullFix（使用者核准）
+- 使用者核准前一輪設計修正。EGP 決定範圍、EVP 控制詞彙、FSI 式操練與技能習得理論指導自動化；CEFR/Cambridge 能力為最終驗證方向。四類教材保持不變，禁止恢復舊架構，排版延後。未設定固定秒數或題數為掌握門檻。
+- 127個明確編寫提示，70種參考輸出；70練習、17測驗、17補強、15補強後再測、8延遲再測。故意重複構式不算獨立能力證據。七代名詞完整句、多槽隨機、提示撤除、情境及兩句輸出；固定複數詞形先教，不提前擴充一般複數規則。原55題歷史保留，逐項去留仍未完成。
+- Chromium 實際操作127題並保存127張圖片；測驗中隱藏參考答案，錯誤補強、隨機啟動及再測啟動通過；T05人工評分錯誤→F06補強與JSON匯出實測通過。學生25頁與家長7頁全部接觸表圖片已查看；網頁完整圖直接查看M05，其餘未宣稱通過。PDF工程版留白與排版待M02。語音合成可嘗試，實際播放/語音起始與學習者表現未驗證；按鈕計時不是語音起始，未實作跨會話持久化或掌握清除。
+- 正文 commit edeca4366967828049617515769049882f521387，blob與本機一致。證據 commit 8995c92b056459eb1d2cd44b7eff0419b230de2f。其餘程式、PDF、HTML及截圖在本輪本機ZIP，未同步GitHub。不以重複題與參考答案輸入證明自動化、陌生遷移或延遲保留；完整詞彙准入、全量網頁圖稽核及真實聽說證據仍待補足。M01 OPEN，freeze=false，MAINLINE_DISTANCE=0。
