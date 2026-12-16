@@ -1200,3 +1200,9 @@ NEXT_SHORT_STEP = ELS-Evidence-V1_R04_M1_GPT_Tutor_ContractAndObservedInteractio
 - 家長指出 X01–X05 表達不佳、詢問 A01–A21 是否聽力、K01–K07 讀題時間過長，要求自行檢查其餘題目。GPT-6.2 直接回讀全部172題 R3 TSV，69題改寫、103題保留；題號、參考答案、EGP及來源標籤不變。X01–04 暫改短句中翻英；X05–08、K01–07、U/W及適用T/D/F/V題縮短提示，兩句任務以①②分行。A01–21 明確命名聽詞說句 Listen and Speak，不計作聽力理解測驗；42段音訊與R3位元一致。未新增圖片或題目，未證明獨立遷移。
 - Chromium 172/172 實際頁面handler操作及172張截圖，無pageerror；學生PDF37頁、家長PDF15頁。直接閱讀新版網頁23題：X全8、K全7、A01/A21及T09/T15/D08/U06/W06/V10；學生PDF第14、19頁最終渲染直接閱讀。初次K頁未分行，已修正印刷模板並重渲染。其餘新版圖片未全量直接閱讀，不宣稱正式視覺PASS；未取得實際聽辨或學習證據。
 - R4正文 commit 0e9259f82a01b6b08d7ab6f36d42abada19c8dd1，blob 45126fa544fc0eb8a6a8854d268379003f6bc206 與本機一致。完整修訂CSV、HTML、PDF、builder、測試、音訊及截圖以本機ZIP交付，未全部同步GitHub。正式美化延後，M01 OPEN，freeze=false，MAINLINE_DISTANCE=0。
+
+
+## MR139 M01 — 2026-12-16 Unit01 技能重心調整
+- 家長認可R4題目方向，要求依FSI增加書寫與口說練習量，認為Unit01不需獨立Reading篇章。保留R4 172題及11項EGP範圍，不恢復舊教材架構。建議本單元暫不設篇章閱讀理解，保留必要單字、簡單句辨認；CEFR A1整體閱讀目標不得取消，原有Reading能力錨點保持待驗證並於後續適當單元承接，不算已完成。
+- 區分聽詞說句（聽覺刺激＋口語輸出）與聽力語意理解；口說與書寫均須有實際輸出，不以填空或同一題反覆計為獨立能力。參考FSI Spanish Basic Course https://eric.ed.gov/?id=ED056583 及 German Basic Course https://eric.ed.gov/?id=ED074818；CEFR https://europass.europa.eu/en/common-european-framework-reference-language-skills 。FSI原課程並非排除閱讀，本單元技能配置是教學順序決策。
+- AI提出初始練習容量規劃（待核准）：口說240、書寫200、聽詞組句120、聽力語意辨認40，共600題次，現有172題中適用者納入，不是另加600題；題量與秒數不作未驗證的掌握門檻。尚未生成新增題目，仍須GPT-6.2直接語意與全量實際圖面稽核。保持簡短指令、四類用途及正式排版延後。M01 OPEN，freeze=false，MAINLINE_DISTANCE=0。
