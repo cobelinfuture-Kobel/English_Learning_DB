@@ -1,0 +1,106 @@
+{
+  "status": "R2_QA_REPAIR_CANDIDATE_NOT_FROZEN",
+  "material_commit": "d627793d581baa22f1e94e42ffa5f274d1a38698",
+  "material_blob": "dcef3d71ac9865e6795aae013af7b657b950d81c",
+  "material_unchanged": true,
+  "items": 172,
+  "visual": {
+    "previous_read": 45,
+    "current_direct_web_read": 127,
+    "cumulative_web_content_read": 172,
+    "audio_cue_visual_basis": "prior text support screenshots, not auditory quality",
+    "student_pdf_current_read_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "student_pdf_cumulative_read": 37,
+    "coach_pdf_current_read_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "coach_pdf_cumulative_read": 15,
+    "page_review_mode": "page composites",
+    "fixed_student_pdf_pages_read": [
+      25,
+      26,
+      27,
+      28
+    ],
+    "unchanged_student_pdf_pages_pixel_equal": 33,
+    "coach_pdf_byte_equal": true,
+    "summary_fixed_direct_read": true,
+    "mobile_direct_read": true,
+    "fresh_all_item_web_capture_after_summary_fix": false
+  },
+  "audio": {
+    "normal_speed_media_ended": 42,
+    "total": 42,
+    "method": "standalone Chromium Audio elements in parallel batches of seven, not all individual app-button routes",
+    "auditory_pronunciation_review": false
+  },
+  "regression": {
+    "transfer_test": "PASS_10_ANSWERS_HIDDEN_UNTIL_FINISH",
+    "manual_grade": "PASS",
+    "transfer_retest_count_after_hesitant": 7,
+    "mobile_overflow": "PASS",
+    "page_errors": []
+  },
+  "fixes": [
+    {
+      "id": "R2QA01",
+      "description": "PDF remedial instructions previously prohibited looking at answers; now permits coached prompt/model followed by independent retry",
+      "status": "PASS_VISUAL_4_PAGES"
+    },
+    {
+      "id": "R2QA02",
+      "description": "Summary grade stale; student response not displayed. Refresh grade and display typed vs reference; oral response not transcribed",
+      "status": "PASS_BROWSER_AND_VISUAL"
+    }
+  ],
+  "file_hashes": {
+    "drills.tsv": "4b0e2efee4e30de0a2daedfa183f0041df87e6a8d292fc13323baeb798395686",
+    "student.html": "e45700584005b46bbc5b8cebb7e7a8554fe09f1261fd38975d0837cb7de14656",
+    "student.pdf": "1d5a0ba28ed3a17c5d44fbf0be9a204d4ab0e1ab43c0c4e8d2503fb25295b416",
+    "coach.pdf": "966ba84a689c35f8ed7dd41b0aaa8c8dd150e8a37b060854ddfa17f6f7538881",
+    "build.py": "2c80507e2d482b9e8cd33d12306603679abda638b82277057dff21ed428ba9e4"
+  },
+  "holds": [
+    "No actual listening quality judgment or real learner proof",
+    "No independent blind assessment",
+    "Text prompts are not physical image stimuli",
+    "Final lexical/source dedup and rights not fully cleared",
+    "No full new item screenshot regression after summary-only fix",
+    "Persistent browser storage remains unverified; export/import proven previously",
+    "Formal design deferred"
+  ],
+  "freeze": false,
+  "mainline_distance": 0
+}
