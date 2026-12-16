@@ -1206,3 +1206,9 @@ NEXT_SHORT_STEP = ELS-Evidence-V1_R04_M1_GPT_Tutor_ContractAndObservedInteractio
 - 家長認可R4題目方向，要求依FSI增加書寫與口說練習量，認為Unit01不需獨立Reading篇章。保留R4 172題及11項EGP範圍，不恢復舊教材架構。建議本單元暫不設篇章閱讀理解，保留必要單字、簡單句辨認；CEFR A1整體閱讀目標不得取消，原有Reading能力錨點保持待驗證並於後續適當單元承接，不算已完成。
 - 區分聽詞說句（聽覺刺激＋口語輸出）與聽力語意理解；口說與書寫均須有實際輸出，不以填空或同一題反覆計為獨立能力。參考FSI Spanish Basic Course https://eric.ed.gov/?id=ED056583 及 German Basic Course https://eric.ed.gov/?id=ED074818；CEFR https://europass.europa.eu/en/common-european-framework-reference-language-skills 。FSI原課程並非排除閱讀，本單元技能配置是教學順序決策。
 - AI提出初始練習容量規劃（待核准）：口說240、書寫200、聽詞組句120、聽力語意辨認40，共600題次，現有172題中適用者納入，不是另加600題；題量與秒數不作未驗證的掌握門檻。尚未生成新增題目，仍須GPT-6.2直接語意與全量實際圖面稽核。保持簡短指令、四類用途及正式排版延後。M01 OPEN，freeze=false，MAINLINE_DISTANCE=0。
+
+
+## MR139 M01 — 2026-12-16 600題次容量核准與 TPT 版型參考
+- 家長核准初始600練習題次（口說240、書寫200、聽詞說句120、聽力語意辨認40）；既有R4 172題適用者納入，不另加600；保留四類用途及11項EGP，Unit01不設獨立篇章Reading。600為開發容量非掌握門檻，測驗補強再測另依缺口配置。要求參考Teachers Pay Teachers教材模板，美化以降低書寫負擔、提高練習意願。
+- 公開參考：TPT Pronouns He She They It（https://www.teacherspayteachers.com/Product/Pronouns-He-She-They-It-14585067）、Personal Pronouns & Verb To Be（https://www.teacherspayteachers.com/Product/Personal-pronouns-verb-to-be-activities-for-ESLEL-newcomers-5229004）、Reusable Practice Mats（https://www.teacherspayteachers.com/Product/Personal-Pronouns-Verb-To-Be-Posters-Reusable-Practice-Mats-ESLEFL-17740073）、Grammar Mini Kit（https://www.teacherspayteachers.com/Product/Verb-To-Be-ESL-Grammar-Mini-Kit-amisare-Countries-Introductions-A1-ESL-16174374）。前兩項實際公開預覽圖可見，後兩項依公開商品說明，完整商品頁存取受限。僅參考通用版面原則，不複製商品圖文或聲稱已購買授權。
+- 本機以R4既有題號製作原創5頁A4設計樣張：看圖寫名詞片語、完整句書寫、口說卡、聽詞說句、兩句連說連寫。實際渲染並直接閱讀5頁，修正第1頁名詞片語標題及第4頁圈選指示後重新渲染並閱讀變動頁。樣張PDF SHA256 85d87e53d919768f7e72a7466637c09bf88ca4ef62da9afc3cf7ba58d441bcb3。圖示為自行繪製簡單向量物件，尚無學生辨識或意願實測；口說圈選只記錄練習次數，不是掌握分數。樣張非正式美化完成；未擴編600題、未修改R4正文、未建立新架構。樣張與生成程式本機交付，未同步GitHub；M01 OPEN，M02 design sample only，freeze=false，MAINLINE_DISTANCE=0。
