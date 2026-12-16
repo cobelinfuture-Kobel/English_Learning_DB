@@ -1,0 +1,97 @@
+{
+  "status": "ENGINEERING_REGRESSION_PASS_VISUAL_QA_OPEN",
+  "contract_ref": "878cf35d576c6b3e00519ee5f82f90d6246d6677",
+  "baseline_ref": "e2dcf9542b7c75d399ed65f82eeabcdc92a2ef51",
+  "aligned_ref": "7a3da5cb28a292ac87a2db9ae0a4ffd31ed253fe",
+  "aligned_blob": "16299f53b5508306cbf2009e9b7c45c4bc4794b8",
+  "aligned_sha256": "27be5e7f8e29f3af03107e4d142d90443a98b54be565c5539a9ca83143039d27",
+  "counts": {
+    "positions": 674,
+    "practice": 600,
+    "review": 74,
+    "retained_R4": 172,
+    "new_scoped_alignment": 502,
+    "production_practice": 462,
+    "receptive_exposure": 40
+  },
+  "baseline_unchanged_except_alignment": true,
+  "features": {
+    "fresh_assessment_answer_hidden": "PASS",
+    "assessment_complete_and_grade_refresh": "PASS",
+    "old_answers_cannot_unlock_new_test": "PASS",
+    "remediation_and_retest_candidate_routes": "PASS",
+    "export_import_restore_and_retry": "PASS",
+    "written_coaching_hint_logged": "PASS",
+    "mobile_overflow": "PASS"
+  },
+  "actual_ui": {
+    "speak": 240,
+    "write": 200,
+    "listenspeak": 120,
+    "listen": 40,
+    "review": 74,
+    "reference_answer_operation": 674,
+    "screenshots": 674,
+    "per_item_audio_playback_8x": 160,
+    "unique_audio_files": 136,
+    "page_errors_in_completed_tests": 0,
+    "method": "Chromium real UI pointer controls and DOM button handlers; reference answers supplied for tests; no learner"
+  },
+  "visual": {
+    "question_screens_directly_read": [
+      "N01",
+      "WR001",
+      "SP001",
+      "SP123",
+      "A01",
+      "LI001",
+      "T15",
+      "K04"
+    ],
+    "question_count": 8,
+    "pdf_rendered": 206,
+    "pdf_directly_read": [
+      "guide-01",
+      "guide-02",
+      "guide-03",
+      "guide-04"
+    ],
+    "function_views": [
+      "restart_block",
+      "summary_grade",
+      "remedial_route",
+      "mobile"
+    ],
+    "remaining_question_read": 666,
+    "remaining_pdf_read": 202
+  },
+  "fixes": [
+    "Current-attempt session ID prevents old attempts unlocking a fresh assessment",
+    "Assessment guide hidden; grading summary refreshes and displays typed response",
+    "Coaching hints logged; candidate EGP-based remediation and retest routes; import/export preserves active session, older histories do not unlock answers",
+    "Three lessons on four bilingual guide pages"
+  ],
+  "archive": {
+    "name": "Unit01_600_R1_QA_Continuation.zip",
+    "size_bytes": 30682752,
+    "members": 915,
+    "sha256": "4b2566201c3119da2f25aac67889633d91c065a6cfb8df6ba9c5efb4a51928da",
+    "crc_and_member_sha256": "PASS",
+    "manifest_sha256": "674dd714fafee0602c8b28459176b5a88c67fcc50a227934a0ff5a2ac927e25b",
+    "student_html_sha256": "8072fd9d569db9df884b91cd470eb34242aeeb94462ece7f9820c4bcfa6e24bc",
+    "guide_pdf_sha256": "d3da7cac71d68ad6ed24f5a8ab3dee09f5b5b3765076a1a0fee6c8da8fd58b5f",
+    "runtime_core_sha256": "5d4f7346badd0cfee766d44a2ac7df6cb5592bacd039db5f82880b5c8ebd7102",
+    "local_qa_report_sha256": "4c40212d4915eb15ae53a13679777caac64433133441ca4924fe3c4487e86562"
+  },
+  "limitations": [
+    "EGP/EVP alignment candidate only; original R4 alignment retained not reverified; incomplete BE lexical mapping and compound sense; full lexical admission pending",
+    "Audio accelerated for UI verification, not auditory judgment",
+    "Independent blind assessment and actual learner evidence absent",
+    "Visual review only sampled current version, not all generated images",
+    "Persistent storage unverified; manual export/import verified; local application not proctored",
+    "Remediation candidate route not verified root cause",
+    "No CI, all runtime/large assets not yet remote archived"
+  ],
+  "freeze": false,
+  "mainline_distance": 0
+}
