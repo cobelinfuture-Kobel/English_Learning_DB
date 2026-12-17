@@ -1263,3 +1263,10 @@ NEXT_SHORT_STEP = ELS-Evidence-V1_R04_M1_GPT_Tutor_ContractAndObservedInteractio
 - PDF新增直接檢視coach-03–coach-26共24頁，答案與題目來源相符，未發現新增確認錯誤。PDF累計44/206直讀，162頁待讀。縮圖疑似漏字處已放大並以PDF文字層及material_aligned.json核對，並非答案缺漏。
 - 更新後QA報告SHA256 027a71cbedb6d8a28c1ddb167dac4697c21e17648be4e516f7956a604f73efb1；逐題視覺台帳SHA256 ef6472475bf898e7d34533fbc3f54deb25b19986c2d5b3ac29958e898d9a80d7；F04影響範圍已擴列，findings共18項，更新後SHA256 085692014e755eef3b197571de5273935801a3bf3a822bcd34f7cedd0a00f722。音訊技術稽核未變，SHA256 ee1750369a7f391b478a04cc63853effdd2d16dfaa892d81dfdb71a20e9ab5b9。
 - 本輪只更新稽核報告與證據台帳，未改生產程式、未重跑回歸。M01 OPEN、M02 LAYOUT_CANDIDATE、M03 LOCKED、正式准入/凍結=false、MAINLINE_DISTANCE=0。NEXT_SHORT_STEP=MR139_U01_M01_600_ContentFunctionFullFix_Then_FinalVisualAudit：續審剩餘162頁PDF、重截8張不完整網頁題面、完成EGP/EVP來源列對標和必要的音訊聽感檢查，再收斂findings與回歸。
+
+
+## MR139 M01 — 2026-12-17 R2 coach PDF 續審
+- 本批直接讀取coach-27–coach-58共32頁；coach.pdf 58/58頁已讀完，答案與來源題目相符，沒有新增確認錯誤。縮圖中看似缺字的答案已放大並與PDF文字層／原題資料對照，內容完整。
+- 累計網頁題面直讀674/674，8張仍需完整重截，沒有待讀網頁題。PDF直讀76/206，尚有130頁。Finding共18項；F04仍為性別化人稱題角色脈絡待澄清，不算已確認文法錯誤。
+- 更新後QA報告SHA256 4b0b18f51e690ed08fb0a6a4f39379bc9d119bc367df2447ffd55e348d839a48；逐題視覺台帳SHA256 a3fc83f39023a86556e1f3c4518c2c88a5706c5aec1710d8a3bc5349fbb03a5d；findings SHA256 9ca2a8d9c4708cf19254598d7b332b5328d9e771a3070a2ab5b056d1b93cb546。音訊技術稽核未變，SHA256 ee1750369a7f391b478a04cc63853effdd2d16dfaa892d81dfdb71a20e9ab5b9。
+- 本輪只更新稽核台帳，未改生產程式或重跑回歸。上一筆GitHub English DB CI Readback 的 validate job 已成功。M01 OPEN、M02 LAYOUT_CANDIDATE、M03 LOCKED、正式准入/凍結=false、MAINLINE_DISTANCE=0。NEXT_SHORT_STEP=MR139_U01_M01_600_ContentFunctionFullFix_Then_FinalVisualAudit：續審剩餘130頁PDF、重截8張不完整網頁題面、完成EGP/EVP來源列對標與必要的音訊聽感檢查，再收斂findings及回歸。
