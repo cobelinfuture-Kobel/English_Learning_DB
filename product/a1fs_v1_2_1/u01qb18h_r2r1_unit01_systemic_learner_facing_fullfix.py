@@ -56,6 +56,11 @@ NEXT_SHORT_STEP = "A1FS-V1-U01QB18H-R2R1_ActualTwelveFormPdfHumanVisualPedagogic
 OPTION_PERMUTATION_CONTRACT_VERSION = "A1FS-V1-OPTION-PERMUTATION-V1"
 DEFAULT_REPLAY_LEARNER_ID = "U01QB18H_R2R1_ACTUAL_TWELVE_FORM_REACCEPTANCE"
 ARTICLE_OPTIONS = ("a", "an", "the")
+# PR #519 frozen accepted R4; this mode is presentation-only, not fresh selector proof.
+CANONICAL23_ACCEPTED_R4_SHA256 = (
+    "bbef3d8aa0960f9c6db370e2f1733377cc04be988bb1977fa6504c8b2fb52db7"
+)
+CANONICAL23_REPLAY_PRINT_STATUS = "PASS_CANONICAL23_ACCEPTED_R4_PRESENTATION"
 
 _WORD_RE = re.compile(r"[a-z]+(?:'[a-z]+)?", re.I)
 _ARTICLE_RE = re.compile(r"\b(?:a|an|the)\s+([a-z]+(?:\s+[a-z]+){0,3})", re.I)
@@ -693,29 +698,75 @@ def materialize_twelve_form_pdfs(
     return value
 
 
+def materialize_canonical23_accepted_replay(
+    *, r4_report_path: Path, output_root: Path, **kwargs: Any
+) -> dict[str, Any]:
+    """Reprint the SHA-bound accepted R4 through the same R2R1/R1B-R1 path as R2R2.
+
+    No selector replay is claimed. The shared base materializer still validates
+    the R4 report; the existing wrappers retain cross-activity example
+    suppression and final-scene pagination.
+    """
+    if "database" in kwargs:
+        raise SystemicLearnerFacingFullFixError("CANONICAL23_DATABASE_NOT_ALLOWED")
+    report_path = Path(r4_report_path).resolve(strict=True)
+    if hashlib.sha256(report_path.read_bytes()).hexdigest() != CANONICAL23_ACCEPTED_R4_SHA256:
+        raise SystemicLearnerFacingFullFixError("CANONICAL23_ACCEPTED_R4_SHA_MISMATCH")
+    value = materialize_twelve_form_pdfs(
+        r4_report_path=report_path, output_root=output_root, **kwargs
+    )
+    if (
+        value.get("actual_r4_replay_executed") is not False
+        or value.get("source_r4_report_sha256") != CANONICAL23_ACCEPTED_R4_SHA256
+        or hashlib.sha256(report_path.read_bytes()).hexdigest() != CANONICAL23_ACCEPTED_R4_SHA256
+    ):
+        raise SystemicLearnerFacingFullFixError("CANONICAL23_ACCEPTED_R4_IDENTITY_DRIFT")
+    manifest_path = Path(output_root).resolve() / presentation.r1b.base.MANIFEST_NAME
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    evidence = {
+        "canonical23_presentation_status": CANONICAL23_REPLAY_PRINT_STATUS,
+        "canonical23_accepted_r4_sha256": CANONICAL23_ACCEPTED_R4_SHA256,
+        "actual_r4_replay_executed": False,
+    }
+    manifest.update(evidence)
+    presentation.r1b.base._atomic_json(manifest_path, manifest)
+    value.update(evidence)
+    return value
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--database", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--database", type=Path)
+    source.add_argument("--canonical23-accepted-replay", action="store_true",
+                        help="Reprint only the exact PR #519 accepted R4; no fresh selector replay.")
     parser.add_argument("--r4-report", type=Path, default=presentation.r1b.base.DEFAULT_R4_REPORT)
     parser.add_argument("--output-root", type=Path, default=presentation.r1b.base.DEFAULT_OUTPUT_ROOT)
     parser.add_argument("--chromium-path", type=Path)
     parser.add_argument("--learner-id", default=DEFAULT_REPLAY_LEARNER_ID)
     args = parser.parse_args(argv)
     try:
-        value = materialize_twelve_form_pdfs(
-            database=args.database,
-            replay_learner_id=str(args.learner_id),
-            r4_report_path=args.r4_report,
-            output_root=args.output_root,
-            chromium_path=args.chromium_path,
-        )
+        if args.canonical23_accepted_replay:
+            value = materialize_canonical23_accepted_replay(
+                r4_report_path=args.r4_report,
+                output_root=args.output_root,
+                chromium_path=args.chromium_path,
+            )
+        else:
+            value = materialize_twelve_form_pdfs(
+                database=args.database,
+                replay_learner_id=str(args.learner_id),
+                r4_report_path=args.r4_report,
+                output_root=args.output_root,
+                chromium_path=args.chromium_path,
+            )
     except (Exception,) as exc:
         print(f"STATUS=FAIL_{TASK_ID}")
         print(f"ERROR={exc}")
         return 1
-    print(f"STATUS={PASS_STATUS}")
+    print(f"STATUS={CANONICAL23_REPLAY_PRINT_STATUS if args.canonical23_accepted_replay else PASS_STATUS}")
     print(f"R4_REPLAY_EXECUTED={value['actual_r4_replay_executed']}")
     print(f"R4_REPLAY_STATUS={value.get('actual_r4_replay_validation_status')}")
     print(f"R4_REPLAY_FORMS={value.get('actual_r4_replay_form_count')}")

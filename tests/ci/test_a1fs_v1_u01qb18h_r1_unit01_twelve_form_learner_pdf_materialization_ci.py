@@ -421,3 +421,149 @@ def test_fullfix_rejects_duplicate_pdf_outputs(
             browser_runner=identical_pdf,
             pdf_page_counter=lambda _path: 1,
         )
+
+
+def test_canonical23_reviewed_source_positions_and_answer_isolation(monkeypatch):
+    import re
+    from collections import Counter
+    from copy import deepcopy
+
+    reviewed = r1._CANONICAL23_ARTICLE_PROJECTION
+    assert len(reviewed) == 23
+    assert Counter(key[0] for key in reviewed) == {1: 4, 2: 7, 3: 6, 11: 2, 12: 4}
+    assert len({value[0] for value in reviewed.values()}) == 18
+    # Simulate the R2R1 context-restoration hook. The final projection must not
+    # depend on suppressing it globally, because PF05 still needs its evidence.
+    monkeypatch.setattr(r1, "_clean_stimulus", lambda item: item["stimulus"])
+    for (ordinal, number, scene), (item_id, source, cue, prompt) in reviewed.items():
+        activity = {
+            "question_number": number, "scene_ref_id": scene, "skill": "READING",
+            "response_mode": "select_one", "options": ["the", "an", "a"],
+            "stimulus": source,
+            "prompt": "Choose the correct article for the target phrase in this scene.",
+        }
+        original = deepcopy(activity)
+        card = r1._activity_html(activity, int(number[1:]), form_ordinal=ordinal)
+        assert r1._safe_text(cue) in card
+        assert r1._safe_text(prompt) in card
+        assert "first mention" in prompt.casefold()
+        assert item_id not in card
+        assert cue.count("___") == 1
+        target = r1._target_phrase(source)
+        assert target
+        assert re.search(r"\b(?:a|an)\s+" + re.escape(target) + r"\b", cue, re.I) is None
+        assert card.count('class="choice"') == 3
+        assert activity == original
+        with pytest.raises(r1.TwelveFormPdfMaterializationError, match="CANONICAL23_SOURCE_DRIFT"):
+            r1._activity_html(dict(activity, stimulus=source + " changed"), 1, form_ordinal=ordinal)
+    assert reviewed[(2, "Q06", "U01-MA-HOME-01")][2] == "First mention: ___ cat."
+
+
+def test_canonical23_does_not_remove_known_reference_context(monkeypatch):
+    original = "I can see a book. The book is on the desk. Target phrase: ___ book."
+    monkeypatch.setattr(r1, "_clean_stimulus", lambda item: item["stimulus"])
+    activity = {
+        "question_number": "Q02", "scene_ref_id": "UNRELATED-SCENE", "skill": "READING",
+        "response_mode": "select_one", "options": ["a", "an", "the"],
+        "stimulus": original, "prompt": "Choose the article for a known reference.",
+    }
+    assert r1._canonical23_article_projection(activity, 1) is None
+    card = r1._activity_html(activity, 2, form_ordinal=1)
+    assert r1._safe_text(original) in card
+
+def test_canonical23_accepted_replay_rejects_wrong_hash_before_render(tmp_path, monkeypatch):
+    from product.a1fs_v1_2_1 import (
+        u01qb18h_r2r1_unit01_systemic_learner_facing_fullfix as fullfix,
+    )
+
+    report = tmp_path / "r4.json"
+    report.write_text("{}", encoding="utf-8")
+
+    def unexpected(**kwargs):
+        pytest.fail("wrong-hash replay must not reach materializer")
+
+    monkeypatch.setattr(fullfix, "materialize_twelve_form_pdfs", unexpected)
+    with pytest.raises(fullfix.SystemicLearnerFacingFullFixError,
+                       match="CANONICAL23_ACCEPTED_R4_SHA_MISMATCH"):
+        fullfix.materialize_canonical23_accepted_replay(
+            r4_report_path=report, output_root=tmp_path / "output",
+        )
+
+
+def test_canonical23_accepted_replay_uses_existing_presentation_chain(tmp_path, monkeypatch):
+    import hashlib
+    import re
+    from product.a1fs_v1_2_1 import (
+        u01qb18h_r2r1_unit01_systemic_learner_facing_fullfix as fullfix,
+    )
+
+    forms = _forms()
+    student = forms[0]["student_form"]
+    old_scene = student["scenes"][0]["scene_ref_id"]
+    new_scene = "U01-MA-FOOD-01"
+    student["scenes"][0]["scene_ref_id"] = new_scene
+    for activity in student["activities"]:
+        if activity["scene_ref_id"] == old_scene:
+            activity["scene_ref_id"] = new_scene
+    for index in (0, 1):
+        activity = student["activities"][index]
+        _, original, _, _ = r1._CANONICAL23_ARTICLE_PROJECTION[
+            (1, activity["question_number"], new_scene)
+        ]
+        activity.update(stimulus=original, options=["a", "an", "the"],
+                        prompt="Choose the correct article for the target phrase in this scene.")
+    for index, noun, article in ((2, "apple", "an"), (7, "bed", "a"), (12, "cat", "a")):
+        student["activities"][index]["stimulus"] = (
+            f"Words: {noun} | {article} | Task focus: word order"
+        )
+        student["activities"][index + 2]["stimulus"] = (
+            f"Example: This is {article} {noun}. | Your turn: This is ___ ______. | Word: tree"
+        )
+    student["activities"][19]["stimulus"] = (
+        "Example: This is a dog. | Your turn: This is ___ ______. | Word: park"
+    )
+    report = tmp_path / "r4.json"
+    report.write_text(json.dumps({"forms": forms}), encoding="utf-8")
+    digest = hashlib.sha256(report.read_bytes()).hexdigest()
+    monkeypatch.setattr(fullfix, "CANONICAL23_ACCEPTED_R4_SHA256", digest)
+    monkeypatch.setattr(r1, "_validate_r4_report", lambda value: value["forms"])
+
+    def unexpected_replay(**kwargs):
+        pytest.fail("accepted replay mode must not run the selector")
+
+    monkeypatch.setattr(fullfix.r4, "materialize_full_replay", unexpected_replay)
+    chrome = tmp_path / "chrome.exe"
+    chrome.write_bytes(b"fake")
+    output = tmp_path / "output"
+
+    def fake_browser(_chromium, *, source_html, output_path, mode):
+        output_path.write_bytes(b"%PDF-1.4\n" + source_html.stem.encode() + b"x" * 1500)
+        return {"mode": mode}
+
+    result = fullfix.materialize_canonical23_accepted_replay(
+        r4_report_path=report, output_root=output, chromium_path=chrome,
+        browser_runner=fake_browser, pdf_page_counter=lambda _: 4,
+    )
+    assert result["canonical23_presentation_status"] == fullfix.CANONICAL23_REPLAY_PRINT_STATUS
+    assert result["actual_r4_replay_executed"] is False
+    assert result["materialized_pdf_count"] == 12
+    assert hashlib.sha256(report.read_bytes()).hexdigest() == digest
+    for ordinal in range(1, 13):
+        html = (output / "html" / f"Form{ordinal:02d}.html").read_text(encoding="utf-8")
+        assert html.count(".scene-section:last-of-type{break-inside:avoid;page-break-inside:avoid}") == 1
+        if ordinal == 1:
+            cards = re.findall(r'<article class="activity">.*?</article>', html, re.S)
+            assert len(cards) == 20
+            assert "I can see ___ apple." in cards[0]
+            assert "Choose the article for the first mention." in cards[0]
+            for position in (5, 10, 15):
+                assert "Example:" not in cards[position - 1]
+                assert "Your turn: This is ___ ______." in cards[position - 1]
+            assert "Example: This is a dog." in cards[19]
+            assert "break-after:avoid-page;page-break-after:avoid" in html
+        else:
+            assert "Example: This is a bag." in html
+    manifest = json.loads((output / r1.MANIFEST_NAME).read_text(encoding="utf-8"))
+    assert manifest["actual_r4_replay_executed"] is False
+    assert manifest["canonical23_accepted_r4_sha256"] == digest
+    assert manifest["human_visual_review_pending_count"] == 12
