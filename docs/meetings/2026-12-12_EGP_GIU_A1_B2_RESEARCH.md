@@ -1282,3 +1282,10 @@ NEXT_SHORT_STEP = ELS-Evidence-V1_R04_M1_GPT_Tutor_ContractAndObservedInteractio
 - 網頁題面674/674已直讀，8張仍待完整重截；PDF累計162/206直讀、44頁待讀。Finding維持18項，全量視覺通過仍為false。
 - 更新後QA報告SHA256 5969c12ae571e8d54d02d2cc8128f12b31458da0e073093f2c46a88cf52d4136；逐題視覺台帳SHA256 5f08b42efbdadaa66867c36f482dcd7443e3ec35184c5e0f574f01a9bfbf100a；findings SHA256 89af3c4dac3808856d1d32e29b3e820afdfb0cacae7c2895fa4d33f9681cff3e。音訊技術稽核未變，SHA256 ee1750369a7f391b478a04cc63853effdd2d16dfaa892d81dfdb71a20e9ab5b9。
 - 本批只更新稽核證據，沒有修改生產程式或重跑回歸。前一筆GitHub English DB CI Readback run 3029成功，validate job成功。M01 OPEN、M02 LAYOUT_CANDIDATE、M03 LOCKED、正式准入/凍結=false、MAINLINE_DISTANCE=0。NEXT_SHORT_STEP=MR139_U01_M01_600_ContentFunctionFullFix_Then_FinalVisualAudit：續審剩餘44頁PDF、重截8張不完整網頁題面、完成EGP/EVP來源列對標與必要的音訊聽感檢查，再收斂findings與回歸。
+
+
+## MR139 M01 — 2026-12-17 R2 listenspeak/review PDF closeout
+- 本批直接檢視listenspeak-03–18共16頁及review-03–30共28頁，PDF逐頁直讀累計206/206完成。沒有確認新增文法或答案鍵錯誤；review-13的提示ben是刻意的小寫，來源答案為Ben；review-19頁首已由原始PDF直接重渲染確認完整。
+- F09補入review-03、10、18、19、20、27、30低密度頁證據；F11擴至listenspeak-01–18，coach題目提示及material_aligned cue/model音檔映射存在，但guide未交代紙本到播放器的操作，維持handoff清晰度待確認，不標記缺音檔。F15的PDF覆蓋工作結案。
+- 網頁題目674/674已直讀，8張仍待完整重截；Findings共18項，1項結案、17項未結；PDF 206/206，full visual pass仍false。QA報告SHA256 34a6376c8b9983c4d0300c43438628acc46c6f6990b1af8297d43fbbca1fcada；逐題視覺台帳SHA256 b7b0ba0298c73b05e5c37bc5372b299d3af33c66b00e052dfc716cafe1ed1286；findings SHA256 1420307ef51ea6cd7721e6908c3aa5addd7e7af3d7a77f2c9aac978ad02abd8f。音訊技術稽核未變，SHA256 ee1750369a7f391b478a04cc63853effdd2d16dfaa892d81dfdb71a20e9ab5b9。
+- 本批只更新稽核證據，未修改生產程式、未重跑回歸。M01 OPEN、M02 LAYOUT_CANDIDATE、M03 LOCKED、正式准入/凍結=false、MAINLINE_DISTANCE=0。NEXT_SHORT_STEP=MR139_U01_M01_600_ContentFunctionFullFix_Then_FinalVisualAudit：先排除受控renderer阻塞並重截8張網頁圖，再逐筆核對EGP/EVP來源列、完成必要音訊聽辨，最後收斂剩餘findings及准入門檻。

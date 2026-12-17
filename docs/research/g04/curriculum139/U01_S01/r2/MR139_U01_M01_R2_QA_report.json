@@ -18,8 +18,8 @@
     "web_read_requiring_recapture": 8,
     "web_pending_direct_review": 0,
     "pdf_total": 206,
-    "pdf_direct_read": 162,
-    "pdf_pending_direct_review": 44,
+    "pdf_direct_read": 206,
+    "pdf_pending_direct_review": 0,
     "full_visual_pass": false
   },
   "semantic_review": {
@@ -32,16 +32,22 @@
       "note": "No new web screenshots were reviewed in this update; gendered first/second-person role context remains an open pedagogical clarity finding, not a confirmed grammar or answer error."
     },
     "newly_reviewed_pdf_pages": {
-      "document": "speak.pdf",
-      "pages": "speak-03–speak-49",
-      "count": 47,
+      "documents": [
+        "listenspeak.pdf",
+        "review.pdf"
+      ],
+      "pages": [
+        "listenspeak-03–18",
+        "review-03–30"
+      ],
+      "count": 44,
       "new_confirmed_errors": 0,
       "finding_updates": [
-        "F03 extended to speak-06,09,16,17",
-        "F04 extended to speak-03,23,39,43,44,47",
-        "F09 extended to sparse speak pages"
+        "F09 extended to sparse review pages 03, 10, 18–20, 27, and 30",
+        "F11 clarified after full PDF/coach/audio-route review",
+        "F15 PDF page coverage completed at 206/206"
       ],
-      "note": "The 47 pages were directly read. No new grammar or answer-key errors were confirmed; existing You-number context, gender-role context, and low-density findings were extended with page evidence."
+      "note": "All remaining PDF pages were directly read, completing 206/206. No new grammar or answer-key errors were confirmed. The lowercase cue “ben” on review-13 is intentional: source data requires the corrected answer “Ben”. Page headers and top margins on review-19 were checked against a direct PDF render and are intact."
     },
     "cumulative_r2_batches": [
       {
@@ -87,6 +93,14 @@
       {
         "scope": "speak PDF pages 03–49",
         "count": 47
+      },
+      {
+        "scope": "listenspeak PDF pages 03–18",
+        "count": 16
+      },
+      {
+        "scope": "review PDF pages 03–30",
+        "count": 28
       }
     ],
     "mode_coverage": {
@@ -120,7 +134,7 @@
     "new_listening_items_reviewed": 40,
     "listening_option_transcript_matches": 40,
     "confirmed_answer_key_or_grammar_error_count": 0,
-    "open_findings": 18,
+    "open_findings": 17,
     "note": "The 40-item match is a text-based semantic comparison; it does not establish listening difficulty or audio quality."
   },
   "audio_technical": {
@@ -144,6 +158,11 @@
     "R2_code_changes": 0,
     "formal_CI": "NOT_RUN"
   },
+  "finding_summary": {
+    "total": 18,
+    "closed": 1,
+    "open_or_unresolved": 17
+  },
   "gates": {
     "M01": "OPEN",
     "M02": "LAYOUT_CANDIDATE",
@@ -152,5 +171,5 @@
     "freeze": false,
     "mainline_distance": 0
   },
-  "next_short_step": "Complete the existing Unit01 audit: recapture the 8 incomplete web screenshots, directly review the remaining 44 PDF pages, resolve findings, verify EGP/EVP source rows and obtain perceptual audio review where needed."
+  "next_short_step": "Continue the existing Unit01 audit without scope expansion: unblock an authorized renderer and recapture the 8 incomplete web screenshots; verify EGP/EVP source rows; obtain perceptual audio review; then resolve findings and re-evaluate admission gates."
 }
