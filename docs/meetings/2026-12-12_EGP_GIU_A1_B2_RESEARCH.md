@@ -1289,3 +1289,11 @@ NEXT_SHORT_STEP = ELS-Evidence-V1_R04_M1_GPT_Tutor_ContractAndObservedInteractio
 - F09補入review-03、10、18、19、20、27、30低密度頁證據；F11擴至listenspeak-01–18，coach題目提示及material_aligned cue/model音檔映射存在，但guide未交代紙本到播放器的操作，維持handoff清晰度待確認，不標記缺音檔。F15的PDF覆蓋工作結案。
 - 網頁題目674/674已直讀，8張仍待完整重截；Findings共18項，1項結案、17項未結；PDF 206/206，full visual pass仍false。QA報告SHA256 34a6376c8b9983c4d0300c43438628acc46c6f6990b1af8297d43fbbca1fcada；逐題視覺台帳SHA256 b7b0ba0298c73b05e5c37bc5372b299d3af33c66b00e052dfc716cafe1ed1286；findings SHA256 1420307ef51ea6cd7721e6908c3aa5addd7e7af3d7a77f2c9aac978ad02abd8f。音訊技術稽核未變，SHA256 ee1750369a7f391b478a04cc63853effdd2d16dfaa892d81dfdb71a20e9ab5b9。
 - 本批只更新稽核證據，未修改生產程式、未重跑回歸。M01 OPEN、M02 LAYOUT_CANDIDATE、M03 LOCKED、正式准入/凍結=false、MAINLINE_DISTANCE=0。NEXT_SHORT_STEP=MR139_U01_M01_600_ContentFunctionFullFix_Then_FinalVisualAudit：先排除受控renderer阻塞並重截8張網頁圖，再逐筆核對EGP/EVP來源列、完成必要音訊聽辨，最後收斂剩餘findings及准入門檻。
+
+
+## MR139 M01 — 2026-12-17 R2 EGP/EVP source-pointer reconciliation
+- 以提供的兩份Online Profile試算表唯讀核對：4,364個EGP列參照（11個不同來源列）全部有效且標示A1；1,324個EVP候選列參照（32個不同來源列）全部有效且標示A1。此結果只確認指標與級別，不構成語意准入。
+- EVP候選列目前覆蓋502項；另有172項沿用R4但沒有EVP候選列交叉表。computer game未找到完整詞組列，現有映射是computer及game組件列；BE詞形及保留項目逐筆語意對標仍待完成。F17維持OPEN。
+- 更新後QA報告SHA256 764fb2b08138cf02b11749a59ef502253a73638c2d64e10c0afd8f63b7d95d17；逐題視覺台帳未變，SHA256 b7b0ba0298c73b05e5c37bc5372b299d3af33c66b00e052dfc716cafe1ed1286；findings SHA256 4a64ab110b285e27f6d365c798e69163fb26c4161c1af569a8cbcc899053095a；音訊技術稽核未變，SHA256 ee1750369a7f391b478a04cc63853effdd2d16dfaa892d81dfdb71a20e9ab5b9。
+- 目前PDF 206/206逐頁直讀，網頁題面674/674直讀、8張待重截；18項findings中1項結案、17項未結，M01 OPEN、M02 LAYOUT_CANDIDATE、M03 LOCKED、正式准入/凍結=false、MAINLINE_DISTANCE=0。上一提交dc7a5de的English DB CI Readback run 3031成功，文件路徑的pytest步驟為skipped。
+- NEXT_SHORT_STEP=MR139_U01_M01_600_ContentFunctionFullFix_Then_FinalVisualAudit：先排除renderer阻塞並重截8張網頁圖；接著完成172項R4保留內容及compound/BE詞形對標，再處理listen-speak紙本播放交接與必要音訊聽辨，最後收斂剩餘findings。

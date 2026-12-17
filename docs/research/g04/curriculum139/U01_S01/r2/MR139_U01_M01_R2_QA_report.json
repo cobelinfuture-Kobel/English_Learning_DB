@@ -45,7 +45,8 @@
       "finding_updates": [
         "F09 extended to sparse review pages 03, 10, 18–20, 27, and 30",
         "F11 clarified after full PDF/coach/audio-route review",
-        "F15 PDF page coverage completed at 206/206"
+        "F15 PDF page coverage completed at 206/206",
+        "F17 source row pointer integrity checked; semantic crosswalk remains incomplete"
       ],
       "note": "All remaining PDF pages were directly read, completing 206/206. No new grammar or answer-key errors were confirmed. The lowercase cue “ben” on review-13 is intentional: source data requires the corrected answer “Ben”. Page headers and top margins on review-19 were checked against a direct PDF render and are intact."
     },
@@ -149,6 +150,35 @@
     "files_with_clipped_samples": 0,
     "perceptual_audio_quality": "NOT_REVIEWED"
   },
+  "source_reference_integrity": {
+    "egp": {
+      "workbook": "English Grammar Profile Online.xlsx",
+      "sheet": "Data",
+      "row_numbering": "1-based physical worksheet row",
+      "semantic_alignment": "NOT_FULLY_RECONCILED",
+      "references_checked": 4364,
+      "unique_source_rows": 11,
+      "invalid_references": 0,
+      "level_counts": {
+        "A1": 4364
+      }
+    },
+    "evp": {
+      "workbook": "English Vocabulary Profile Online.xlsx",
+      "sheet": "total(15696)",
+      "row_numbering": "1-based physical worksheet row",
+      "candidate_items_with_row_references": 502,
+      "R4_retained_items_without_candidate_crosswalk": 172,
+      "exact_computer_game_phrase_row_found": false,
+      "candidate_sense_and_wordform_alignment": "INCOMPLETE",
+      "references_checked": 1324,
+      "unique_source_rows": 32,
+      "invalid_references": 0,
+      "level_counts": {
+        "A1": 1324
+      }
+    }
+  },
   "rendering": {
     "recapture_status": "BLOCKED",
     "evidence": "/usr/bin/chromium resolves through /usr/lib/chromium to missing /opt/codex/browsers/chromium; R2 recapture did not run."
@@ -171,5 +201,5 @@
     "freeze": false,
     "mainline_distance": 0
   },
-  "next_short_step": "Continue the existing Unit01 audit without scope expansion: unblock an authorized renderer and recapture the 8 incomplete web screenshots; verify EGP/EVP source rows; obtain perceptual audio review; then resolve findings and re-evaluate admission gates."
+  "next_short_step": "Continue the existing Unit01 audit without scope expansion: unblock an authorized renderer and recapture the 8 incomplete web screenshots; complete item-by-item EGP/EVP semantic and wordform reconciliation; confirm the listen-speak playback handoff and obtain perceptual audio review; then resolve findings and re-evaluate admission gates."
 }
