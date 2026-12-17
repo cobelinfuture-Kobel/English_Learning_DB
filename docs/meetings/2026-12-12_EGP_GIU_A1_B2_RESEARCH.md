@@ -1276,3 +1276,9 @@ NEXT_SHORT_STEP = ELS-Evidence-V1_R04_M1_GPT_Tutor_ContractAndObservedInteractio
 - 網頁題面674/674已直讀、8張仍待完整重截；PDF累計115/206直讀、91頁待讀。Finding維持18項；全量視覺通過仍為false。
 - 更新後QA報告SHA256 17ddff866012719c28b89c8acc4e328f1cce6c3407cd683972fd29e12d09eed3；逐題視覺台帳SHA256 4e22894726895ddd980350544b4f69784966ad5e201daf23ca7417f622023108；findings SHA256 81204c5a523df02637fb77058ea98f8e85d52ea72359bc51d30b818b3ea294cf。音訊技術稽核未變，SHA256 ee1750369a7f391b478a04cc63853effdd2d16dfaa892d81dfdb71a20e9ab5b9。
 - 本批只更新稽核證據，沒有修改生產程式或重跑回歸。前一筆GitHub English DB CI Readback成功。M01 OPEN、M02 LAYOUT_CANDIDATE、M03 LOCKED、正式准入/凍結=false、MAINLINE_DISTANCE=0。NEXT_SHORT_STEP=MR139_U01_M01_600_ContentFunctionFullFix_Then_FinalVisualAudit：續審剩餘91頁PDF、重截8張不完整網頁題面、完成EGP/EVP來源列對標與必要的音訊聽感檢查，再收斂findings與回歸。
+
+## MR139 M01 — 2026-12-17 R2 speak PDF 續審
+- 本批直接檢視speak-03–speak-49共47頁，未確認到新增文法或答案錯誤。F03擴列You人稱單複數脈絡頁，F04擴列第一／第二人稱性別角色題所在頁；F09納入speak-05、07、10、13、16、27、38、49等少題頁。
+- 網頁題面674/674已直讀，8張仍待完整重截；PDF累計162/206直讀、44頁待讀。Finding維持18項，全量視覺通過仍為false。
+- 更新後QA報告SHA256 5969c12ae571e8d54d02d2cc8128f12b31458da0e073093f2c46a88cf52d4136；逐題視覺台帳SHA256 5f08b42efbdadaa66867c36f482dcd7443e3ec35184c5e0f574f01a9bfbf100a；findings SHA256 89af3c4dac3808856d1d32e29b3e820afdfb0cacae7c2895fa4d33f9681cff3e。音訊技術稽核未變，SHA256 ee1750369a7f391b478a04cc63853effdd2d16dfaa892d81dfdb71a20e9ab5b9。
+- 本批只更新稽核證據，沒有修改生產程式或重跑回歸。前一筆GitHub English DB CI Readback run 3029成功，validate job成功。M01 OPEN、M02 LAYOUT_CANDIDATE、M03 LOCKED、正式准入/凍結=false、MAINLINE_DISTANCE=0。NEXT_SHORT_STEP=MR139_U01_M01_600_ContentFunctionFullFix_Then_FinalVisualAudit：續審剩餘44頁PDF、重截8張不完整網頁題面、完成EGP/EVP來源列對標與必要的音訊聽感檢查，再收斂findings與回歸。
