@@ -1228,3 +1228,12 @@ NEXT_SHORT_STEP = ELS-Evidence-V1_R04_M1_GPT_Tutor_ContractAndObservedInteractio
 - 發現已完成測驗的舊log會使重新開始未答的新輪次顯示17題答案，實際重現後以獨立session及active作答判定修復；測驗時隱藏導學、人工評分即時更新、顯示學生書寫與參考、補強/兩種再測候選路由、匯出匯入並恢復作答、提示記錄、390px窄屏七項均實測PASS。原測試過程同頁重載及大批執行超時/EPIPE，改全新頁面及分組續跑，保留檢查點，未把未跑項算PASS。新增三課四頁中英導學，修正無圖卻稱看圖的指令，四頁實際直接閱讀；未改題量或學生答案。
 - Chromium實際674/674題UI參考答案提交操作（240口說+200書寫+120聽詞+40聽力+74評量），674截圖，160聽覺位置8倍速播放至ended；口說屬人工評分操作模擬，未取得真人聲音。206頁PDF全數渲染（含4頁導學）；GPT-6.2本輪直接讀8題網頁題面 N01 WR001 SP001 SP123 A01 LI001 T15 K04、4導學頁及4功能畫面，剩666題和202頁未直接讀，不聲稱全量視覺PASS。136段離線音訊未實際聽辨品質。依EGP對應的補強路由並非錯因已證；自動持久化未證明，已驗匯出匯入。無獨立未見答案稽核、真人學習證據或CI。
 - 本機交付 Unit01_600_R1_QA_Continuation.zip，30682752 bytes、915成員、SHA256 4b2566201c3119da2f25aac67889633d91c065a6cfb8df6ba9c5efb4a51928da，ZIP CRC及成員SHA256 PASS。含新版HTML、7冊PDF、候選對標資料、674張題圖/206頁圖、測試記錄、生成/修復程式及逐項待審台帳。報告 commit 3697e5149969670432b24a4f4b572755e6d5e0c2；程式/大型圖音完整包本機交付，未聲稱全部遠端歸檔。M01內容功能候選回歸完成但教學及全量圖音稽核仍OPEN；M02版型候選，M03 LOCKED，freeze=false、MAINLINE_DISTANCE=0。下一步鎖定此674位置版本及圖面，依V1完成剩餘全量直接語意/視覺審查與缺陷修復、正式詞彙及來源核對，音質需可聽辨工具或人工，非新增里程碑/擴題。
+
+
+## MR139 M01 — 2026-12-17 R2 直接題面／音訊技術稽核
+- 承接 Unit01 600 練習 + 74 評量 = 674 固定範圍；本輪沒有擴題或修改學生內容。直接檢視網頁題面累計 215/674（其中 8 張截圖邊緣或下方控制不完整，需重截）；459 張仍待逐張讀取。PDF 共206頁，直接讀取20頁（guide 4、write 2、speak 2、listenspeak 2、listen 6、review 2、coach 2），186頁待讀。故全量視覺驗收未完成。
+- 人工核對61組句型參考答案，另逐項比對40道Listening的台詞／兩個中文選項／正解索引，40項文字對照一致；未確認文法或答案鍵錯誤。這只是文本比對，不代表實際聽力難度或口語能力。發現／待核項目18項，含圖像提示可接受詞變體、第一人稱角色提示、雙句作答區分、T17語意範圍、紙本音訊定位、低密度PDF頁面，以及來源對標未完成，詳R2 findings。
+- 技術檢查 student.html 內嵌136個WAV：所有引用存在；共280個路由參照、160個題位；PCM WAV 22050Hz/mono/16-bit，時長0.984至1.946秒，無靜音檔或削波取樣。音訊聽感（發音、節奏、自然度、可懂度）本輪未審，不能據此宣稱音質通過。
+- 嘗試重截8個不完整畫面時，/usr/bin/chromium 指向不存在的 /opt/codex/browsers/chromium；重截受阻。本輪無程式修改、未重跑R1測試、未執行CI。PDF read/write頁面出現英文標題與實際作答要求不一致等候修，未直接改生產版。
+- R2報告 SHA256：report 9a2aa92b0f0dd28a004d0c69691b3b354f3375d6f39c7547aafe865cf9acc10e；visual audit 26344049e9ca5da0d34be4e3ac4583c813681db2759e8653637db5c148268bd9；findings 87def22ae5e26d557e98c20b7ae14071014cd4d2de6ff5611ad01ecbd3be707a；audio technical audit ee1750369a7f391b478a04cc63853effdd2d16dfaa892d81dfdb71a20e9ab5b9。來源HTML SHA256 8072fd9d569db9df884b91cd470eb34242aeeb94462ece7f9820c4bcfa6e24bc。
+- 狀態維持 M01 OPEN、M02 LAYOUT_CANDIDATE、M03 LOCKED、正式准入/凍結=false、MAINLINE_DISTANCE=0。NEXT_SHORT_STEP=MR139_U01_M01_600_ContentFunctionFullFix_Then_FinalVisualAudit：先用可用渲染環境補齊8張，再持續直接審查剩餘網頁題面及PDF、修復並回歸；完成EGP/EVP逐列來源核對，另取得可聽音訊審查證據。

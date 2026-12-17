@@ -1,0 +1,63 @@
+{
+  "task": "MR139_U01_M01_600_ContentFunctionFullFix_Then_FinalVisualAudit",
+  "audit_round": "R2 continued, 2026-12-17",
+  "overall_status": "OPEN",
+  "source_package": {
+    "filename": "Unit01_600_R1_QA_Continuation.zip",
+    "sha256": "4b2566201c3119da2f25aac67889633d91c065a6cfb8df6ba9c5efb4a51928da"
+  },
+  "scope": {
+    "practice_items": 600,
+    "assessments": 74,
+    "total_items": 674,
+    "scope_expanded": false
+  },
+  "visual_coverage": {
+    "web_total": 674,
+    "web_direct_read": 215,
+    "web_read_requiring_recapture": 8,
+    "web_pending_direct_review": 459,
+    "pdf_total": 206,
+    "pdf_direct_read": 20,
+    "pdf_pending_direct_review": 186,
+    "full_visual_pass": false
+  },
+  "semantic_review": {
+    "sentence_families_reviewed": 61,
+    "new_listening_items_reviewed": 40,
+    "listening_option_transcript_matches": 40,
+    "confirmed_answer_key_or_grammar_error_count": 0,
+    "open_findings": 18,
+    "note": "The 40-item match is a text-based semantic comparison; it does not establish listening difficulty or audio quality."
+  },
+  "audio_technical": {
+    "embedded_files": 136,
+    "referenced_routes": 280,
+    "unique_question_positions_with_audio": 160,
+    "missing_assets": 0,
+    "format": "PCM WAV, 22050 Hz, mono, 16-bit",
+    "duration_seconds_min": 0.984,
+    "duration_seconds_max": 1.946,
+    "silent_files": 0,
+    "files_with_clipped_samples": 0,
+    "perceptual_audio_quality": "NOT_REVIEWED"
+  },
+  "rendering": {
+    "recapture_status": "BLOCKED",
+    "evidence": "/usr/bin/chromium resolves through /usr/lib/chromium to missing /opt/codex/browsers/chromium; R2 recapture did not run."
+  },
+  "regression": {
+    "R1_existing_results": "RETAINED_AS_PRIOR_EVIDENCE_NOT_RERUN",
+    "R2_code_changes": 0,
+    "formal_CI": "NOT_RUN"
+  },
+  "gates": {
+    "M01": "OPEN",
+    "M02": "LAYOUT_CANDIDATE",
+    "M03": "LOCKED",
+    "formal_admission": false,
+    "freeze": false,
+    "mainline_distance": 0
+  },
+  "next_short_step": "Continue the existing 674-item direct audit: recapture the 8 incomplete screenshots with an available renderer, directly review the remaining web and PDF pages, resolve findings, verify EGP/EVP source rows and obtain perceptual audio review where needed."
+}
