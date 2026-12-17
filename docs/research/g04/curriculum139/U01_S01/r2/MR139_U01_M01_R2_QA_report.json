@@ -14,22 +14,29 @@
   },
   "visual_coverage": {
     "web_total": 674,
-    "web_direct_read": 530,
+    "web_direct_read": 674,
     "web_read_requiring_recapture": 8,
-    "web_pending_direct_review": 144,
+    "web_pending_direct_review": 0,
     "pdf_total": 206,
-    "pdf_direct_read": 20,
-    "pdf_pending_direct_review": 186,
+    "pdf_direct_read": 44,
+    "pdf_pending_direct_review": 162,
     "full_visual_pass": false
   },
   "semantic_review": {
     "newly_reviewed_since_last_report": {
-      "speaking_items": "SP074–SP109",
-      "writing_items": "WR074–WR109",
-      "count": 72,
+      "speaking_items": "SP110–SP183 (SP123 was reviewed earlier; 73 newly reviewed items)",
+      "writing_items": "WR110–WR180 (71 newly reviewed items)",
+      "count": 144,
       "all_controls_visible": true,
       "new_confirmed_errors": 0,
-      "note": "All 36 speaking and 36 writing screens were read directly. SP102 was checked against material_aligned.json; its visible teacher cue and answer align."
+      "note": "All remaining speech and writing question screens were read directly. Gendered first/second-person role context remains an open pedagogical clarity finding, not a confirmed grammar or answer error."
+    },
+    "newly_reviewed_pdf_pages": {
+      "document": "coach.pdf",
+      "pages": "coach-03–coach-26",
+      "count": 24,
+      "new_confirmed_errors": 0,
+      "note": "Coach answer entries were compared with corresponding source cues where legibility was ambiguous; no mismatch confirmed in this batch."
     },
     "cumulative_r2_batches": [
       {
@@ -47,18 +54,30 @@
       {
         "scope": "SP074–SP109 and WR074–WR109",
         "count": 72
+      },
+      {
+        "scope": "SP110–SP146 and WR110–WR145",
+        "count": 72
+      },
+      {
+        "scope": "SP147–SP183 and WR146–WR180",
+        "count": 72
+      },
+      {
+        "scope": "coach PDF pages 03–26",
+        "count": 24
       }
     ],
     "mode_coverage": {
       "write": {
         "total": 200,
-        "direct": 129,
-        "pending": 71
+        "direct": 200,
+        "pending": 0
       },
       "speak": {
         "total": 240,
-        "direct": 167,
-        "pending": 73
+        "direct": 240,
+        "pending": 0
       },
       "listenspeak": {
         "total": 120,
@@ -112,5 +131,5 @@
     "freeze": false,
     "mainline_distance": 0
   },
-  "next_short_step": "Continue the existing 674-item direct audit: recapture the 8 incomplete screenshots with an available renderer, directly review the remaining 216 web items and 186 PDF pages, resolve findings, verify EGP/EVP source rows and obtain perceptual audio review where needed."
+  "next_short_step": "Complete the existing Unit01 audit: recapture the 8 incomplete web screenshots, directly review the remaining 162 PDF pages, resolve findings, verify EGP/EVP source rows and obtain perceptual audio review where needed."
 }

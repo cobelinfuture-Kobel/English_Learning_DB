@@ -1256,3 +1256,10 @@ NEXT_SHORT_STEP = ELS-Evidence-V1_R04_M1_GPT_Tutor_ContractAndObservedInteractio
 - 網頁題面累計直讀530/674；其中8張仍需完整重截，另144張待讀。模式進度：write 129/200、speak 167/240、listenspeak 120/120、listen 40/40、review 74/74。PDF維持20/206直讀，186頁待讀。全量視覺通過仍為false。
 - 更新後QA報告SHA256 2ce142ce23491e9cf018f046ea3905d8518876a937931750c1f4fd9812e965cf；逐題視覺台帳SHA256 22eb2b12d60499ff11cf61c7998974c745b1369f1fa023d65a2d727c4b97d707；findings維持18項、台帳證據更新後SHA256 234409dc2bfab953cf53da5d7cbd4b89a3785a23446a2a2a32387f4ce0409e7c。音訊技術稽核未變，SHA256 ee1750369a7f391b478a04cc63853effdd2d16dfaa892d81dfdb71a20e9ab5b9。
 - 本批只新增題面稽核證據，未改生產程式、未重跑回歸；重截仍受本地Chromium缺失阻擋。M01 OPEN、M02 LAYOUT_CANDIDATE、M03 LOCKED、正式准入/凍結=false、MAINLINE_DISTANCE=0。NEXT_SHORT_STEP=MR139_U01_M01_600_ContentFunctionFullFix_Then_FinalVisualAudit：繼續檢視餘下144張網頁題面及186頁PDF、在可用渲染環境重截8張、完成來源列對標及必要的音訊聽感檢查，再收斂findings並完成回歸。
+
+
+## MR139 M01 — 2026-12-17 R2 網頁題面全量直讀與PDF續審
+- 本輪直接讀取SP110–SP183（SP123先前已審，新增73題）及WR110–WR180（71題），共144張；累計674/674網頁題面直讀，待讀0，8張截圖仍需重截才可算完整視覺通過。write 200/200、speak 240/240、listenspeak 120/120、listen 40/40、review 74/74均已直讀。性別化第一／第二人稱題的角色脈絡列入F04待澄清，屬教學清晰度問題，並非已確認文法錯誤。
+- PDF新增直接檢視coach-03–coach-26共24頁，答案與題目來源相符，未發現新增確認錯誤。PDF累計44/206直讀，162頁待讀。縮圖疑似漏字處已放大並以PDF文字層及material_aligned.json核對，並非答案缺漏。
+- 更新後QA報告SHA256 027a71cbedb6d8a28c1ddb167dac4697c21e17648be4e516f7956a604f73efb1；逐題視覺台帳SHA256 ef6472475bf898e7d34533fbc3f54deb25b19986c2d5b3ac29958e898d9a80d7；F04影響範圍已擴列，findings共18項，更新後SHA256 085692014e755eef3b197571de5273935801a3bf3a822bcd34f7cedd0a00f722。音訊技術稽核未變，SHA256 ee1750369a7f391b478a04cc63853effdd2d16dfaa892d81dfdb71a20e9ab5b9。
+- 本輪只更新稽核報告與證據台帳，未改生產程式、未重跑回歸。M01 OPEN、M02 LAYOUT_CANDIDATE、M03 LOCKED、正式准入/凍結=false、MAINLINE_DISTANCE=0。NEXT_SHORT_STEP=MR139_U01_M01_600_ContentFunctionFullFix_Then_FinalVisualAudit：續審剩餘162頁PDF、重截8張不完整網頁題面、完成EGP/EVP來源列對標和必要的音訊聽感檢查，再收斂findings與回歸。
