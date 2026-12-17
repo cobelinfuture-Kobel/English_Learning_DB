@@ -1243,3 +1243,9 @@ NEXT_SHORT_STEP = ELS-Evidence-V1_R04_M1_GPT_Tutor_ContractAndObservedInteractio
 - 在先前215張直接讀取的基礎上，本批直接讀取SP002–SP073及WR002–WR073，共144張。所有這批圖面都看得到提示、作答區及控制按鈕；未發現新的文法或答案錯誤。累計網頁題面直讀359/674，8張仍需重截，315張待讀；PDF維持20/206直讀，186頁待讀。此為階段性稽核，沒有全量視覺PASS。
 - 最新報告SHA256 bc85054aaae9d588de1dfb0d5cb72ffe9682a08880e393d059fdba1c846ab738；最新逐題台帳SHA256 d84cd1f028cfe55d94bb312075d161534297c748afd7d5bc5eae9175d2fdc716；finding表未變更，SHA256 87def22ae5e26d557e98c20b7ae14071014cd4d2de6ff5611ad01ecbd3be707a。R2音訊技術檢查未變更，SHA256 ee1750369a7f391b478a04cc63853effdd2d16dfaa892d81dfdb71a20e9ab5b9。
 - 本批只增加直接題面覆蓋證據，無程式改動、未重跑既有回歸、未執行CI。狀態仍為 M01 OPEN、M02 LAYOUT_CANDIDATE、M03 LOCKED、正式准入/凍結=false、MAINLINE_DISTANCE=0。NEXT_SHORT_STEP=MR139_U01_M01_600_ContentFunctionFullFix_Then_FinalVisualAudit；接著審查其餘315張網頁題面及186頁PDF，並在可用渲染環境重截8張不完整圖。
+
+
+## MR139 M01 — 2026-12-17 R2 聽說題面續審
+- 接續上一批，本輪直接讀取LS001–LS099共99張聽說題面，題目、音訊提示／文字提示及示範按鈕完整可見；本批未發現新的文法或答案錯誤。網頁題面累計直讀458/674，8張仍需重截、216張待讀。依模式：write 93/200、speak 131/240、listenspeak 120/120、listen 40/40、review 74/74直讀；說寫尚待部分仍開放。PDF仍為20/206直讀，186頁待讀。
+- 更新後QA報告SHA256 5e0b255c271099cc20dcfd00a98ec3275cdc6dc13454c2b772e8703ba7324abc；完整題面台帳SHA256 ce763ee6767afb6ee07a1ea914e46c44e5a96807373b8f8bea389068671df447。R2 findings維持18項，SHA256 87def22ae5e26d557e98c20b7ae14071014cd4d2de6ff5611ad01ecbd3be707a；音訊技術檢查維持原結果。
+- 本輪只有題面人工審查及證據台帳更新，沒有生產程式修改或回歸重跑。M01 OPEN、M02 LAYOUT_CANDIDATE、M03 LOCKED、正式准入/凍結=false、MAINLINE_DISTANCE=0。NEXT_SHORT_STEP=MR139_U01_M01_600_ContentFunctionFullFix_Then_FinalVisualAudit：審完餘下216張網頁題面及186頁PDF、補齊8張完整截圖，完成來源對標與需要的音訊聽感檢查後再收斂缺陷和回歸。
